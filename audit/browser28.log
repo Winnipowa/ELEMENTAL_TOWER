@@ -1,0 +1,220 @@
+
+> elemental-tower-chaos@0.28.0 test:browser
+> node tests/integration-browser.mjs && node tests/defense-browser.mjs && node tests/economy-browser.mjs && node tests/galaxy-browser.mjs && node tests/battle-browser.mjs && node tests/elements-browser.mjs && node tests/clarity-browser.mjs && node tests/balance-browser.mjs && node tests/tactics-browser.mjs && node tests/readability-browser.mjs && node tests/cards-browser.mjs && node tests/field-rarity-browser.mjs && node tests/world-browser.mjs && node tests/journey-browser.mjs && node tests/nexus-browser.mjs && node tests/menu23-browser.mjs && node tests/battle23-browser.mjs && node tests/hud25-browser.mjs && node tests/rules26-browser.mjs && node tests/balance27-browser.mjs && node tests/experience28-browser.mjs
+
+(node:43344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Accueil, collection et bibliothèque des 13 pouvoirs
+PASS Polices locales, visuels prêts et galerie de gardiens sans effet sur la partie
+PASS Navigation et lisibilité horizontale à 320, 390 et 430 px
+PASS Ouverture directe à froid des missions et du sanctuaire
+PASS Accueil : trois onglets et Jouer accessible sans ouvrir les options
+PASS Tirage initial, trois augments, achats et placement via interface
+PASS Le nouveau sprite Élya est utilisable dans le moteur, sans changement de classe
+PASS Fusion guidée par deux touches, réserve vide visible et vie du Nexus en bas
+PASS Sauver et reprendre conserve équipe, or, boutique, augments et flux RNG
+PASS Rejouer la même graine reproduit les offres et augments de départ
+PASS Mécaniques combinées : projectiles + rebonds + mana ; fixture de combat contrôlée
+PASS Supernova, écho de compétence et forge : effets exécutés dans le moteur
+PASS Les animations réduites préservent exactement les dégâts du combo
+PASS Fiche en combat : mana, portée et forme d’attaque reflètent les augments
+PASS Frontière infinie : vague 13 et boss 15, sans victoire automatique ; fixture de frontière
+SIMULATION {"finished":false,"life":100,"wave":0,"clock":8.04999999999998,"paused":false,"active":true,"augments":["reach"],"towersLost":0,"fx":23}
+SIMULATION {"finished":false,"life":88,"wave":3,"clock":88.4950999999971,"paused":false,"active":false,"augments":["reach"],"towersLost":1,"fx":14}
+SIMULATION {"finished":false,"life":74,"wave":4,"clock":168.87010000000407,"paused":false,"active":true,"augments":["reach","bounty"],"towersLost":1,"fx":14}
+SIMULATION {"finished":false,"life":58,"wave":5,"clock":249.16170000002208,"paused":false,"active":true,"augments":["reach","bounty"],"towersLost":1,"fx":18}
+SIMULATION {"finished":false,"life":44,"wave":6,"clock":329.5285000000404,"paused":false,"active":true,"augments":["reach","bounty"],"towersLost":1,"fx":12}
+SIMULATION {"finished":false,"life":12,"wave":7,"clock":409.90350000005856,"paused":false,"active":true,"augments":["reach","bounty"],"towersLost":1,"fx":20}
+PASS Run calculée accélérée, défaite réelle, résultat et record persistants
+PASS Expédition classique disponible et distincte du mode infini
+PASS Aucune erreur JavaScript ou ressource manquante
+(node:36536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Explications courtes des augments visibles sans Détails
+PASS Départ automatique à 18 s, jamais avant ; pause et choix suspendent le départ
+PASS Fin de vague : nouvelle boutique gratuite, sans consommer or ou relances
+PASS Cadenas : offres et RNG conservés, état repris sans changement
+PASS Sapeurs dès la vague 3 : dégâts, bouclier puis destruction effective
+PASS Plantes : soins de proximité au lancement du skill ; boucliers au skill
+PASS Mira paie en fin de vague ; Élya modifie réellement les probabilités
+PASS PV et boucliers persistants, bonus stables ; sauvegarde corrompue rejetée
+PASS Synergies visibles et différentes silhouettes Volt / Orage dans les deux interfaces
+PASS Boutons Retour et détails de rôle accessibles ; combat sans débordement à 320 px
+(node:19568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Réserve vide affichée, 8 cases, barre de Nexus en bas, probabilités visibles
+PASS Familles sous les noms dans boutique, réserve et terrain ; Mira identifiée comme revenu
+PASS La chance modifie les taux affichés et conserve un total de 100 %
+PASS Forge : trois choix chiffrés, paiement au choix, augment effectif et prix croissant
+PASS Annuler ne coûte rien et ne relance pas les choix ; reprise conserve forge et mesures
+PASS Forge disponible pendant une vague, refusée sans or et aucun débit avant le choix
+PASS Or gagné une seule fois, revenus de Mira mesurés, dépense de boutique exacte
+PASS Les dégâts comptent les PV réellement perdus sans doublon des compétences imbriquées
+PASS 15 sprites peints distincts, transparents et évolutions utilisées par le moteur
+PASS HUD utilisable sans débordement à 320 / 390 / 430 px, réserve et Nexus visibles
+PASS Bilan détaillé transmis au menu et conservé dans le carnet
+PASS Collection : revenu de Mira et prévisualisation des cinq rangs
+(node:30084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Luma égérie fixe et âme cosmétique gratuite
+PASS Les 37 gardiens ont 5 images nouvelles, distinctes, décodables et de haute définition
+PASS Achat d’un palier : coût exact, taux changés, ancien stock conservé
+PASS Un 2★ tiré en boutique est acheté au bon prix et rejoint réellement la réserve en 2★
+PASS Le palier 4 débloque les 3★ ; prix et rang affichés correspondent à l’achat
+PASS Boutique verrouillée et reprise conservent paliers, rangs du stock et flux aléatoire
+PASS Une réserve pleine fusionne une copie du même rang, sans fusionner une 1★ avec une 3★
+PASS Paliers payants indisponibles pendant une vague ou sans or ; plafond 5 respecté
+PASS Les sanctuaires ne changent ni le chemin, ni les tirages, ni les statistiques ennemies
+PASS Les effets réduits et complets produisent les mêmes dégâts, sans dépasser 32 éléments visuels
+PASS Combat animé : effets courts et lisibles sous le budget, capture de contrôle
+PASS Retour explicite dans les fenêtres, trois sanctuaires illustrés et choix conservé
+PASS Nouveaux contrôles sans débordement en portrait 320 / 390 / 430
+(node:33992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Réserve 2×4 : huit gardiens avec noms, familles et étoiles dans leurs cases
+PASS Début de vague : tous les survivants retrouvent leurs PV max, aucune résurrection
+PASS Pas de soin périodique des plantes ni de skill sans 100 mana
+PASS Compétence de Mousse : soin de zone local, mana consommé une fois, cible lointaine exclue
+PASS Le Nexus est soigné seulement si le lanceur est à portée ; boucliers également locaux
+PASS Les six monstres peints sont distincts et remplacent les SVG procéduraux
+PASS Ricochets : arcs ramifiés animés ; même résolution des dégâts en animations réduites
+PASS Boutique permanente sans bouton de repli, réserve visible et pause accessible
+PASS Réserve 2×4 et libellés sans débordement à 320/390/430, combat lisible
+(node:40100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Terrain stable, boutique permanente, synergies et vie du Nexus sur le terrain aux trois tailles mobiles
+PASS Ricochets : étoiles, feuilles, givre et feu sans arcs ; foudre avec arcs électriques
+PASS Compétences : gel réel, brume de zone, sol brûlant et poison causent leurs effets
+(node:35244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Portraits agrandis, monstres plus gros, raretés lisibles et réserve 2×4 à 320/390/430
+PASS Tous les augments sont visibles, doublons groupés avec niveau et détail chiffré accessible
+PASS Pause au toucher pendant une vague : fenêtre visible, temps arrêté et reprise
+PASS Sanctuaire ouvert au toucher pendant une vague : probabilités lisibles et combat suspendu
+PASS Information des huit emplacements au clic, sans sélectionner ou déplacer de tourelle
+(node:30380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Bonus de famille au toucher : détail de la famille sélectionnée, seuils et chiffres
+PASS Huit gardiens 5 étoiles séparés sur les socles historiques sur trois formats mobiles
+PASS Légendaires absents avant douze vagues malgré la chance ; 15 % au Nexus maximal
+PASS Chaque famille a un légendaire, achats et compétences des nouveaux gardiens fonctionnent
+PASS Économie : départ 110 or, récompenses réduites, Mira +3 par rang et Fortune +8
+(node:41908) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Socles historiques restaurés : huit ancres exactes, chemin intact, pas de faux socles
+PASS Plateau rempli : pieds sur les socles et portraits/noms distincts à 320/390/430
+PASS Gardiens boucliers : PV élevés, faibles dégâts, bouclier de compétence sur soi et alliés proches
+PASS Sapeurs : première cible rencontrée ; les dégâts consomment le bouclier avant les PV
+PASS Boucliers se chargent sans cible, et n’obtiennent aucune mana pendant une pause
+(node:44480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Boutique et réserve : portraits contenus, rareté visible, probabilités de rareté et rang sur une ligne
+PASS Bouclier blanc à la suite des PV : proportions réelles, barres HP et mana plus visibles
+PASS Mana par impact : tir simple, ricochets et tirs multiples ; aucun gain sans cible
+PASS Cadenas stable pendant un clic et plusieurs mises à jour, puis stock et RNG conservés en fin de vague
+PASS Compétences offensives sans halo de lanceur ; soin et bouclier conservent leurs effets de zone
+(node:30064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Cartes : prix en haut à gauche, étoiles sans fond en haut à droite, portraits plus grands sans déborder
+PASS Choix d’augments de raretés mélangées : badge explicite, résumé court chiffré, explication directement visible sans Détails
+PASS Sapeur : arrêt et cible verrouillée jusqu’à destruction, aucune attaque sur le voisin avant
+PASS Sapeur reprend sa route après destruction de la seule tourelle à portée
+(node:42284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Rareté visible sur les tourelles déployées : couleur et lettre distinctes du rang, sur trois formats
+(node:30004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Fougri recentré et rôles Poison / Feu / Vent visibles dans la boutique et sur le terrain
+PASS Pouvoirs : explication courte et chiffres directement visibles, aucun bouton Détails
+PASS Sapeur : approche au contact sans dégâts à distance, puis cible maintenue à 28 unités
+PASS Morts superposées : animation et compteur du nombre éliminé, récompenses uniques
+PASS Poison de Fougri : dégâts dans la durée, propagation aux voisins et indicateur visuel
+PASS Feu de Solis : zone persistante, brûle les nouvelles cibles entrant dedans et continue après leur sortie
+PASS Zéphyr : recul réel sur le chemin, boss moins repoussés, répétition immédiate bloquée
+(node:39696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Emplacements : nouveau tirage même avec un code identique, sauvegarde et reprise fidèles
+PASS Orientation uniforme : Tempest et Zéphyr corrigés à tous leurs rangs orientés à gauche
+PASS Mana : Solis, Luma, Zéphyr progressent sans compétence en 2 ou 3 cycles ; multihit plafonné
+PASS États visuels : brûlure, poison, gel, brume, sol et recul présents, nettoyés à expiration
+PASS Mana visible : barre graduée proportionnelle à 25 / 50 / 75 %, sans chevauchement du nom
+PASS Résultat réel du moteur : XP et quêtes cumulées, monnaie récupérée, pass débloqué
+PASS Boutique : achat et équipement persistants, double achat impossible, déblocage jouable
+PASS Quêtes, boutique, pass : aucun débordement sur 320, 390 et 430 px
+PASS Mira : famille et revenu centrés sans débordement à 320 / 390 / 430 px ; revenu selon le rang
+PASS Fiche complète : toutes les statistiques visibles sans accordéon
+PASS Nexus : ennemi normal = 1 PV ; Chance occupée affiche explicitement le niveau bonus
+(node:13536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Nexus XP : la fin de vague passe réellement au niveau suivant et modifie raretés et étoiles
+PASS Rangs automatiques : tirage 2★ puis 3★ sans achat, offres et reprise validées sans redistribution
+PASS Double famille : Luma et Élya activent Aurore et Écho ; une copie supplémentaire ne double pas les compteurs
+PASS HUD : augments en bas à gauche, familles complètes en bas à droite, ni Retour ni petit i, symboles toujours cliquables
+PASS Trois formats mobiles : XP au centre, HUD sans chevaucher portraits, noms ou Nexus
+PASS Barre du Nexus au toucher : prochaines probabilités et XP lisibles ; niveau maximal sans débordement
+(node:29188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Accueil : branding Luma, actions directes et icône du classement existante
+PASS Collection : trois colonnes, trois onglets distincts, sans recherche ni sélecteur global de rang
+PASS Prévisualisation 1★ à 5★ : images et statistiques changent sans changer le gardien
+PASS Boutique : toutes les catégories, prix et règles de gain visibles sans sous-menu
+PASS Classement : renommage immédiat des anciens scores, identifiant stable et modes distincts
+PASS Pass : tout récupérer ne donne ni doublon ni récompense encore verrouillée
+PASS Trois tailles mobiles : menus, fiches, boutique et classement sans débordement horizontal
+PASS Les cinq nouveaux gardiens se déploient et exécutent feu, bouclier, gel, recul et poison
+PASS Fin de partie : étoiles créditées immédiatement, bilan et solde cohérents
+(node:33884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Achats en préparation et en attaque : réserve seule, jamais de placement automatique
+PASS Réserve pleine : fusion automatique autorisée pendant une attaque, terrain inchangé
+PASS Revente en réserve pendant une attaque, et placement/fusion manuels en préparation
+PASS Réserve : fusion manuelle en combat et achat refusé sans place ni correspondance
+PASS Anciennes copies en attente ignorées, sans modification du terrain ni de la réserve
+PASS Vigie : tous les tirs normaux prioritaires sur les sapeurs à portée, même avec plusieurs projectiles
+PASS Modales : panneau de sélection masqué et un seul Retour visible en bas
+PASS Fiche en jeu : grand visuel, poison vert puis statistiques et choix 1★–5★ sans modifier la tourelle
+PASS XP entre Réserve et Vague, progression par élimination, vie collée en bas de carte
+PASS Sapeur : impacts visibles et nombre de dégâts sans envahir le terrain
+PASS Typographie arrondie unifiée et HUD lisible à 320, 390 et 430 px
+PASS Recommencer : nouvelle session, nouvelle partie vide et ancien combat fermé
+(node:38340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS PV Nexus : hauteur, nom et valeur lisibles, variation réelle et alerte sous 25 PV sur trois formats
+PASS XP : le progrès partiel ne revient jamais à zéro entre deux affichages et le cadre reste fixe
+PASS Sélection : nom, étoiles et Détails alignés à gauche dans un panneau compact sans Vendre
+PASS Revente au glisser-déposer vers la boutique : une seule vente, aucune modification du terrain
+PASS Augment en pleine vague : coût au choix, simulation totalement suspendue, annulation gratuite et terrain inchangé
+PASS Nouveaux gardiens : feu persistant, gel, recul et dégâts eau/arcane/ombre réellement exécutés
+PASS Collection : familles visuelles et quatre raretés documentées, 185 portraits entiers décodables
+(node:42388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Une place libre : deux copies restent séparées, en préparation comme en attaque
+PASS Réserve pleine : une seule fusion du même rang pour recevoir la copie, sans cascade ni terrain modifié
+PASS Destruction définitive : ni rémanence, ni remboursement, ni retour après fin de vague et reprise
+PASS Forge : copie immédiate si possible, perdue sans place, jamais gardée après libération ou sauvegarde
+PASS Forge et réserve pleine compatible : fusion forcée immédiate de la copie offerte, une seule réception
+PASS Perte de PV : segment rouge détaché sur Nexus et tourelle, pas de doublon ni effet sur les soins
+PASS Reprise d’un Nexus blessé : aucune fausse animation de dégâts ni déplacement de barre
+(node:31008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Vrais clics et touchers : achats 2★ et 3★ au prix exact, réserve pleine, fusion compatible sans toucher au terrain
+PASS 32 or : vrai prix 2★ visible, refus sans débit ; bouton réactivé dès que le coût est couvert
+PASS Place libre : achat 2★ ou 3★ séparé ; réserve pleine incompatible : achat réellement désactivé
+PASS 5★ en combat : dégâts, intervalle de tir, PV, soins et boucliers réellement renforcés
+PASS Vagues et fuites réelles : un boss toutes les cinq vagues, 5 puis 10/15/20/25 PV, plafond maintenu
+PASS Monstres : nouvelle courbe appliquée au spawn et dégâts de sapeurs réduits dans les hautes vagues
+(node:27368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Familles : neuf affinités visibles sans défilement, dont Écho, sur trois formats mobiles
+PASS Sélection réserve : le panneau Détails ne recouvre aucun nom de tourelle ni famille
+PASS Paliers : le bonus actif est éclairé et le suivant grisé ; le palier supérieur remplace le précédent
+PASS Or insuffisant : icône et montant manquant visibles, disparition immédiate après gain d’or
+PASS Givre réel : Flocon 1★ gèle une cible, 5★ en gèle quatre plus longtemps ; Noctis ajoute ses effets
+PASS Humidité et fragilité : vrais dégâts supplémentaires de l’autre élément, marque et goutte visibles
+PASS Boucliers cumulés : plusieurs compétences dépassent 30 %, sauvegarde/reprise et barre blanche cohérentes
+PASS Revenus : les éliminations tardives rapportent réellement plus, une seule récompense par ennemi
+PASS Fiches : description et statistiques changent de rang sans modifier la tourelle réelle
+PASS Navigation et atelier : quatre icônes de marque, matrice de 37 gardiens filtrable, aucune ressource en erreur
+PASS Les 37 sorts utilisent le nombre de cibles annoncé et restaurent le catalogue après chaque lancer
+PASS Sorts légendaires : ralentissement après le gel et effets de soutien/mana effectivement appliqués
+PASS Sons des tirs : 35 ms, volume faible, débit global limité et silence après désactivation

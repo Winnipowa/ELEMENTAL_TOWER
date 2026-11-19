@@ -1,32 +1,33 @@
-# Elemental Tower 0.27 — Achats étoilés, puissance 5★ et progression
+# Elemental Tower 0.28 — Compétences progressives et interface lisible
 
-Jouer : https://elemental-tower-playtest.winnipowa.chatgpt.site
+[Jouer](https://elemental-tower-playtest.winnipowa.chatgpt.site) · [Atelier interactif](https://elemental-tower-playtest.winnipowa.chatgpt.site/meta/balance.html) · [Matrice familles / classes / sorts](docs/MATRICE-GARDIENS-0.28.md) · [Notice de reprise](docs/REPRISE-COLLEGUE-0.28.md)
 
-**Pour reprendre le projet : [notice pour le collègue](docs/REPRISE-COLLEGUE-0.27.md).** Depuis la racine, Node.js 24+, `npm start`, puis http://127.0.0.1:4187/meta/index.html. La documentation de conception antérieure reste dans `docs/` ; les valeurs actuelles sont celles de cette version.
+## Changements
 
-## Achats et fusions
+- Les actions de la tourelle sélectionnée se placent dans la ligne d’actions de la réserve, avec un bouton de fermeture. Elles ne recouvrent plus le terrain. Le cadre du jeu garde ses dimensions pendant la sélection.
+- Les neuf familles restent visibles, Écho inclus, avec leur nombre de gardiens et les paliers éclairés. Sur écran court avec carte centrée, elles utilisent la marge à droite. Un clic montre le palier actuel, les paliers débloqués et le suivant grisé. Le plus haut palier remplace les précédents.
+- Chaque offre trop chère affiche une icône et la quantité d’or manquante. Le bouton se réactive quand l’or et la capacité de réserve le permettent.
+- 37 profils partagés par le combat, les fiches et la matrice : cibles et effets progressent de 1★ à 5★. Le givre commun gèle une cible à 1★ et quatre à 5★, plus longtemps ; Noctis ajoute ralentissement après le gel et fragilité aux autres éléments. Les boss conservent une limite de 0,35 s de gel et une résistance temporaire.
+- Autres identités : humidité qui amplifie la foudre, marques de fragilité, soins et impulsions de mana, cadence des alliés, poisons à propagation distincte, zones de feu renforcées, recul et échos de compétence. Les ricochets électriques restent réservés aux tirs de foudre ; les autres projectiles conservent leur élément.
+- Les boucliers de toutes sources se cumulent, jusqu’à 100 % des PV max de la cible. La barre blanche montre le surplus ; sauvegarde et reprise acceptent les valeurs au-delà de l’ancien plafond de 30 %. Les boucliers se réinitialisent entre les vagues et les survivantes récupèrent leurs PV.
+- Les tirs normaux ont un son court de 35 ms, volume faible et limite globale d’environ huit sons par seconde. Le réglage de son est respecté.
+- Les éliminations rapportent +1 or tous les 15 niveaux, plafonné à +4 or ; les boss gagnent +3 par palier, plafonné à +12. Pas de double paiement d’un ennemi. Les coûts et gains de fin de vague restent inchangés.
+- Quatre boutons de navigation assortis au bleu galaxie et à l’or, avec icônes dédiées Jouer / Gardiens / Boutique / Classement.
 
-Le bouton d’achat utilise désormais un seul état pour son prix réel, sa disponibilité, sa teinte et son indication de fusion. Le prix correspond au rang proposé : une 2★ coûte deux copies 1★ et une 3★ en coûte quatre. Une réserve pleine accepte l’achat si elle contient une copie identique du même rang, jusqu’à 4★. Le prix et l’or manquant sont explicités dans l’infobulle.
+## Tableau de travail
 
-Avec une place libre, les copies restent séparées. Réserve pleine : seule la copie entrante fusionne avec une copie identique du même rang, sans cascade ni fusion de doublons sans rapport. Sans correspondance ou sans assez d’or, l’achat est refusé sans débit. Les fusions et achats en réserve restent possibles pendant les vagues ; ils ne modifient jamais les tourelles du terrain.
+L’atelier affiche les 37 gardiens, leurs deux familles, classe, rareté, sort, effets à 1★ et 5★ et statistiques. Filtres par famille, classe et rareté, couverture des quatre raretés et export JSON. Le lien est disponible dans Gardiens. `npm run export:balance` génère aussi la matrice Markdown et `game-data/balance-0.28.json` (185 rangs).
 
-## Gardiens 5★
+Points ouverts : distinguer davantage certains bonus de famille encore identiques (Aurore/Souffle, Sylve/Marée), mesurer les combinaisons de contrôles/fragilités et la nouvelle économie en parties réelles. La version implémente ces interactions ; elle ne prétend pas à un équilibrage définitif.
 
-Tous reçoivent, en plus de leur progression habituelle par étoile : dégâts d’attaques et de sorts +35 %, cadence +25 % et PV +35 %. Leur spécialité renforce certains de ces bonus : spécialistes dégâts +60 % au lieu de +35 %, spécialistes cadence +50 % au lieu de +25 %, tanks PV +65 % au lieu de +35 % et boucliers +40 %, dégâts continus +60 %, soins +45 %, contrôles +35 %. Ces valeurs sont utilisées par les combats et les fiches de statistiques. Les rangs 1★ à 4★ ne changent pas.
+## Développement et vérification
 
-## Ennemis et boss
+Node.js 24 minimum. `npm start` puis http://127.0.0.1:4187/meta/index.html. `npm ci --ignore-scripts` pour installer Playwright, puis `npm test` et `npm run test:browser` avec PLAYWRIGHT_PATH pointant sur `node_modules/playwright/index.mjs` et Edge installé.
 
-- La composante exponentielle des PV commence après la vague 12 à +5 % par vague (anciennement +9,5 % après la vague 8). Le socle et la progression linéaire de chaque type sont conservés. Les PV restent bornés et croissants.
-- Les dégâts de sapeurs continuent de progresser, mais gagnent 2 points par vague après la vague 12, contre 4 auparavant. Leur ciblage, leur limite de deux attaquants au contact et la récupération après destruction sont conservés.
-- Un boss aux vagues 5, 10, 15, 20, 25, 30… Il retire respectivement 5, 10, 15, 20 puis 25 PV au Nexus, avec un plafond permanent de 25 PV. Un ennemi ordinaire retire toujours 1 PV.
-- L’alternance visuelle des deux boss et le compte à rebours suivent cette cadence. Les choix d’augments gardent leur cadence indépendante.
+Après modification des runtimes : `npm run build:catalog`, puis `npm run export:balance`. Les profils de compétences sont dans `meta/engine/guardian-profiles.js`, leur application dans `scripts/experience28-runtime.inc.js`. Le script de génération conserve le moteur intégré ; ne pas le supprimer.
 
-## Vérification
+114 tests unitaires/API et 171 contrôles navigateur (21 suites) validés. Les contrôles navigateur incluent trois tailles mobiles, les vrais achats 2★/3★, les 37 compétences à 1★ et 5★, les boucliers empilés et repris, les dégâts élémentaires, le son borné et désactivé, les paliers et les filtres de l’atelier. Rapports dans `audit/`. Tests desktop avec formats mobiles simulés, sans prétention de validation sur téléphone physique.
 
-108 tests unitaires/API et 158 contrôles navigateur sur 20 suites. Les nouveaux tests effectuent de vrais clics et touchers sur les offres 2★ et 3★ au prix exact, en préparation et en combat, réserve pleine. Ils vérifient l’absence de mutation du terrain, le refus pour manque d’or, les places libres, les dégâts et la cadence réels des 5★, les fuites de boss et les dégâts de sapeurs. Les contrôles publics sont consignés dans audit/public-smoke.json. Aucun faux score n’est injecté dans le classement public.
+L’hébergement public complet est dans `hosting/`. `npm run prepare:hosting` copie les assets partagés, puis installer/construire dans `hosting/`. Le classement public utilise D1 ; le serveur local utilise SQLite dans `server-data/` ignoré par Git. Les sauvegardes, étoiles et cosmétiques restent locaux au navigateur. Aucun paiement réel n’est intégré.
 
-## Développement
-
-37 gardiens, 9 familles, 185 portraits et boutique cosmétique conservés. Pas de nouveau visuel généré. Node 24. npm start : http://127.0.0.1:4187. Après modification des runtimes : npm run build:catalog. Tests : npm test et npm run test:browser (Playwright / Edge).
-
-Le classement publié utilise D1. Les sauvegardes, étoiles, déblocages et cosmétiques restent locaux à cet appareil. Les morts restent définitives et aucune copie offerte n’est mise en attente. Les survivantes récupèrent leurs PV en fin de vague. Aucun paiement réel n’est intégré. README-0.26.0.md documente les règles précédentes ; les valeurs remplacées ici font foi.
+Les règles 0.27 non modifiées sont conservées : fusion automatique uniquement si réserve pleine et copie identique du même rang ; terrain immuable pendant la vague ; morts définitives ; aucun cadeau en attente ; boss toutes les cinq vagues, dégâts Nexus de 5 à 25 maximum.

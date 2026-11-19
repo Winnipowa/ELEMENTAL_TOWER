@@ -17,6 +17,7 @@ dist/
 /audit/*.png
 /audit/*.jpg
 /audit/*.webp
+/audit/check28-*.log
 .dev.vars*
 *.pem
 *.key

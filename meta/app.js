@@ -93,7 +93,7 @@ function render(focus=false){
  const focusSelector=focused?.id?'#'+CSS.escape(focused.id):focused?[...focused.attributes].filter(a=>a.name.startsWith('data-')).map(a=>'['+a.name+']').join(''):'';
  let active=route;
  while(!sections.some(([r])=>r===active))active=parent(active);
- nav.innerHTML=sections.map(([r,icon,label])=>`<a href="#/${r}" ${r===active?'aria-current="page"':''}><span aria-hidden="true"><svg><use href="./art/fantasy/icons.svg#${r==='home'?'home':r==='collection'?'guardians':r==='ranking'?'crown':'crystal'}"></use></svg></span>${label}</a>`).join('');
+ nav.innerHTML=sections.map(([r,icon,label])=>`<a href="#/${r}" ${r===active?'aria-current="page"':''}><span aria-hidden="true"><svg><use href="./art/brand28.svg#${r==='home'?'home':r==='collection'?'guardians':r==='ranking'?'ranking':'shop'}"></use></svg></span>${label}</a>`).join('');
  const guardian=route==='guardian'&&loadState==='ready'?data.guardians.find(g=>g.id===id):null;
  const title=(route==='product'?products.title(id):null)||guardian?.name||sections.find(([r])=>r===route)?.[2]||names[route]||'Page introuvable';
  const destination=parent(route),destinationName=sections.find(([r])=>r===destination)?.[2]||names[destination]||'Monde';

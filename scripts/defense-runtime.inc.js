@@ -3,7 +3,7 @@ const DEFENSE=window.ElementalDefense;
 const DEFENSE_SPRITES=__DEFENSE_SPRITES__;
 function defenseSlots(){return game.slotBonuses||(game.slotBonuses=DEFENSE.slots(game.slotSeed??game.shopSeed,SLOTS.length));}
 function defenseSlot(u){return defenseSlots()[game.board.indexOf(u)];}
-function defenseEnsure(u){if(!u)return;const cap=DEFENSE.maxHp(u,defenseSlot(u));u.hp=Math.min(cap,u.hp??cap);u.shield=Math.min(cap*.3,u.shield||0);}
+function defenseEnsure(u){if(!u)return;const cap=DEFENSE.maxHp(u,defenseSlot(u));u.hp=Math.min(cap,u.hp??cap);u.shield=Math.min(cap*DEFENSE.SHIELD_CAP,u.shield||0);}
 function defenseEconomy(){return DEFENSE.economy(game.board,defenseSlots());}
 const defenseSynergies=document.createElement('div');defenseSynergies.id='defense-synergies';defenseSynergies.setAttribute('aria-label','Synergies de votre équipe');simpleTools.before(defenseSynergies);
 const defenseLock=document.createElement('button');defenseLock.id='shop-lock';defenseLock.type='button';defenseLock.onclick=()=>{if(!chaosActive()||game.finished||pauseBlock())return;game.shopLocked=!game.shopLocked;defensePaint();chaosSave();};$('rerollBtn').before(defenseLock);

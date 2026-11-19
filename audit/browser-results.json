@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-18T22:48:08.343Z",
+  "date": "2026-11-19T08:57:35.676Z",
   "browser": "157.0.4341.60",
   "checks": [
     {
@@ -95,7 +95,7 @@
         "finished": true,
         "life": 0,
         "wave": 8,
-        "clock": 497.42010000007866,
+        "clock": 472.6618000000728,
         "paused": false,
         "active": false,
         "augments": [
@@ -104,7 +104,7 @@
           "detonate"
         ],
         "towersLost": 1,
-        "fx": 18
+        "fx": 16
       }
     },
     {

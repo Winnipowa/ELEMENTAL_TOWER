@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "Familles : neuf affinités visibles sans défilement, dont Écho, sur trois formats mobiles",
+      "status": "pass"
+    },
+    {
+      "name": "Sélection réserve : le panneau Détails ne recouvre aucun nom de tourelle ni famille",
+      "status": "pass"
+    },
+    {
+      "name": "Paliers : le bonus actif est éclairé et le suivant grisé ; le palier supérieur remplace le précédent",
+      "status": "pass"
+    },
+    {
+      "name": "Or insuffisant : icône et montant manquant visibles, disparition immédiate après gain d’or",
+      "status": "pass"
+    },
+    {
+      "name": "Givre réel : Flocon 1★ gèle une cible, 5★ en gèle quatre plus longtemps ; Noctis ajoute ses effets",
+      "status": "pass"
+    },
+    {
+      "name": "Humidité et fragilité : vrais dégâts supplémentaires de l’autre élément, marque et goutte visibles",
+      "status": "pass"
+    },
+    {
+      "name": "Boucliers cumulés : plusieurs compétences dépassent 30 %, sauvegarde/reprise et barre blanche cohérentes",
+      "status": "pass"
+    },
+    {
+      "name": "Revenus : les éliminations tardives rapportent réellement plus, une seule récompense par ennemi",
+      "status": "pass"
+    },
+    {
+      "name": "Fiches : description et statistiques changent de rang sans modifier la tourelle réelle",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation et atelier : quatre icônes de marque, matrice de 37 gardiens filtrable, aucune ressource en erreur",
+      "status": "pass"
+    },
+    {
+      "name": "Les 37 sorts utilisent le nombre de cibles annoncé et restaurent le catalogue après chaque lancer",
+      "status": "pass"
+    },
+    {
+      "name": "Sorts légendaires : ralentissement après le gel et effets de soutien/mana effectivement appliqués",
+      "status": "pass"
+    },
+    {
+      "name": "Sons des tirs : 35 ms, volume faible, débit global limité et silence après désactivation",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}
