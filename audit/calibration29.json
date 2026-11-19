@@ -1,0 +1,207 @@
+{
+  "fixture": "Eight 5-star towers, 36 fixed augments, seed 2900, no player actions, up to 120 simulated seconds. Diagnostic, not player success rates.",
+  "results": [
+    {
+      "name": "equilibre",
+      "wave": 80,
+      "seconds": 19.55,
+      "outcome": "vague franchie",
+      "life": 100,
+      "towers": 8,
+      "kills": 81,
+      "clock": 19.550000000000143,
+      "active": false,
+      "paused": false,
+      "pending": [
+        "fortune",
+        "reach",
+        "frost"
+      ],
+      "enemies": [],
+      "spawn": 0
+    },
+    {
+      "name": "remparts",
+      "wave": 80,
+      "seconds": 28.900000000000002,
+      "outcome": "vague franchie",
+      "life": 100,
+      "towers": 8,
+      "kills": 81,
+      "clock": 28.900000000000276,
+      "active": false,
+      "paused": false,
+      "pending": [
+        "fortune",
+        "reach",
+        "frost"
+      ],
+      "enemies": [],
+      "spawn": 0
+    },
+    {
+      "name": "equilibre",
+      "wave": 100,
+      "seconds": 57.2,
+      "outcome": "vague franchie",
+      "life": 100,
+      "towers": 8,
+      "kills": 81,
+      "clock": 57.19999999999889,
+      "active": false,
+      "paused": false,
+      "pending": [
+        "fortune",
+        "reach",
+        "frost"
+      ],
+      "enemies": [],
+      "spawn": 0
+    },
+    {
+      "name": "remparts",
+      "wave": 100,
+      "seconds": 120,
+      "outcome": "combat en cours",
+      "life": 100,
+      "towers": 5,
+      "kills": 68,
+      "clock": 119.99999999999532,
+      "active": true,
+      "paused": false,
+      "pending": null,
+      "enemies": [
+        {
+          "kind": "raider",
+          "archetype": "colossus",
+          "x": 89.16404758483168,
+          "y": 174.1774203113263,
+          "freeze": 0,
+          "engaged": 16.850000000000104,
+          "hp": 2712387.830000005
+        },
+        {
+          "kind": "raider",
+          "archetype": "breaker",
+          "x": 88.99332498869809,
+          "y": 175.8264011356607,
+          "freeze": 0,
+          "engaged": 16.300000000000097,
+          "hp": 486115.46999999916
+        }
+      ],
+      "spawn": 0
+    },
+    {
+      "name": "equilibre",
+      "wave": 125,
+      "seconds": 79.10000000000001,
+      "outcome": "defaite",
+      "life": 0,
+      "towers": 0,
+      "kills": 0,
+      "clock": 79.09999999999765,
+      "active": false,
+      "paused": false,
+      "pending": null,
+      "enemies": [
+        {
+          "kind": "raider",
+          "archetype": "breaker",
+          "x": 204.91289102995958,
+          "y": 365.25843516135006,
+          "freeze": 0,
+          "engaged": 16.050000000000093,
+          "hp": 133250924.26930028
+        },
+        {
+          "kind": "raider",
+          "archetype": "colossus",
+          "x": 117.74894264520185,
+          "y": 335.32221723767947,
+          "freeze": 0,
+          "hp": 175362819.23200005
+        },
+        {
+          "kind": "raider",
+          "archetype": "breaker",
+          "x": 204.325105935587,
+          "y": 364.18486157863214,
+          "freeze": 0,
+          "hp": 133251516.34930028
+        }
+      ],
+      "spawn": 0
+    },
+    {
+      "name": "remparts",
+      "wave": 125,
+      "seconds": 96.60000000000001,
+      "outcome": "vague franchie",
+      "life": 91,
+      "towers": 0,
+      "kills": 0,
+      "clock": 96.59999999999665,
+      "active": false,
+      "paused": false,
+      "pending": null,
+      "enemies": [],
+      "spawn": 0
+    },
+    {
+      "name": "equilibre",
+      "wave": 150,
+      "seconds": 83.5,
+      "outcome": "defaite",
+      "life": 0,
+      "towers": 0,
+      "kills": 0,
+      "clock": 83.4999999999974,
+      "active": false,
+      "paused": false,
+      "pending": null,
+      "enemies": [
+        {
+          "kind": "raider",
+          "archetype": "colossus",
+          "x": 179.62943741183767,
+          "y": 345.541215493313,
+          "freeze": 0,
+          "hp": 4645068556.116001
+        },
+        {
+          "kind": "raider",
+          "archetype": "breaker",
+          "x": 187.7289240441647,
+          "y": 410.9423845215282,
+          "freeze": 0,
+          "hp": 4392961270.802002
+        },
+        {
+          "kind": "raider",
+          "archetype": "colossus",
+          "x": 178.7938809819349,
+          "y": 345.3144348827498,
+          "freeze": 0,
+          "hp": 4645070576.116001
+        }
+      ],
+      "spawn": 0
+    },
+    {
+      "name": "remparts",
+      "wave": 150,
+      "seconds": 93.75,
+      "outcome": "vague franchie",
+      "life": 88,
+      "towers": 0,
+      "kills": 0,
+      "clock": 93.74999999999682,
+      "active": false,
+      "paused": false,
+      "pending": null,
+      "enemies": [],
+      "spawn": 0
+    }
+  ]
+}

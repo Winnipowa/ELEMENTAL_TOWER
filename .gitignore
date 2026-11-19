@@ -18,6 +18,9 @@ dist/
 /audit/*.jpg
 /audit/*.webp
 /audit/check28-*.log
+/.hosting-site/
+/outputs/
+/audit/check29-*.log
 .dev.vars*
 *.pem
 *.key

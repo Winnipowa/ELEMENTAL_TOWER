@@ -1,0 +1,48 @@
+# Elemental Tower 0.29 — Pression infinie et élites de siège
+
+[Jouer](https://elemental-tower-playtest.winnipowa.chatgpt.site) · [Courbe interactive](https://elemental-tower-playtest.winnipowa.chatgpt.site/meta/difficulty29.html) · [Tableau des gardiens](https://elemental-tower-playtest.winnipowa.chatgpt.site/meta/balance.html)
+
+## Courbe mathématique
+
+Pour une vague `w`, les PV ordinaires valent :
+
+`(base + progression × w) × 1.05^max(0,w−12) × 1.015^max(0,w−40)`.
+
+Les vagues 1–40 restent identiques. Au-delà de 40, le facteur exponentiel effectif est 1,06575 par vague, en plus de la composante linéaire. À 100, les PV sont multipliés par environ 2,44 par rapport à la 0.28. La progression reste continue.
+
+À partir de 100 : deux élites remplacent des monstres ordinaires, puis une de plus tous les dix niveaux, huit maximum. Le plafond reste de 81 ennemis avec le boss. Les boss restent présents toutes les cinq vagues, avec 5 à 25 PV de dégâts au Nexus.
+
+| Unité | PV à 100 | Croissance PV après 100 | Vitesse | Attaque à 100 | Croissance attaque | Intervalle |
+|---|---|---|---|---|---|---|
+| Colosse astral | 1,8 × les PV du boss 100 | ×1,14 par vague | 16 | 1 300 | ×1,11 par vague | 2,2 s |
+| Briseur de remparts | 1,1 × les PV du boss 100 | ×1,15 par vague | 19 | 1 800 | ×1,12 par vague | 1,9 s |
+
+Le Briseur fait passer 45 % de sa frappe directement dans les PV, même avec un bouclier. Les deux unités partagent le ciblage de siège : première tourelle rencontrée, puis la suivante après destruction. Elles ont la priorité aux deux places de contact pour ne pas rester bloquées derrière des sapeurs faibles. Vigie les considère bien comme des attaquants.
+
+## Rage et résistances
+
+Après 20 secondes depuis la première frappe, les dégâts des élites sont encore multipliés par `1.025^(secondesDeSiège−20)`. Ce compteur n’est pas réinitialisé lors d’un changement de cible. Les pauses et choix d’augments suspendent le temps du jeu. Une défense qui ne tue plus ses attaquants ne peut donc pas maintenir un équilibre permanent par ses seuls soins et boucliers.
+
+Les soins et boucliers des gardiens sont conservés. Les élites peuvent être contrôlées, mais le gel dure au maximum 0,4 s, la résistance au gel dure 4 s supplémentaires, le recul vaut 15 % de sa valeur normale avec un délai de 5 s, et le ralentissement est plafonné à 35 %. Elles continuent à avancer sous des contrôles répétés.
+
+Supernova : une explosion inflige au maximum 3 % des PV max **de la cible** si celle-ci est une élite ou un boss. Le plafond ne dépend plus uniquement du type du monstre qui explose, ce qui empêchait un groupe d’élites de conserver sa résistance.
+
+Les PV sont protégés contre les débordements numériques à 10^15 et les frappes à 10^12. Ce sont des garde-fous techniques ; la rage dépasse les PV + bouclier possibles d’une tourelle 5★ bien avant ces plafonds. Aucune vague de défaite obligatoire n’est fixée : les défenses capables de tuer peuvent continuer, celles qui stagnent cèdent.
+
+## Essais contrôlés
+
+`audit/calibration29.json` contient deux compositions de huit tours 5★, avec 36 augments fixes et un seed fixe. À 80, les deux franchissent la vague. La composition équilibrée franchit 100 mais est défaite à 125 et 150. Le mur de remparts perd toutes ses tourelles à 125 et 150 ; selon les soins reçus auparavant, le Nexus peut encore survivre à cette vague, ce qui laisse une reconstruction à préparer. Aucun achat ni déplacement n’a été simulé pendant ces essais.
+
+Ces mesures servent au réglage, pas à annoncer un taux de réussite de joueurs ni une limite universelle de vague. Les essais sont limités à 120 secondes simulées par cas. La composition de remparts est encore en combat à 100 à cette limite ; la rage est vérifiée séparément sur un rempart continuellement restauré et protégé.
+
+## Développement
+
+Node 24+, `npm start`, puis http://127.0.0.1:4187/meta/index.html. Le nouveau workspace est la racine du dépôt.
+
+Formules et composition des vagues : `meta/engine/chaos-rules.js`. Siège : `scripts/defense-runtime.inc.js`. Briseur, présentation et avertissement de vague : `scripts/pressure29-runtime.inc.js`. Résistances : `meta/engine/element-rules.js`. Après modification : `npm run build:catalog`.
+
+Tests : `npm test`, `npm run test:browser`, et diagnostic facultatif `node tests/calibrate29-browser.mjs`. Playwright + Edge sont utilisés ; PLAYWRIGHT_PATH pointe sur `node_modules/playwright/index.mjs`. Les tests sont des simulations desktop et ne remplacent pas une validation sur téléphone physique.
+
+120 tests unitaires/API et 180 contrôles navigateur (22 suites) validés. Les contrôles navigateur couvrent les apparitions à 100, l’accès au front, la traversée des boucliers, les contrôles, les explosions, la rage et la courbe interactive, ainsi que les règles 0.28. Rapports dans `audit/`.
+
+Les profils des 37 gardiens et leurs compétences 0.28 sont conservés. La boutique, les achats/fusions en réserve, les morts définitives et le terrain immuable pendant les vagues ne changent pas. Le classement public utilise D1 ; les sauvegardes et cosmétiques restent locaux au navigateur. Les reprises existantes sont conservées, et utilisent la nouvelle difficulté à la prochaine vague après rechargement.

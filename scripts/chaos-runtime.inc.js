@@ -19,7 +19,7 @@ function chaosBurst(pos,label,color='#e3b8ff'){
 function chaosExplosion(e){
  const m=chaosMods();if(!chaosActive()||!m.explosion||e.hp>0||e.reached||e._chaosDetonated)return;e._chaosDetonated=true;
  const damage=e.maxHp*(e.kind==='boss'?Math.min(.03,m.explosion):m.explosion);
- for(const target of game.enemies)if(target.hp>0&&Math.hypot(target.x-e.x,target.y-e.y)<=64){target.hp-=damage;if(target.hp<=0)target._chaosDetonated=true;}
+ for(const target of game.enemies)if(target.hp>0&&Math.hypot(target.x-e.x,target.y-e.y)<=64){target.hp-=target.elite29||target.kind==='boss'?Math.min(damage,target.maxHp*.03):damage;if(target.hp<=0)target._chaosDetonated=true;}
  game.chaosStats.explosions++;
  if(!document.documentElement.classList.contains('reduce-motion')&&fx.childElementCount<70)artSprite('art-skill',ART17.guardians.luma.skill_vfx.key,e,24,550);
  chaosBurst(e,'SUPERNOVA','#ffbd86');

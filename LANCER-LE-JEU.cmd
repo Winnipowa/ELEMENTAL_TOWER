@@ -6,7 +6,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Elemental Tower - version 0.28
+echo Elemental Tower - version 0.29
 echo Fermez l ancienne version avant de lancer celle-ci.
 echo Ouvrez http://127.0.0.1:4187/meta/index.html dans votre navigateur.
 echo Gardez cette fenetre ouverte. Ctrl+C pour arreter.

@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "Vraies vagues : les sapeurs ne remplacent pas les deux élites de la vague 100 ; boss conservé",
+      "status": "pass"
+    },
+    {
+      "name": "Spawn, art et contrôles : élites lentes et distinctes, gel limité, ralentissement plafonné",
+      "status": "pass"
+    },
+    {
+      "name": "Briseur : une partie de la frappe traverse réellement le bouclier ; dégâts et cadence correspondent à la vague",
+      "status": "pass"
+    },
+    {
+      "name": "À haute vague une forteresse 5★ pleine de PV/bouclier est détruite, sans retour en réserve",
+      "status": "pass"
+    },
+    {
+      "name": "Vigie priorise les nouvelles unités de siège et Supernova ne supprime pas une élite avec un seul monstre",
+      "status": "pass"
+    },
+    {
+      "name": "Les contrôles n’annulent pas le déplacement : un colosse vivant avance malgré gel, ralentissement et vent répétés",
+      "status": "pass"
+    },
+    {
+      "name": "Priorité au contact : les élites passent devant les sapeurs faibles qui bloqueraient un rempart",
+      "status": "pass"
+    },
+    {
+      "name": "Rage de siège réelle : une longue attaque finit par casser un mur continuellement soigné et protégé",
+      "status": "pass"
+    },
+    {
+      "name": "Courbe publique : formules lisibles et comparaison interactive des vagues, sans ressource manquante",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}
