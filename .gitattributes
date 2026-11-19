@@ -1,4 +1,5 @@
 * text=auto eol=lf
+/meta/engine/elemental-tower.html -text
 *.png binary
 *.webp binary
 *.jpg binary
