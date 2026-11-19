@@ -1,0 +1,150 @@
+{
+  "luma": [
+    "aurore",
+    "echo"
+  ],
+  "solis": [
+    "braise",
+    "aurore"
+  ],
+  "aeri": [
+    "maree",
+    "givre"
+  ],
+  "mousse": [
+    "sylve",
+    "aurore"
+  ],
+  "nema": [
+    "echo",
+    "sylve"
+  ],
+  "fougri": [
+    "sylve",
+    "crepuscule"
+  ],
+  "nyx": [
+    "crepuscule",
+    "echo"
+  ],
+  "brume": [
+    "souffle",
+    "givre"
+  ],
+  "noctis": [
+    "givre",
+    "crepuscule"
+  ],
+  "volt": [
+    "foudre",
+    "echo"
+  ],
+  "orage": [
+    "foudre",
+    "maree"
+  ],
+  "mira": [
+    "echo",
+    "crepuscule"
+  ],
+  "elya": [
+    "aurore",
+    "souffle"
+  ],
+  "raika": [
+    "foudre",
+    "souffle"
+  ],
+  "helia": [
+    "braise",
+    "aurore"
+  ],
+  "sylvar": [
+    "sylve",
+    "souffle"
+  ],
+  "tempest": [
+    "foudre",
+    "souffle"
+  ],
+  "lyra": [
+    "echo",
+    "aurore"
+  ],
+  "bastion": [
+    "sylve",
+    "crepuscule"
+  ],
+  "aegis": [
+    "aurore",
+    "maree"
+  ],
+  "zephyr": [
+    "souffle",
+    "maree"
+  ],
+  "vigie": [
+    "aurore",
+    "echo"
+  ],
+  "cendre": [
+    "braise",
+    "crepuscule"
+  ],
+  "corail": [
+    "maree",
+    "sylve"
+  ],
+  "givre": [
+    "givre",
+    "maree"
+  ],
+  "alize": [
+    "souffle",
+    "aurore"
+  ],
+  "ronce": [
+    "sylve",
+    "crepuscule"
+  ],
+  "pyra": [
+    "braise",
+    "foudre"
+  ],
+  "aqua": [
+    "maree",
+    "aurore"
+  ],
+  "ondine": [
+    "maree",
+    "echo"
+  ],
+  "flocon": [
+    "givre",
+    "souffle"
+  ],
+  "cristal": [
+    "givre",
+    "echo"
+  ],
+  "rune": [
+    "echo",
+    "foudre"
+  ],
+  "ombre": [
+    "crepuscule",
+    "braise"
+  ],
+  "nyma": [
+    "crepuscule",
+    "echo"
+  ],
+  "nocturne": [
+    "crepuscule",
+    "souffle"
+  ],
+  "cirrus": [
+    "souffle",
+    "maree"
+  ]
+}

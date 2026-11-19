@@ -1,0 +1,174 @@
+[
+  {
+    "family": "Aurore",
+    "id": "aurore",
+    "color": "#ffe0a0",
+    "guardians": {
+      "Commun": [
+        "Luma"
+      ],
+      "Rare": [
+        "Vigie"
+      ],
+      "Épique": [
+        "Égide"
+      ],
+      "Légendaire": [
+        "Élya"
+      ]
+    }
+  },
+  {
+    "family": "Sylve",
+    "id": "sylve",
+    "color": "#90edbd",
+    "guardians": {
+      "Commun": [
+        "Mousse"
+      ],
+      "Rare": [
+        "Bastion"
+      ],
+      "Épique": [
+        "Fougri"
+      ],
+      "Légendaire": [
+        "Sylvar",
+        "Ronce"
+      ]
+    }
+  },
+  {
+    "family": "Crépuscule",
+    "id": "crepuscule",
+    "color": "#ad8bf2",
+    "guardians": {
+      "Commun": [
+        "Ombre"
+      ],
+      "Rare": [
+        "Nyma"
+      ],
+      "Épique": [
+        "Nyx"
+      ],
+      "Légendaire": [
+        "Nocturne"
+      ]
+    }
+  },
+  {
+    "family": "Foudre",
+    "id": "foudre",
+    "color": "#70cbff",
+    "guardians": {
+      "Commun": [
+        "Orage"
+      ],
+      "Rare": [
+        "Volt"
+      ],
+      "Épique": [
+        "Raïka"
+      ],
+      "Légendaire": [
+        "Tempest"
+      ]
+    }
+  },
+  {
+    "family": "Écho",
+    "id": "echo",
+    "color": "#cda8ff",
+    "guardians": {
+      "Commun": [
+        "Néma"
+      ],
+      "Rare": [
+        "Mira"
+      ],
+      "Épique": [
+        "Rune"
+      ],
+      "Légendaire": [
+        "Lyra"
+      ]
+    }
+  },
+  {
+    "family": "Braise",
+    "id": "braise",
+    "color": "#ffb16d",
+    "guardians": {
+      "Commun": [
+        "Solis"
+      ],
+      "Rare": [
+        "Pyra"
+      ],
+      "Épique": [
+        "Hélia"
+      ],
+      "Légendaire": [
+        "Cendre"
+      ]
+    }
+  },
+  {
+    "family": "Marée",
+    "id": "maree",
+    "color": "#78dfe7",
+    "guardians": {
+      "Commun": [
+        "Aqua"
+      ],
+      "Rare": [
+        "Aéri"
+      ],
+      "Épique": [
+        "Ondine"
+      ],
+      "Légendaire": [
+        "Corail"
+      ]
+    }
+  },
+  {
+    "family": "Givre",
+    "id": "givre",
+    "color": "#b8eeff",
+    "guardians": {
+      "Commun": [
+        "Flocon"
+      ],
+      "Rare": [
+        "Cristal"
+      ],
+      "Épique": [
+        "Givre"
+      ],
+      "Légendaire": [
+        "Noctis"
+      ]
+    }
+  },
+  {
+    "family": "Souffle",
+    "id": "souffle",
+    "color": "#d7f2eb",
+    "guardians": {
+      "Commun": [
+        "Brume"
+      ],
+      "Rare": [
+        "Zéphyr"
+      ],
+      "Épique": [
+        "Cirrus"
+      ],
+      "Légendaire": [
+        "Alizé"
+      ]
+    }
+  }
+]

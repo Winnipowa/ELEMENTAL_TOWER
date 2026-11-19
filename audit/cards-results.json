@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "Cartes : prix en haut à gauche, étoiles sans fond en haut à droite, portraits plus grands sans déborder",
+      "status": "pass"
+    },
+    {
+      "name": "Choix d’augments de raretés mélangées : badge explicite, résumé court chiffré, explication directement visible sans Détails",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeur : arrêt et cible verrouillée jusqu’à destruction, aucune attaque sur le voisin avant",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeur reprend sa route après destruction de la seule tourelle à portée",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

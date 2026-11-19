@@ -1,0 +1,4835 @@
+{
+  "game": {
+    "version": "0.17.0",
+    "board_width": 360,
+    "fusion": {
+      "copies_required": 2,
+      "max_star": 5,
+      "allowed_during_combat": true,
+      "hybrid_fusion_enabled": false
+    },
+    "synergies": {
+      "only_deployed": true,
+      "count_distinct_guardian_ids": true,
+      "tiers_stack": false,
+      "max_families_per_guardian": 2
+    },
+    "economy": {
+      "sell_ratio": 0.6,
+      "sell_ratio_note": "Revente = 60 % de l'or total investi (copies fusionnées comprises)"
+    },
+    "board": {
+      "coordinate_system": "arena_px_360x500",
+      "slots": [
+        {
+          "id": "S1",
+          "x": 232.22,
+          "y": 127.01
+        },
+        {
+          "id": "S2",
+          "x": 133.9,
+          "y": 132.75
+        },
+        {
+          "id": "S3",
+          "x": 84.93,
+          "y": 203.53
+        },
+        {
+          "id": "S4",
+          "x": 236.05,
+          "y": 213.09
+        },
+        {
+          "id": "S5",
+          "x": 156.85,
+          "y": 215.01
+        },
+        {
+          "id": "S6",
+          "x": 174.84,
+          "y": 287.69
+        },
+        {
+          "id": "S7",
+          "x": 87.99,
+          "y": 364.21
+        },
+        {
+          "id": "S8",
+          "x": 279.28,
+          "y": 364.21
+        }
+      ],
+      "slots_note": "Huit socles peints historiques, géométrie tactique restaurée en 0.15."
+    },
+    "waves": {
+      "intermission_seconds": 18,
+      "first_wave_manual": true,
+      "note": "Préparation de 18 secondes avec départ automatique et lancement anticipé.",
+      "count": 12,
+      "count_note": "v0.11 : 12 vagues (GDD V1.1, PROPOSÉ) ; boss et fenêtres d'augments dans data/v011.json. Mode court en debug : newGame('story',{waves:6})."
+    }
+  },
+  "guardians": [
+    {
+      "id": "luma",
+      "name": "Luma",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 32,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#ffe0a0"
+    },
+    {
+      "id": "solis",
+      "name": "Solis",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "devastateur",
+      "cost": 32,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#ffb16d"
+    },
+    {
+      "id": "aeri",
+      "name": "Aéri",
+      "family_ids": [
+        "maree",
+        "givre"
+      ],
+      "class_id": "chasseur",
+      "cost": 34,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.64,
+      "color": "#78dfe7"
+    },
+    {
+      "id": "mousse",
+      "name": "Mousse",
+      "family_ids": [
+        "sylve",
+        "aurore"
+      ],
+      "class_id": "soutien",
+      "cost": 30,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.87,
+      "color": "#90edbd"
+    },
+    {
+      "id": "nema",
+      "name": "Néma",
+      "family_ids": [
+        "echo",
+        "sylve"
+      ],
+      "class_id": "soutien",
+      "cost": 32,
+      "attack_damage": 21,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#cda8ff"
+    },
+    {
+      "id": "fougri",
+      "name": "Fougri",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 58,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.66,
+      "color": "#90edbd"
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 36,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.72,
+      "color": "#ad8bf2"
+    },
+    {
+      "id": "brume",
+      "name": "Brume",
+      "family_ids": [
+        "souffle",
+        "givre"
+      ],
+      "class_id": "controleur",
+      "cost": 31,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.98,
+      "color": "#d7f2eb"
+    },
+    {
+      "id": "noctis",
+      "name": "Noctis",
+      "family_ids": [
+        "givre",
+        "crepuscule"
+      ],
+      "class_id": "controleur",
+      "cost": 88,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 1.06,
+      "color": "#b8eeff"
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "family_ids": [
+        "foudre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 34,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 1,
+      "color": "#70cbff"
+    },
+    {
+      "id": "orage",
+      "name": "Orage",
+      "family_ids": [
+        "foudre",
+        "maree"
+      ],
+      "class_id": "chasseur",
+      "cost": 32,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.7,
+      "color": "#70cbff"
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "family_ids": [
+        "echo",
+        "crepuscule"
+      ],
+      "class_id": "arcaniste",
+      "cost": 32,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#cda8ff"
+    },
+    {
+      "id": "elya",
+      "name": "Élya",
+      "family_ids": [
+        "aurore",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "cost": 96,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.66,
+      "color": "#ffe0a0"
+    },
+    {
+      "id": "raika",
+      "name": "Raïka",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "chasseur",
+      "cost": 40,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.78,
+      "color": "#70cbff"
+    },
+    {
+      "id": "helia",
+      "name": "Hélia",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "cost": 58,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 1,
+      "color": "#ffb16d"
+    },
+    {
+      "id": "sylvar",
+      "name": "Sylvar",
+      "family_ids": [
+        "sylve",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "cost": 96,
+      "attack_damage": 25,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#90edbd"
+    },
+    {
+      "id": "tempest",
+      "name": "Tempest",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 27,
+      "attack_cooldown_seconds": 0.86,
+      "color": "#70cbff"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "family_ids": [
+        "echo",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 26,
+      "attack_cooldown_seconds": 0.88,
+      "color": "#cda8ff"
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "gardien",
+      "cost": 36,
+      "attack_damage": 6,
+      "attack_cooldown_seconds": 1.3,
+      "color": "#90edbd"
+    },
+    {
+      "id": "aegis",
+      "name": "Égide",
+      "family_ids": [
+        "aurore",
+        "maree"
+      ],
+      "class_id": "gardien",
+      "cost": 58,
+      "attack_damage": 7,
+      "attack_cooldown_seconds": 1.35,
+      "color": "#ffe0a0"
+    },
+    {
+      "id": "zephyr",
+      "name": "Zéphyr",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 34,
+      "attack_damage": 10,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#d7f2eb"
+    },
+    {
+      "id": "vigie",
+      "name": "Vigie",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 42,
+      "attack_damage": 21,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#ffe0a0"
+    },
+    {
+      "id": "cendre",
+      "name": "Cendre",
+      "family_ids": [
+        "braise",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 96,
+      "attack_damage": 25,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#ffb16d"
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "family_ids": [
+        "maree",
+        "sylve"
+      ],
+      "class_id": "gardien",
+      "cost": 96,
+      "attack_damage": 8,
+      "attack_cooldown_seconds": 1.1,
+      "color": "#78dfe7"
+    },
+    {
+      "id": "givre",
+      "name": "Givre",
+      "family_ids": [
+        "givre",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 58,
+      "attack_damage": 24,
+      "attack_cooldown_seconds": 1.2,
+      "color": "#b8eeff"
+    },
+    {
+      "id": "alize",
+      "name": "Alizé",
+      "family_ids": [
+        "souffle",
+        "aurore"
+      ],
+      "class_id": "controleur",
+      "cost": 96,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#d7f2eb"
+    },
+    {
+      "id": "ronce",
+      "name": "Ronce",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 96,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#90edbd"
+    },
+    {
+      "id": "pyra",
+      "name": "Pyra",
+      "family_ids": [
+        "braise",
+        "foudre"
+      ],
+      "class_id": "devastateur",
+      "cost": 38,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.8,
+      "color": "#ffb16d"
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "family_ids": [
+        "maree",
+        "aurore"
+      ],
+      "class_id": "chasseur",
+      "cost": 30,
+      "attack_damage": 13,
+      "attack_cooldown_seconds": 0.7,
+      "color": "#78dfe7"
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "family_ids": [
+        "maree",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 60,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#78dfe7"
+    },
+    {
+      "id": "flocon",
+      "name": "Flocon",
+      "family_ids": [
+        "givre",
+        "souffle"
+      ],
+      "class_id": "controleur",
+      "cost": 30,
+      "attack_damage": 10,
+      "attack_cooldown_seconds": 1,
+      "color": "#b8eeff"
+    },
+    {
+      "id": "cristal",
+      "name": "Cristal",
+      "family_ids": [
+        "givre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 38,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#b8eeff"
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "family_ids": [
+        "echo",
+        "foudre"
+      ],
+      "class_id": "arcaniste",
+      "cost": 58,
+      "attack_damage": 23,
+      "attack_cooldown_seconds": 1,
+      "color": "#cda8ff"
+    },
+    {
+      "id": "ombre",
+      "name": "Ombre",
+      "family_ids": [
+        "crepuscule",
+        "braise"
+      ],
+      "class_id": "chasseur",
+      "cost": 32,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#ad8bf2"
+    },
+    {
+      "id": "nyma",
+      "name": "Nyma",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 38,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.78,
+      "color": "#ad8bf2"
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "family_ids": [
+        "crepuscule",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 30,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#ad8bf2"
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 58,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#d7f2eb"
+    }
+  ],
+  "families": [
+    {
+      "id": "aurore",
+      "name": "Aurore",
+      "icon": "☀",
+      "color": "#ffe0a0",
+      "short_description": "Esprits de lumière : cadence accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sylve",
+      "name": "Sylve",
+      "icon": "❀",
+      "color": "#90edbd",
+      "short_description": "Esprits végétaux : portée accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crepuscule",
+      "name": "Crépuscule",
+      "icon": "☾",
+      "color": "#ad8bf2",
+      "short_description": "Ombres et énergies occultes : dégâts accrus.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foudre",
+      "name": "Foudre",
+      "icon": "⚡",
+      "color": "#70cbff",
+      "short_description": "Esprits électriques : ricochets entre les ennemis.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_chain",
+              "scope": "family_members",
+              "max_targets": 3,
+              "jump_range_board_width": 0.12,
+              "bounce_damage_multiplier": 0.75
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_chain",
+              "scope": "family_members",
+              "max_targets": 5,
+              "jump_range_board_width": 0.15,
+              "bounce_damage_multiplier": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "Écho",
+      "icon": "◎",
+      "color": "#cda8ff",
+      "short_description": "Énergies arcanes : plusieurs projectiles par attaque.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_projectiles",
+              "scope": "family_members",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_projectiles",
+              "scope": "family_members",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "braise",
+      "name": "Braise",
+      "icon": "♨",
+      "color": "#ffb16d",
+      "short_description": "Esprits du feu : attaques et brûlures renforcées.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 3,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maree",
+      "name": "Marée",
+      "icon": "◈",
+      "color": "#78dfe7",
+      "short_description": "Esprits aquatiques : portée de tir accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "givre",
+      "name": "Givre",
+      "icon": "❄",
+      "color": "#b8eeff",
+      "short_description": "Glace et brume froide : les tirs ralentissent.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "on_hit_status",
+              "scope": "family_members",
+              "status": "slow",
+              "magnitude": 0.15,
+              "duration_seconds": 1
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "on_hit_status",
+              "scope": "family_members",
+              "status": "slow",
+              "magnitude": 0.3,
+              "duration_seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "souffle",
+      "name": "Souffle",
+      "icon": "≈",
+      "color": "#d7f2eb",
+      "short_description": "Esprits aériens : cadence accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "gardien",
+      "name": "Rempart",
+      "icon": "◆",
+      "role": "Résiste et pose des boucliers. Bonus : dégâts contre les boss.",
+      "kit": {
+        "passive": "Résiste et pose des boucliers. Bonus : dégâts contre les boss."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "damage_vs_enemy_multiplier",
+              "scope": "class_members",
+              "enemy_kind": "boss",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        {
+          "required_distinct": 3,
+          "effects": [
+            {
+              "type": "damage_vs_enemy_multiplier",
+              "scope": "class_members",
+              "enemy_kind": "boss",
+              "multiplier": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcaniste",
+      "name": "Arcaniste",
+      "icon": "✧",
+      "role": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques.",
+      "kit": {
+        "passive": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chasseur",
+      "name": "Tireur",
+      "icon": "➶",
+      "role": "Tirs rapides et critiques réguliers. Bonus : cadence.",
+      "kit": {
+        "passive": "Tirs rapides et critiques réguliers. Bonus : cadence."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soutien",
+      "name": "Soutien",
+      "icon": "✚",
+      "role": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents.",
+      "kit": {
+        "passive": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controleur",
+      "name": "Contrôleur",
+      "icon": "⌖",
+      "role": "Gèle, ralentit ou repousse. Bonus : portée des tirs.",
+      "kit": {
+        "passive": "Gèle, ralentit ou repousse. Bonus : portée des tirs."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devastateur",
+      "name": "Fléau",
+      "icon": "♨",
+      "role": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée.",
+      "kit": {
+        "passive": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "guardian_id": "luma",
+      "name": "Luma",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 1,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 20,
+      "attack_cooldown_seconds_v092": 0.9,
+      "role": "frappe fort les ennemis qui arrivent",
+      "weakness": "mauvais contre les boss très résistants",
+      "countered_by": "boss et cibles isolées",
+      "passive_id": "premier-tir",
+      "skill_id": "skill-luma",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "solis",
+      "name": "Solis",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "devastateur",
+      "rarity": 1,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 17,
+      "attack_cooldown_seconds_v092": 0.85,
+      "role": "feu : sol brûlant qui inflige des dégâts aux ennemis qui le traversent",
+      "weakness": "distance et groupes éloignés",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "boss-hunter",
+      "skill_id": "skill-solis",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "aeri",
+      "name": "Aéri",
+      "family_ids": [
+        "maree",
+        "givre"
+      ],
+      "class_id": "chasseur",
+      "rarity": 2,
+      "cost_gold_v092": 34,
+      "attack_damage_v092": 15,
+      "attack_cooldown_seconds_v092": 0.64,
+      "role": "achève les ennemis les plus avancés",
+      "weakness": "ennemis dispersés renouvelant la cible",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "focus-fire",
+      "skill_id": "skill-aeri",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "mousse",
+      "name": "Mousse",
+      "family_ids": [
+        "sylve",
+        "aurore"
+      ],
+      "class_id": "soutien",
+      "rarity": 1,
+      "cost_gold_v092": 30,
+      "attack_damage_v092": 17,
+      "attack_cooldown_seconds_v092": 0.87,
+      "role": "ralentit tout autour de lui",
+      "weakness": "cibles à longue distance",
+      "countered_by": "ennemis très rapides qui traversent hors de portée",
+      "passive_id": "slow-extension",
+      "skill_id": "skill-mousse",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "nema",
+      "name": "Néma",
+      "family_ids": [
+        "echo",
+        "sylve"
+      ],
+      "class_id": "soutien",
+      "rarity": 1,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 21,
+      "attack_cooldown_seconds_v092": 1.05,
+      "role": "dégâts de zone sur les groupes",
+      "weakness": "boss isolé",
+      "countered_by": "ennemis écartés",
+      "passive_id": "spore-splash",
+      "skill_id": "skill-nema",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "fougri",
+      "name": "Fougri",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 16,
+      "attack_cooldown_seconds_v092": 0.66,
+      "role": "poison contagieux : dégâts dans la durée et propagation aux voisins",
+      "weakness": "boss très lent et solitaire",
+      "countered_by": "armées lourdes",
+      "passive_id": "fast-hunter",
+      "skill_id": "skill-fougri",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "nyx",
+      "name": "Nyx",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "rarity": 3,
+      "cost_gold_v092": 36,
+      "attack_damage_v092": 18,
+      "attack_cooldown_seconds_v092": 0.72,
+      "role": "achève les ennemis ralentis",
+      "weakness": "absence de ralentissements alliés",
+      "countered_by": "cibles non ralenties",
+      "passive_id": "vs-slowed",
+      "skill_id": "skill-nyx",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "brume",
+      "name": "Brume",
+      "family_ids": [
+        "souffle",
+        "givre"
+      ],
+      "class_id": "controleur",
+      "rarity": 1,
+      "cost_gold_v092": 31,
+      "attack_damage_v092": 19,
+      "attack_cooldown_seconds_v092": 0.98,
+      "role": "dernier rempart devant le sanctuaire",
+      "weakness": "ennemis tués loin de la sortie",
+      "countered_by": "cibles hors de zone",
+      "passive_id": "last-line",
+      "skill_id": "skill-brume",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "noctis",
+      "name": "Noctis",
+      "family_ids": [
+        "givre",
+        "crepuscule"
+      ],
+      "class_id": "controleur",
+      "rarity": 4,
+      "cost_gold_v092": 88,
+      "attack_damage_v092": 22,
+      "attack_cooldown_seconds_v092": 1.06,
+      "role": "achève les plus blessés et les boss",
+      "weakness": "premier contact sur ennemis pleins de vie",
+      "countered_by": "vagues très rapides sans préparation",
+      "passive_id": "execute",
+      "skill_id": "skill-noctis",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "volt",
+      "name": "Volt",
+      "family_ids": [
+        "foudre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 2,
+      "cost_gold_v092": 34,
+      "attack_damage_v092": 20,
+      "attack_cooldown_seconds_v092": 1,
+      "role": "électrocute les groupes",
+      "weakness": "cibles très éloignées les unes des autres",
+      "countered_by": "boss isolés hors portée",
+      "passive_id": "cycle-charge",
+      "skill_id": "skill-volt",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "orage",
+      "name": "Orage",
+      "family_ids": [
+        "foudre",
+        "maree"
+      ],
+      "class_id": "chasseur",
+      "rarity": 1,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 16,
+      "attack_cooldown_seconds_v092": 0.7,
+      "role": "foudroie les ennemis rapides",
+      "weakness": "défenses lourdes lentes",
+      "countered_by": "boss lents à forte vie",
+      "passive_id": "fast-charge",
+      "skill_id": "skill-orage",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "mira",
+      "name": "Mira",
+      "family_ids": [
+        "echo",
+        "crepuscule"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 2,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 19,
+      "attack_cooldown_seconds_v092": 0.95,
+      "role": "lance ses sorts plus souvent",
+      "weakness": "pas de synergie Écho active",
+      "countered_by": "boss isolés",
+      "passive_id": "echo-mana",
+      "skill_id": "skill-mira",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "elya",
+      "name": "Élya",
+      "family_ids": [
+        "aurore",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 15,
+      "attack_cooldown_seconds_v092": 0.66,
+      "role": "tire sur deux cibles à la fois",
+      "weakness": "faible contre les boss résistants",
+      "countered_by": "cibles à forte armure future",
+      "passive_id": "repeat-fourth",
+      "skill_id": "skill-elya",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "raika",
+      "name": "Raïka",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "chasseur",
+      "rarity": 3,
+      "cost_gold_v092": 40,
+      "attack_damage_v092": 15,
+      "attack_cooldown_seconds_v092": 0.78,
+      "role": "éclairs en chaîne, plus fort avec Foudre et Écho actives",
+      "weakness": "dépend de deux synergies actives",
+      "countered_by": "équipes mono-famille",
+      "passive_id": "dual-attunement",
+      "skill_id": "skill-raika",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "helia",
+      "name": "Hélia",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 22,
+      "attack_cooldown_seconds_v092": 1,
+      "role": "Feu : brûle le chemin et les ennemis qui le traversent.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "passive-helia",
+      "skill_id": "skill-helia",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "sylvar",
+      "name": "Sylvar",
+      "family_ids": [
+        "sylve",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 25,
+      "attack_cooldown_seconds_v092": 0.9,
+      "role": "ralentissement de zone et soins de proximité",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis très rapides qui traversent hors de portée",
+      "passive_id": "passive-sylvar",
+      "skill_id": "skill-sylvar",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "tempest",
+      "name": "Tempest",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 27,
+      "attack_cooldown_seconds_v092": 0.86,
+      "role": "éclairs multiples sur les groupes",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "boss isolés hors portée",
+      "passive_id": "passive-tempest",
+      "skill_id": "skill-tempest",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "lyra",
+      "name": "Lyra",
+      "family_ids": [
+        "echo",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 26,
+      "attack_cooldown_seconds_v092": 0.88,
+      "role": "ondes arcaniques et charge de compétence accélérée",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "boss isolés",
+      "passive_id": "passive-lyra",
+      "skill_id": "skill-lyra",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "bastion",
+      "name": "Bastion",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "gardien",
+      "rarity": 2,
+      "cost_gold_v092": 36,
+      "attack_damage_v092": 6,
+      "attack_cooldown_seconds_v092": 1.3,
+      "role": "tank : beaucoup de PV, faibles dégâts, boucliers de proximité",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis très rapides qui traversent hors de portée",
+      "passive_id": "passive-bastion",
+      "skill_id": "skill-bastion",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "aegis",
+      "name": "Égide",
+      "family_ids": [
+        "aurore",
+        "maree"
+      ],
+      "class_id": "gardien",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 7,
+      "attack_cooldown_seconds_v092": 1.35,
+      "role": "tank : résiste au premier contact et protège les tourelles voisines",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "passive-aegis",
+      "skill_id": "skill-aegis",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "zephyr",
+      "name": "Zéphyr",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "rarity": 2,
+      "cost_gold_v092": 34,
+      "attack_damage_v092": 10,
+      "attack_cooldown_seconds_v092": 0.95,
+      "role": "vent : repousse les ennemis sur le chemin",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-zephyr",
+      "skill_id": "skill-zephyr",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "vigie",
+      "name": "Vigie",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "rarity": 2,
+      "cost_gold_v092": 42,
+      "attack_damage_v092": 21,
+      "attack_cooldown_seconds_v092": 1.05,
+      "role": "sentinelle : vise les sapeurs en priorité",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-vigie",
+      "skill_id": "skill-vigie",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "cendre",
+      "name": "Cendre",
+      "family_ids": [
+        "braise",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 25,
+      "attack_cooldown_seconds_v092": 1.05,
+      "role": "Brûle le chemin : dégâts continus sur les ennemis qui le traversent.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "passive-cendre",
+      "skill_id": "skill-cendre",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "corail",
+      "name": "Corail",
+      "family_ids": [
+        "maree",
+        "sylve"
+      ],
+      "class_id": "gardien",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 8,
+      "attack_cooldown_seconds_v092": 1.1,
+      "role": "Tank aquatique : protège les tourelles proches avec un bouclier.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "passive-corail",
+      "skill_id": "skill-corail",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "givre",
+      "name": "Givre",
+      "family_ids": [
+        "givre",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 24,
+      "attack_cooldown_seconds_v092": 1.2,
+      "role": "Gèle les ennemis, interrompant brièvement leur progression.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "vagues très rapides sans préparation",
+      "passive_id": "passive-givre",
+      "skill_id": "skill-givre",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "alize",
+      "name": "Alizé",
+      "family_ids": [
+        "souffle",
+        "aurore"
+      ],
+      "class_id": "controleur",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 18,
+      "attack_cooldown_seconds_v092": 0.85,
+      "role": "Repousse les ennemis sur le chemin ; les boss résistent davantage.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-alize",
+      "skill_id": "skill-alize",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "ronce",
+      "name": "Ronce",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 20,
+      "attack_cooldown_seconds_v092": 1.05,
+      "role": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "armées lourdes",
+      "passive_id": "passive-ronce",
+      "skill_id": "skill-ronce",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "pyra",
+      "name": "Pyra",
+      "family_ids": [
+        "braise",
+        "foudre"
+      ],
+      "class_id": "devastateur",
+      "rarity": 2,
+      "cost_gold_v092": 38,
+      "attack_damage_v092": 18,
+      "attack_cooldown_seconds_v092": 0.8,
+      "role": "Brûle le chemin et les ennemis qui le traversent.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "ennemis rapides hors portée",
+      "passive_id": "passive-pyra",
+      "skill_id": "skill-pyra",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "aqua",
+      "name": "Aqua",
+      "family_ids": [
+        "maree",
+        "aurore"
+      ],
+      "class_id": "chasseur",
+      "rarity": 1,
+      "cost_gold_v092": 30,
+      "attack_damage_v092": 13,
+      "attack_cooldown_seconds_v092": 0.7,
+      "role": "Projette des perles d’eau sur les ennemis proches.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-aqua",
+      "skill_id": "skill-aqua",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "ondine",
+      "name": "Ondine",
+      "family_ids": [
+        "maree",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 3,
+      "cost_gold_v092": 60,
+      "attack_damage_v092": 22,
+      "attack_cooldown_seconds_v092": 0.95,
+      "role": "Une vague frappe plusieurs ennemis proches.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-ondine",
+      "skill_id": "skill-ondine",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "flocon",
+      "name": "Flocon",
+      "family_ids": [
+        "givre",
+        "souffle"
+      ],
+      "class_id": "controleur",
+      "rarity": 1,
+      "cost_gold_v092": 30,
+      "attack_damage_v092": 10,
+      "attack_cooldown_seconds_v092": 1,
+      "role": "Ralentit les ennemis puis les immobilise dans la glace.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "vagues très rapides sans préparation",
+      "passive_id": "passive-flocon",
+      "skill_id": "skill-flocon",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "cristal",
+      "name": "Cristal",
+      "family_ids": [
+        "givre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 2,
+      "cost_gold_v092": 38,
+      "attack_damage_v092": 18,
+      "attack_cooldown_seconds_v092": 0.9,
+      "role": "Des cristaux frappent et gèlent les ennemis.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "vagues très rapides sans préparation",
+      "passive_id": "passive-cristal",
+      "skill_id": "skill-cristal",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "rune",
+      "name": "Rune",
+      "family_ids": [
+        "echo",
+        "foudre"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 23,
+      "attack_cooldown_seconds_v092": 1,
+      "role": "Une impulsion runique frappe plusieurs ennemis.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "boss isolés",
+      "passive_id": "passive-rune",
+      "skill_id": "skill-rune",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "ombre",
+      "name": "Ombre",
+      "family_ids": [
+        "crepuscule",
+        "braise"
+      ],
+      "class_id": "chasseur",
+      "rarity": 1,
+      "cost_gold_v092": 32,
+      "attack_damage_v092": 17,
+      "attack_cooldown_seconds_v092": 0.85,
+      "role": "Concentre une frappe d’ombre sur les ennemis proches.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "cibles non ralenties",
+      "passive_id": "passive-ombre",
+      "skill_id": "skill-ombre",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "nyma",
+      "name": "Nyma",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "rarity": 2,
+      "cost_gold_v092": 38,
+      "attack_damage_v092": 19,
+      "attack_cooldown_seconds_v092": 0.78,
+      "role": "Des éclats d’ombre frappent plusieurs cibles.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "cibles non ralenties",
+      "passive_id": "passive-nyma",
+      "skill_id": "skill-nyma",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "nocturne",
+      "name": "Nocturne",
+      "family_ids": [
+        "crepuscule",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "rarity": 4,
+      "cost_gold_v092": 96,
+      "attack_damage_v092": 30,
+      "attack_cooldown_seconds_v092": 0.9,
+      "role": "Une vague d’ombre éclate autour des ennemis proches.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "cibles non ralenties",
+      "passive_id": "passive-nocturne",
+      "skill_id": "skill-nocturne",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    },
+    {
+      "guardian_id": "cirrus",
+      "name": "Cirrus",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "rarity": 3,
+      "cost_gold_v092": 58,
+      "attack_damage_v092": 16,
+      "attack_cooldown_seconds_v092": 0.85,
+      "role": "Une bourrasque repousse les ennemis le long du chemin.",
+      "weakness": "investissement élevé et dépendance au placement",
+      "countered_by": "groupes nombreux et diversifiés",
+      "passive_id": "passive-cirrus",
+      "skill_id": "skill-cirrus",
+      "balance_status": "PROPOSÉ (sauf identifiant, familles, classe, coût et statistiques v0.9.2)"
+    }
+  ],
+  "abilities": {
+    "schema_version": "0.10-draft",
+    "rules": {
+      "mana_max": 100,
+      "base_mana_gain_per_completed_basic_attack_cycle": 6,
+      "skill_cost_mana": 100,
+      "skill_trigger": "after_successful_basic_attack_cycle_when_mana_full",
+      "skill_damage_scaling_by_star": "base_damage * pow(1.55, star - 1)",
+      "no_recursive_procs": true,
+      "skill_hits_do_not_trigger_normal_attack_chains": true,
+      "slow_stack_rule": "max(magnitude), max(expiry); do not add durations",
+      "target_tie_break": "path progress descending, then enemy id ascending",
+      "statuses_available": [
+        "slow"
+      ],
+      "base_mana_gain_per_hit": 6,
+      "mana_gain_policy": "per_successful_basic_hit",
+      "max_basic_mana_per_cycle": 12,
+      "max_total_mana_per_cycle": 18
+    },
+    "passives": [
+      {
+        "id": "premier-tir",
+        "name": "Première lumière",
+        "hook": "before_hit",
+        "condition": {
+          "type": "target_hp_fraction_at_least",
+          "fraction": 0.95
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "boss-hunter",
+        "name": "Rempart solaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "focus-fire",
+        "name": "Visée patiente",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "slow-extension",
+        "name": "Racines tenaces",
+        "hook": "after_hit",
+        "condition": {
+          "type": "always"
+        },
+        "effect": {
+          "type": "extend_own_slow",
+          "additional_seconds": 0.6
+        },
+        "proc_policy": "per_primary_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "spore-splash",
+        "name": "Spores vagabondes",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "cycle_multiple",
+          "n": 3
+        },
+        "effect": {
+          "type": "bonus_splash",
+          "other_targets": 1,
+          "radius_board_width": 0.18,
+          "damage_fraction": 0.35
+        },
+        "proc_policy": "once_per_cycle_no_procs",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "fast-hunter",
+        "name": "Instinct sauvage",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "fast"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "vs-slowed",
+        "name": "Frappe crépusculaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_has_status",
+          "status": "slow"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "last-line",
+        "name": "Dernier voile",
+        "hook": "before_hit",
+        "condition": {
+          "type": "path_progress_at_least",
+          "fraction": 0.75
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "execute",
+        "name": "Sentence obscure",
+        "hook": "before_hit",
+        "condition": {
+          "type": "target_hp_fraction_at_most",
+          "fraction": 0.35
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "cycle-charge",
+        "name": "Charge statique",
+        "hook": "before_cycle",
+        "condition": {
+          "type": "cycle_multiple",
+          "n": 3
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "once_per_cycle_all_normal_hits",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "fast-charge",
+        "name": "Courant vif",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "primary_enemy_kind",
+          "value": "fast"
+        },
+        "effect": {
+          "type": "gain_mana",
+          "amount": 5
+        },
+        "proc_policy": "once_per_cycle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "echo-mana",
+        "name": "Résonance",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "projectile_count_at_least",
+          "count": 2
+        },
+        "effect": {
+          "type": "gain_mana",
+          "amount": 5
+        },
+        "proc_policy": "once_per_cycle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "repeat-fourth",
+        "name": "Retour de flèche",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "cycle_multiple",
+          "n": 4
+        },
+        "effect": {
+          "type": "bonus_hit",
+          "damage_fraction": 0.35,
+          "target": "primary",
+          "trigger_procs": false
+        },
+        "proc_policy": "once_per_cycle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "dual-attunement",
+        "name": "Accord des orages",
+        "hook": "before_cycle",
+        "condition": {
+          "type": "all_families_active",
+          "family_ids": [
+            "foudre",
+            "echo"
+          ]
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "once_per_cycle_all_normal_hits",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-helia",
+        "name": "Hélia · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-sylvar",
+        "name": "Sylvar · Affinité légendaire",
+        "hook": "after_hit",
+        "condition": {
+          "type": "always"
+        },
+        "effect": {
+          "type": "extend_own_slow",
+          "additional_seconds": 0.6
+        },
+        "proc_policy": "per_primary_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-tempest",
+        "name": "Tempest · Affinité légendaire",
+        "hook": "before_cycle",
+        "condition": {
+          "type": "cycle_multiple",
+          "n": 3
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "once_per_cycle_all_normal_hits",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-lyra",
+        "name": "Lyra · Affinité légendaire",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "projectile_count_at_least",
+          "count": 2
+        },
+        "effect": {
+          "type": "gain_mana",
+          "amount": 5
+        },
+        "proc_policy": "once_per_cycle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-bastion",
+        "name": "Bastion · Affinité légendaire",
+        "hook": "after_hit",
+        "condition": {
+          "type": "always"
+        },
+        "effect": {
+          "type": "extend_own_slow",
+          "additional_seconds": 0.6
+        },
+        "proc_policy": "per_primary_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-aegis",
+        "name": "Égide · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-zephyr",
+        "name": "Zéphyr · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-vigie",
+        "name": "Vigie · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-cendre",
+        "name": "Cendre · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-corail",
+        "name": "Corail · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-givre",
+        "name": "Givre · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "target_hp_fraction_at_most",
+          "fraction": 0.35
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-alize",
+        "name": "Alizé · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-ronce",
+        "name": "Ronce · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "fast"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-pyra",
+        "name": "Pyra · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_kind",
+          "value": "boss"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.15
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-aqua",
+        "name": "Aqua · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-ondine",
+        "name": "Ondine · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-flocon",
+        "name": "Flocon · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "target_hp_fraction_at_most",
+          "fraction": 0.35
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-cristal",
+        "name": "Cristal · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "target_hp_fraction_at_most",
+          "fraction": 0.35
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.25
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-rune",
+        "name": "Rune · Affinité légendaire",
+        "hook": "after_cycle",
+        "condition": {
+          "type": "projectile_count_at_least",
+          "count": 2
+        },
+        "effect": {
+          "type": "gain_mana",
+          "amount": 5
+        },
+        "proc_policy": "once_per_cycle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-ombre",
+        "name": "Ombre · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_has_status",
+          "status": "slow"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-nyma",
+        "name": "Nyma · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_has_status",
+          "status": "slow"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-nocturne",
+        "name": "Nocturne · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "enemy_has_status",
+          "status": "slow"
+        },
+        "effect": {
+          "type": "damage_multiplier",
+          "multiplier": 1.2
+        },
+        "proc_policy": "per_hit",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "passive-cirrus",
+        "name": "Cirrus · Affinité légendaire",
+        "hook": "before_hit",
+        "condition": {
+          "type": "same_target_consecutive_cycles",
+          "min": 2,
+          "max_stacks": 3
+        },
+        "effect": {
+          "type": "damage_multiplier_per_stack",
+          "per_stack": 0.08
+        },
+        "proc_policy": "once_per_cycle_all_hits_same_target",
+        "status": "PROPOSÉ"
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill-luma",
+        "name": "Explosion de lumière",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 38
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-burst",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-solis",
+        "name": "Brasier au sol",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 8,
+          "radius_board_units": 120
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 20
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-aeri",
+        "name": "Rafale perçante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 36
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-mousse",
+        "name": "Ronces ralentissantes",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 10,
+          "radius_board_units": 145
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 18
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.4,
+            "duration_seconds": 2.8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-nema",
+        "name": "Explosion de spores",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "near_primary",
+          "max_targets": 6,
+          "radius_board_units": 90
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 26
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.2,
+            "duration_seconds": 1.6
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "spores-burst",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-fougri",
+        "name": "Épines traqueuses",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 32
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-nyx",
+        "name": "Flèches d’ombre",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.2,
+            "duration_seconds": 1.5
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-brume",
+        "name": "Brume ralentissante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 10,
+          "radius_board_units": 150
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 16
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.35,
+            "duration_seconds": 3
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "mist-wave",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-noctis",
+        "name": "Éclipse achevante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "lowest_health_fraction",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 47
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.25,
+            "duration_seconds": 1.8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-volt",
+        "name": "Décharge électrique",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 5
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 37
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "arc-burst",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-orage",
+        "name": "Pluie d’éclairs",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 30
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "electric-arrows",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-mira",
+        "name": "Double reflet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-elya",
+        "name": "Double écho",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 37
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "echo-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-raika",
+        "name": "Double éclair",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 43
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "dual-thunder",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-helia",
+        "name": "Couronne solaire",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 62
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-sylvar",
+        "name": "Éveil du bosquet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 64
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.45,
+            "duration_seconds": 2
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-tempest",
+        "name": "Cœur de la tempête",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 76
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "arc-burst",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-lyra",
+        "name": "Symphonie astrale",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 72
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-bastion",
+        "name": "Rempart du bosquet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 1
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-aegis",
+        "name": "Dôme astral",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 1
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 10
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-zephyr",
+        "name": "Bourrasque",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 22
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-vigie",
+        "name": "Marque du rempart",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 2,
+          "priority_kind": "raider"
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 50
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-cendre",
+        "name": "Fournaise persistante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 72
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-corail",
+        "name": "Récif protecteur",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 16
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-givre",
+        "name": "Prison de cristal",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 76
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-alize",
+        "name": "Souffle du firmament",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 54
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-ronce",
+        "name": "Floraison toxique",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 60
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-pyra",
+        "name": "Gerbe de braises",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 36
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-aqua",
+        "name": "Perle de marée",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 24
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-ondine",
+        "name": "Ressac de perles",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 68
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-flocon",
+        "name": "Souffle givré",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 18
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-cristal",
+        "name": "Éclats de givre",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 45
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-rune",
+        "name": "Sceau résonnant",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 62
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-ombre",
+        "name": "Éclat nocturne",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 26
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-nyma",
+        "name": "Croissant obscur",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 42
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-nocturne",
+        "name": "Couronne de la nuit",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 90
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      {
+        "id": "skill-cirrus",
+        "name": "Front des nuages",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      }
+    ]
+  },
+  "sanctuary": {
+    "schema_version": "0.10-draft",
+    "status": "PROPOSÉ - équilibre à tester",
+    "expedition": {
+      "start_level": 1,
+      "max_level": 6,
+      "upgrade_every_completed_waves": 4,
+      "timing": "after_wave_completed_before_shop_refresh",
+      "no_paid_upgrade": true,
+      "no_manual_xp_purchase_v010": true,
+      "no_combat_power_bonus_from_level": true
+    },
+    "shop": {
+      "offers_per_refresh": 3,
+      "reroll_cost_gold": 8,
+      "allow_duplicate_guardian_ids_in_same_shop": true,
+      "selection": "two_stage_first_rarity_then_uniform_guardian_in_rarity",
+      "unlocked_collection_only": true,
+      "empty_rarity": "renormalize_positive_odds_over_available_tiers",
+      "all_unavailable": "block_shop_show_message_no_gold_spent",
+      "display_effective_odds": true,
+      "always_use_seeded_rng_for_reproducibility": true
+    },
+    "rarities": [
+      {
+        "id": 1,
+        "name": "Commun",
+        "color": "#B9B4C8"
+      },
+      {
+        "id": 2,
+        "name": "Rare",
+        "color": "#4FA8FF"
+      },
+      {
+        "id": 3,
+        "name": "Épique",
+        "color": "#B66BFF"
+      },
+      {
+        "id": 4,
+        "name": "Légendaire",
+        "color": "#FFB23F"
+      }
+    ],
+    "shop_odds_by_sanctuary_level": {
+      "1": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        80,
+        20,
+        0,
+        0
+      ],
+      "3": [
+        65,
+        30,
+        5,
+        0
+      ],
+      "4": [
+        48,
+        40,
+        12,
+        0
+      ],
+      "5": [
+        35,
+        43,
+        20,
+        2
+      ],
+      "6": [
+        25,
+        45,
+        25,
+        5
+      ]
+    },
+    "collection_integration": {
+      "normal_expedition": "derive eligible ids from persistent unlocked guardians, owned by meta-progression system",
+      "sandbox_development": "may force all unlocked in dev-only mode",
+      "no_hardcoded_starter_roster": "product team defines starting unlocks",
+      "minimum_viable_rule": "a level-1 collection must include at least 1 rarity-1 guardian"
+    },
+    "dev_notes": [
+      "Raw odds are table values; effective odds are normalized over eligible rarities.",
+      "Higher rarity does not automatically grant stat multipliers; cost/stats remain from v0.9.2 until tested.",
+      "If shop pool is empty, do not charge a reroll and do not silently add locked guardians.",
+      "The sanctuary resets to level 1 for each expedition, does not persist and cannot be bought with diamonds."
+    ]
+  },
+  "collection": {
+    "label": "collection de test provisoire, non persistante (la vraie progression relève d'un autre chantier)",
+    "status": "FICTIF — non persistant, non relié à un compte",
+    "unlocked_guardian_ids": [
+      "luma",
+      "solis",
+      "aeri",
+      "mousse",
+      "nema",
+      "fougri",
+      "nyx",
+      "brume",
+      "noctis",
+      "volt",
+      "orage",
+      "mira",
+      "elya",
+      "raika",
+      "helia",
+      "sylvar",
+      "tempest",
+      "lyra",
+      "bastion",
+      "aegis",
+      "zephyr",
+      "vigie",
+      "cendre",
+      "corail",
+      "givre",
+      "alize",
+      "ronce",
+      "pyra",
+      "aqua",
+      "ondine",
+      "flocon",
+      "cristal",
+      "rune",
+      "ombre",
+      "nyma",
+      "nocturne",
+      "cirrus"
+    ]
+  },
+  "v011": {
+    "version": "0.11.0",
+    "status": "PROPOSÉ — fusion du dépôt Git (GDD V1.1 + pack systèmes V0.1) et de la V0.10 (skills, passifs, raretés, sanctuaire)",
+    "sources": {
+      "git": "Winnipowa/ELEMENTAL_TOWER @ 73e0639 (lecture seule)",
+      "glossary": "data/git_systems/keywords.json (copie verbatim)",
+      "augments": "data/git_systems/augments.json (copie verbatim)",
+      "guardian_template": "data/git_systems/guardian_template.json (copie verbatim)",
+      "icons": "assets/system-icons.svg (copie verbatim)"
+    },
+    "expedition": {
+      "waves": 12,
+      "boss_waves": [
+        4,
+        8,
+        12
+      ],
+      "source": "GDD V1.1 §3 et §14 (PROPOSÉ) : 12 vagues, boss 4/8/12, durée cible 10–15 min"
+    },
+    "economy": {
+      "sell_confirm_min_rank": 2,
+      "sell_confirm_note": "GDD §4 : revente confirmée si le joueur touche une unité de haut rang. Seuil provisoire : toute unité fusionnée (≥ 2★)."
+    },
+    "stats": {
+      "note": "Vocabulaire du glossaire Git. Valeurs v0.9.2 conservées ; aucune nouvelle puissance cachée.",
+      "base": {
+        "crit_chance": 0,
+        "crit_damage": 1.5,
+        "boss_damage": 0,
+        "skill_damage": 0,
+        "mana_gain": 0
+      },
+      "class_rules": {
+        "chasseur": {
+          "crit_every_n_attacks": 3,
+          "crit_damage": 1.75,
+          "note": "Passif de classe v0.9.2 conservé : critique garanti 1 tir sur 3 (×1,75)"
+        }
+      },
+      "guardian_hp": null,
+      "guardian_hp_note": "Les démons n'attaquent pas les gardiens dans ce prototype : `hp` reste null (template Git)."
+    },
+    "augments": {
+      "pilot_ids": [
+        "ag_s02_cadence",
+        "ag_s07_aubaine",
+        "ag_p03_forge"
+      ],
+      "pilot_note": "systems/README P0 : 3 pilotes — un stat (Cadence), un déclencheur (Aubaine), un transformateur de comportement (Forge sans fin).",
+      "supported_ops": {
+        "modify_stat": {
+          "stats": [
+            "attack_speed",
+            "boss_damage"
+          ],
+          "selectors": [
+            "all"
+          ]
+        },
+        "grant_gold": {
+          "triggers": [
+            "wave_clear"
+          ]
+        },
+        "grant_reroll": {
+          "triggers": [
+            "wave_clear"
+          ]
+        },
+        "grant_guardian_copy": {
+          "triggers": [
+            "fusion_success_every_n"
+          ]
+        }
+      },
+      "complement_ids": [
+        "ag_s08_choix",
+        "ag_s11_tueur"
+      ],
+      "complement_note": "Compléments universels pour garantir 3 offres distinctes à la 2e fenêtre (test d'acceptation n°2 d'AUGMENT_LIBRARY) ; un seul choix par fenêtre, jamais deux fois le même augment."
+    },
+    "glossary_extensions": {
+      "status": "PROPOSÉ v0.11 — familles du kit Drive v0.2 absentes du glossaire Git",
+      "families": []
+    },
+    "telemetry": {
+      "gdd_events": [
+        "tutorial_start",
+        "tutorial_end",
+        "expedition_start",
+        "wave_start",
+        "unit_bought",
+        "unit_moved",
+        "unit_fused",
+        "unit_sold",
+        "synergy_activated",
+        "skill_cast",
+        "expedition_end",
+        "skin_preview",
+        "store_open",
+        "purchase_start",
+        "purchase_success"
+      ],
+      "augment_events": [
+        "augment_offered",
+        "augment_selected",
+        "augment_triggered",
+        "augment_run_ended"
+      ],
+      "extension_events": [
+        "wave_end",
+        "shop_roll",
+        "sanctuary_level_up"
+      ],
+      "not_applicable": [
+        "skin_preview",
+        "store_open",
+        "purchase_start",
+        "purchase_success"
+      ],
+      "note": "Noms du GDD §11 et d'AUGMENT_LIBRARY. Pas de boutique cosmétique dans ce prototype : les 4 événements d'achat ne sont jamais émis. Aucune donnée personnelle."
+    }
+  },
+  "keywords": {
+    "schema_version": "0.1.0",
+    "status": "PROPOSE",
+    "source_of_truth": "game-data/systems/keywords.json",
+    "last_updated": "2026-11-04",
+    "families": [
+      {
+        "id": "aurore",
+        "label": "Aurore"
+      },
+      {
+        "id": "sylve",
+        "label": "Sylve"
+      },
+      {
+        "id": "crepuscule",
+        "label": "Crépuscule"
+      },
+      {
+        "id": "foudre",
+        "label": "Foudre"
+      },
+      {
+        "id": "echo",
+        "label": "Écho"
+      },
+      {
+        "id": "braise",
+        "label": "Braise"
+      },
+      {
+        "id": "maree",
+        "label": "Marée"
+      },
+      {
+        "id": "givre",
+        "label": "Givre"
+      },
+      {
+        "id": "souffle",
+        "label": "Souffle"
+      }
+    ],
+    "classes": [
+      {
+        "id": "gardien",
+        "label": "Rempart"
+      },
+      {
+        "id": "arcaniste",
+        "label": "Arcaniste"
+      },
+      {
+        "id": "chasseur",
+        "label": "Tireur"
+      },
+      {
+        "id": "soutien",
+        "label": "Soutien"
+      },
+      {
+        "id": "controleur",
+        "label": "Contrôleur"
+      },
+      {
+        "id": "devastateur",
+        "label": "Fléau"
+      }
+    ],
+    "keywords": [
+      {
+        "id": "damage",
+        "label": "Dégâts",
+        "category": "stat",
+        "icon_id": "damage",
+        "color_token": "offense",
+        "unit": "points",
+        "definition": "Dégâts de base d’une attaque ; sans bonus contextuels.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "crit_chance",
+        "label": "Chance de critique",
+        "category": "stat",
+        "icon_id": "crit-chance",
+        "color_token": "offense",
+        "unit": "percent",
+        "definition": "Probabilité qu’un coup admissible soit critique (0 à 100 %).",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "crit_damage",
+        "label": "Dégâts critiques",
+        "category": "stat",
+        "icon_id": "crit-damage",
+        "color_token": "offense",
+        "unit": "percent",
+        "definition": "Multiplicateur des dégâts lors d’un coup critique (ex. 150 % = ×1,5).",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "attack_speed",
+        "label": "Vitesse d’attaque",
+        "category": "stat",
+        "icon_id": "attack-speed",
+        "color_token": "offense",
+        "unit": "percent",
+        "definition": "Cadence d’attaques par seconde, distincte du temps de recharge des sorts.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "skill_damage",
+        "label": "Dégâts de compétence",
+        "category": "stat",
+        "icon_id": "skill",
+        "color_token": "magic",
+        "unit": "percent",
+        "definition": "Modificateur des dégâts d’un sort ; ne s’applique pas aux attaques ordinaires.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "boss_damage",
+        "label": "Dégâts aux boss",
+        "category": "stat",
+        "icon_id": "boss",
+        "color_token": "offense",
+        "unit": "percent",
+        "definition": "Bonus de dégâts contre les ennemis marqués boss.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "hp",
+        "label": "Points de vie",
+        "category": "stat",
+        "icon_id": "health",
+        "color_token": "defense",
+        "unit": "points",
+        "definition": "Quantité de santé de l’unité ou de la structure.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "armor",
+        "label": "Armure",
+        "category": "stat",
+        "icon_id": "shield",
+        "color_token": "defense",
+        "unit": "points",
+        "definition": "Réduction des dégâts physiques selon une formule encore à valider.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "attack_range",
+        "label": "Portée",
+        "category": "stat",
+        "icon_id": "range",
+        "color_token": "utility",
+        "unit": "distance",
+        "definition": "Distance maximale de ciblage d’une attaque ordinaire.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "mana",
+        "label": "Mana",
+        "category": "stat",
+        "icon_id": "mana",
+        "color_token": "magic",
+        "unit": "points",
+        "definition": "Ressource de compétence ; remise à la valeur de départ selon le combat.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "mana_gain",
+        "label": "Gain de mana",
+        "category": "stat",
+        "icon_id": "mana",
+        "color_token": "magic",
+        "unit": "percent",
+        "definition": "Modificateur de génération de mana, distinct du coût de sort.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "projectile_count",
+        "label": "Projectiles",
+        "category": "stat",
+        "icon_id": "projectiles",
+        "color_token": "offense",
+        "unit": "count",
+        "definition": "Nombre de projectiles émis par une attaque ou un sort.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "shield",
+        "label": "Bouclier",
+        "category": "effect",
+        "icon_id": "shield",
+        "color_token": "defense",
+        "unit": "points",
+        "definition": "PV temporaires absorbant des dégâts avant les PV réels.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "slow",
+        "label": "Ralentissement",
+        "category": "effect",
+        "icon_id": "slow",
+        "color_token": "control",
+        "unit": "percent",
+        "definition": "Réduction de vitesse de déplacement pour une durée définie.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "root",
+        "label": "Immobilisation",
+        "category": "effect",
+        "icon_id": "root",
+        "color_token": "control",
+        "unit": "seconds",
+        "definition": "Empêche le déplacement sans empêcher par défaut l’attaque.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "stun",
+        "label": "Étourdissement",
+        "category": "effect",
+        "icon_id": "stun",
+        "color_token": "control",
+        "unit": "seconds",
+        "definition": "Empêche déplacement et attaque pendant la durée.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "burn",
+        "label": "Brûlure",
+        "category": "effect",
+        "icon_id": "burn",
+        "color_token": "offense",
+        "unit": "damage_per_second",
+        "definition": "Dégâts périodiques durant un temps limité ; critique désactivé par défaut.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "mark",
+        "label": "Marque",
+        "category": "effect",
+        "icon_id": "mark",
+        "color_token": "magic",
+        "unit": "stacks",
+        "definition": "Étiquette temporaire appliquée à une cible, exploitable par une synergie.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "chain",
+        "label": "Rebond",
+        "category": "mechanic",
+        "icon_id": "chain",
+        "color_token": "magic",
+        "unit": "targets",
+        "definition": "Effet ou projectile qui passe à une autre cible valide.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "pierce",
+        "label": "Perforation",
+        "category": "mechanic",
+        "icon_id": "pierce",
+        "color_token": "offense",
+        "unit": "targets",
+        "definition": "Projectile traversant un nombre limité de cibles.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "area",
+        "label": "Zone",
+        "category": "mechanic",
+        "icon_id": "area",
+        "color_token": "magic",
+        "unit": "distance",
+        "definition": "Zone d’application d’un effet ; rayon exprimé dans les unités du terrain.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "execute",
+        "label": "Exécution",
+        "category": "mechanic",
+        "icon_id": "execute",
+        "color_token": "offense",
+        "unit": "percent",
+        "definition": "Dégâts ou élimination conditionnés à un seuil de PV ; règle boss spécifique.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "fusion",
+        "label": "Fusion",
+        "category": "mechanic",
+        "icon_id": "fusion",
+        "color_token": "utility",
+        "unit": "count",
+        "definition": "Deux copies du même gardien et du même rang donnent une copie du rang supérieur.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "reroll",
+        "label": "Relance",
+        "category": "mechanic",
+        "icon_id": "reroll",
+        "color_token": "economy",
+        "unit": "count",
+        "definition": "Renouvelle les offres de recrutement contre de l’or de combat, ou via jeton gratuit.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "gold",
+        "label": "Or",
+        "category": "currency",
+        "icon_id": "gold",
+        "color_token": "economy",
+        "unit": "gold",
+        "definition": "Monnaie temporaire d’expédition ; réinitialisée à chaque partie.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "diamonds",
+        "label": "Diamants",
+        "category": "currency",
+        "icon_id": "diamond",
+        "color_token": "premium",
+        "unit": "diamonds",
+        "definition": "Monnaie premium persistante : cosmétiques et Pass, jamais la puissance.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "augment",
+        "label": "Augment",
+        "category": "mechanic",
+        "icon_id": "augment",
+        "color_token": "utility",
+        "unit": "choice",
+        "definition": "Modificateur de partie choisi lors d’une fenêtre de sélection ; non conservé.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "synergy",
+        "label": "Synergie",
+        "category": "mechanic",
+        "icon_id": "synergy",
+        "color_token": "magic",
+        "unit": "count",
+        "definition": "Bonus lié à une combinaison de familles/classes placées en combat.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "wave",
+        "label": "Vague",
+        "category": "mechanic",
+        "icon_id": "wave",
+        "color_token": "utility",
+        "unit": "count",
+        "definition": "Phase PvE délimitée par un début et une fin.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "bench",
+        "label": "Réserve",
+        "category": "mechanic",
+        "icon_id": "bench",
+        "color_token": "utility",
+        "unit": "slots",
+        "definition": "Cases de stockage des gardiens hors terrain ; ne déclenchent pas les synergies.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "skill",
+        "label": "Compétence",
+        "category": "mechanic",
+        "icon_id": "skill",
+        "color_token": "magic",
+        "unit": "cast",
+        "definition": "Action spéciale déclenchée selon la charge et les règles du gardien.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "cooldown",
+        "label": "Recharge",
+        "category": "stat",
+        "icon_id": "cooldown",
+        "color_token": "utility",
+        "unit": "seconds",
+        "definition": "Temps entre deux utilisations d’une même action.",
+        "status": "PROPOSE",
+        "implemented": false
+      },
+      {
+        "id": "healing",
+        "label": "Soin",
+        "category": "effect",
+        "icon_id": "health",
+        "color_token": "defense",
+        "unit": "points",
+        "definition": "Restauration de PV sans dépasser les PV maximum sauf règle explicite.",
+        "status": "PROPOSE",
+        "implemented": false
+      }
+    ],
+    "notes": [
+      "Les IDs existants du code du collègue priment tant qu’une migration n’a pas été convenue.",
+      "Les stats armor, healing, root, mark, pierce et execute ne sont pas promises au build actuel : à implémenter seulement si retenues.",
+      "Les descriptions sont des règles de langage de design ; la programmation des effets reste à faire."
+    ]
+  },
+  "augments": {
+    "schema_version": "0.1.0",
+    "status": "PROPOSE",
+    "pve_first": true,
+    "pvp_policy": "not_enabled_before_balance_validation",
+    "windows_after_waves": [
+      5,
+      10
+    ],
+    "long_mode_optional_after_wave": 15,
+    "choices_per_window": 3,
+    "picks_per_window": 1,
+    "rarities": [
+      "silver",
+      "gold",
+      "prismatic"
+    ],
+    "values_are_provisional": true,
+    "selection_rules": [
+      "Générer trois offres DISTINCTES dont les prérequis sont satisfaits par la collection actuellement placée.",
+      "Si moins de trois candidats sont admissibles, compléter avec des augments universels.",
+      "Une fois choisi, un augment est actif seulement durant l’expédition ; pas de dépense en diamants.",
+      "La sélection se fait entre les vagues, pendant la préparation ; aucun achat intégré ne donne de puissance."
+    ],
+    "effect_contract": {
+      "note": "Intentions de design déclaratives, NON exécutables sans adaptateur moteur ; chaque op doit être implémenté et testé.",
+      "allowed_triggers": [
+        "passive",
+        "wave_start",
+        "wave_clear",
+        "critical_hit",
+        "attack_hit",
+        "skill_cast",
+        "skill_hit",
+        "skill_hit_first_per_wave",
+        "fusion_success",
+        "fusion_success_every_n"
+      ],
+      "allowed_ops": [
+        "modify_stat",
+        "grant_shield",
+        "modify_effect_duration",
+        "grant_gold",
+        "grant_reroll",
+        "chain_damage",
+        "extra_projectile",
+        "grant_ally_shield",
+        "apply_status",
+        "grant_stack_buff",
+        "pierce_next_target",
+        "grant_mana",
+        "grant_guardian_copy",
+        "conditional_bonus_damage"
+      ]
+    },
+    "augments": [
+      {
+        "id": "ag_s01_eclat_critique",
+        "title": "Éclat précis",
+        "tier": "silver",
+        "category": "offense",
+        "requires": [],
+        "description": "Tous vos gardiens gagnent +10 % de chance de critique.",
+        "keywords": [
+          "crit_chance"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "all",
+            "stat": "crit_chance",
+            "amount": 0.1,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Étoile blanche discrète lors d’un coup critique.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s02_cadence",
+        "title": "Cadence harmonieuse",
+        "tier": "silver",
+        "category": "offense",
+        "requires": [],
+        "description": "Tous vos gardiens gagnent +12 % de vitesse d’attaque.",
+        "keywords": [
+          "attack_speed"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "all",
+            "stat": "attack_speed",
+            "amount": 0.12,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Traînée courte sur les projectiles.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s03_rempart",
+        "title": "Rempart vivant",
+        "tier": "silver",
+        "category": "defense",
+        "requires": [
+          "class:gardien"
+        ],
+        "description": "Au début de chaque vague, vos Gardiens reçoivent un bouclier de 12 % de leurs PV max.",
+        "keywords": [
+          "shield",
+          "hp"
+        ],
+        "design_effects": [
+          {
+            "trigger": "wave_start",
+            "op": "grant_shield",
+            "selector": "class:gardien",
+            "amount": 0.12,
+            "unit": "max_hp_ratio"
+          }
+        ],
+        "visual_cue": "Halo autour du bouclier.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s04_flux",
+        "title": "Flux arcanique",
+        "tier": "silver",
+        "category": "mana",
+        "requires": [
+          "class:arcaniste"
+        ],
+        "description": "Vos Arcanistes génèrent 15 % de mana supplémentaire.",
+        "keywords": [
+          "mana_gain"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:arcaniste",
+            "stat": "mana_gain",
+            "amount": 0.15,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Orbe de mana plus lumineuse.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s05_oeil_chasseur",
+        "title": "Œil du Chasseur",
+        "tier": "silver",
+        "category": "offense",
+        "requires": [
+          "class:chasseur"
+        ],
+        "description": "Vos Chasseurs gagnent +25 % de dégâts critiques (multiplicateur).",
+        "keywords": [
+          "crit_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:chasseur",
+            "stat": "crit_damage",
+            "amount": 0.25,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Flash en pointe sur un critique.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s06_racines_douces",
+        "title": "Racines tenaces",
+        "tier": "silver",
+        "category": "control",
+        "requires": [
+          "family:sylve"
+        ],
+        "description": "Les ralentissements appliqués par la Sylve durent 25 % plus longtemps.",
+        "keywords": [
+          "slow"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_effect_duration",
+            "selector": "family:sylve",
+            "effect_id": "slow",
+            "amount": 0.25,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Fines racines sous les ennemis ralentis.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s07_aubaine",
+        "title": "Aubaine de combat",
+        "tier": "silver",
+        "category": "economy",
+        "requires": [],
+        "description": "Après chaque vague terminée, gagnez 10 or de combat supplémentaires.",
+        "keywords": [
+          "gold",
+          "wave"
+        ],
+        "design_effects": [
+          {
+            "trigger": "wave_clear",
+            "op": "grant_gold",
+            "selector": "player",
+            "amount": 10,
+            "unit": "gold"
+          }
+        ],
+        "visual_cue": "Pièces dorées au bilan de vague.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s08_choix",
+        "title": "Second regard",
+        "tier": "silver",
+        "category": "economy",
+        "requires": [],
+        "description": "Après chaque vague terminée, gagnez une relance gratuite, non cumulable au-delà de 2.",
+        "keywords": [
+          "reroll",
+          "wave"
+        ],
+        "design_effects": [
+          {
+            "trigger": "wave_clear",
+            "op": "grant_reroll",
+            "selector": "player",
+            "amount": 1,
+            "cap": 2,
+            "unit": "count"
+          }
+        ],
+        "visual_cue": "Icône de relance éclairée.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s09_sombre",
+        "title": "Morsure du Crépuscule",
+        "tier": "silver",
+        "category": "magic",
+        "requires": [
+          "family:crepuscule"
+        ],
+        "description": "Les compétences du Crépuscule infligent +12 % de dégâts.",
+        "keywords": [
+          "skill_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "family:crepuscule",
+            "stat": "skill_damage",
+            "amount": 0.12,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Impulsion violette sur les sorts.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s10_vie",
+        "title": "Endurance",
+        "tier": "silver",
+        "category": "defense",
+        "requires": [],
+        "description": "Tous vos gardiens gagnent +12 % de PV maximum.",
+        "keywords": [
+          "hp"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "all",
+            "stat": "hp",
+            "amount": 0.12,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Halo vert doux.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_s11_tueur",
+        "title": "Étude des colosses",
+        "tier": "silver",
+        "category": "offense",
+        "requires": [],
+        "description": "Tous vos gardiens infligent +18 % de dégâts aux boss.",
+        "keywords": [
+          "boss_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "all",
+            "stat": "boss_damage",
+            "amount": 0.18,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Éclat de couronne sur boss.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g01_rebond_crit",
+        "title": "Arc de précision",
+        "tier": "gold",
+        "category": "offense",
+        "requires": [
+          "class:chasseur"
+        ],
+        "description": "Les critiques des Chasseurs rebondissent vers 2 ennemis proches, infligeant 45 % des dégâts initiaux.",
+        "keywords": [
+          "crit_chance",
+          "chain"
+        ],
+        "design_effects": [
+          {
+            "trigger": "critical_hit",
+            "op": "chain_damage",
+            "selector": "class:chasseur",
+            "targets": 2,
+            "damage_ratio": 0.45
+          }
+        ],
+        "visual_cue": "Liaison lumineuse entre cibles.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g02_projectiles",
+        "title": "Double convergence",
+        "tier": "gold",
+        "category": "magic",
+        "requires": [
+          "class:arcaniste"
+        ],
+        "description": "Les compétences offensives des Arcanistes créent un projectile supplémentaire à 45 % des dégâts normaux.",
+        "keywords": [
+          "projectile_count",
+          "skill_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_cast",
+            "op": "extra_projectile",
+            "selector": "class:arcaniste",
+            "count": 1,
+            "damage_ratio": 0.45,
+            "requires_tag": "projectile_skill"
+          }
+        ],
+        "visual_cue": "Projectile secondaire distinct.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g03_rempart_partage",
+        "title": "Protection partagée",
+        "tier": "gold",
+        "category": "defense",
+        "requires": [
+          "class:gardien"
+        ],
+        "description": "Au début de la vague, chaque Gardien donne un bouclier de 8 % de ses PV max à un allié proche, sans se cibler lui-même.",
+        "keywords": [
+          "shield"
+        ],
+        "design_effects": [
+          {
+            "trigger": "wave_start",
+            "op": "grant_ally_shield",
+            "selector": "class:gardien",
+            "amount": 0.08,
+            "unit": "source_max_hp_ratio",
+            "radius": 140,
+            "target_count": 1
+          }
+        ],
+        "visual_cue": "Lien de bouclier entre voisins.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g04_etreinte",
+        "title": "Étreinte de Sylve",
+        "tier": "gold",
+        "category": "control",
+        "requires": [
+          "family:sylve"
+        ],
+        "description": "La première compétence de zone d’un Sylve par vague immobilise ses cibles pendant 1,2 s.",
+        "keywords": [
+          "root",
+          "area"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_hit_first_per_wave",
+            "op": "apply_status",
+            "selector": "family:sylve",
+            "requires_tag": "area_skill",
+            "status_id": "root",
+            "duration_s": 1.2
+          }
+        ],
+        "visual_cue": "Racines lumineuses sur les cibles.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g05_orage_captif",
+        "title": "Orage captif",
+        "tier": "gold",
+        "category": "synergy",
+        "requires": [
+          "class:arcaniste",
+          "family:sylve"
+        ],
+        "description": "Les dégâts de compétence d’un Arcaniste sur un ennemi immobilisé rebondissent vers 2 autres cibles à 35 % de puissance.",
+        "keywords": [
+          "root",
+          "chain",
+          "skill_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_hit",
+            "op": "chain_damage",
+            "selector": "class:arcaniste",
+            "target_condition": "has_status:root",
+            "targets": 2,
+            "damage_ratio": 0.35
+          }
+        ],
+        "visual_cue": "Arc électrique reliant les immobilisés.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g06_fusion_lucrative",
+        "title": "Art de la récupération",
+        "tier": "gold",
+        "category": "economy",
+        "requires": [],
+        "description": "Chaque fusion réussie rapporte 25 or de combat.",
+        "keywords": [
+          "fusion",
+          "gold"
+        ],
+        "design_effects": [
+          {
+            "trigger": "fusion_success",
+            "op": "grant_gold",
+            "selector": "player",
+            "amount": 25,
+            "unit": "gold"
+          }
+        ],
+        "visual_cue": "Pièces au-dessus des fusions.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g07_elan_fusion",
+        "title": "Élan de fusion",
+        "tier": "gold",
+        "category": "offense",
+        "requires": [],
+        "description": "Le gardien issu d’une fusion gagne +8 % de vitesse d’attaque pour la partie, jusqu’à 3 charges.",
+        "keywords": [
+          "fusion",
+          "attack_speed"
+        ],
+        "design_effects": [
+          {
+            "trigger": "fusion_success",
+            "op": "grant_stack_buff",
+            "selector": "fusion_result",
+            "stat": "attack_speed",
+            "amount": 0.08,
+            "cap_stacks": 3,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Couronne de trois petites barres.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g08_percee",
+        "title": "Flèches perforantes",
+        "tier": "gold",
+        "category": "offense",
+        "requires": [
+          "class:chasseur"
+        ],
+        "description": "Les projectiles de base des Chasseurs traversent 1 ennemi supplémentaire, à 50 % des dégâts.",
+        "keywords": [
+          "pierce",
+          "projectile_count"
+        ],
+        "design_effects": [
+          {
+            "trigger": "attack_hit",
+            "op": "pierce_next_target",
+            "selector": "class:chasseur",
+            "targets": 1,
+            "damage_ratio": 0.5,
+            "requires_tag": "projectile_attack"
+          }
+        ],
+        "visual_cue": "Sillage lumineux continu.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g09_retour_mana",
+        "title": "Écho critique",
+        "tier": "gold",
+        "category": "mana",
+        "requires": [],
+        "description": "Chaque coup critique donne 5 mana à son auteur. Maximum une fois par seconde et par gardien.",
+        "keywords": [
+          "crit_chance",
+          "mana"
+        ],
+        "design_effects": [
+          {
+            "trigger": "critical_hit",
+            "op": "grant_mana",
+            "selector": "source",
+            "amount": 5,
+            "unit": "mana",
+            "internal_cooldown_s": 1
+          }
+        ],
+        "visual_cue": "Petite orbe après critique.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_g10_brumes",
+        "title": "Brumes du Crépuscule",
+        "tier": "gold",
+        "category": "control",
+        "requires": [
+          "family:crepuscule"
+        ],
+        "description": "À chaque compétence de zone du Crépuscule, les ennemis touchés sont ralentis de 25 % pendant 2 s.",
+        "keywords": [
+          "slow",
+          "area"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_hit",
+            "op": "apply_status",
+            "selector": "family:crepuscule",
+            "requires_tag": "area_skill",
+            "status_id": "slow",
+            "amount": 0.25,
+            "unit": "ratio",
+            "duration_s": 2
+          }
+        ],
+        "visual_cue": "Nuage violet au sol.",
+        "tradeoff": null,
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p01_surcharge",
+        "title": "Surcharge arcanique",
+        "tier": "prismatic",
+        "category": "tradeoff",
+        "requires": [
+          "class:arcaniste"
+        ],
+        "description": "Les Arcanistes gagnent +35 % de génération de mana, mais leurs compétences infligent −15 % de dégâts.",
+        "keywords": [
+          "mana_gain",
+          "skill_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:arcaniste",
+            "stat": "mana_gain",
+            "amount": 0.35,
+            "unit": "ratio"
+          },
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:arcaniste",
+            "stat": "skill_damage",
+            "amount": -0.15,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Aura électrique instable.",
+        "tradeoff": "Fréquence de sort accrue contre puissance réduite.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p02_rage_projectiles",
+        "title": "Pluie de météores",
+        "tier": "prismatic",
+        "category": "tradeoff",
+        "requires": [
+          "class:arcaniste"
+        ],
+        "description": "Les compétences à projectiles des Arcanistes tirent 2 projectiles supplémentaires à 35 % de dégâts chacun ; leur attaque de base perd 15 % de dégâts.",
+        "keywords": [
+          "projectile_count",
+          "damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_cast",
+            "op": "extra_projectile",
+            "selector": "class:arcaniste",
+            "requires_tag": "projectile_skill",
+            "count": 2,
+            "damage_ratio": 0.35
+          },
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:arcaniste",
+            "stat": "damage",
+            "amount": -0.15,
+            "unit": "ratio"
+          }
+        ],
+        "visual_cue": "Pluie de projectiles roses.",
+        "tradeoff": "Attaque de base plus faible.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p03_forge",
+        "title": "Forge sans fin",
+        "tier": "prismatic",
+        "category": "economy",
+        "requires": [],
+        "description": "Toutes les 3 fusions réussies, recevez gratuitement une copie 1★ du gardien fusionné, si une case de réserve est libre. Sinon, l’effet attend une place.",
+        "keywords": [
+          "fusion",
+          "bench"
+        ],
+        "design_effects": [
+          {
+            "trigger": "fusion_success_every_n",
+            "op": "grant_guardian_copy",
+            "selector": "player",
+            "every": 3,
+            "rank": 1,
+            "copy_of": "fusion_result",
+            "overflow": "pending_until_space"
+          }
+        ],
+        "visual_cue": "Petit éclair sur la réserve.",
+        "tradeoff": "Accélération potentiellement forte ; test PvE uniquement.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p04_etincelle",
+        "title": "Critiques en cascade",
+        "tier": "prismatic",
+        "category": "offense",
+        "requires": [],
+        "description": "Les coups critiques rebondissent vers 3 ennemis proches pour 40 % de leurs dégâts initiaux. Ne déclenche pas d'autres rebonds.",
+        "keywords": [
+          "crit_chance",
+          "chain"
+        ],
+        "design_effects": [
+          {
+            "trigger": "critical_hit",
+            "op": "chain_damage",
+            "selector": "all",
+            "targets": 3,
+            "damage_ratio": 0.4,
+            "no_recursive_procs": true
+          }
+        ],
+        "visual_cue": "Éclairs en cascade.",
+        "tradeoff": "Les rebonds ne peuvent pas déclencher le même augment.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p05_rempart_lourd",
+        "title": "Forteresse rapprochée",
+        "tier": "prismatic",
+        "category": "tradeoff",
+        "requires": [
+          "class:gardien"
+        ],
+        "description": "Les Gardiens gagnent +45 % de PV max et un bouclier de 20 % au début de vague, mais perdent 15 % de portée.",
+        "keywords": [
+          "hp",
+          "shield",
+          "attack_range"
+        ],
+        "design_effects": [
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:gardien",
+            "stat": "hp",
+            "amount": 0.45,
+            "unit": "ratio"
+          },
+          {
+            "trigger": "passive",
+            "op": "modify_stat",
+            "selector": "class:gardien",
+            "stat": "attack_range",
+            "amount": -0.15,
+            "unit": "ratio"
+          },
+          {
+            "trigger": "wave_start",
+            "op": "grant_shield",
+            "selector": "class:gardien",
+            "amount": 0.2,
+            "unit": "max_hp_ratio"
+          }
+        ],
+        "visual_cue": "Fortification avec runes.",
+        "tradeoff": "La portée plus courte pousse au placement stratégique.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      },
+      {
+        "id": "ag_p06_seuil",
+        "title": "Jugement du Crépuscule",
+        "tier": "prismatic",
+        "category": "offense",
+        "requires": [
+          "family:crepuscule"
+        ],
+        "description": "Les compétences du Crépuscule infligent 60 % de dégâts bonus aux ennemis sous 20 % PV. Contre les boss, bonus limité à 15 %.",
+        "keywords": [
+          "execute",
+          "skill_damage"
+        ],
+        "design_effects": [
+          {
+            "trigger": "skill_hit",
+            "op": "conditional_bonus_damage",
+            "selector": "family:crepuscule",
+            "target_hp_ratio_below": 0.2,
+            "damage_ratio": 0.6,
+            "boss_damage_ratio": 0.15
+          }
+        ],
+        "visual_cue": "Marque noire et éclat violet.",
+        "tradeoff": "Effet plafonné contre les boss.",
+        "status": "PROPOSE",
+        "pvp_allowed": false
+      }
+    ]
+  },
+  "template": {
+    "schema_version": "0.1.0",
+    "status": "TEMPLATE_PROPOSE",
+    "required_fields": [
+      "id",
+      "display_name",
+      "family_id",
+      "class_id",
+      "rarity",
+      "role",
+      "tags",
+      "base_stats",
+      "attack",
+      "passive",
+      "skill",
+      "star_scaling",
+      "synergy_references",
+      "unlock",
+      "visuals"
+    ],
+    "example_is_official": false,
+    "guardian": {
+      "id": "guardian_demo_aurore_arcaniste",
+      "display_name": "Arcaniste d’Aurore (EXEMPLE, pas un gardien validé)",
+      "family_id": "aurore",
+      "class_id": "arcaniste",
+      "rarity": "common",
+      "role": "magic_ranged",
+      "tags": [
+        "ranged",
+        "projectile_attack",
+        "projectile_skill"
+      ],
+      "base_stats": {
+        "damage": null,
+        "attack_speed": null,
+        "crit_chance": null,
+        "crit_damage": null,
+        "hp": null,
+        "attack_range": null,
+        "mana": null,
+        "mana_gain": null
+      },
+      "attack": {
+        "id": "attack_demo_arcane",
+        "targeting": "first_enemy_on_path",
+        "projectiles": 2,
+        "damage_formula": "damage × coefficients (à définir)",
+        "keywords": [
+          "damage",
+          "projectile_count"
+        ]
+      },
+      "passive": {
+        "id": "passive_demo_twin",
+        "short_text": "Deux projectiles par attaque.",
+        "keywords": [
+          "projectile_count"
+        ],
+        "effects": [
+          "attack_extra_projectile"
+        ]
+      },
+      "skill": {
+        "id": "skill_demo_tonnerre",
+        "name": "Orage",
+        "mana_cost": null,
+        "short_text": "Frappe jusqu’à dix ennemis avec un éclair.",
+        "keywords": [
+          "mana",
+          "skill_damage",
+          "area"
+        ],
+        "target_limit": 10,
+        "visual_id": "fx_skill_lightning_demo",
+        "effects": [
+          "skill_lightning_aoe"
+        ]
+      },
+      "star_scaling": [
+        {
+          "rank": 1,
+          "damage_multiplier": null,
+          "hp_multiplier": null,
+          "visual_variant": "rank_1",
+          "new_mechanic": null
+        },
+        {
+          "rank": 2,
+          "damage_multiplier": null,
+          "hp_multiplier": null,
+          "visual_variant": "rank_2",
+          "new_mechanic": null
+        },
+        {
+          "rank": 3,
+          "damage_multiplier": null,
+          "hp_multiplier": null,
+          "visual_variant": "rank_3",
+          "new_mechanic": null
+        },
+        {
+          "rank": 4,
+          "damage_multiplier": null,
+          "hp_multiplier": null,
+          "visual_variant": "rank_4",
+          "new_mechanic": null
+        },
+        {
+          "rank": 5,
+          "damage_multiplier": null,
+          "hp_multiplier": null,
+          "visual_variant": "rank_5",
+          "new_mechanic": null
+        }
+      ],
+      "synergy_references": [
+        "family:aurore",
+        "class:arcaniste"
+      ],
+      "unlock": {
+        "method": "pve_chapter_milestone",
+        "reference": null
+      },
+      "visuals": {
+        "portrait_id": "portrait_demo",
+        "silhouette_id": "silhouette_demo",
+        "basic_attack_vfx_id": "vfx_projectile_demo",
+        "skill_vfx_id": "vfx_skill_lightning_demo",
+        "skin_ids": []
+      },
+      "tooltip": {
+        "short": "",
+        "long": ""
+      },
+      "balance_notes": "À remplir par le collègue ; les valeurs numériques sont volontairement null."
+    }
+  },
+  "v012": {
+    "version": "0.12.0",
+    "status": "PROPOSÉ — retours PO du 04/11 sur la v0.11",
+    "shop": {
+      "offers_per_refresh": 5,
+      "note": "PO : choix entre 5 gardiens (au lieu de 3)."
+    },
+    "bench": {
+      "slots": 8,
+      "columns": 4,
+      "note": "PO : réserve sur 2 lignes de 4."
+    },
+    "fusion": {
+      "allowed_during_combat": true,
+      "note": "PO : fusion possible pendant les vagues."
+    },
+    "speed": {
+      "options": [
+        1,
+        2,
+        3
+      ],
+      "note": "Bouton d'accélération ; la simulation fait N pas par image (pas de pas géant)."
+    },
+    "enemies": {
+      "kinds": {
+        "normal": {
+          "label": "Démon",
+          "hp": [
+            20,
+            9
+          ],
+          "speed": [
+            66,
+            2
+          ],
+          "award": 9,
+          "leak": 10
+        },
+        "fast": {
+          "label": "Furtif",
+          "hp": [
+            14,
+            6
+          ],
+          "speed": [
+            100,
+            3
+          ],
+          "award": 11,
+          "leak": 8
+        },
+        "tank": {
+          "label": "Colosse",
+          "hp": [
+            60,
+            24
+          ],
+          "speed": [
+            40,
+            1
+          ],
+          "award": 18,
+          "leak": 15
+        },
+        "boss": {
+          "label": "Seigneur",
+          "hp": [
+            155,
+            65
+          ],
+          "speed": [
+            34,
+            1
+          ],
+          "award": 85,
+          "leak": 35
+        }
+      },
+      "hp_formula": "(base + par_vague × n) × (1 + late_growth)^(n − late_from + 1) à partir de la vague late_from",
+      "late_from": 7,
+      "late_growth": 0.06,
+      "composition": {
+        "fast": {
+          "from_wave": 2,
+          "every": 5,
+          "offset": 4
+        },
+        "tank": {
+          "from_wave": 3,
+          "every": 4,
+          "offset": 2
+        }
+      },
+      "note": "normal = valeurs v0.9.2. Furtif : plus rapide, moins de PV. Colosse : lent mais très solide. Tous montent en PV et en vitesse à chaque vague."
+    }
+  },
+  "v013": {
+    "version": "0.13.0",
+    "status": "PROPOSÉ — retours PO du 05/11 sur la v0.12",
+    "board_locked_during_wave": true,
+    "board_locked_note": "Pendant une vague : aucun déplacement vers, depuis ou sur le terrain. Fusions et déplacements dans la réserve autorisés. La revente reste possible.",
+    "auto_fuse_when_bench_full": true,
+    "auto_fuse_note": "Réserve pleine : acheter un gardien dont une copie 1★ existe déjà le fusionne directement (réserve d'abord ; terrain seulement hors vague).",
+    "auto_reroll_after_wave": false,
+    "early_launch": false,
+    "early_launch_note": "Plus de lancement anticipé : seule la vague 1 se lance au bouton, les suivantes partent à la fin de l'entracte (20 s)."
+  },
+  "iconIds": [
+    "damage",
+    "crit-chance",
+    "crit-damage",
+    "attack-speed",
+    "skill",
+    "boss",
+    "health",
+    "shield",
+    "range",
+    "mana",
+    "projectiles",
+    "slow",
+    "root",
+    "stun",
+    "burn",
+    "mark",
+    "chain",
+    "pierce",
+    "area",
+    "execute",
+    "fusion",
+    "reroll",
+    "gold",
+    "diamond",
+    "augment",
+    "synergy",
+    "wave",
+    "bench",
+    "cooldown"
+  ]
+}

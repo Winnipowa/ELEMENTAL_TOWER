@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "name": "Achats 1/2/3★ : aucune fusion pendant une attaque, même plateau plein",
+      "status": "pass"
+    },
+    {
+      "name": "Automatique seulement plateau plein, en préparation, même identité et même rang",
+      "status": "pass"
+    },
+    {
+      "name": "Forge des possibles : copie gratuite fusionnée sans superposition, attente visible et livraison unique",
+      "status": "pass"
+    },
+    {
+      "name": "Familles : ordre, positions et nœuds inchangés pendant les tirs",
+      "status": "pass"
+    },
+    {
+      "name": "Nexus niveau 6 : 15 % légendaire affichés et réellement transmis au tirage",
+      "status": "pass"
+    },
+    {
+      "name": "Boss vague 56 : dégâts progressifs plafonnés, ennemis normaux toujours à 1",
+      "status": "pass"
+    },
+    {
+      "name": "HUD mobile : sélection dégagée, deux achats voisins et âme plus grande",
+      "status": "pass"
+    },
+    {
+      "name": "Liste des gardiens depuis la pause : fiche lisible et retour à la même partie figée",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

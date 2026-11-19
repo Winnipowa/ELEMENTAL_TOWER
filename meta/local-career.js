@@ -1,0 +1,21 @@
+import {Chaos} from './chaos-config.js';
+export const CAREER_KEY='elemental-tower.chaos.career.v1';
+export const initialCareer=()=>({schemaVersion:1,revision:0,name:'Voyageur',runs:[]});
+export function normalizeResult(r){
+ if(!r||r.verificationStatus!=='local'||!['victory','defeat','abandoned'].includes(r.outcome)||typeof r.runId!=='string'||!r.runId||r.runId.length>120||![Chaos.VERSION,'elemental-tower-chaos-0.20.0','elemental-tower-chaos-0.19.0','elemental-tower-chaos-0.18.0','elemental-tower-chaos-0.17.0','elemental-tower-chaos-0.16.0','elemental-tower-chaos-0.15.0','elemental-tower-chaos-0.14.0','elemental-tower-chaos-0.12.0','elemental-tower-chaos-0.11.0','elemental-tower-chaos-0.10.0','elemental-tower-chaos-0.9.0','elemental-tower-chaos-0.8.0','elemental-tower-chaos-0.7.0'].includes(r.rulesetVersion)||typeof r.regionId!=='string')throw Error('Résultat local incompatible');
+ if(!Number.isInteger(r.wavesCleared)||r.wavesCleared<0||r.wavesCleared>((r.mode||'story')==='endless'?1000000:12)||!Number.isInteger(r.durationSeconds)||r.durationSeconds<0||r.durationSeconds>1e8)throw Error('Mesures de combat invalides');
+ if(r.mode&&!['story','endless'].includes(r.mode))throw Error('Mode invalide');
+ if(r.chaosAugments&&(!Array.isArray(r.chaosAugments)||r.chaosAugments.length>5000||r.chaosAugments.some(id=>!Chaos.AUGMENT[id])))throw Error('Augments invalides');
+ if(r.runStats!==undefined)globalThis.ElementalDefense.metrics(r.runStats);
+ if(r.error)throw Error('Le moteur n’a pas terminé son chargement');
+ return {...(r.runStats?{runStats:globalThis.ElementalDefense.metrics(r.runStats)}:{}),metricsPartial:!!r.metricsPartial,mode:r.mode||'story',seed:r.seed||0,chaosAugments:r.chaosAugments||[],runId:r.runId,outcome:r.outcome,wavesCleared:r.wavesCleared,durationSeconds:r.durationSeconds,rulesetVersion:r.rulesetVersion,regionId:r.regionId,finishedAt:new Date().toISOString()};
+}
+export class LocalCareer{
+ constructor(storage){this.storage=storage;this.state=initialCareer();this.raw=null;this.writable=false;this.status='';this.read();}
+ read(){try{this.raw=this.storage.getItem(CAREER_KEY);const s=this.raw===null?initialCareer():JSON.parse(this.raw);if(s.schemaVersion!==1||!Number.isSafeInteger(s.revision)||s.revision<0||typeof s.name!=='string'||s.name.length>40||!Array.isArray(s.runs)||s.runs.length>200||new Set(s.runs.map(r=>r.runId)).size!==s.runs.length)throw Error();for(const r of s.runs)normalizeResult({...r,verificationStatus:'local'});this.state=s;this.writable=true;this.status='Historique local chargé.';}catch{this.writable=false;this.status='Historique illisible ou stockage inaccessible : données préservées, écriture bloquée.';}}
+ save(next){if(!this.writable)return false;try{if(this.storage.getItem(CAREER_KEY)!==this.raw){this.writable=false;this.status='Historique modifié dans un autre onglet : rechargez avant de continuer.';return false;}const state={...structuredClone(next),revision:this.state.revision+1};const raw=JSON.stringify(state);this.storage.setItem(CAREER_KEY,raw);this.state=state;this.raw=raw;this.status='Enregistré sur cet appareil.';return true;}catch{this.status='Enregistrement impossible : votre historique précédent est conservé.';return false;}}
+ record(result){if(result?.verificationStatus!=='local'||result.error||result.outcome==='suspended')return false;const r=normalizeResult(result);if(this.state.runs.some(x=>x.runId===r.runId))return false;return this.save({...this.state,runs:[r,...this.state.runs].slice(0,200)});}
+ rename(name){name=String(name).trim().slice(0,40)||'Voyageur';return this.save({...this.state,name});}
+ reset(){try{this.storage.removeItem(CAREER_KEY);this.state=initialCareer();this.read();return this.writable;}catch{this.status='Réinitialisation impossible.';return false;}}
+}
+export function careerStats(state){const completed=state.runs.filter(r=>r.outcome!=='abandoned');return {played:completed.length,victories:completed.filter(r=>r.outcome==='victory').length,bestWave:Math.max(0,...state.runs.map(r=>r.wavesCleared)),bestEndless:Math.max(0,...state.runs.filter(r=>r.mode==='endless').map(r=>r.wavesCleared)),endlessRuns:state.runs.filter(r=>r.mode==='endless'&&r.outcome!=='abandoned').length,bestAugments:Math.max(0,...state.runs.map(r=>r.chaosAugments?.length||0)),totalSeconds:state.runs.reduce((s,r)=>s+r.durationSeconds,0)};}

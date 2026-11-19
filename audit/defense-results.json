@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "Explications courtes des augments visibles sans Détails",
+      "status": "pass"
+    },
+    {
+      "name": "Départ automatique à 18 s, jamais avant ; pause et choix suspendent le départ",
+      "status": "pass"
+    },
+    {
+      "name": "Fin de vague : nouvelle boutique gratuite, sans consommer or ou relances",
+      "status": "pass"
+    },
+    {
+      "name": "Cadenas : offres et RNG conservés, état repris sans changement",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeurs dès la vague 3 : dégâts, bouclier puis destruction effective",
+      "status": "pass"
+    },
+    {
+      "name": "Plantes : soins de proximité au lancement du skill ; boucliers au skill",
+      "status": "pass"
+    },
+    {
+      "name": "Mira paie en fin de vague ; Élya modifie réellement les probabilités",
+      "status": "pass"
+    },
+    {
+      "name": "PV et boucliers persistants, bonus stables ; sauvegarde corrompue rejetée",
+      "status": "pass"
+    },
+    {
+      "name": "Synergies visibles et différentes silhouettes Volt / Orage dans les deux interfaces",
+      "status": "pass"
+    },
+    {
+      "name": "Boutons Retour et détails de rôle accessibles ; combat sans débordement à 320 px",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,299 @@
+{
+  "mode": "built-in image_gen",
+  "purpose": "37 guardians, primary-family visual coherence; 17 new evolution strips",
+  "assets": [
+    {
+      "id": "pyra",
+      "name": "Pyra",
+      "family": "Braise",
+      "palette": "orange amber and red flame",
+      "design": "a tiny flame droplet with one ember tuft; later a tapered flame spirit with a small ruby clasp; final blazing elegant flame crown",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Pyra. Primary visual family: Braise. Dominant palette: orange amber and red flame. Shape identity and evolution: a tiny flame droplet with one ember tuft; later a tapered flame spirit with a small ruby clasp; final blazing elegant flame crown. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-9805636f-7c4f-4cf6-a252-d65a5afe65ce.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\pyra-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\pyra-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\pyra-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\pyra-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\pyra-r5.webp"
+      ]
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "family": "Marée",
+      "palette": "clear cyan turquoise water",
+      "design": "a cute round water droplet with a little bubble crest; later flowing water ribbons and pearl drops; final elegant cascading wave crown",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Aqua. Primary visual family: Marée. Dominant palette: clear cyan turquoise water. Shape identity and evolution: a cute round water droplet with a little bubble crest; later flowing water ribbons and pearl drops; final elegant cascading wave crown. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-d9e3d289-4e27-4816-b9bf-86aa562fe6af.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aqua-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aqua-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aqua-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aqua-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aqua-r5.webp"
+      ]
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "family": "Marée",
+      "palette": "deep turquoise cyan water with pearly pale gold accents",
+      "design": "a round water orb with one scallop-shaped fin; later two curved wave fins; final an elegant aquatic guardian with a shell crest and flowing fins",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Ondine. Primary visual family: Marée. Dominant palette: deep turquoise cyan water with pearly pale gold accents. Shape identity and evolution: a round water orb with one scallop-shaped fin; later two curved wave fins; final an elegant aquatic guardian with a shell crest and flowing fins. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-e2933738-5a5e-4d7e-8501-32f7dcb91539.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ondine-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ondine-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ondine-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ondine-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ondine-r5.webp"
+      ]
+    },
+    {
+      "id": "flocon",
+      "name": "Flocon",
+      "family": "Givre",
+      "palette": "ice blue frosty white pale cyan",
+      "design": "a simple round snow spirit with one tiny snow crystal; later an elongated frost wisp and ice petal collar; final snowflake halo and clean ice crystals",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Flocon. Primary visual family: Givre. Dominant palette: ice blue frosty white pale cyan. Shape identity and evolution: a simple round snow spirit with one tiny snow crystal; later an elongated frost wisp and ice petal collar; final snowflake halo and clean ice crystals. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-c446b92f-10ac-42e6-962a-8b3d35106779.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\flocon-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\flocon-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\flocon-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\flocon-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\flocon-r5.webp"
+      ]
+    },
+    {
+      "id": "cristal",
+      "name": "Cristal",
+      "family": "Givre",
+      "palette": "pale crystalline blue icy cyan",
+      "design": "a round icy orb with one small faceted blue crystal on its head; later streamlined crystal fins; final a clear geometric ice crown and slender crystal ribbons",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Cristal. Primary visual family: Givre. Dominant palette: pale crystalline blue icy cyan. Shape identity and evolution: a round icy orb with one small faceted blue crystal on its head; later streamlined crystal fins; final a clear geometric ice crown and slender crystal ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-e66d2d12-05ec-49dc-9330-d7a52573344e.png",
+      "editPrompt": "Preserve the five exact character designs; remove all outer white or gray glow, aura and haze; truly transparent background outside each silhouette; no ground or shadow; preserve order and leave transparent separation.",
+      "editReference": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-02eef03b-02c3-41b0-8bfb-94fecd28c679.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cristal-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cristal-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cristal-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cristal-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cristal-r5.webp"
+      ]
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "family": "Écho",
+      "palette": "lavender violet and magenta arcane magic",
+      "design": "a cute round violet orb with one floating tiny diamond rune; later a tapered purple wisp with golden rune bands; final elegant orbiting diamond glyphs and a magical rune crown",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Rune. Primary visual family: Écho. Dominant palette: lavender violet and magenta arcane magic. Shape identity and evolution: a cute round violet orb with one floating tiny diamond rune; later a tapered purple wisp with golden rune bands; final elegant orbiting diamond glyphs and a magical rune crown. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-4ebadf71-bc76-43d8-b896-68102aba9d34.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\rune-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\rune-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\rune-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\rune-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\rune-r5.webp"
+      ]
+    },
+    {
+      "id": "ombre",
+      "name": "Ombre",
+      "family": "Crépuscule",
+      "palette": "deep plum dark violet purple with soft lavender highlights",
+      "design": "a round dark purple orb with two tiny soft horn nubs; later a slender shadow spirit with a crescent tail; final elegant dark horn crown and shadow silk ribbons",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Ombre. Primary visual family: Crépuscule. Dominant palette: deep plum dark violet purple with soft lavender highlights. Shape identity and evolution: a round dark purple orb with two tiny soft horn nubs; later a slender shadow spirit with a crescent tail; final elegant dark horn crown and shadow silk ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-5317ad55-c423-4523-86b8-44b77ae90397.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ombre-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ombre-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ombre-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ombre-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\ombre-r5.webp"
+      ]
+    },
+    {
+      "id": "nyma",
+      "name": "Nyma",
+      "family": "Crépuscule",
+      "palette": "deep purple indigo midnight violet",
+      "design": "a round dark violet spirit with two little pointed bat ears; later swept crescent ears and slim shadow tail; final elegant midnight horned guardian with a crescent-shaped shadow mantle",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Nyma. Primary visual family: Crépuscule. Dominant palette: deep purple indigo midnight violet. Shape identity and evolution: a round dark violet spirit with two little pointed bat ears; later swept crescent ears and slim shadow tail; final elegant midnight horned guardian with a crescent-shaped shadow mantle. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-d005ad51-8eb9-48e8-bef2-a544a5113896.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nyma-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nyma-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nyma-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nyma-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nyma-r5.webp"
+      ]
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "family": "Crépuscule",
+      "palette": "velvet dark purple plum indigo with delicate rose gold trim",
+      "design": "a round midnight orb with one tiny crescent crest; later a slender dark wisp with a small cloak collar; final majestic shadow monarch with curved crescent horns and layered shadow ribbons",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Nocturne. Primary visual family: Crépuscule. Dominant palette: velvet dark purple plum indigo with delicate rose gold trim. Shape identity and evolution: a round midnight orb with one tiny crescent crest; later a slender dark wisp with a small cloak collar; final majestic shadow monarch with curved crescent horns and layered shadow ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-8ab38624-6543-49e7-98f3-2912536d9119.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nocturne-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nocturne-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nocturne-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nocturne-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\nocturne-r5.webp"
+      ]
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "family": "Souffle",
+      "palette": "ivory white pale teal soft sky blue",
+      "design": "a white round air spirit with one curled cloud tuft; later a tapered white wind wisp with feather fins; final elegant cloud crown and flowing airy ribbons",
+      "mode": "new",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Cirrus. Primary visual family: Souffle. Dominant palette: ivory white pale teal soft sky blue. Shape identity and evolution: a white round air spirit with one curled cloud tuft; later a tapered white wind wisp with feather fins; final elegant cloud crown and flowing airy ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-5967bb98-3254-41fb-b173-f0958c8d1aa6.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cirrus-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cirrus-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cirrus-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cirrus-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\cirrus-r5.webp"
+      ]
+    },
+    {
+      "id": "elya",
+      "name": "Élya",
+      "family": "Aurore",
+      "palette": "warm pearl white and soft gold sunlight, NO purple or blue body",
+      "design": "a simple white gold round light orb with one tiny feather tuft; later an elongated white light spirit with tiny wings; final radiant winged celestial guardian with gold laurel and a small sun halo",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Élya. Primary visual family: Aurore. Dominant palette: warm pearl white and soft gold sunlight, NO purple or blue body. Shape identity and evolution: a simple white gold round light orb with one tiny feather tuft; later an elongated white light spirit with tiny wings; final radiant winged celestial guardian with gold laurel and a small sun halo. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-af08a7b2-134c-4fcc-a8ed-24adfd8238c3.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\elya-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\elya-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\elya-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\elya-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\elya-r5.webp"
+      ]
+    },
+    {
+      "id": "aegis",
+      "name": "Égide",
+      "family": "Aurore",
+      "palette": "warm pearl ivory and pale golden sunlight, NO blue body",
+      "design": "a simple round pearl white light orb with one gold diamond clasp; later tapered body and curved gold shield fins; final elegant guardian with golden shield plates and a sun-shaped protective crown",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Égide. Primary visual family: Aurore. Dominant palette: warm pearl ivory and pale golden sunlight, NO blue body. Shape identity and evolution: a simple round pearl white light orb with one gold diamond clasp; later tapered body and curved gold shield fins; final elegant guardian with golden shield plates and a sun-shaped protective crown. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-5e445f55-2c58-44e8-a5ed-3a10cbe6ba58.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aegis-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aegis-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aegis-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aegis-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\aegis-r5.webp"
+      ]
+    },
+    {
+      "id": "vigie",
+      "name": "Vigie",
+      "family": "Aurore",
+      "palette": "warm ivory and golden yellow sunlight, NO cyan body",
+      "design": "a simple round warm white light orb with one small golden sight gem; later a tapered light wisp with gold brow crest; final elegant sun sentinel with precise geometric gold crest and two light fin ribbons",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Vigie. Primary visual family: Aurore. Dominant palette: warm ivory and golden yellow sunlight, NO cyan body. Shape identity and evolution: a simple round warm white light orb with one small golden sight gem; later a tapered light wisp with gold brow crest; final elegant sun sentinel with precise geometric gold crest and two light fin ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-6cfb32a9-404d-48be-bbe2-c464831b072d.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\vigie-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\vigie-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\vigie-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\vigie-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\vigie-r5.webp"
+      ]
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "family": "Foudre",
+      "palette": "electric blue cyan saturated cobalt with small gold trims, NO purple body",
+      "design": "a simple round electric blue orb with one tiny lightning bolt tuft; later tapered blue wisp with angular lightning fins; final elegant electric guardian with blue lightning crown and crisp bolt-shaped ribbons",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Volt. Primary visual family: Foudre. Dominant palette: electric blue cyan saturated cobalt with small gold trims, NO purple body. Shape identity and evolution: a simple round electric blue orb with one tiny lightning bolt tuft; later tapered blue wisp with angular lightning fins; final elegant electric guardian with blue lightning crown and crisp bolt-shaped ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-948a7bfa-4101-45e8-8c74-ae8207af8d18.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\volt-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\volt-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\volt-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\volt-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\volt-r5.webp"
+      ]
+    },
+    {
+      "id": "noctis",
+      "name": "Noctis",
+      "family": "Givre",
+      "palette": "ice blue frosty white cyan, NO violet or purple body",
+      "design": "a round frost orb with a single little ice diamond on its forehead; later a slender frost wisp with icy crescent crest; final elegant ice moon guardian with faceted blue ice crown and white crystal fins",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Noctis. Primary visual family: Givre. Dominant palette: ice blue frosty white cyan, NO violet or purple body. Shape identity and evolution: a round frost orb with a single little ice diamond on its forehead; later a slender frost wisp with icy crescent crest; final elegant ice moon guardian with faceted blue ice crown and white crystal fins. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-1bdb3e0a-1540-4860-99ec-facff5ab0499.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\noctis-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\noctis-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\noctis-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\noctis-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\noctis-r5.webp"
+      ]
+    },
+    {
+      "id": "brume",
+      "name": "Brume",
+      "family": "Souffle",
+      "palette": "pearl white pale silver teal and very pale sky blue, NO purple body",
+      "design": "a round soft white cloud orb with one curled mist tuft; later a slender mist wisp with curled cloud ribbons; final elegant white cloud guardian with soft billowing cloud collar and airy wind ribbons",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Brume. Primary visual family: Souffle. Dominant palette: pearl white pale silver teal and very pale sky blue, NO purple body. Shape identity and evolution: a round soft white cloud orb with one curled mist tuft; later a slender mist wisp with curled cloud ribbons; final elegant white cloud guardian with soft billowing cloud collar and airy wind ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-2a6419c3-9e1e-4086-ad6b-d81bbee69a64.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\brume-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\brume-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\brume-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\brume-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\brume-r5.webp"
+      ]
+    },
+    {
+      "id": "alize",
+      "name": "Alizé",
+      "family": "Souffle",
+      "palette": "pearl white pale teal sky blue, NO green or leaf elements",
+      "design": "a simple round white air orb with one swept wind tuft; later a slender white spirit with flowing feather fins; final elegant wind guardian with feather crest and long pale teal flowing ribbons",
+      "mode": "rework",
+      "prompt": "Use case: stylized-concept. Production asset for Elemental Tower mobile game. Create ONE horizontal sprite strip, exactly FIVE isolated full-body evolution portraits of ONE guardian, left to right 1 star through 5 stars. Transparent background. Equal-width five columns; each entire character stays within its own column with generous empty transparent margins, no touching or overlap. No text, no labels, no stars, no numerals, no frame, no ground, no pedestal, no UI. Match the references' high-quality polished painterly 2.5D cute magical spirits, clean smooth silhouette, soft volumetric glossy shading, luminous oval WHITE eyes and absolutely NO MOUTH, no smile. All face subtly RIGHT (3/4 front), consistent identity across 5 stages. Stage1 is a very SIMPLE CUTE ROUND BALL, minimal adornment. Stage2 round with a small addition. Stage3 slimmer tapered floating spirit. Stage4 more refined elongated silhouette with readable accessories. Stage5 epic and elegant, higher complexity but uncluttered. Keep species features stable. Small controlled glow ONLY, NO large halo disk, no background haze, no particles, no jagged pixel edges. References are STYLE ONLY: reference1 simple sphere quality, reference2 intermediate evolution quality, reference3 final evolution quality. Guardian: Alizé. Primary visual family: Souffle. Dominant palette: pearl white pale teal sky blue, NO green or leaf elements. Shape identity and evolution: a simple round white air orb with one swept wind tuft; later a slender white spirit with flowing feather fins; final elegant wind guardian with feather crest and long pale teal flowing ribbons. Maintain family palette across all five stages.",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-c9f12619-f8f4-44ae-a7ea-9ce511597551.png",
+      "outputImages": [
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\alize-r1.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\alize-r2.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\alize-r3.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\alize-r4.webp",
+        "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy\\alize-r5.webp"
+      ]
+    }
+  ],
+  "outputDirectory": "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\meta\\art\\galaxy",
+  "sourceDirectory": "C:\\Users\\dourf\\Documents\\Codex\\2026-11-13\\ana\\outputs\\Elemental-Tower-0.25\\art-sources-0.25"
+}

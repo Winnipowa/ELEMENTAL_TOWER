@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "name": "Emplacements : nouveau tirage même avec un code identique, sauvegarde et reprise fidèles",
+      "status": "pass"
+    },
+    {
+      "name": "Orientation uniforme : Tempest et Zéphyr corrigés à tous leurs rangs orientés à gauche",
+      "status": "pass"
+    },
+    {
+      "name": "Mana : Solis, Luma, Zéphyr progressent sans compétence en 2 ou 3 cycles ; multihit plafonné",
+      "status": "pass"
+    },
+    {
+      "name": "États visuels : brûlure, poison, gel, brume, sol et recul présents, nettoyés à expiration",
+      "status": "pass"
+    },
+    {
+      "name": "Mana visible : barre graduée proportionnelle à 25 / 50 / 75 %, sans chevauchement du nom",
+      "status": "pass"
+    },
+    {
+      "name": "Résultat réel du moteur : XP et quêtes cumulées, monnaie récupérée, pass débloqué",
+      "status": "pass"
+    },
+    {
+      "name": "Boutique : achat et équipement persistants, double achat impossible, déblocage jouable",
+      "status": "pass"
+    },
+    {
+      "name": "Quêtes, boutique, pass : aucun débordement sur 320, 390 et 430 px",
+      "status": "pass"
+    },
+    {
+      "name": "Mira : famille et revenu centrés sans débordement à 320 / 390 / 430 px ; revenu selon le rang",
+      "status": "pass"
+    },
+    {
+      "name": "Fiche complète : toutes les statistiques visibles sans accordéon",
+      "status": "pass"
+    },
+    {
+      "name": "Nexus : ennemi normal = 1 PV ; Chance occupée affiche explicitement le niveau bonus",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

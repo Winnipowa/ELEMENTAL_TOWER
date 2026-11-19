@@ -1,0 +1,35 @@
+{
+  "mode": "built-in imagegen",
+  "assets": [
+    {
+      "id": "cendre",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-a7fe0ce0-c182-420d-987d-86e4634b9228.png",
+      "prompt": "Production sprite sheet for Elemental Tower, polished hand-painted 2D fantasy mobile tower defense, cute luminous spirits. ONE horizontal row of exactly FIVE separated evolutions left to right ranks1 through5. Cendre, ember and lava, round orange coal orb at rank1; tapered fire comet rank3; majestic phoenix-like flame spirit rank5. Rank2 simple round slightly ornamented, rank4 slender and regal. Every character looks towards RIGHT, TWO white oval eyes only. Absolutely NO mouth, NO smiles, NO nose, NO text, NO stars labels, NO platform, NO background. Keep a coherent identity across the five stages. Gold accents, galaxy-blue highlights, clean crisp edges, no noisy aura. Big transparent gaps, full silhouettes not touching, all at same baseline, increasing complexity not giant size. Transparent RGBA background. High resolution wide sheet, sharp enough to crop five sprites."
+    },
+    {
+      "id": "corail",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-c3923c93-5259-4420-a86b-48234c5ea63e.png",
+      "prompt": "Production sprite sheet for Elemental Tower, polished hand-painted 2D fantasy mobile tower defense, cute luminous spirits. ONE horizontal row of exactly FIVE separated evolutions left to right ranks1 through5. Corail, warm turquoise water and pale coral, round cyan bubble with tiny coral twig rank1; fluid tapered sea spirit rank3; epic coral crown and water ribbons rank5. Rank2 simple round slightly ornamented, rank4 slender and regal. Every character looks towards RIGHT, TWO white oval eyes only. Absolutely NO mouth, NO smiles, NO nose, NO text, NO stars labels, NO platform, NO background. Keep a coherent identity across the five stages. Gold accents, galaxy-blue highlights, clean crisp edges, no noisy aura. Big transparent gaps, full silhouettes not touching, all at same baseline, increasing complexity not giant size. Transparent RGBA background. High resolution wide sheet, sharp enough to crop five sprites."
+    },
+    {
+      "id": "givre",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-a79b30ac-d6eb-4f4f-8fac-e25fe33c314e.png",
+      "prompt": "Production sprite sheet for Elemental Tower, polished hand-painted 2D fantasy mobile tower defense, cute luminous spirits. ONE horizontal row of exactly FIVE separated evolutions left to right ranks1 through5. Givre, ice and pale blue, round icy orb with tiny ice crystal rank1; tapered frost spirit rank3; epic six-point ice crown and sharp crystalline ribbons rank5. Rank2 simple round slightly ornamented, rank4 slender and regal. Every character looks towards RIGHT, TWO white oval eyes only. Absolutely NO mouth, NO smiles, NO nose, NO text, NO stars labels, NO platform, NO background. Keep a coherent identity across the five stages. Gold accents, galaxy-blue highlights, clean crisp edges, no noisy aura. Big transparent gaps, full silhouettes not touching, all at same baseline, increasing complexity not giant size. Transparent RGBA background. High resolution wide sheet, sharp enough to crop five sprites."
+    },
+    {
+      "id": "alize",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-07eb0379-84dd-41c1-b346-d1c0ead2121e.png",
+      "prompt": "Production sprite sheet for Elemental Tower, polished hand-painted 2D fantasy mobile tower defense, cute luminous spirits. ONE horizontal row of exactly FIVE separated evolutions left to right ranks1 through5. Alizé, mint-white wind, round pale green orb with one small floating leaf rank1; tapered airy kite spirit rank3; epic flowing feather crown and elegant wind ribbons rank5. Rank2 simple round slightly ornamented, rank4 slender and regal. Every character looks towards RIGHT, TWO white oval eyes only. Absolutely NO mouth, NO smiles, NO nose, NO text, NO stars labels, NO platform, NO background. Keep a coherent identity across the five stages. Gold accents, galaxy-blue highlights, clean crisp edges, no noisy aura. Big transparent gaps, full silhouettes not touching, all at same baseline, increasing complexity not giant size. Transparent RGBA background. High resolution wide sheet, sharp enough to crop five sprites."
+    },
+    {
+      "id": "ronce",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-d496746c-6a99-4b21-9e1a-3fc897b79423.png",
+      "prompt": "Production sprite sheet for Elemental Tower, polished hand-painted 2D fantasy mobile tower defense, cute luminous spirits. ONE horizontal row of exactly FIVE separated evolutions left to right ranks1 through5. Ronce, poison and thorny nature, round lime green spore orb rank1 with tiny dark leaf; tapered thorn spirit rank3; epic violet-green thorn crown and trailing vine ribbons rank5. Rank2 simple round slightly ornamented, rank4 slender and regal. Every character looks towards RIGHT, TWO white oval eyes only. Absolutely NO mouth, NO smiles, NO nose, NO text, NO stars labels, NO platform, NO background. Keep a coherent identity across the five stages. Gold accents, galaxy-blue highlights, clean crisp edges, no noisy aura. Big transparent gaps, full silhouettes not touching, all at same baseline, increasing complexity not giant size. Transparent RGBA background. High resolution wide sheet, sharp enough to crop five sprites."
+    },
+    {
+      "id": "mouths",
+      "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-fdf65f2e-b742-42af-8775-096bf65fffe7.png",
+      "prompt": "Edit this exact 5 by 5 sprite atlas. ONLY remove every small mouth / smile line under the two eyes on every spirit. Replace each mouth with the matching smooth local body colour and shading, so every character has exactly TWO white oval eyes and NO mouth, NO nose. Preserve all twenty-five sprites exactly: identities, silhouettes, jewellery, eyes, colours, order, positions, individual cell framing, original alpha and transparent background. Do not redesign or simplify anything. Preserve 5 columns and 5 rows and the same square atlas canvas. No labels, no background, no extra features. Rows from top: water turquoise, lavender arcane, pale mist, lunar violet, celestial lavender. White eyes only on smooth mouthless faces. High quality crisp asset edit."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen builtin",
+  "prompt": "ONE production game ENEMY SPRITE ATLAS for a cute galaxy-blue fantasy tower defense. Match the reference's polished painted rounded 3D fantasy spirit style and smooth material shading, NOT its green identity. Six different full-body enemy sprites, EXACTLY THREE COLUMNS and TWO ROWS, landscape 3:2 canvas. Reading order normal top-left, fast top-middle, tank top-right, raider bottom-left, eclipse boss bottom-middle, abyss boss bottom-right. Completely transparent background, no text, numbers, frames, labels, grid, pedestals or scenery. Each full creature contained inside central 70% of its equal square cell, ample FULLY TRANSPARENT gutters, do not cross boundaries or connect creatures. No floor shadow discs. All creatures are compact rounded floating spirit monsters with no human limbs, small expressive ivory or pale cyan angry eyes, no weapons. Palette midnight blue, indigo, amethyst, cyan accents, restrained warm gold at bosses; not black featureless silhouettes, good readability over dark blue maps. Normal: small adorable mischievous round indigo orb, two short rounded horns, little wisp tail, subtle azure belly. Fast: sleek smaller cobalt teardrop imp leaning forward, swept cyan fin ears and slim vapor tail, no trailing background. Tank: wider round stocky midnight-blue orb with layered smooth slate/amethyst rock shell and small opal cracks, clear face, no arms. Raider: compact violet-blue round thorn spirit with four angular raspberry-red crystal spikes and a faceted red forehead gem, communicates turret danger; no sword or humanoid armor. Eclipse boss: larger broad floating royal indigo spirit with sweeping crescent horns, ornate restrained gold arc collar and luminous violet core, threatening but cute, visibly more elaborate. Abyss boss: tall broad nebula-blue spirit with a sculpted sapphire/amethyst crystal crown, layered dark crystalline mantle, gold trim and luminous cyan eyes, not humanoid. Readable distinct silhouettes, beautiful soft painted highlights and edge lighting, detailed quality comparable to premium guardian sprites. Keep all six separate and centered in exact cells. No excessive particles, fog or haze fields.",
+  "source": "C:\\Users\\dourf\\.codex\\generated_images\\01a1d6a0-a6b9-79f3-90a4-eae42794f633\\exec-58a5ba6f-8d5b-4f2e-9187-2aaa6cf7779d.png",
+  "sprites": [
+    "normal",
+    "fast",
+    "tank",
+    "raider",
+    "boss-eclipse",
+    "boss-abyss"
+  ]
+}

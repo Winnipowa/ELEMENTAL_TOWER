@@ -1,0 +1,242 @@
+[
+  {
+    "file": "Elemental Tower · Démonstration(1).zip",
+    "sha256": "d31dae7d1b8fc5a6cb9768db228ca8872afc899e41b0ffd1e15213411a6784ac"
+  },
+  {
+    "file": "ELEMENTAL_TOWER-main.zip",
+    "sha256": "7c652a63659567adcc3b7b880a6aa039c0513fe7bf4ec5d3a125bf655632e580"
+  },
+  {
+    "file": "Elemental-Tower-Unifie-0.6.0.zip",
+    "role": "base reunifiee preservee",
+    "sha256": "685553467fc70efb536ab036ff65ec9811b61f69d87ade52d6fa97f8d5f2d61b"
+  },
+  {
+    "file": "Elemental-Tower-Chaos-0.7.0.zip",
+    "role": "version precedente preservee",
+    "sha256": "2731a147542993b5a5858b81301844407446e8cb5d62146e65b53988e2e6a17f"
+  },
+  {
+    "file": "Elemental-Tower-Chaos-0.7.1-UX.zip",
+    "role": "base conservee",
+    "sha256": "0e3b33778bcdb399104b07a6fb2bc720650165a50078513ac312f28f2fbf65c2"
+  },
+  {
+    "file": "57676f39-8699-466c-9d32-dfb92e5a0722.png",
+    "role": "reference de direction artistique",
+    "sha256": "2902daba0c16e1ea43ad6807d5f514b384752ca503f730ac815d7cb72c8336e8"
+  },
+  {
+    "file": "6ca7ebad-1c06-476c-bbf4-d125f02712ee.png",
+    "role": "reference de direction artistique",
+    "sha256": "9b29b87937676a90eff6f50c909d002e49ebdbac6f466ab27c93e69fb96e61ca"
+  },
+  {
+    "file": "8b504fb1-ff73-4359-a970-b0d717a78b3a.png",
+    "role": "reference de direction artistique",
+    "sha256": "4959761de674c4c46a9a945356d60e722d1df558ab40baa4c35900cd16ddb61e"
+  },
+  {
+    "file": "ad0f6102-3ecd-4bda-b4d1-1e10ee2a8500.png",
+    "role": "reference de direction artistique",
+    "sha256": "cd305fb3975d5785cde9eca245baa304a2086f35dda832a95bb8c5b014182271"
+  },
+  {
+    "file": "dac0ef54-3405-45f2-a8b1-a8c890652daa.png",
+    "role": "reference de direction artistique",
+    "sha256": "cff46d92aba24543f14830a3b37d3a4db6df97d2377e1767619024e4b0fb2a53"
+  },
+  {
+    "file": "efa8d620-3daf-4b6d-988a-276754028f4c.png",
+    "role": "reference de direction artistique",
+    "sha256": "451734b70211d7dbcef9c4a3e88fe565404f73a02fadf0a2664320421a9150cc"
+  },
+  {
+    "file": "Elemental-Tower-Fantasy-0.7.2.zip",
+    "role": "Base de cette livraison 0.8 ; originaux conservés",
+    "sha256": "ea16afc1f5eab631fb50d601d711dfd6be21aff8ef6106aac58d2d174223f4a2"
+  },
+  {
+    "file": "meta/art/fantasy/volt.svg + orage.svg",
+    "role": "Nouveaux dessins SVG locaux, silhouette éclair doré et nuage bleu ; aucune image tierce ajoutée"
+  },
+  {
+    "file": "Elemental-Tower-0.8.0.zip",
+    "role": "Base de la livraison 0.9 ; version précédente conservée",
+    "sha256": "a094059174e2cf4ca567783e0e3752927892924a5bb1c195249c9421d1fd894c"
+  },
+  {
+    "file": "meta/art/fantasy/mira-atlas.png",
+    "role": "Planche originale générée avec image_gen intégré, référence Élya ; cinq rangs exportés sans retouche",
+    "generation": "exec-1c98558d-b9b4-48a7-a362-fbca1fe93dc7.png",
+    "sha256": "df89c7158ce8338004c4a44fddf0c9118c107f476ee98b6ab8c2002dc2e13d33"
+  },
+  {
+    "file": "meta/art/fantasy/orage-atlas.png",
+    "role": "Planche originale générée avec image_gen intégré, référence Élya ; cinq rangs exportés sans retouche",
+    "generation": "exec-e388639d-89dd-4ef8-abe6-f0eb1c87c680.png",
+    "sha256": "d813fa4265c5e583b56d1f05f2bb992d4a4c6be519d1b3581d61bbc0bddab6d3"
+  },
+  {
+    "file": "meta/art/fantasy/volt-atlas.png",
+    "role": "Planche originale générée avec image_gen intégré, référence Élya ; cinq rangs exportés sans retouche",
+    "generation": "exec-60fddfb9-5833-4772-83bc-a2a06910ffe9.png",
+    "sha256": "b286dce0c9b45374fe62e52a5792d7e9533dfd739755b80de55bc8e8652f1437"
+  },
+  {
+    "file": "Elemental-Tower-0.9.0.zip",
+    "role": "Base de la livraison 0.10, version précédente conservée",
+    "sha256": "e53a59d620a9ed61f203d3667b281cb9825e80074acdb064518a47d8b5352a75"
+  },
+  {
+    "file": "art-sources-0.10/aeri-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "0997473b205a470f8d85d1fa4d08daded71a4a3a1c3d31e742d4767c68afe618"
+  },
+  {
+    "file": "art-sources-0.10/brume-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "ee16d13d7706bed5d4cb3079b4a7032c3b44882ae83c431bc894b1bf7585df7e"
+  },
+  {
+    "file": "art-sources-0.10/elya-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "4820b7574212c8db6016d939eaeb0268d149ff9c96cc3368627294491df2d6fc"
+  },
+  {
+    "file": "art-sources-0.10/fougri-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "26857b27e05146cb512da6526edaf792ceb05afc929231bfaffe86137db2ef46"
+  },
+  {
+    "file": "art-sources-0.10/luma-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "07d77cf2fdc8f7e1e6077bf02676b58aaf94958aa451c003213cc3bf47d2fb02"
+  },
+  {
+    "file": "art-sources-0.10/mira-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "4390ca2ffb791ffc208f0dc234e8722e5c0b186262daddd987495b0d2999c5d0"
+  },
+  {
+    "file": "art-sources-0.10/mousse-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "9e8ebdeaa22d77452d9e1efadba3a33498159843a82cdc893385d538774a501e"
+  },
+  {
+    "file": "art-sources-0.10/nema-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "eb59091624a77515965c7e39623b32bcb93bf514bc7da8d3a83dab52ecd4f805"
+  },
+  {
+    "file": "art-sources-0.10/noctis-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "f2c3f94acbc2ea25f81184dacc4a84e9449c9c58622a21b42fb225cfeae0ab65"
+  },
+  {
+    "file": "art-sources-0.10/nyx-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "1dd8ec43b7515f0d7b3c7bd24366bdd9e928fdd51554ec92c7b1ce80b9b0a96c"
+  },
+  {
+    "file": "art-sources-0.10/orage-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "a0e30540c1a22d6d6a1a8ab10b9235a0874bb4fad85d90d7a9fbb8a8ad77e978"
+  },
+  {
+    "file": "art-sources-0.10/raika-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "a85afddfb3ff9344ef7833d56b73b797f826387b5e68b5f03029eaa965ed6156"
+  },
+  {
+    "file": "art-sources-0.10/sanctuaries-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "78017be242607163b950e841a202337e3d577a4369399ba522c99fe25d0b763b"
+  },
+  {
+    "file": "art-sources-0.10/solis-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "7f363f08237afb89e2c6b2881f29c9360f09acfb244ef14573d127bc6cb512d6"
+  },
+  {
+    "file": "art-sources-0.10/volt-atlas.png",
+    "role": "Illustration image_gen intégrée ; prompts dans ART-PROMPTS-0.10.json, correction Fougri dans ART-CLEANUP-0.10.json",
+    "sha256": "3802639b71b16f3e65382316272d9153172a9cdcc9fa9fb1868d8a24e43e718e"
+  },
+  {
+    "file": "Elemental-Tower-0.10.0.zip",
+    "role": "Base 0.11 conservée séparément",
+    "sha256": "863defea8baa668c888e38d9970f9630345a266239bb429029629ad9daa19035"
+  },
+  {
+    "file": "art-sources-0.11/enemies-atlas.png",
+    "role": "Six monstres générés avec image_gen intégré ; prompt ART-ENEMIES-0.11.json",
+    "sha256": "82f042f4c2d4686e9f643e2fb8ce8d60e63749e8f8598e178c45c8727ab60ed9"
+  },
+  {
+    "file": "Elemental-Tower-0.11.0.zip",
+    "role": "base 0.11 conservee, interface permanente et elements ajoutes en 0.12",
+    "sha256": "184bc36a355fbc57eb033286848cc7ec64ab40bbac8d038ac313c04b11b19995"
+  },
+  {
+    "file": "Elemental-Tower-0.12.0.zip",
+    "role": "base conservee pour la mise a jour interface 0.13",
+    "sha256": "44c0e52385e5d029d830b0a0f030e78f2a5a5c472cf05420be23cbf75767d8a3"
+  },
+  {
+    "file": "Elemental-Tower-0.13.0.zip",
+    "role": "base conservee, mise a jour plateau et progression 0.14",
+    "sha256": "9e7d28cf3b78f80516e7f2514373dfd4a787d1b30369f45734052d6e3b871bc0"
+  },
+  {
+    "file": "Elemental-Tower-0.14.0.zip",
+    "role": "base conservee, restauration des socles et ajout boucliers en 0.15",
+    "sha256": "ccad2479a8430da4e7f89f2f83a724823ad39040cc4162a596ee93a7b7c3617b"
+  },
+  {
+    "file": "Elemental-Tower-0.15.0.zip",
+    "role": "base conservee, mise a jour lisibilite mana et cadenas 0.16",
+    "sha256": "de6d13c35c3ccc47543865137c00b124dc1626f7208b4aed4c3c39d9e5e8b1c1"
+  },
+  {
+    "file": "Elemental-Tower-0.16.0.zip",
+    "role": "base conservee, cartes raretes mana et assauts 0.17",
+    "sha256": "a9b83df9356327a933d68f092614c528f776e2f32658fb366f8a75462e8836b0"
+  },
+  {
+    "file": "Elemental-Tower-0.17.0.zip",
+    "role": "base conservee, ajout rarete terrain en 0.17.1",
+    "sha256": "8c792dd69d228c59dd1162ac91f7296fe6a3f4700e06ef111056d9f4c704d817"
+  },
+  {
+    "file": "Elemental-Tower-0.17.1.zip",
+    "role": "base conservee, combat au contact, roles elementaires et Zephyr en 0.18",
+    "sha256": "9ca75d12ab005335c4c878896e272a3471874625eac142112a7b124a25825221"
+  },
+  {
+    "file": "Elemental-Tower-0.18.0.zip",
+    "role": "base conservee, progression et lisibilite 0.19",
+    "sha256": "321f401fb55fefd31828fa301422067986f8236a4eb80e0493b62e23d1a0ae5f"
+  },
+  {
+    "file": "Elemental-Tower-0.19.0.zip",
+    "role": "base conservee, Nexus XP, doubles familles et HUD 0.20",
+    "sha256": "21866176ef4d2218d44baf0c1192cd714179fe50dce9fc86cbe855a5ec0d97ea"
+  },
+  {
+    "file": "Elemental-Tower-0.20.0.zip",
+    "role": "base conservée avant la version 0.21",
+    "sha256": "64aede7b561fef5e3d1b743f66e741bb7cc8687a36787f50e99f6a84e304e350"
+  },
+  {
+    "file": "Elemental-Tower-0.21.0.zip",
+    "role": "base conservée avant les correctifs 0.22",
+    "sha256": "3b19c2c2d53dd8b4f08ecfeb1a4506fe940659aaa90334e100d00e5851c8918c"
+  },
+  {
+    "file": "Elemental-Tower-0.22.0.zip",
+    "role": "base conservée avant la refonte 0.23",
+    "sha256": "56614d8426c355f60247f5acfb1aa9021064906ef91f59c244c5a1e4162e21ec"
+  }
+]

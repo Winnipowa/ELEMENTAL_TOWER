@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "Vrais clics et touchers : achats 2★ et 3★ au prix exact, réserve pleine, fusion compatible sans toucher au terrain",
+      "status": "pass"
+    },
+    {
+      "name": "32 or : vrai prix 2★ visible, refus sans débit ; bouton réactivé dès que le coût est couvert",
+      "status": "pass"
+    },
+    {
+      "name": "Place libre : achat 2★ ou 3★ séparé ; réserve pleine incompatible : achat réellement désactivé",
+      "status": "pass"
+    },
+    {
+      "name": "5★ en combat : dégâts, intervalle de tir, PV, soins et boucliers réellement renforcés",
+      "status": "pass"
+    },
+    {
+      "name": "Vagues et fuites réelles : un boss toutes les cinq vagues, 5 puis 10/15/20/25 PV, plafond maintenu",
+      "status": "pass"
+    },
+    {
+      "name": "Monstres : nouvelle courbe appliquée au spawn et dégâts de sapeurs réduits dans les hautes vagues",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

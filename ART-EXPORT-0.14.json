@@ -1,0 +1,22 @@
+[
+  {
+    "id": "helia",
+    "source": "C:/Users/dourf/.codex/generated_images/01a1d6a0-a6b9-79f3-90a4-eae42794f633/exec-36808a24-f159-4831-947f-933f50d5ca98.png",
+    "sprites": 5
+  },
+  {
+    "id": "sylvar",
+    "source": "C:/Users/dourf/.codex/generated_images/01a1d6a0-a6b9-79f3-90a4-eae42794f633/exec-13e1f58c-0c7d-4e1d-866b-3d479fe2834c.png",
+    "sprites": 5
+  },
+  {
+    "id": "tempest",
+    "source": "C:/Users/dourf/.codex/generated_images/01a1d6a0-a6b9-79f3-90a4-eae42794f633/exec-85760e69-14d2-4726-9f39-8bed5acf2ba7.png",
+    "sprites": 5
+  },
+  {
+    "id": "lyra",
+    "source": "C:/Users/dourf/.codex/generated_images/01a1d6a0-a6b9-79f3-90a4-eae42794f633/exec-045bce6b-bb7d-4eab-9963-0bd60cdbed9e.png",
+    "sprites": 5
+  }
+]

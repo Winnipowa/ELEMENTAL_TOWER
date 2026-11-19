@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "name": "Terrain stable, boutique permanente, synergies et vie du Nexus sur le terrain aux trois tailles mobiles",
+      "status": "pass"
+    },
+    {
+      "name": "Ricochets : étoiles, feuilles, givre et feu sans arcs ; foudre avec arcs électriques",
+      "status": "pass"
+    },
+    {
+      "name": "Compétences : gel réel, brume de zone, sol brûlant et poison causent leurs effets",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

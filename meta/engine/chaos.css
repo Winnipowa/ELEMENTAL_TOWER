@@ -1,0 +1,14 @@
+/* Cosmetic filters affect the background only; path, units and hitboxes stay identical. */
+html[data-map-skin=dawn] .map-bg img{filter:hue-rotate(28deg) saturate(.82) sepia(.16) brightness(1.12)}
+html[data-map-skin=jade] .map-bg img{filter:hue-rotate(100deg) saturate(.72) brightness(1.08)}
+.chaos-card{position:relative!important;display:grid!important;grid-template-columns:46px 1fr!important;gap:6px 12px!important;padding:16px!important;text-align:left!important;border:1px solid color-mix(in srgb,var(--chaos-color) 65%,#443453)!important;background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--chaos-color) 16%,transparent),transparent 75%),#15152c!important;box-shadow:inset 0 1px #ffffff0a,0 8px 24px #0004!important;min-height:140px}
+.chaos-card strong{grid-column:2;font-size:18px;color:#fff3db}
+.chaos-card .chaos-emblem{grid-row:1/4;align-self:center;font-size:34px;color:var(--chaos-color);text-shadow:0 0 15px var(--chaos-color)}
+.chaos-tag{font-size:9px;letter-spacing:1.4px;color:var(--chaos-color)}
+.chaos-card .aug-desc{grid-column:2;font-size:12px;line-height:1.5;color:#ede6ff}
+.chaos-card small{grid-column:2;font-size:10px;color:#bcb2d7}
+.chaos-card:hover,.chaos-card:focus-visible{outline:2px solid var(--chaos-color);outline-offset:2px;transform:translateY(-1px)}
+#augmentBody:has(.chaos-card){display:grid;grid-template-columns:1fr;gap:12px}
+.aug-modal:has(.chaos-card){max-height:94dvh!important}
+.reduce-motion .chaos-card{transform:none!important}
+@media(max-height:700px){.chaos-card{padding:10px!important;min-height:108px;gap:3px 8px!important}.chaos-card .aug-desc{font-size:11px}.chaos-card strong{font-size:16px}.chaos-card small{font-size:9px}.chaos-card .chaos-emblem{font-size:28px}}

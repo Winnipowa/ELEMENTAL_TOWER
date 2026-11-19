@@ -1,0 +1,506 @@
+{
+  "mode": "built-in imagegen; crop and resize export, source alpha preserved",
+  "assets": [
+    {
+      "id": "helia",
+      "source": "art-sources-0.21/helia.png",
+      "edges": [
+        0,
+        326,
+        710,
+        1097,
+        1588,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/helia-r1.webp",
+          "bounds": [
+            68,
+            242,
+            204,
+            257
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/helia-r2.webp",
+          "bounds": [
+            399,
+            202,
+            246,
+            301
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/helia-r3.webp",
+          "bounds": [
+            751,
+            126,
+            299,
+            496
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/helia-r4.webp",
+          "bounds": [
+            1140,
+            99,
+            390,
+            545
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/helia-r5.webp",
+          "bounds": [
+            1634,
+            52,
+            498,
+            629
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "tempest",
+      "source": "art-sources-0.21/tempest.png",
+      "edges": [
+        0,
+        369,
+        728,
+        1135,
+        1629,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/tempest-r1.webp",
+          "bounds": [
+            89,
+            229,
+            218,
+            263
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/tempest-r2.webp",
+          "bounds": [
+            424,
+            215,
+            274,
+            291
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/tempest-r3.webp",
+          "bounds": [
+            787,
+            173,
+            348,
+            413
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/tempest-r4.webp",
+          "bounds": [
+            1175,
+            124,
+            431,
+            496
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/tempest-r5.webp",
+          "bounds": [
+            1663,
+            67,
+            473,
+            625
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "sylvar",
+      "source": "art-sources-0.21/sylvar.png",
+      "edges": [
+        0,
+        348,
+        738,
+        1129,
+        1629,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/sylvar-r1.webp",
+          "bounds": [
+            85,
+            251,
+            202,
+            292
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/sylvar-r2.webp",
+          "bounds": [
+            455,
+            214,
+            220,
+            328
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/sylvar-r3.webp",
+          "bounds": [
+            831,
+            148,
+            237,
+            468
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/sylvar-r4.webp",
+          "bounds": [
+            1203,
+            101,
+            360,
+            546
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/sylvar-r5.webp",
+          "bounds": [
+            1650,
+            24,
+            485,
+            674
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "lyra",
+      "source": "art-sources-0.21/lyra.png",
+      "edges": [
+        0,
+        304,
+        695,
+        1064,
+        1586,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/lyra-r1.webp",
+          "bounds": [
+            13,
+            262,
+            247,
+            213
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/lyra-r2.webp",
+          "bounds": [
+            341,
+            206,
+            325,
+            318
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/lyra-r3.webp",
+          "bounds": [
+            721,
+            163,
+            326,
+            417
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/lyra-r4.webp",
+          "bounds": [
+            1127,
+            121,
+            388,
+            486
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/lyra-r5.webp",
+          "bounds": [
+            1586,
+            12,
+            575,
+            701
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "source": "art-sources-0.21/bastion.png",
+      "edges": [
+        0,
+        348,
+        717,
+        1086,
+        1629,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/bastion-r1.webp",
+          "bounds": [
+            47,
+            230,
+            244,
+            297
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/bastion-r2.webp",
+          "bounds": [
+            387,
+            209,
+            293,
+            312
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/bastion-r3.webp",
+          "bounds": [
+            748,
+            136,
+            325,
+            453
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/bastion-r4.webp",
+          "bounds": [
+            1157,
+            91,
+            401,
+            538
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/bastion-r5.webp",
+          "bounds": [
+            1639,
+            37,
+            512,
+            659
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "aegis",
+      "source": "art-sources-0.21/aegis.png",
+      "edges": [
+        0,
+        293,
+        630,
+        1043,
+        1562,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/aegis-r1.webp",
+          "bounds": [
+            39,
+            293,
+            219,
+            215
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/aegis-r2.webp",
+          "bounds": [
+            318,
+            254,
+            281,
+            269
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/aegis-r3.webp",
+          "bounds": [
+            655,
+            194,
+            345,
+            431
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/aegis-r4.webp",
+          "bounds": [
+            1043,
+            135,
+            458,
+            495
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/aegis-r5.webp",
+          "bounds": [
+            1562,
+            24,
+            583,
+            673
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "vigie",
+      "source": "art-sources-0.21/vigie.png",
+      "edges": [
+        0,
+        326,
+        695,
+        1086,
+        1629,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/galaxy/vigie-r1.webp",
+          "bounds": [
+            46,
+            264,
+            248,
+            249
+          ],
+          "sourceMax": 340
+        },
+        {
+          "path": "meta/art/galaxy/vigie-r2.webp",
+          "bounds": [
+            376,
+            222,
+            278,
+            291
+          ],
+          "sourceMax": 370
+        },
+        {
+          "path": "meta/art/galaxy/vigie-r3.webp",
+          "bounds": [
+            727,
+            174,
+            322,
+            437
+          ],
+          "sourceMax": 410
+        },
+        {
+          "path": "meta/art/galaxy/vigie-r4.webp",
+          "bounds": [
+            1100,
+            133,
+            473,
+            518
+          ],
+          "sourceMax": 435
+        },
+        {
+          "path": "meta/art/galaxy/vigie-r5.webp",
+          "bounds": [
+            1629,
+            6,
+            523,
+            709
+          ],
+          "sourceMax": 448
+        }
+      ]
+    },
+    {
+      "id": "souls",
+      "source": "art-sources-0.21/souls.png",
+      "edges": [
+        0,
+        413,
+        1064,
+        1586,
+        2172
+      ],
+      "images": [
+        {
+          "path": "meta/art/cosmetics/soul-glint.webp",
+          "bounds": [
+            109,
+            214,
+            244,
+            297
+          ],
+          "sourceMax": 430
+        },
+        {
+          "path": "meta/art/cosmetics/soul-azure.webp",
+          "bounds": [
+            495,
+            249,
+            553,
+            299
+          ],
+          "sourceMax": 430
+        },
+        {
+          "path": "meta/art/cosmetics/soul-bloom.webp",
+          "bounds": [
+            1078,
+            187,
+            454,
+            333
+          ],
+          "sourceMax": 430
+        },
+        {
+          "path": "meta/art/cosmetics/soul-comet.webp",
+          "bounds": [
+            1647,
+            207,
+            478,
+            391
+          ],
+          "sourceMax": 430
+        }
+      ]
+    }
+  ]
+}

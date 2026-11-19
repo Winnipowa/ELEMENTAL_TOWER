@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "name": "Bonus de famille au toucher : détail de la famille sélectionnée, seuils et chiffres",
+      "status": "pass"
+    },
+    {
+      "name": "Huit gardiens 5 étoiles séparés sur les socles historiques sur trois formats mobiles",
+      "status": "pass"
+    },
+    {
+      "name": "Légendaires absents avant douze vagues malgré la chance ; 15 % au Nexus maximal",
+      "status": "pass"
+    },
+    {
+      "name": "Chaque famille a un légendaire, achats et compétences des nouveaux gardiens fonctionnent",
+      "status": "pass"
+    },
+    {
+      "name": "Économie : départ 110 or, récompenses réduites, Mira +3 par rang et Fortune +8",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

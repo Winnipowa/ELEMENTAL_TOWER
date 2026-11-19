@@ -1,0 +1,243 @@
+{
+  "newGuardians": [
+    {
+      "id": "pyra",
+      "name": "Pyra",
+      "template": "solis",
+      "families": [
+        "braise",
+        "foudre"
+      ],
+      "cls": "devastateur",
+      "rarity": 2,
+      "cost": 38,
+      "damage": 18,
+      "cooldown": 0.8,
+      "skill": "Gerbe de braises",
+      "base": 36,
+      "element": "fire",
+      "role": "Sol brûlant",
+      "text": "Brûle le chemin et les ennemis qui le traversent.",
+      "wave": 4
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "template": "aeri",
+      "families": [
+        "maree",
+        "aurore"
+      ],
+      "cls": "chasseur",
+      "rarity": 1,
+      "cost": 30,
+      "damage": 13,
+      "cooldown": 0.7,
+      "skill": "Perle de marée",
+      "base": 24,
+      "element": "water",
+      "role": "Eau",
+      "text": "Projette des perles d’eau sur les ennemis proches."
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "template": "aeri",
+      "families": [
+        "maree",
+        "echo"
+      ],
+      "cls": "arcaniste",
+      "rarity": 3,
+      "cost": 60,
+      "damage": 22,
+      "cooldown": 0.95,
+      "skill": "Ressac de perles",
+      "base": 68,
+      "element": "water",
+      "role": "Vague aquatique",
+      "text": "Une vague frappe plusieurs ennemis proches.",
+      "wave": 12
+    },
+    {
+      "id": "flocon",
+      "name": "Flocon",
+      "template": "noctis",
+      "families": [
+        "givre",
+        "souffle"
+      ],
+      "cls": "controleur",
+      "rarity": 1,
+      "cost": 30,
+      "damage": 10,
+      "cooldown": 1,
+      "skill": "Souffle givré",
+      "base": 18,
+      "element": "ice",
+      "role": "Gel",
+      "text": "Ralentit les ennemis puis les immobilise dans la glace."
+    },
+    {
+      "id": "cristal",
+      "name": "Cristal",
+      "template": "givre",
+      "families": [
+        "givre",
+        "echo"
+      ],
+      "cls": "arcaniste",
+      "rarity": 2,
+      "cost": 38,
+      "damage": 18,
+      "cooldown": 0.9,
+      "skill": "Éclats de givre",
+      "base": 45,
+      "element": "ice",
+      "role": "Gel",
+      "text": "Des cristaux frappent et gèlent les ennemis.",
+      "wave": 6
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "template": "lyra",
+      "families": [
+        "echo",
+        "foudre"
+      ],
+      "cls": "arcaniste",
+      "rarity": 3,
+      "cost": 58,
+      "damage": 23,
+      "cooldown": 1,
+      "skill": "Sceau résonnant",
+      "base": 62,
+      "element": "arcane",
+      "role": "Arcane",
+      "text": "Une impulsion runique frappe plusieurs ennemis.",
+      "wave": 12
+    },
+    {
+      "id": "ombre",
+      "name": "Ombre",
+      "template": "nyx",
+      "families": [
+        "crepuscule",
+        "braise"
+      ],
+      "cls": "chasseur",
+      "rarity": 1,
+      "cost": 32,
+      "damage": 17,
+      "cooldown": 0.85,
+      "skill": "Éclat nocturne",
+      "base": 26,
+      "element": "shadow",
+      "role": "Ombre",
+      "text": "Concentre une frappe d’ombre sur les ennemis proches."
+    },
+    {
+      "id": "nyma",
+      "name": "Nyma",
+      "template": "nyx",
+      "families": [
+        "crepuscule",
+        "echo"
+      ],
+      "cls": "chasseur",
+      "rarity": 2,
+      "cost": 38,
+      "damage": 19,
+      "cooldown": 0.78,
+      "skill": "Croissant obscur",
+      "base": 42,
+      "element": "shadow",
+      "role": "Ombre",
+      "text": "Des éclats d’ombre frappent plusieurs cibles.",
+      "wave": 8
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "template": "nyx",
+      "families": [
+        "crepuscule",
+        "souffle"
+      ],
+      "cls": "arcaniste",
+      "rarity": 4,
+      "cost": 96,
+      "damage": 30,
+      "cooldown": 0.9,
+      "skill": "Couronne de la nuit",
+      "base": 90,
+      "element": "shadow",
+      "role": "Ombre",
+      "text": "Une vague d’ombre éclate autour des ennemis proches.",
+      "wave": 28
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "template": "zephyr",
+      "families": [
+        "souffle",
+        "maree"
+      ],
+      "cls": "controleur",
+      "rarity": 3,
+      "cost": 58,
+      "damage": 16,
+      "cooldown": 0.85,
+      "skill": "Front des nuages",
+      "base": 40,
+      "element": "wind",
+      "role": "Vent · recul",
+      "text": "Une bourrasque repousse les ennemis le long du chemin.",
+      "wave": 16
+    }
+  ],
+  "existing": {
+    "elya": {
+      "rarity": 4,
+      "cost": 96
+    },
+    "fougri": {
+      "rarity": 3,
+      "cost": 58
+    },
+    "helia": {
+      "rarity": 3,
+      "cost": 58,
+      "damage": 22,
+      "cooldown": 1,
+      "base": 62,
+      "role": "Feu : brûle le chemin et les ennemis qui le traversent."
+    },
+    "givre": {
+      "rarity": 3,
+      "cost": 58
+    },
+    "nema": {
+      "rarity": 1,
+      "cost": 32
+    },
+    "brume": {
+      "rarity": 1,
+      "cost": 31
+    }
+  },
+  "familyColors": {
+    "aurore": "#ffe0a0",
+    "sylve": "#90edbd",
+    "crepuscule": "#ad8bf2",
+    "foudre": "#70cbff",
+    "echo": "#cda8ff",
+    "braise": "#ffb16d",
+    "maree": "#78dfe7",
+    "givre": "#b8eeff",
+    "souffle": "#d7f2eb"
+  },
+  "principle": "La première famille définit le langage visuel. La seconde permet les combinaisons."
+}

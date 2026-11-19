@@ -1,26 +1,32 @@
-# ELEMENTAL TOWER
+# Elemental Tower 0.27 — Achats étoilés, puissance 5★ et progression
 
-Jeu mobile portrait associant auto-battler, Tower Defense, collection de gardiens, synergies et fusion de 1★ à 5★.
+Jouer : https://elemental-tower-playtest.winnipowa.chatgpt.site
 
-## Documentation — à partager au collègue
-1. [Synthèse des décisions / responsabilités (04/11/2026)](docs/HANDOFF_COLLEGUE_2026-11-04.md)
-2. [Game Design Document V1.1](docs/GDD_V1.1.md) — règles validées, hypothèses, PvP à collection personnelle, économie et monétisation.
-3. [Plan d'exécution ET-001 à ET-012](docs/PLAN_EXECUTION_P0_P2.md) — responsables, dépendances et critères d'acceptation.
-4. [Prototype V0.8 HTML](prototypes/elemental_tower_tft_pve_v08.html) — référence jouable, pas moteur canonique.
+**Pour reprendre le projet : [notice pour le collègue](docs/REPRISE-COLLEGUE-0.27.md).** Depuis la racine, Node.js 24+, `npm start`, puis http://127.0.0.1:4187/meta/index.html. La documentation de conception antérieure reste dans `docs/` ; les valeurs actuelles sont celles de cette version.
 
-## Décisions actées
-- Collection durable, étoiles et or réinitialisés à chaque expédition.
-- PvP avec sa propre collection ; aucun avantage de puissance payant.
-- Or de combat et diamants premium uniquement pour les cosmétiques / Pass.
-- Contenu/combat géré par le collègue ; progression, UX, économie, PvP/social et tests gérés côté produit.
+## Achats et fusions
 
-**Attention :** 12 vagues, trois boss, seuil PvP et taux de revente sont des propositions à tester.
+Le bouton d’achat utilise désormais un seul état pour son prix réel, sa disponibilité, sa teinte et son indication de fusion. Le prix correspond au rang proposé : une 2★ coûte deux copies 1★ et une 3★ en coûte quatre. Une réserve pleine accepte l’achat si elle contient une copie identique du même rang, jusqu’à 4★. Le prix et l’or manquant sont explicités dans l’infobulle.
 
-Conversion portrait V0.5 dans [PR #1](https://github.com/Winnipowa/ELEMENTAL_TOWER/pull/1), indépendante de ces documents.
+Avec une place libre, les copies restent séparées. Réserve pleine : seule la copie entrante fusionne avec une copie identique du même rang, sans cascade ni fusion de doublons sans rapport. Sans correspondance ou sans assez d’or, l’achat est refusé sans débit. Les fusions et achats en réserve restent possibles pendant les vagues ; ils ne modifient jamais les tourelles du terrain.
 
-## Langage système et augments (V0.1)
+## Gardiens 5★
 
-- **[Pack structuré pour le collègue](docs/systems/README.md)** — point d’entrée unique : 33 mots-clés, icônes SVG réutilisables, modèle gardien, 27 augments proposés et données JSON importables.
-- [Glossaire](docs/systems/SYSTEM_GLOSSARY.md) · [Conventions UI / tooltips](docs/systems/UI_KEYWORDS_STYLEGUIDE.md) · [Fiche gardien](docs/systems/GUARDIAN_TEMPLATE.md) · [Bibliothèque d’augments](docs/systems/AUGMENT_LIBRARY.md).
+Tous reçoivent, en plus de leur progression habituelle par étoile : dégâts d’attaques et de sorts +35 %, cadence +25 % et PV +35 %. Leur spécialité renforce certains de ces bonus : spécialistes dégâts +60 % au lieu de +35 %, spécialistes cadence +50 % au lieu de +25 %, tanks PV +65 % au lieu de +35 % et boucliers +40 %, dégâts continus +60 %, soins +45 %, contrôles +35 %. Ces valeurs sont utilisées par les combats et les fiches de statistiques. Les rangs 1★ à 4★ ne changent pas.
 
-> Les valeurs et compétences des augments sont des propositions de test PvE, non des fonctionnalités déjà implémentées ; ne pas intégrer automatiquement au moteur sans l’alignement des IDs et des stats du collègue.
+## Ennemis et boss
+
+- La composante exponentielle des PV commence après la vague 12 à +5 % par vague (anciennement +9,5 % après la vague 8). Le socle et la progression linéaire de chaque type sont conservés. Les PV restent bornés et croissants.
+- Les dégâts de sapeurs continuent de progresser, mais gagnent 2 points par vague après la vague 12, contre 4 auparavant. Leur ciblage, leur limite de deux attaquants au contact et la récupération après destruction sont conservés.
+- Un boss aux vagues 5, 10, 15, 20, 25, 30… Il retire respectivement 5, 10, 15, 20 puis 25 PV au Nexus, avec un plafond permanent de 25 PV. Un ennemi ordinaire retire toujours 1 PV.
+- L’alternance visuelle des deux boss et le compte à rebours suivent cette cadence. Les choix d’augments gardent leur cadence indépendante.
+
+## Vérification
+
+108 tests unitaires/API et 158 contrôles navigateur sur 20 suites. Les nouveaux tests effectuent de vrais clics et touchers sur les offres 2★ et 3★ au prix exact, en préparation et en combat, réserve pleine. Ils vérifient l’absence de mutation du terrain, le refus pour manque d’or, les places libres, les dégâts et la cadence réels des 5★, les fuites de boss et les dégâts de sapeurs. Les contrôles publics sont consignés dans audit/public-smoke.json. Aucun faux score n’est injecté dans le classement public.
+
+## Développement
+
+37 gardiens, 9 familles, 185 portraits et boutique cosmétique conservés. Pas de nouveau visuel généré. Node 24. npm start : http://127.0.0.1:4187. Après modification des runtimes : npm run build:catalog. Tests : npm test et npm run test:browser (Playwright / Edge).
+
+Le classement publié utilise D1. Les sauvegardes, étoiles, déblocages et cosmétiques restent locaux à cet appareil. Les morts restent définitives et aucune copie offerte n’est mise en attente. Les survivantes récupèrent leurs PV en fin de vague. Aucun paiement réel n’est intégré. README-0.26.0.md documente les règles précédentes ; les valeurs remplacées ici font foi.

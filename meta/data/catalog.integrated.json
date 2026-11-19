@@ -1,0 +1,4530 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "chaos-0.7.0",
+  "source": "local-prototype",
+  "rulesetVersion": "elemental-tower-chaos-0.21.0",
+  "engineHash": "dd6865625e204a9dcedbdc91696d74235c7178e396437c438fac0150f917555f",
+  "regions": [
+    {
+      "id": "demo-dawn",
+      "title": "Aurore",
+      "status": "available",
+      "objective": "Défendre le sanctuaire pendant 12 vagues."
+    },
+    {
+      "id": "demo-forest",
+      "title": "Sylve",
+      "status": "coming_soon"
+    },
+    {
+      "id": "demo-flux",
+      "title": "Sanctuaire des Flux",
+      "status": "coming_soon"
+    },
+    {
+      "id": "demo-shadow",
+      "title": "Crépuscule",
+      "status": "coming_soon"
+    }
+  ],
+  "families": [
+    {
+      "id": "aurore",
+      "name": "Aurore",
+      "icon": "☀",
+      "color": "#ffe0a0",
+      "short_description": "Esprits de lumière : cadence accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ],
+      "description": "Esprits de lumière : cadence accrue. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    },
+    {
+      "id": "sylve",
+      "name": "Sylve",
+      "icon": "❀",
+      "color": "#90edbd",
+      "short_description": "Esprits végétaux : portée accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ],
+      "description": "Esprits végétaux : portée accrue. · 2 gardiens distincts : Portée ×1.15 / 4 gardiens distincts : Portée ×1.3"
+    },
+    {
+      "id": "crepuscule",
+      "name": "Crépuscule",
+      "icon": "☾",
+      "color": "#ad8bf2",
+      "short_description": "Ombres et énergies occultes : dégâts accrus.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ],
+      "description": "Ombres et énergies occultes : dégâts accrus. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "foudre",
+      "name": "Foudre",
+      "icon": "⚡",
+      "color": "#70cbff",
+      "short_description": "Esprits électriques : ricochets entre les ennemis.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_chain",
+              "scope": "family_members",
+              "max_targets": 3,
+              "jump_range_board_width": 0.12,
+              "bounce_damage_multiplier": 0.75
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_chain",
+              "scope": "family_members",
+              "max_targets": 5,
+              "jump_range_board_width": 0.15,
+              "bounce_damage_multiplier": 0.85
+            }
+          ]
+        }
+      ],
+      "description": "Esprits électriques : ricochets entre les ennemis. · 2 gardiens distincts : Rebonds : 3 cibles maximum, dégâts ×0.75 / 4 gardiens distincts : Rebonds : 5 cibles maximum, dégâts ×0.85"
+    },
+    {
+      "id": "echo",
+      "name": "Écho",
+      "icon": "◎",
+      "color": "#cda8ff",
+      "short_description": "Énergies arcanes : plusieurs projectiles par attaque.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_projectiles",
+              "scope": "family_members",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_projectiles",
+              "scope": "family_members",
+              "count": 3
+            }
+          ]
+        }
+      ],
+      "description": "Énergies arcanes : plusieurs projectiles par attaque. · 2 gardiens distincts : 2 projectiles par attaque / 4 gardiens distincts : 3 projectiles par attaque"
+    },
+    {
+      "id": "braise",
+      "name": "Braise",
+      "icon": "♨",
+      "color": "#ffb16d",
+      "short_description": "Esprits du feu : attaques et brûlures renforcées.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 3,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ],
+      "description": "Esprits du feu : attaques et brûlures renforcées. · 2 gardiens distincts : attack_damage_multiplier / 3 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "maree",
+      "name": "Marée",
+      "icon": "◈",
+      "color": "#78dfe7",
+      "short_description": "Esprits aquatiques : portée de tir accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ],
+      "description": "Esprits aquatiques : portée de tir accrue. · 2 gardiens distincts : Portée ×1.15 / 4 gardiens distincts : Portée ×1.3"
+    },
+    {
+      "id": "givre",
+      "name": "Givre",
+      "icon": "❄",
+      "color": "#b8eeff",
+      "short_description": "Glace et brume froide : les tirs ralentissent.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "on_hit_status",
+              "scope": "family_members",
+              "status": "slow",
+              "magnitude": 0.15,
+              "duration_seconds": 1
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "on_hit_status",
+              "scope": "family_members",
+              "status": "slow",
+              "magnitude": 0.3,
+              "duration_seconds": 1.5
+            }
+          ]
+        }
+      ],
+      "description": "Glace et brume froide : les tirs ralentissent. · 2 gardiens distincts : Ralentissement 15 % pendant 1 s / 4 gardiens distincts : Ralentissement 30 % pendant 1.5 s"
+    },
+    {
+      "id": "souffle",
+      "name": "Souffle",
+      "icon": "≈",
+      "color": "#d7f2eb",
+      "short_description": "Esprits aériens : cadence accrue.",
+      "source": "0.23 — bonus limités aux membres",
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "family_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ],
+      "description": "Esprits aériens : cadence accrue. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    }
+  ],
+  "classes": [
+    {
+      "id": "gardien",
+      "name": "Rempart",
+      "icon": "◆",
+      "role": "Résiste et pose des boucliers. Bonus : dégâts contre les boss.",
+      "kit": {
+        "passive": "Résiste et pose des boucliers. Bonus : dégâts contre les boss."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "damage_vs_enemy_multiplier",
+              "scope": "class_members",
+              "enemy_kind": "boss",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        {
+          "required_distinct": 3,
+          "effects": [
+            {
+              "type": "damage_vs_enemy_multiplier",
+              "scope": "class_members",
+              "enemy_kind": "boss",
+              "multiplier": 1.5
+            }
+          ]
+        }
+      ],
+      "description": "Résiste et pose des boucliers. Bonus : dégâts contre les boss. · 2 gardiens distincts : Dégâts contre les boss ×1.25 / 3 gardiens distincts : Dégâts contre les boss ×1.5"
+    },
+    {
+      "id": "arcaniste",
+      "name": "Arcaniste",
+      "icon": "✧",
+      "role": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques.",
+      "kit": {
+        "passive": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ],
+      "description": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "chasseur",
+      "name": "Tireur",
+      "icon": "➶",
+      "role": "Tirs rapides et critiques réguliers. Bonus : cadence.",
+      "kit": {
+        "passive": "Tirs rapides et critiques réguliers. Bonus : cadence."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.15
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.3
+            }
+          ]
+        }
+      ],
+      "description": "Tirs rapides et critiques réguliers. Bonus : cadence. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    },
+    {
+      "id": "soutien",
+      "name": "Soutien",
+      "icon": "✚",
+      "role": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents.",
+      "kit": {
+        "passive": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_speed_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ],
+      "description": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents. · 2 gardiens distincts : Cadence ×1.2 / 4 gardiens distincts : Cadence ×1.4"
+    },
+    {
+      "id": "controleur",
+      "name": "Contrôleur",
+      "icon": "⌖",
+      "role": "Gèle, ralentit ou repousse. Bonus : portée des tirs.",
+      "kit": {
+        "passive": "Gèle, ralentit ou repousse. Bonus : portée des tirs."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.2
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "range_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.4
+            }
+          ]
+        }
+      ],
+      "description": "Gèle, ralentit ou repousse. Bonus : portée des tirs. · 2 gardiens distincts : Portée ×1.2 / 4 gardiens distincts : Portée ×1.4"
+    },
+    {
+      "id": "devastateur",
+      "name": "Fléau",
+      "icon": "♨",
+      "role": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée.",
+      "kit": {
+        "passive": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée."
+      },
+      "tiers": [
+        {
+          "required_distinct": 2,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.25
+            }
+          ]
+        },
+        {
+          "required_distinct": 4,
+          "effects": [
+            {
+              "type": "attack_damage_multiplier",
+              "scope": "class_members",
+              "multiplier": 1.5
+            }
+          ]
+        }
+      ],
+      "description": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "family-aurore",
+      "name": "Aurore",
+      "description": "Esprits de lumière : cadence accrue. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    },
+    {
+      "id": "family-sylve",
+      "name": "Sylve",
+      "description": "Esprits végétaux : portée accrue. · 2 gardiens distincts : Portée ×1.15 / 4 gardiens distincts : Portée ×1.3"
+    },
+    {
+      "id": "family-crepuscule",
+      "name": "Crépuscule",
+      "description": "Ombres et énergies occultes : dégâts accrus. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "family-foudre",
+      "name": "Foudre",
+      "description": "Esprits électriques : ricochets entre les ennemis. · 2 gardiens distincts : Rebonds : 3 cibles maximum, dégâts ×0.75 / 4 gardiens distincts : Rebonds : 5 cibles maximum, dégâts ×0.85"
+    },
+    {
+      "id": "family-echo",
+      "name": "Écho",
+      "description": "Énergies arcanes : plusieurs projectiles par attaque. · 2 gardiens distincts : 2 projectiles par attaque / 4 gardiens distincts : 3 projectiles par attaque"
+    },
+    {
+      "id": "family-braise",
+      "name": "Braise",
+      "description": "Esprits du feu : attaques et brûlures renforcées. · 2 gardiens distincts : attack_damage_multiplier / 3 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "family-maree",
+      "name": "Marée",
+      "description": "Esprits aquatiques : portée de tir accrue. · 2 gardiens distincts : Portée ×1.15 / 4 gardiens distincts : Portée ×1.3"
+    },
+    {
+      "id": "family-givre",
+      "name": "Givre",
+      "description": "Glace et brume froide : les tirs ralentissent. · 2 gardiens distincts : Ralentissement 15 % pendant 1 s / 4 gardiens distincts : Ralentissement 30 % pendant 1.5 s"
+    },
+    {
+      "id": "family-souffle",
+      "name": "Souffle",
+      "description": "Esprits aériens : cadence accrue. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    },
+    {
+      "id": "class-gardien",
+      "name": "Rempart",
+      "description": "Résiste et pose des boucliers. Bonus : dégâts contre les boss. · 2 gardiens distincts : Dégâts contre les boss ×1.25 / 3 gardiens distincts : Dégâts contre les boss ×1.5"
+    },
+    {
+      "id": "class-arcaniste",
+      "name": "Arcaniste",
+      "description": "Compétences offensives et dégâts magiques. Bonus : dégâts des attaques. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    },
+    {
+      "id": "class-chasseur",
+      "name": "Tireur",
+      "description": "Tirs rapides et critiques réguliers. Bonus : cadence. · 2 gardiens distincts : Cadence ×1.15 / 4 gardiens distincts : Cadence ×1.3"
+    },
+    {
+      "id": "class-soutien",
+      "name": "Soutien",
+      "description": "Soigne ou améliore les alliés. Bonus : cadence, donc mana et soins plus fréquents. · 2 gardiens distincts : Cadence ×1.2 / 4 gardiens distincts : Cadence ×1.4"
+    },
+    {
+      "id": "class-controleur",
+      "name": "Contrôleur",
+      "description": "Gèle, ralentit ou repousse. Bonus : portée des tirs. · 2 gardiens distincts : Portée ×1.2 / 4 gardiens distincts : Portée ×1.4"
+    },
+    {
+      "id": "class-devastateur",
+      "name": "Fléau",
+      "description": "Inflige poison ou brûlures. Bonus : dégâts directs et dégâts dans la durée. · 2 gardiens distincts : attack_damage_multiplier / 4 gardiens distincts : attack_damage_multiplier"
+    }
+  ],
+  "guardians": [
+    {
+      "id": "luma",
+      "name": "Luma",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 32,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#ffe0a0",
+      "familyId": "aurore",
+      "familyIds": [
+        "aurore",
+        "echo"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-aurore",
+        "family-echo",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "luma",
+      "description": "frappe fort les ennemis qui arrivent. Point faible : mauvais contre les boss très résistants.",
+      "abilitySummary": "Explosion de lumière · 100 mana. 38 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "frappe fort les ennemis qui arrivent",
+      "passiveName": "Première lumière",
+      "skill": {
+        "id": "skill-luma",
+        "name": "Explosion de lumière",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 38
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-burst",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/luma-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/luma-r1.webp",
+        "2": "./art/galaxy/luma-r2.webp",
+        "3": "./art/galaxy/luma-r3.webp",
+        "4": "./art/galaxy/luma-r4.webp",
+        "5": "./art/galaxy/luma-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_celestial_nova.webp",
+      "portraitBounds": [
+        130,
+        135,
+        254,
+        237
+      ],
+      "allPortraitBounds": {
+        "1": [
+          130,
+          135,
+          254,
+          237
+        ],
+        "2": [
+          91,
+          102,
+          327,
+          273
+        ],
+        "3": [
+          100,
+          36,
+          316,
+          408
+        ],
+        "4": [
+          75,
+          61,
+          383,
+          391
+        ],
+        "5": [
+          19,
+          0,
+          470,
+          486
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Céleste",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "frappe fort les ennemis qui arrivent. Point faible : mauvais contre les boss très résistants.",
+      "primaryFamilyId": "aurore",
+      "visualFamilyColor": "#ffe0a0"
+    },
+    {
+      "id": "solis",
+      "name": "Solis",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "devastateur",
+      "cost": 32,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#ffb16d",
+      "familyId": "braise",
+      "familyIds": [
+        "braise",
+        "aurore"
+      ],
+      "classId": "devastateur",
+      "traitIds": [
+        "family-braise",
+        "family-aurore",
+        "class-devastateur"
+      ],
+      "unlocked": true,
+      "portraitKey": "solis",
+      "description": "feu : sol brûlant qui inflige des dégâts aux ennemis qui le traversent. Point faible : distance et groupes éloignés.",
+      "abilitySummary": "Brasier au sol · 100 mana. 20 dégâts de base à 1★. Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "feu : sol brûlant qui inflige des dégâts aux ennemis qui le traversent",
+      "passiveName": "Rempart solaire",
+      "skill": {
+        "id": "skill-solis",
+        "name": "Brasier au sol",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 8,
+          "radius_board_units": 120
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 20
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/solis-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/solis-r1.webp",
+        "2": "./art/galaxy/solis-r2.webp",
+        "3": "./art/galaxy/solis-r3.webp",
+        "4": "./art/galaxy/solis-r4.webp",
+        "5": "./art/galaxy/solis-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        145,
+        128,
+        231,
+        233
+      ],
+      "allPortraitBounds": {
+        "1": [
+          145,
+          128,
+          231,
+          233
+        ],
+        "2": [
+          69,
+          90,
+          355,
+          324
+        ],
+        "3": [
+          87,
+          14,
+          331,
+          438
+        ],
+        "4": [
+          81,
+          0,
+          365,
+          488
+        ],
+        "5": [
+          38,
+          0,
+          443,
+          502
+        ]
+      },
+      "combatRoleLabel": "Sol brûlant",
+      "elementName": "Feu solaire",
+      "elementGameplay": "Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "passiveDescription": "feu : sol brûlant qui inflige des dégâts aux ennemis qui le traversent. Point faible : distance et groupes éloignés.",
+      "primaryFamilyId": "braise",
+      "visualFamilyColor": "#ffb16d"
+    },
+    {
+      "id": "aeri",
+      "name": "Aéri",
+      "family_ids": [
+        "maree",
+        "givre"
+      ],
+      "class_id": "chasseur",
+      "cost": 34,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.64,
+      "color": "#78dfe7",
+      "familyId": "maree",
+      "familyIds": [
+        "maree",
+        "givre"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-maree",
+        "family-givre",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "aeri",
+      "description": "achève les ennemis les plus avancés. Point faible : ennemis dispersés renouvelant la cible.",
+      "abilitySummary": "Rafale perçante · 100 mana. 36 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "achève les ennemis les plus avancés",
+      "passiveName": "Visée patiente",
+      "skill": {
+        "id": "skill-aeri",
+        "name": "Rafale perçante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 36
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/aeri-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/aeri-r1.webp",
+        "2": "./art/galaxy/aeri-r2.webp",
+        "3": "./art/galaxy/aeri-r3.webp",
+        "4": "./art/galaxy/aeri-r4.webp",
+        "5": "./art/galaxy/aeri-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        163,
+        112,
+        227,
+        275
+      ],
+      "allPortraitBounds": {
+        "1": [
+          163,
+          112,
+          227,
+          275
+        ],
+        "2": [
+          104,
+          102,
+          286,
+          312
+        ],
+        "3": [
+          76,
+          18,
+          318,
+          426
+        ],
+        "4": [
+          58,
+          9,
+          407,
+          471
+        ],
+        "5": [
+          25,
+          0,
+          463,
+          508
+        ]
+      },
+      "combatRoleLabel": "Tirs et critiques",
+      "elementName": "Eau",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "achève les ennemis les plus avancés. Point faible : ennemis dispersés renouvelant la cible.",
+      "primaryFamilyId": "maree",
+      "visualFamilyColor": "#78dfe7"
+    },
+    {
+      "id": "mousse",
+      "name": "Mousse",
+      "family_ids": [
+        "sylve",
+        "aurore"
+      ],
+      "class_id": "soutien",
+      "cost": 30,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.87,
+      "color": "#90edbd",
+      "familyId": "sylve",
+      "familyIds": [
+        "sylve",
+        "aurore"
+      ],
+      "classId": "soutien",
+      "traitIds": [
+        "family-sylve",
+        "family-aurore",
+        "class-soutien"
+      ],
+      "unlocked": true,
+      "portraitKey": "mousse",
+      "description": "ralentit tout autour de lui. Point faible : cibles à longue distance.",
+      "abilitySummary": "Ronces ralentissantes · 100 mana. 18 dégâts de base à 1★ ; Ralentissement 40 % pendant 2.8 s. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "ralentit tout autour de lui",
+      "passiveName": "Racines tenaces",
+      "skill": {
+        "id": "skill-mousse",
+        "name": "Ronces ralentissantes",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 10,
+          "radius_board_units": 145
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 18
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.4,
+            "duration_seconds": 2.8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/mousse-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/mousse-r1.webp",
+        "2": "./art/galaxy/mousse-r2.webp",
+        "3": "./art/galaxy/mousse-r3.webp",
+        "4": "./art/galaxy/mousse-r4.webp",
+        "5": "./art/galaxy/mousse-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_thorn_root_trap.webp",
+      "portraitBounds": [
+        116,
+        83,
+        268,
+        321
+      ],
+      "allPortraitBounds": {
+        "1": [
+          116,
+          83,
+          268,
+          321
+        ],
+        "2": [
+          107,
+          81,
+          285,
+          339
+        ],
+        "3": [
+          112,
+          6,
+          279,
+          453
+        ],
+        "4": [
+          69,
+          3,
+          367,
+          487
+        ],
+        "5": [
+          21,
+          0,
+          464,
+          509
+        ]
+      },
+      "combatRoleLabel": "Soin et soutien",
+      "elementName": "Végétal",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "ralentit tout autour de lui. Point faible : cibles à longue distance.",
+      "primaryFamilyId": "sylve",
+      "visualFamilyColor": "#90edbd"
+    },
+    {
+      "id": "nema",
+      "name": "Néma",
+      "family_ids": [
+        "echo",
+        "sylve"
+      ],
+      "class_id": "soutien",
+      "cost": 32,
+      "attack_damage": 21,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#cda8ff",
+      "familyId": "echo",
+      "familyIds": [
+        "echo",
+        "sylve"
+      ],
+      "classId": "soutien",
+      "traitIds": [
+        "family-echo",
+        "family-sylve",
+        "class-soutien"
+      ],
+      "unlocked": true,
+      "portraitKey": "nema",
+      "description": "dégâts de zone sur les groupes. Point faible : boss isolé.",
+      "abilitySummary": "Explosion de spores · 100 mana. 26 dégâts de base à 1★ ; Ralentissement 20 % pendant 1.6 s. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "dégâts de zone sur les groupes",
+      "passiveName": "Spores vagabondes",
+      "skill": {
+        "id": "skill-nema",
+        "name": "Explosion de spores",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "near_primary",
+          "max_targets": 6,
+          "radius_board_units": 90
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 26
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.2,
+            "duration_seconds": 1.6
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "spores-burst",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/nema-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/nema-r1.webp",
+        "2": "./art/galaxy/nema-r2.webp",
+        "3": "./art/galaxy/nema-r3.webp",
+        "4": "./art/galaxy/nema-r4.webp",
+        "5": "./art/galaxy/nema-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_arcane_rune_circle.webp",
+      "portraitBounds": [
+        148,
+        94,
+        237,
+        302
+      ],
+      "allPortraitBounds": {
+        "1": [
+          148,
+          94,
+          237,
+          302
+        ],
+        "2": [
+          111,
+          64,
+          292,
+          337
+        ],
+        "3": [
+          118,
+          16,
+          318,
+          473
+        ],
+        "4": [
+          79,
+          26,
+          371,
+          462
+        ],
+        "5": [
+          23,
+          0,
+          481,
+          506
+        ]
+      },
+      "combatRoleLabel": "Soin et soutien",
+      "elementName": "Arcane",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "dégâts de zone sur les groupes. Point faible : boss isolé.",
+      "primaryFamilyId": "echo",
+      "visualFamilyColor": "#cda8ff"
+    },
+    {
+      "id": "fougri",
+      "name": "Fougri",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 58,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.66,
+      "color": "#90edbd",
+      "familyId": "sylve",
+      "familyIds": [
+        "sylve",
+        "crepuscule"
+      ],
+      "classId": "devastateur",
+      "traitIds": [
+        "family-sylve",
+        "family-crepuscule",
+        "class-devastateur"
+      ],
+      "unlocked": true,
+      "portraitKey": "fougri",
+      "description": "poison contagieux : dégâts dans la durée et propagation aux voisins. Point faible : boss très lent et solitaire.",
+      "abilitySummary": "Épines traqueuses · 100 mana. 32 dégâts de base à 1★. Attaque : poison pendant 4 s, 18 % des dégâts de base par seconde. Se propage à deux voisins à moins de 42, avec 75 % de sa puissance, jusqu’à deux générations.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "poison contagieux : dégâts dans la durée et propagation aux voisins",
+      "passiveName": "Instinct sauvage",
+      "skill": {
+        "id": "skill-fougri",
+        "name": "Épines traqueuses",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 32
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/fougri-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/fougri-r1.webp",
+        "2": "./art/galaxy/fougri-r2.webp",
+        "3": "./art/galaxy/fougri-r3.webp",
+        "4": "./art/galaxy/fougri-r4.webp",
+        "5": "./art/galaxy/fougri-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_thorn_root_trap.webp",
+      "portraitBounds": [
+        142,
+        134,
+        232,
+        279
+      ],
+      "allPortraitBounds": {
+        "1": [
+          142,
+          134,
+          232,
+          279
+        ],
+        "2": [
+          108,
+          81,
+          286,
+          328
+        ],
+        "3": [
+          57,
+          21,
+          385,
+          437
+        ],
+        "4": [
+          64,
+          32,
+          380,
+          448
+        ],
+        "5": [
+          20,
+          0,
+          470,
+          509
+        ]
+      },
+      "combatRoleLabel": "Poison contagieux",
+      "elementName": "Poison végétal",
+      "elementGameplay": "Attaque : poison pendant 4 s, 18 % des dégâts de base par seconde. Se propage à deux voisins à moins de 42, avec 75 % de sa puissance, jusqu’à deux générations.",
+      "passiveDescription": "poison contagieux : dégâts dans la durée et propagation aux voisins. Point faible : boss très lent et solitaire.",
+      "primaryFamilyId": "sylve",
+      "visualFamilyColor": "#90edbd"
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 36,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.72,
+      "color": "#ad8bf2",
+      "familyId": "crepuscule",
+      "familyIds": [
+        "crepuscule",
+        "echo"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-crepuscule",
+        "family-echo",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "nyx",
+      "description": "achève les ennemis ralentis. Point faible : absence de ralentissements alliés.",
+      "abilitySummary": "Flèches d’ombre · 100 mana. 40 dégâts de base à 1★ ; Ralentissement 20 % pendant 1.5 s. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "achève les ennemis ralentis",
+      "passiveName": "Frappe crépusculaire",
+      "skill": {
+        "id": "skill-nyx",
+        "name": "Flèches d’ombre",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.2,
+            "duration_seconds": 1.5
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/nyx-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/nyx-r1.webp",
+        "2": "./art/galaxy/nyx-r2.webp",
+        "3": "./art/galaxy/nyx-r3.webp",
+        "4": "./art/galaxy/nyx-r4.webp",
+        "5": "./art/galaxy/nyx-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_twilight_crescent.webp",
+      "portraitBounds": [
+        153,
+        143,
+        234,
+        231
+      ],
+      "allPortraitBounds": {
+        "1": [
+          153,
+          143,
+          234,
+          231
+        ],
+        "2": [
+          122,
+          102,
+          267,
+          286
+        ],
+        "3": [
+          120,
+          31,
+          276,
+          460
+        ],
+        "4": [
+          49,
+          20,
+          420,
+          468
+        ],
+        "5": [
+          23,
+          0,
+          468,
+          507
+        ]
+      },
+      "combatRoleLabel": "Tirs et critiques",
+      "elementName": "Ombre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "achève les ennemis ralentis. Point faible : absence de ralentissements alliés.",
+      "primaryFamilyId": "crepuscule",
+      "visualFamilyColor": "#ad8bf2"
+    },
+    {
+      "id": "brume",
+      "name": "Brume",
+      "family_ids": [
+        "souffle",
+        "givre"
+      ],
+      "class_id": "controleur",
+      "cost": 31,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.98,
+      "color": "#d7f2eb",
+      "familyId": "souffle",
+      "familyIds": [
+        "souffle",
+        "givre"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-souffle",
+        "family-givre",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "brume",
+      "description": "dernier rempart devant le sanctuaire. Point faible : ennemis tués loin de la sortie.",
+      "abilitySummary": "Brume ralentissante · 100 mana. 16 dégâts de base à 1★ ; Ralentissement 35 % pendant 3 s. Attaque : ralentit de 35 % pendant 1,2 s. Compétence : nappe de brume de rayon 44 pendant 3 s, ralentissement 35 %.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "dernier rempart devant le sanctuaire",
+      "passiveName": "Dernier voile",
+      "skill": {
+        "id": "skill-brume",
+        "name": "Brume ralentissante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "max_targets": 10,
+          "radius_board_units": 150
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 16
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.35,
+            "duration_seconds": 3
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "mist-wave",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/brume-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/brume-r1.webp",
+        "2": "./art/galaxy/brume-r2.webp",
+        "3": "./art/galaxy/brume-r3.webp",
+        "4": "./art/galaxy/brume-r4.webp",
+        "5": "./art/galaxy/brume-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_mist_shroud.webp",
+      "portraitBounds": [
+        114,
+        127,
+        283,
+        366
+      ],
+      "allPortraitBounds": {
+        "1": [
+          114,
+          127,
+          283,
+          366
+        ],
+        "2": [
+          95,
+          95,
+          321,
+          399
+        ],
+        "3": [
+          111,
+          52,
+          289,
+          444
+        ],
+        "4": [
+          69,
+          26,
+          371,
+          471
+        ],
+        "5": [
+          26,
+          12,
+          457,
+          487
+        ]
+      },
+      "combatRoleLabel": "Contrôle",
+      "elementName": "Brume",
+      "elementGameplay": "Attaque : ralentit de 35 % pendant 1,2 s. Compétence : nappe de brume de rayon 44 pendant 3 s, ralentissement 35 %.",
+      "passiveDescription": "dernier rempart devant le sanctuaire. Point faible : ennemis tués loin de la sortie.",
+      "primaryFamilyId": "souffle",
+      "visualFamilyColor": "#d7f2eb"
+    },
+    {
+      "id": "noctis",
+      "name": "Noctis",
+      "family_ids": [
+        "givre",
+        "crepuscule"
+      ],
+      "class_id": "controleur",
+      "cost": 88,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 1.06,
+      "color": "#b8eeff",
+      "familyId": "givre",
+      "familyIds": [
+        "givre",
+        "crepuscule"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-givre",
+        "family-crepuscule",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "noctis",
+      "description": "achève les plus blessés et les boss. Point faible : premier contact sur ennemis pleins de vie.",
+      "abilitySummary": "Éclipse achevante · 100 mana. 47 dégâts de base à 1★ ; Ralentissement 25 % pendant 1.8 s. Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "achève les plus blessés et les boss",
+      "passiveName": "Sentence obscure",
+      "skill": {
+        "id": "skill-noctis",
+        "name": "Éclipse achevante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "lowest_health_fraction",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 47
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.25,
+            "duration_seconds": 1.8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/noctis-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/noctis-r1.webp",
+        "2": "./art/galaxy/noctis-r2.webp",
+        "3": "./art/galaxy/noctis-r3.webp",
+        "4": "./art/galaxy/noctis-r4.webp",
+        "5": "./art/galaxy/noctis-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_shadow_void.webp",
+      "portraitBounds": [
+        74,
+        129,
+        363,
+        362
+      ],
+      "allPortraitBounds": {
+        "1": [
+          74,
+          129,
+          363,
+          362
+        ],
+        "2": [
+          87,
+          95,
+          337,
+          399
+        ],
+        "3": [
+          113,
+          52,
+          283,
+          445
+        ],
+        "4": [
+          100,
+          26,
+          308,
+          473
+        ],
+        "5": [
+          55,
+          12,
+          399,
+          488
+        ]
+      },
+      "combatRoleLabel": "Contrôle",
+      "elementName": "Givre",
+      "elementGameplay": "Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "passiveDescription": "achève les plus blessés et les boss. Point faible : premier contact sur ennemis pleins de vie.",
+      "primaryFamilyId": "givre",
+      "visualFamilyColor": "#b8eeff"
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "family_ids": [
+        "foudre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 34,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 1,
+      "color": "#70cbff",
+      "familyId": "foudre",
+      "familyIds": [
+        "foudre",
+        "echo"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-foudre",
+        "family-echo",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "volt",
+      "description": "électrocute les groupes. Point faible : cibles très éloignées les unes des autres.",
+      "abilitySummary": "Décharge électrique · 100 mana. 37 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "électrocute les groupes",
+      "passiveName": "Charge statique",
+      "skill": {
+        "id": "skill-volt",
+        "name": "Décharge électrique",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 5
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 37
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "arc-burst",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/volt-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/volt-r1.webp",
+        "2": "./art/galaxy/volt-r2.webp",
+        "3": "./art/galaxy/volt-r3.webp",
+        "4": "./art/galaxy/volt-r4.webp",
+        "5": "./art/galaxy/volt-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_chain_lightning_storm.webp",
+      "portraitBounds": [
+        99,
+        128,
+        312,
+        362
+      ],
+      "allPortraitBounds": {
+        "1": [
+          99,
+          128,
+          312,
+          362
+        ],
+        "2": [
+          83,
+          95,
+          345,
+          400
+        ],
+        "3": [
+          85,
+          52,
+          341,
+          444
+        ],
+        "4": [
+          88,
+          26,
+          336,
+          472
+        ],
+        "5": [
+          48,
+          11,
+          412,
+          489
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Foudre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "électrocute les groupes. Point faible : cibles très éloignées les unes des autres.",
+      "primaryFamilyId": "foudre",
+      "visualFamilyColor": "#70cbff"
+    },
+    {
+      "id": "orage",
+      "name": "Orage",
+      "family_ids": [
+        "foudre",
+        "maree"
+      ],
+      "class_id": "chasseur",
+      "cost": 32,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.7,
+      "color": "#70cbff",
+      "familyId": "foudre",
+      "familyIds": [
+        "foudre",
+        "maree"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-foudre",
+        "family-maree",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "orage",
+      "description": "foudroie les ennemis rapides. Point faible : défenses lourdes lentes.",
+      "abilitySummary": "Pluie d’éclairs · 100 mana. 30 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "foudroie les ennemis rapides",
+      "passiveName": "Courant vif",
+      "skill": {
+        "id": "skill-orage",
+        "name": "Pluie d’éclairs",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 30
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "electric-arrows",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/orage-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/orage-r1.webp",
+        "2": "./art/galaxy/orage-r2.webp",
+        "3": "./art/galaxy/orage-r3.webp",
+        "4": "./art/galaxy/orage-r4.webp",
+        "5": "./art/galaxy/orage-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_chain_lightning_storm.webp",
+      "portraitBounds": [
+        144,
+        135,
+        237,
+        276
+      ],
+      "allPortraitBounds": {
+        "1": [
+          144,
+          135,
+          237,
+          276
+        ],
+        "2": [
+          92,
+          105,
+          324,
+          309
+        ],
+        "3": [
+          101,
+          31,
+          305,
+          427
+        ],
+        "4": [
+          80,
+          40,
+          372,
+          433
+        ],
+        "5": [
+          27,
+          0,
+          458,
+          495
+        ]
+      },
+      "combatRoleLabel": "Tirs et critiques",
+      "elementName": "Foudre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "foudroie les ennemis rapides. Point faible : défenses lourdes lentes.",
+      "primaryFamilyId": "foudre",
+      "visualFamilyColor": "#70cbff"
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "family_ids": [
+        "echo",
+        "crepuscule"
+      ],
+      "class_id": "arcaniste",
+      "cost": 32,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#cda8ff",
+      "familyId": "echo",
+      "familyIds": [
+        "echo",
+        "crepuscule"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-echo",
+        "family-crepuscule",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "mira",
+      "description": "lance ses sorts plus souvent. Point faible : pas de synergie Écho active.",
+      "abilitySummary": "Double reflet · 100 mana. 40 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "lance ses sorts plus souvent",
+      "passiveName": "Résonance",
+      "skill": {
+        "id": "skill-mira",
+        "name": "Double reflet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/mira-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/mira-r1.webp",
+        "2": "./art/galaxy/mira-r2.webp",
+        "3": "./art/galaxy/mira-r3.webp",
+        "4": "./art/galaxy/mira-r4.webp",
+        "5": "./art/galaxy/mira-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_echo_spiral.webp",
+      "portraitBounds": [
+        143,
+        108,
+        249,
+        305
+      ],
+      "allPortraitBounds": {
+        "1": [
+          143,
+          108,
+          249,
+          305
+        ],
+        "2": [
+          107,
+          91,
+          287,
+          327
+        ],
+        "3": [
+          62,
+          25,
+          334,
+          471
+        ],
+        "4": [
+          77,
+          24,
+          408,
+          470
+        ],
+        "5": [
+          27,
+          0,
+          477,
+          510
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Lunaire",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "lance ses sorts plus souvent. Point faible : pas de synergie Écho active.",
+      "primaryFamilyId": "echo",
+      "visualFamilyColor": "#cda8ff"
+    },
+    {
+      "id": "elya",
+      "name": "Élya",
+      "family_ids": [
+        "aurore",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "cost": 96,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.66,
+      "color": "#ffe0a0",
+      "familyId": "aurore",
+      "familyIds": [
+        "aurore",
+        "souffle"
+      ],
+      "classId": "soutien",
+      "traitIds": [
+        "family-aurore",
+        "family-souffle",
+        "class-soutien"
+      ],
+      "unlocked": true,
+      "portraitKey": "elya",
+      "description": "tire sur deux cibles à la fois. Point faible : faible contre les boss résistants.",
+      "abilitySummary": "Double écho · 100 mana. 37 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "tire sur deux cibles à la fois",
+      "passiveName": "Retour de flèche",
+      "skill": {
+        "id": "skill-elya",
+        "name": "Double écho",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 37
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "echo-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/elya-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/elya-r1.webp",
+        "2": "./art/galaxy/elya-r2.webp",
+        "3": "./art/galaxy/elya-r3.webp",
+        "4": "./art/galaxy/elya-r4.webp",
+        "5": "./art/galaxy/elya-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_echo_spiral.webp",
+      "portraitBounds": [
+        106,
+        126,
+        302,
+        366
+      ],
+      "allPortraitBounds": {
+        "1": [
+          106,
+          126,
+          302,
+          366
+        ],
+        "2": [
+          88,
+          95,
+          332,
+          399
+        ],
+        "3": [
+          104,
+          52,
+          303,
+          444
+        ],
+        "4": [
+          75,
+          26,
+          360,
+          472
+        ],
+        "5": [
+          51,
+          9,
+          406,
+          491
+        ]
+      },
+      "combatRoleLabel": "Soin et soutien",
+      "elementName": "Céleste",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "tire sur deux cibles à la fois. Point faible : faible contre les boss résistants.",
+      "primaryFamilyId": "aurore",
+      "visualFamilyColor": "#ffe0a0"
+    },
+    {
+      "id": "raika",
+      "name": "Raïka",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "chasseur",
+      "cost": 40,
+      "attack_damage": 15,
+      "attack_cooldown_seconds": 0.78,
+      "color": "#70cbff",
+      "familyId": "foudre",
+      "familyIds": [
+        "foudre",
+        "souffle"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-foudre",
+        "family-souffle",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "raika",
+      "description": "éclairs en chaîne, plus fort avec Foudre et Écho actives. Point faible : dépend de deux synergies actives.",
+      "abilitySummary": "Double éclair · 100 mana. 43 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "éclairs en chaîne, plus fort avec Foudre et Écho actives",
+      "passiveName": "Accord des orages",
+      "skill": {
+        "id": "skill-raika",
+        "name": "Double éclair",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "furthest_on_path",
+          "max_targets": 2
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 43
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "dual-thunder",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/raika-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/raika-r1.webp",
+        "2": "./art/galaxy/raika-r2.webp",
+        "3": "./art/galaxy/raika-r3.webp",
+        "4": "./art/galaxy/raika-r4.webp",
+        "5": "./art/galaxy/raika-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_dual_echo_lightning.webp",
+      "portraitBounds": [
+        141,
+        101,
+        233,
+        315
+      ],
+      "allPortraitBounds": {
+        "1": [
+          141,
+          101,
+          233,
+          315
+        ],
+        "2": [
+          103,
+          71,
+          313,
+          348
+        ],
+        "3": [
+          88,
+          10,
+          358,
+          491
+        ],
+        "4": [
+          49,
+          31,
+          409,
+          445
+        ],
+        "5": [
+          18,
+          0,
+          493,
+          505
+        ]
+      },
+      "combatRoleLabel": "Tirs et critiques",
+      "elementName": "Foudre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "éclairs en chaîne, plus fort avec Foudre et Écho actives. Point faible : dépend de deux synergies actives.",
+      "primaryFamilyId": "foudre",
+      "visualFamilyColor": "#70cbff"
+    },
+    {
+      "id": "helia",
+      "name": "Hélia",
+      "family_ids": [
+        "braise",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "cost": 58,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 1,
+      "color": "#ffb16d",
+      "familyId": "braise",
+      "familyIds": [
+        "braise",
+        "aurore"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-braise",
+        "family-aurore",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "helia",
+      "description": "Feu : brûle le chemin et les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Couronne solaire · 100 mana. 62 dégâts de base à 1★. Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "Feu : brûle le chemin et les ennemis qui le traversent.",
+      "passiveName": "Hélia · Affinité légendaire",
+      "skill": {
+        "id": "skill-helia",
+        "name": "Couronne solaire",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 62
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/helia-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/helia-r1.webp",
+        "2": "./art/galaxy/helia-r2.webp",
+        "3": "./art/galaxy/helia-r3.webp",
+        "4": "./art/galaxy/helia-r4.webp",
+        "5": "./art/galaxy/helia-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        109,
+        128,
+        294,
+        363
+      ],
+      "allPortraitBounds": {
+        "1": [
+          109,
+          128,
+          294,
+          363
+        ],
+        "2": [
+          90,
+          94,
+          331,
+          400
+        ],
+        "3": [
+          115,
+          52,
+          281,
+          445
+        ],
+        "4": [
+          82,
+          26,
+          348,
+          472
+        ],
+        "5": [
+          58,
+          10,
+          395,
+          489
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Feu solaire",
+      "elementGameplay": "Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "passiveDescription": "Feu : brûle le chemin et les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "braise",
+      "visualFamilyColor": "#ffb16d"
+    },
+    {
+      "id": "sylvar",
+      "name": "Sylvar",
+      "family_ids": [
+        "sylve",
+        "souffle"
+      ],
+      "class_id": "soutien",
+      "cost": 96,
+      "attack_damage": 25,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#90edbd",
+      "familyId": "sylve",
+      "familyIds": [
+        "sylve",
+        "souffle"
+      ],
+      "classId": "soutien",
+      "traitIds": [
+        "family-sylve",
+        "family-souffle",
+        "class-soutien"
+      ],
+      "unlocked": true,
+      "portraitKey": "sylvar",
+      "description": "ralentissement de zone et soins de proximité. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Éveil du bosquet · 100 mana. 64 dégâts de base à 1★ ; Ralentissement 45 % pendant 2 s. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "ralentissement de zone et soins de proximité",
+      "passiveName": "Sylvar · Affinité légendaire",
+      "skill": {
+        "id": "skill-sylvar",
+        "name": "Éveil du bosquet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 64
+          },
+          {
+            "type": "apply_slow",
+            "magnitude": 0.45,
+            "duration_seconds": 2
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/sylvar-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/sylvar-r1.webp",
+        "2": "./art/galaxy/sylvar-r2.webp",
+        "3": "./art/galaxy/sylvar-r3.webp",
+        "4": "./art/galaxy/sylvar-r4.webp",
+        "5": "./art/galaxy/sylvar-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_thorn_root_trap.webp",
+      "portraitBounds": [
+        125,
+        127,
+        260,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          125,
+          127,
+          260,
+          364
+        ],
+        "2": [
+          118,
+          97,
+          275,
+          396
+        ],
+        "3": [
+          135,
+          52,
+          242,
+          445
+        ],
+        "4": [
+          94,
+          26,
+          324,
+          472
+        ],
+        "5": [
+          74,
+          12,
+          363,
+          487
+        ]
+      },
+      "combatRoleLabel": "Soin et soutien",
+      "elementName": "Végétal",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "ralentissement de zone et soins de proximité. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "sylve",
+      "visualFamilyColor": "#90edbd"
+    },
+    {
+      "id": "tempest",
+      "name": "Tempest",
+      "family_ids": [
+        "foudre",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 27,
+      "attack_cooldown_seconds": 0.86,
+      "color": "#70cbff",
+      "familyId": "foudre",
+      "familyIds": [
+        "foudre",
+        "souffle"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-foudre",
+        "family-souffle",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "tempest",
+      "description": "éclairs multiples sur les groupes. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Cœur de la tempête · 100 mana. 76 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "éclairs multiples sur les groupes",
+      "passiveName": "Tempest · Affinité légendaire",
+      "skill": {
+        "id": "skill-tempest",
+        "name": "Cœur de la tempête",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 76
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "arc-burst",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/tempest-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/tempest-r1.webp",
+        "2": "./art/galaxy/tempest-r2.webp",
+        "3": "./art/galaxy/tempest-r3.webp",
+        "4": "./art/galaxy/tempest-r4.webp",
+        "5": "./art/galaxy/tempest-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_chain_lightning_storm.webp",
+      "portraitBounds": [
+        103,
+        127,
+        305,
+        365
+      ],
+      "allPortraitBounds": {
+        "1": [
+          103,
+          127,
+          305,
+          365
+        ],
+        "2": [
+          67,
+          95,
+          376,
+          399
+        ],
+        "3": [
+          66,
+          52,
+          382,
+          448
+        ],
+        "4": [
+          48,
+          26,
+          415,
+          472
+        ],
+        "5": [
+          66,
+          10,
+          379,
+          490
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Foudre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "éclairs multiples sur les groupes. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "foudre",
+      "visualFamilyColor": "#70cbff"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "family_ids": [
+        "echo",
+        "aurore"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 26,
+      "attack_cooldown_seconds": 0.88,
+      "color": "#cda8ff",
+      "familyId": "echo",
+      "familyIds": [
+        "echo",
+        "aurore"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-echo",
+        "family-aurore",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "lyra",
+      "description": "ondes arcaniques et charge de compétence accélérée. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Symphonie astrale · 100 mana. 72 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "ondes arcaniques et charge de compétence accélérée",
+      "passiveName": "Lyra · Affinité légendaire",
+      "skill": {
+        "id": "skill-lyra",
+        "name": "Symphonie astrale",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 72
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/lyra-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/lyra-r1.webp",
+        "2": "./art/galaxy/lyra-r2.webp",
+        "3": "./art/galaxy/lyra-r3.webp",
+        "4": "./art/galaxy/lyra-r4.webp",
+        "5": "./art/galaxy/lyra-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_echo_spiral.webp",
+      "portraitBounds": [
+        75,
+        174,
+        361,
+        317
+      ],
+      "allPortraitBounds": {
+        "1": [
+          75,
+          174,
+          361,
+          317
+        ],
+        "2": [
+          58,
+          104,
+          395,
+          389
+        ],
+        "3": [
+          79,
+          53,
+          354,
+          444
+        ],
+        "4": [
+          63,
+          26,
+          384,
+          472
+        ],
+        "5": [
+          52,
+          12,
+          408,
+          487
+        ]
+      },
+      "combatRoleLabel": "Dégâts magiques",
+      "elementName": "Arcane",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "ondes arcaniques et charge de compétence accélérée. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "echo",
+      "visualFamilyColor": "#cda8ff"
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "gardien",
+      "cost": 36,
+      "attack_damage": 6,
+      "attack_cooldown_seconds": 1.3,
+      "color": "#90edbd",
+      "familyId": "sylve",
+      "familyIds": [
+        "sylve",
+        "crepuscule"
+      ],
+      "classId": "gardien",
+      "traitIds": [
+        "family-sylve",
+        "family-crepuscule",
+        "class-gardien"
+      ],
+      "unlocked": true,
+      "portraitKey": "bastion",
+      "description": "tank : beaucoup de PV, faibles dégâts, boucliers de proximité. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Rempart du bosquet · 100 mana. 8 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "tank : beaucoup de PV, faibles dégâts, boucliers de proximité",
+      "passiveName": "Bastion · Affinité légendaire",
+      "skill": {
+        "id": "skill-bastion",
+        "name": "Rempart du bosquet",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 1
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 8
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-circle",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/bastion-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/bastion-r1.webp",
+        "2": "./art/galaxy/bastion-r2.webp",
+        "3": "./art/galaxy/bastion-r3.webp",
+        "4": "./art/galaxy/bastion-r4.webp",
+        "5": "./art/galaxy/bastion-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_thorn_root_trap.webp",
+      "portraitBounds": [
+        103,
+        128,
+        305,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          103,
+          128,
+          305,
+          364
+        ],
+        "2": [
+          69,
+          96,
+          373,
+          396
+        ],
+        "3": [
+          91,
+          53,
+          328,
+          443
+        ],
+        "4": [
+          75,
+          26,
+          361,
+          472
+        ],
+        "5": [
+          62,
+          12,
+          387,
+          487
+        ]
+      },
+      "combatRoleLabel": "Tank · bouclier",
+      "elementName": "Végétal",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "tank : beaucoup de PV, faibles dégâts, boucliers de proximité. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "sylve",
+      "visualFamilyColor": "#90edbd"
+    },
+    {
+      "id": "aegis",
+      "name": "Égide",
+      "family_ids": [
+        "aurore",
+        "maree"
+      ],
+      "class_id": "gardien",
+      "cost": 58,
+      "attack_damage": 7,
+      "attack_cooldown_seconds": 1.35,
+      "color": "#ffe0a0",
+      "familyId": "aurore",
+      "familyIds": [
+        "aurore",
+        "maree"
+      ],
+      "classId": "gardien",
+      "traitIds": [
+        "family-aurore",
+        "family-maree",
+        "class-gardien"
+      ],
+      "unlocked": true,
+      "portraitKey": "aegis",
+      "description": "tank : résiste au premier contact et protège les tourelles voisines. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Dôme astral · 100 mana. 10 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "tank : résiste au premier contact et protège les tourelles voisines",
+      "passiveName": "Égide · Affinité légendaire",
+      "skill": {
+        "id": "skill-aegis",
+        "name": "Dôme astral",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 1
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 10
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/aegis-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/aegis-r1.webp",
+        "2": "./art/galaxy/aegis-r2.webp",
+        "3": "./art/galaxy/aegis-r3.webp",
+        "4": "./art/galaxy/aegis-r4.webp",
+        "5": "./art/galaxy/aegis-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        83,
+        126,
+        345,
+        366
+      ],
+      "allPortraitBounds": {
+        "1": [
+          83,
+          126,
+          345,
+          366
+        ],
+        "2": [
+          61,
+          94,
+          389,
+          399
+        ],
+        "3": [
+          116,
+          52,
+          280,
+          445
+        ],
+        "4": [
+          97,
+          26,
+          315,
+          472
+        ],
+        "5": [
+          54,
+          11,
+          402,
+          488
+        ]
+      },
+      "combatRoleLabel": "Tank · bouclier",
+      "elementName": "Céleste",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "tank : résiste au premier contact et protège les tourelles voisines. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "aurore",
+      "visualFamilyColor": "#ffe0a0"
+    },
+    {
+      "id": "zephyr",
+      "name": "Zéphyr",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 34,
+      "attack_damage": 10,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#d7f2eb",
+      "familyId": "souffle",
+      "familyIds": [
+        "souffle",
+        "maree"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-souffle",
+        "family-maree",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "zephyr",
+      "description": "vent : repousse les ennemis sur le chemin. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Bourrasque · 100 mana. 22 dégâts de base à 1★. Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "vent : repousse les ennemis sur le chemin",
+      "passiveName": "Zéphyr · Affinité légendaire",
+      "skill": {
+        "id": "skill-zephyr",
+        "name": "Bourrasque",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 22
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/zephyr-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/zephyr-r1.webp",
+        "2": "./art/galaxy/zephyr-r2.webp",
+        "3": "./art/galaxy/zephyr-r3.webp",
+        "4": "./art/galaxy/zephyr-r4.webp",
+        "5": "./art/galaxy/zephyr-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        26,
+        20,
+        453,
+        467
+      ],
+      "allPortraitBounds": {
+        "1": [
+          26,
+          20,
+          453,
+          467
+        ],
+        "2": [
+          31,
+          17,
+          451,
+          472
+        ],
+        "3": [
+          80,
+          15,
+          356,
+          481
+        ],
+        "4": [
+          14,
+          19,
+          453,
+          474
+        ],
+        "5": [
+          51,
+          18,
+          408,
+          479
+        ]
+      },
+      "combatRoleLabel": "Vent · recul",
+      "elementName": "Vent",
+      "elementGameplay": "Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "passiveDescription": "vent : repousse les ennemis sur le chemin. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "souffle",
+      "visualFamilyColor": "#d7f2eb"
+    },
+    {
+      "id": "vigie",
+      "name": "Vigie",
+      "family_ids": [
+        "aurore",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 42,
+      "attack_damage": 21,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#ffe0a0",
+      "familyId": "aurore",
+      "familyIds": [
+        "aurore",
+        "echo"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-aurore",
+        "family-echo",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "vigie",
+      "description": "sentinelle : vise les sapeurs en priorité. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Marque du rempart · 100 mana. 50 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "sentinelle : vise les sapeurs en priorité",
+      "passiveName": "Vigie · Affinité légendaire",
+      "skill": {
+        "id": "skill-vigie",
+        "name": "Marque du rempart",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 2,
+          "priority_kind": "raider"
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 50
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/vigie-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/vigie-r1.webp",
+        "2": "./art/galaxy/vigie-r2.webp",
+        "3": "./art/galaxy/vigie-r3.webp",
+        "4": "./art/galaxy/vigie-r4.webp",
+        "5": "./art/galaxy/vigie-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        82,
+        128,
+        347,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          82,
+          128,
+          347,
+          364
+        ],
+        "2": [
+          56,
+          98,
+          399,
+          396
+        ],
+        "3": [
+          121,
+          53,
+          269,
+          444
+        ],
+        "4": [
+          114,
+          26,
+          283,
+          472
+        ],
+        "5": [
+          72,
+          11,
+          365,
+          488
+        ]
+      },
+      "combatRoleLabel": "Tirs et critiques",
+      "elementName": "Céleste",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "sentinelle : vise les sapeurs en priorité. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "aurore",
+      "visualFamilyColor": "#ffe0a0"
+    },
+    {
+      "id": "cendre",
+      "name": "Cendre",
+      "family_ids": [
+        "braise",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 96,
+      "attack_damage": 25,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#ffb16d",
+      "familyId": "braise",
+      "familyIds": [
+        "braise",
+        "crepuscule"
+      ],
+      "classId": "devastateur",
+      "traitIds": [
+        "family-braise",
+        "family-crepuscule",
+        "class-devastateur"
+      ],
+      "unlocked": true,
+      "portraitKey": "cendre",
+      "description": "Brûle le chemin : dégâts continus sur les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Fournaise persistante · 100 mana. 72 dégâts de base à 1★. Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "Brûle le chemin : dégâts continus sur les ennemis qui le traversent.",
+      "passiveName": "Cendre · Affinité légendaire",
+      "skill": {
+        "id": "skill-cendre",
+        "name": "Fournaise persistante",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 72
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/cendre-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/cendre-r1.webp",
+        "2": "./art/galaxy/cendre-r2.webp",
+        "3": "./art/galaxy/cendre-r3.webp",
+        "4": "./art/galaxy/cendre-r4.webp",
+        "5": "./art/galaxy/cendre-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        71,
+        149,
+        368,
+        343
+      ],
+      "allPortraitBounds": {
+        "1": [
+          71,
+          149,
+          368,
+          343
+        ],
+        "2": [
+          54,
+          107,
+          402,
+          387
+        ],
+        "3": [
+          32,
+          213,
+          446,
+          285
+        ],
+        "4": [
+          53,
+          25,
+          404,
+          473
+        ],
+        "5": [
+          41,
+          10,
+          427,
+          490
+        ]
+      },
+      "combatRoleLabel": "Sol brûlant",
+      "elementName": "Feu solaire",
+      "elementGameplay": "Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "passiveDescription": "Brûle le chemin : dégâts continus sur les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "braise",
+      "visualFamilyColor": "#ffb16d"
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "family_ids": [
+        "maree",
+        "sylve"
+      ],
+      "class_id": "gardien",
+      "cost": 96,
+      "attack_damage": 8,
+      "attack_cooldown_seconds": 1.1,
+      "color": "#78dfe7",
+      "familyId": "maree",
+      "familyIds": [
+        "maree",
+        "sylve"
+      ],
+      "classId": "gardien",
+      "traitIds": [
+        "family-maree",
+        "family-sylve",
+        "class-gardien"
+      ],
+      "unlocked": true,
+      "portraitKey": "corail",
+      "description": "Tank aquatique : protège les tourelles proches avec un bouclier.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Récif protecteur · 100 mana. 16 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "Tank aquatique : protège les tourelles proches avec un bouclier.",
+      "passiveName": "Corail · Affinité légendaire",
+      "skill": {
+        "id": "skill-corail",
+        "name": "Récif protecteur",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 16
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/corail-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/corail-r1.webp",
+        "2": "./art/galaxy/corail-r2.webp",
+        "3": "./art/galaxy/corail-r3.webp",
+        "4": "./art/galaxy/corail-r4.webp",
+        "5": "./art/galaxy/corail-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        73,
+        164,
+        366,
+        328
+      ],
+      "allPortraitBounds": {
+        "1": [
+          73,
+          164,
+          366,
+          328
+        ],
+        "2": [
+          55,
+          111,
+          401,
+          384
+        ],
+        "3": [
+          44,
+          52,
+          422,
+          445
+        ],
+        "4": [
+          68,
+          25,
+          375,
+          473
+        ],
+        "5": [
+          34,
+          11,
+          442,
+          489
+        ]
+      },
+      "combatRoleLabel": "Tank · bouclier",
+      "elementName": "Eau",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Tank aquatique : protège les tourelles proches avec un bouclier.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "maree",
+      "visualFamilyColor": "#78dfe7"
+    },
+    {
+      "id": "givre",
+      "name": "Givre",
+      "family_ids": [
+        "givre",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 58,
+      "attack_damage": 24,
+      "attack_cooldown_seconds": 1.2,
+      "color": "#b8eeff",
+      "familyId": "givre",
+      "familyIds": [
+        "givre",
+        "maree"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-givre",
+        "family-maree",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "givre",
+      "description": "Gèle les ennemis, interrompant brièvement leur progression.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Prison de cristal · 100 mana. 76 dégâts de base à 1★. Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "Gèle les ennemis, interrompant brièvement leur progression.",
+      "passiveName": "Givre · Affinité légendaire",
+      "skill": {
+        "id": "skill-givre",
+        "name": "Prison de cristal",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 76
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/givre-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/givre-r1.webp",
+        "2": "./art/galaxy/givre-r2.webp",
+        "3": "./art/galaxy/givre-r3.webp",
+        "4": "./art/galaxy/givre-r4.webp",
+        "5": "./art/galaxy/givre-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_shadow_void.webp",
+      "portraitBounds": [
+        83,
+        126,
+        345,
+        366
+      ],
+      "allPortraitBounds": {
+        "1": [
+          83,
+          126,
+          345,
+          366
+        ],
+        "2": [
+          57,
+          94,
+          397,
+          401
+        ],
+        "3": [
+          74,
+          51,
+          363,
+          446
+        ],
+        "4": [
+          69,
+          26,
+          371,
+          473
+        ],
+        "5": [
+          40,
+          11,
+          430,
+          489
+        ]
+      },
+      "combatRoleLabel": "Contrôle",
+      "elementName": "Givre",
+      "elementGameplay": "Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "passiveDescription": "Gèle les ennemis, interrompant brièvement leur progression.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "givre",
+      "visualFamilyColor": "#b8eeff"
+    },
+    {
+      "id": "alize",
+      "name": "Alizé",
+      "family_ids": [
+        "souffle",
+        "aurore"
+      ],
+      "class_id": "controleur",
+      "cost": 96,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#d7f2eb",
+      "familyId": "souffle",
+      "familyIds": [
+        "souffle",
+        "aurore"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-souffle",
+        "family-aurore",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "alize",
+      "description": "Repousse les ennemis sur le chemin ; les boss résistent davantage.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Souffle du firmament · 100 mana. 54 dégâts de base à 1★. Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "Repousse les ennemis sur le chemin ; les boss résistent davantage.",
+      "passiveName": "Alizé · Affinité légendaire",
+      "skill": {
+        "id": "skill-alize",
+        "name": "Souffle du firmament",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "nearest_to_guardian",
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 54
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/alize-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/alize-r1.webp",
+        "2": "./art/galaxy/alize-r2.webp",
+        "3": "./art/galaxy/alize-r3.webp",
+        "4": "./art/galaxy/alize-r4.webp",
+        "5": "./art/galaxy/alize-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        87,
+        127,
+        338,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          87,
+          127,
+          338,
+          364
+        ],
+        "2": [
+          64,
+          95,
+          383,
+          399
+        ],
+        "3": [
+          120,
+          52,
+          271,
+          444
+        ],
+        "4": [
+          87,
+          26,
+          335,
+          472
+        ],
+        "5": [
+          48,
+          12,
+          413,
+          487
+        ]
+      },
+      "combatRoleLabel": "Vent · recul",
+      "elementName": "Vent",
+      "elementGameplay": "Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "passiveDescription": "Repousse les ennemis sur le chemin ; les boss résistent davantage.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "souffle",
+      "visualFamilyColor": "#d7f2eb"
+    },
+    {
+      "id": "ronce",
+      "name": "Ronce",
+      "family_ids": [
+        "sylve",
+        "crepuscule"
+      ],
+      "class_id": "devastateur",
+      "cost": 96,
+      "attack_damage": 20,
+      "attack_cooldown_seconds": 1.05,
+      "color": "#90edbd",
+      "familyId": "sylve",
+      "familyIds": [
+        "sylve",
+        "crepuscule"
+      ],
+      "classId": "devastateur",
+      "traitIds": [
+        "family-sylve",
+        "family-crepuscule",
+        "class-devastateur"
+      ],
+      "unlocked": true,
+      "portraitKey": "ronce",
+      "description": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Floraison toxique · 100 mana. 60 dégâts de base à 1★. Attaque : poison pendant 4 s, 18 % des dégâts de base par seconde. Se propage à deux voisins à moins de 42, avec 75 % de sa puissance, jusqu’à deux générations.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins.",
+      "passiveName": "Ronce · Affinité légendaire",
+      "skill": {
+        "id": "skill-ronce",
+        "name": "Floraison toxique",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 60
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "thorn-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/ronce-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/ronce-r1.webp",
+        "2": "./art/galaxy/ronce-r2.webp",
+        "3": "./art/galaxy/ronce-r3.webp",
+        "4": "./art/galaxy/ronce-r4.webp",
+        "5": "./art/galaxy/ronce-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_thorn_root_trap.webp",
+      "portraitBounds": [
+        104,
+        126,
+        302,
+        366
+      ],
+      "allPortraitBounds": {
+        "1": [
+          104,
+          126,
+          302,
+          366
+        ],
+        "2": [
+          54,
+          94,
+          400,
+          401
+        ],
+        "3": [
+          45,
+          51,
+          419,
+          447
+        ],
+        "4": [
+          17,
+          34,
+          477,
+          467
+        ],
+        "5": [
+          48,
+          10,
+          414,
+          490
+        ]
+      },
+      "combatRoleLabel": "Poison contagieux",
+      "elementName": "Poison végétal",
+      "elementGameplay": "Attaque : poison pendant 4 s, 18 % des dégâts de base par seconde. Se propage à deux voisins à moins de 42, avec 75 % de sa puissance, jusqu’à deux générations.",
+      "passiveDescription": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "sylve",
+      "visualFamilyColor": "#90edbd"
+    },
+    {
+      "id": "pyra",
+      "name": "Pyra",
+      "family_ids": [
+        "braise",
+        "foudre"
+      ],
+      "class_id": "devastateur",
+      "cost": 38,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.8,
+      "color": "#ffb16d",
+      "familyId": "braise",
+      "familyIds": [
+        "braise",
+        "foudre"
+      ],
+      "classId": "devastateur",
+      "traitIds": [
+        "family-braise",
+        "family-foudre",
+        "class-devastateur"
+      ],
+      "unlocked": true,
+      "portraitKey": "pyra",
+      "description": "Brûle le chemin et les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Gerbe de braises · 100 mana. 36 dégâts de base à 1★. Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "Brûle le chemin et les ennemis qui le traversent.",
+      "passiveName": "Pyra · Affinité légendaire",
+      "skill": {
+        "id": "skill-pyra",
+        "name": "Gerbe de braises",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 36
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "sun-ring",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/pyra-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/pyra-r1.webp",
+        "2": "./art/galaxy/pyra-r2.webp",
+        "3": "./art/galaxy/pyra-r3.webp",
+        "4": "./art/galaxy/pyra-r4.webp",
+        "5": "./art/galaxy/pyra-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_sunflare_beam.webp",
+      "portraitBounds": [
+        124,
+        127,
+        264,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          124,
+          127,
+          264,
+          364
+        ],
+        "2": [
+          105,
+          97,
+          302,
+          396
+        ],
+        "3": [
+          140,
+          53,
+          230,
+          444
+        ],
+        "4": [
+          98,
+          26,
+          315,
+          471
+        ],
+        "5": [
+          58,
+          12,
+          395,
+          487
+        ]
+      },
+      "combatRoleLabel": "Sol brûlant",
+      "elementName": "Feu solaire",
+      "elementGameplay": "Compétence : sol brûlant de rayon 34 pendant 3,5 s. Brûlure : 22 % des dégâts de base par seconde, jusqu’à 1,5 s après la sortie.",
+      "passiveDescription": "Brûle le chemin et les ennemis qui le traversent.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "braise",
+      "visualFamilyColor": "#ffb16d"
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "family_ids": [
+        "maree",
+        "aurore"
+      ],
+      "class_id": "chasseur",
+      "cost": 30,
+      "attack_damage": 13,
+      "attack_cooldown_seconds": 0.7,
+      "color": "#78dfe7",
+      "familyId": "maree",
+      "familyIds": [
+        "maree",
+        "aurore"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-maree",
+        "family-aurore",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "aqua",
+      "description": "Projette des perles d’eau sur les ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Perle de marée · 100 mana. 24 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "Projette des perles d’eau sur les ennemis proches.",
+      "passiveName": "Aqua · Affinité légendaire",
+      "skill": {
+        "id": "skill-aqua",
+        "name": "Perle de marée",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 24
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/aqua-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/aqua-r1.webp",
+        "2": "./art/galaxy/aqua-r2.webp",
+        "3": "./art/galaxy/aqua-r3.webp",
+        "4": "./art/galaxy/aqua-r4.webp",
+        "5": "./art/galaxy/aqua-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        109,
+        128,
+        294,
+        363
+      ],
+      "allPortraitBounds": {
+        "1": [
+          109,
+          128,
+          294,
+          363
+        ],
+        "2": [
+          83,
+          97,
+          346,
+          396
+        ],
+        "3": [
+          111,
+          53,
+          289,
+          443
+        ],
+        "4": [
+          84,
+          27,
+          343,
+          470
+        ],
+        "5": [
+          49,
+          12,
+          410,
+          487
+        ]
+      },
+      "combatRoleLabel": "Eau",
+      "elementName": "Eau",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Projette des perles d’eau sur les ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "maree",
+      "visualFamilyColor": "#78dfe7"
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "family_ids": [
+        "maree",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 60,
+      "attack_damage": 22,
+      "attack_cooldown_seconds": 0.95,
+      "color": "#78dfe7",
+      "familyId": "maree",
+      "familyIds": [
+        "maree",
+        "echo"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-maree",
+        "family-echo",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "ondine",
+      "description": "Une vague frappe plusieurs ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Ressac de perles · 100 mana. 68 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "Une vague frappe plusieurs ennemis proches.",
+      "passiveName": "Ondine · Affinité légendaire",
+      "skill": {
+        "id": "skill-ondine",
+        "name": "Ressac de perles",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 68
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/ondine-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/ondine-r1.webp",
+        "2": "./art/galaxy/ondine-r2.webp",
+        "3": "./art/galaxy/ondine-r3.webp",
+        "4": "./art/galaxy/ondine-r4.webp",
+        "5": "./art/galaxy/ondine-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        109,
+        127,
+        293,
+        365
+      ],
+      "allPortraitBounds": {
+        "1": [
+          109,
+          127,
+          293,
+          365
+        ],
+        "2": [
+          84,
+          97,
+          343,
+          395
+        ],
+        "3": [
+          114,
+          53,
+          282,
+          443
+        ],
+        "4": [
+          92,
+          27,
+          327,
+          471
+        ],
+        "5": [
+          35,
+          13,
+          438,
+          484
+        ]
+      },
+      "combatRoleLabel": "Vague aquatique",
+      "elementName": "Eau",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Une vague frappe plusieurs ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "maree",
+      "visualFamilyColor": "#78dfe7"
+    },
+    {
+      "id": "flocon",
+      "name": "Flocon",
+      "family_ids": [
+        "givre",
+        "souffle"
+      ],
+      "class_id": "controleur",
+      "cost": 30,
+      "attack_damage": 10,
+      "attack_cooldown_seconds": 1,
+      "color": "#b8eeff",
+      "familyId": "givre",
+      "familyIds": [
+        "givre",
+        "souffle"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-givre",
+        "family-souffle",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "flocon",
+      "description": "Ralentit les ennemis puis les immobilise dans la glace.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Souffle givré · 100 mana. 18 dégâts de base à 1★. Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "Ralentit les ennemis puis les immobilise dans la glace.",
+      "passiveName": "Flocon · Affinité légendaire",
+      "skill": {
+        "id": "skill-flocon",
+        "name": "Souffle givré",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 18
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/flocon-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/flocon-r1.webp",
+        "2": "./art/galaxy/flocon-r2.webp",
+        "3": "./art/galaxy/flocon-r3.webp",
+        "4": "./art/galaxy/flocon-r4.webp",
+        "5": "./art/galaxy/flocon-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_shadow_void.webp",
+      "portraitBounds": [
+        99,
+        128,
+        314,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          99,
+          128,
+          314,
+          364
+        ],
+        "2": [
+          93,
+          95,
+          325,
+          400
+        ],
+        "3": [
+          113,
+          52,
+          282,
+          445
+        ],
+        "4": [
+          74,
+          25,
+          360,
+          473
+        ],
+        "5": [
+          51,
+          11,
+          407,
+          489
+        ]
+      },
+      "combatRoleLabel": "Gel",
+      "elementName": "Givre",
+      "elementGameplay": "Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "passiveDescription": "Ralentit les ennemis puis les immobilise dans la glace.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "givre",
+      "visualFamilyColor": "#b8eeff"
+    },
+    {
+      "id": "cristal",
+      "name": "Cristal",
+      "family_ids": [
+        "givre",
+        "echo"
+      ],
+      "class_id": "arcaniste",
+      "cost": 38,
+      "attack_damage": 18,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#b8eeff",
+      "familyId": "givre",
+      "familyIds": [
+        "givre",
+        "echo"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-givre",
+        "family-echo",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "cristal",
+      "description": "Des cristaux frappent et gèlent les ennemis.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Éclats de givre · 100 mana. 45 dégâts de base à 1★. Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "Des cristaux frappent et gèlent les ennemis.",
+      "passiveName": "Cristal · Affinité légendaire",
+      "skill": {
+        "id": "skill-cristal",
+        "name": "Éclats de givre",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 45
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "eclipse-flare",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/cristal-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/cristal-r1.webp",
+        "2": "./art/galaxy/cristal-r2.webp",
+        "3": "./art/galaxy/cristal-r3.webp",
+        "4": "./art/galaxy/cristal-r4.webp",
+        "5": "./art/galaxy/cristal-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_shadow_void.webp",
+      "portraitBounds": [
+        102,
+        128,
+        307,
+        363
+      ],
+      "allPortraitBounds": {
+        "1": [
+          102,
+          128,
+          307,
+          363
+        ],
+        "2": [
+          59,
+          127,
+          394,
+          365
+        ],
+        "3": [
+          97,
+          53,
+          317,
+          443
+        ],
+        "4": [
+          76,
+          27,
+          356,
+          470
+        ],
+        "5": [
+          30,
+          12,
+          448,
+          487
+        ]
+      },
+      "combatRoleLabel": "Gel",
+      "elementName": "Givre",
+      "elementGameplay": "Attaque : ralentit de 20 % pendant 0,7 s. Compétence : gel immobilisant de 1,1 s (boss : 0,35 s), puis résistance au gel 2,5 s.",
+      "passiveDescription": "Des cristaux frappent et gèlent les ennemis.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "givre",
+      "visualFamilyColor": "#b8eeff"
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "family_ids": [
+        "echo",
+        "foudre"
+      ],
+      "class_id": "arcaniste",
+      "cost": 58,
+      "attack_damage": 23,
+      "attack_cooldown_seconds": 1,
+      "color": "#cda8ff",
+      "familyId": "echo",
+      "familyIds": [
+        "echo",
+        "foudre"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-echo",
+        "family-foudre",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "rune",
+      "description": "Une impulsion runique frappe plusieurs ennemis.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Sceau résonnant · 100 mana. 62 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "Une impulsion runique frappe plusieurs ennemis.",
+      "passiveName": "Rune · Affinité légendaire",
+      "skill": {
+        "id": "skill-rune",
+        "name": "Sceau résonnant",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 62
+          }
+        ],
+        "bolts_per_cast": 2,
+        "vfx_id": "mirror-bolts",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/rune-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/rune-r1.webp",
+        "2": "./art/galaxy/rune-r2.webp",
+        "3": "./art/galaxy/rune-r3.webp",
+        "4": "./art/galaxy/rune-r4.webp",
+        "5": "./art/galaxy/rune-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_echo_spiral.webp",
+      "portraitBounds": [
+        90,
+        129,
+        331,
+        362
+      ],
+      "allPortraitBounds": {
+        "1": [
+          90,
+          129,
+          331,
+          362
+        ],
+        "2": [
+          65,
+          96,
+          382,
+          396
+        ],
+        "3": [
+          99,
+          53,
+          313,
+          443
+        ],
+        "4": [
+          82,
+          26,
+          346,
+          472
+        ],
+        "5": [
+          53,
+          12,
+          403,
+          488
+        ]
+      },
+      "combatRoleLabel": "Arcane",
+      "elementName": "Arcane",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Une impulsion runique frappe plusieurs ennemis.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "echo",
+      "visualFamilyColor": "#cda8ff"
+    },
+    {
+      "id": "ombre",
+      "name": "Ombre",
+      "family_ids": [
+        "crepuscule",
+        "braise"
+      ],
+      "class_id": "chasseur",
+      "cost": 32,
+      "attack_damage": 17,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#ad8bf2",
+      "familyId": "crepuscule",
+      "familyIds": [
+        "crepuscule",
+        "braise"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-crepuscule",
+        "family-braise",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "ombre",
+      "description": "Concentre une frappe d’ombre sur les ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Éclat nocturne · 100 mana. 26 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 1,
+      "role": "Concentre une frappe d’ombre sur les ennemis proches.",
+      "passiveName": "Ombre · Affinité légendaire",
+      "skill": {
+        "id": "skill-ombre",
+        "name": "Éclat nocturne",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 26
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/ombre-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/ombre-r1.webp",
+        "2": "./art/galaxy/ombre-r2.webp",
+        "3": "./art/galaxy/ombre-r3.webp",
+        "4": "./art/galaxy/ombre-r4.webp",
+        "5": "./art/galaxy/ombre-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_twilight_crescent.webp",
+      "portraitBounds": [
+        87,
+        127,
+        337,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          87,
+          127,
+          337,
+          364
+        ],
+        "2": [
+          68,
+          97,
+          375,
+          395
+        ],
+        "3": [
+          122,
+          53,
+          266,
+          443
+        ],
+        "4": [
+          92,
+          26,
+          326,
+          472
+        ],
+        "5": [
+          59,
+          12,
+          391,
+          488
+        ]
+      },
+      "combatRoleLabel": "Ombre",
+      "elementName": "Ombre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Concentre une frappe d’ombre sur les ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "crepuscule",
+      "visualFamilyColor": "#ad8bf2"
+    },
+    {
+      "id": "nyma",
+      "name": "Nyma",
+      "family_ids": [
+        "crepuscule",
+        "echo"
+      ],
+      "class_id": "chasseur",
+      "cost": 38,
+      "attack_damage": 19,
+      "attack_cooldown_seconds": 0.78,
+      "color": "#ad8bf2",
+      "familyId": "crepuscule",
+      "familyIds": [
+        "crepuscule",
+        "echo"
+      ],
+      "classId": "chasseur",
+      "traitIds": [
+        "family-crepuscule",
+        "family-echo",
+        "class-chasseur"
+      ],
+      "unlocked": true,
+      "portraitKey": "nyma",
+      "description": "Des éclats d’ombre frappent plusieurs cibles.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Croissant obscur · 100 mana. 42 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 2,
+      "role": "Des éclats d’ombre frappent plusieurs cibles.",
+      "passiveName": "Nyma · Affinité légendaire",
+      "skill": {
+        "id": "skill-nyma",
+        "name": "Croissant obscur",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 3
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 42
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/nyma-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/nyma-r1.webp",
+        "2": "./art/galaxy/nyma-r2.webp",
+        "3": "./art/galaxy/nyma-r3.webp",
+        "4": "./art/galaxy/nyma-r4.webp",
+        "5": "./art/galaxy/nyma-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_twilight_crescent.webp",
+      "portraitBounds": [
+        93,
+        127,
+        325,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          93,
+          127,
+          325,
+          364
+        ],
+        "2": [
+          95,
+          95,
+          322,
+          399
+        ],
+        "3": [
+          119,
+          52,
+          273,
+          445
+        ],
+        "4": [
+          82,
+          26,
+          345,
+          472
+        ],
+        "5": [
+          58,
+          11,
+          393,
+          488
+        ]
+      },
+      "combatRoleLabel": "Ombre",
+      "elementName": "Ombre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Des éclats d’ombre frappent plusieurs cibles.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "crepuscule",
+      "visualFamilyColor": "#ad8bf2"
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "family_ids": [
+        "crepuscule",
+        "souffle"
+      ],
+      "class_id": "arcaniste",
+      "cost": 96,
+      "attack_damage": 30,
+      "attack_cooldown_seconds": 0.9,
+      "color": "#ad8bf2",
+      "familyId": "crepuscule",
+      "familyIds": [
+        "crepuscule",
+        "souffle"
+      ],
+      "classId": "arcaniste",
+      "traitIds": [
+        "family-crepuscule",
+        "family-souffle",
+        "class-arcaniste"
+      ],
+      "unlocked": true,
+      "portraitKey": "nocturne",
+      "description": "Une vague d’ombre éclate autour des ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Couronne de la nuit · 100 mana. 90 dégâts de base à 1★. Les projectiles et ricochets conservent l’élément du gardien.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 4,
+      "role": "Une vague d’ombre éclate autour des ennemis proches.",
+      "passiveName": "Nocturne · Affinité légendaire",
+      "skill": {
+        "id": "skill-nocturne",
+        "name": "Couronne de la nuit",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 6
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 90
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "moon-arrows",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/nocturne-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/nocturne-r1.webp",
+        "2": "./art/galaxy/nocturne-r2.webp",
+        "3": "./art/galaxy/nocturne-r3.webp",
+        "4": "./art/galaxy/nocturne-r4.webp",
+        "5": "./art/galaxy/nocturne-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_twilight_crescent.webp",
+      "portraitBounds": [
+        94,
+        127,
+        323,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          94,
+          127,
+          323,
+          364
+        ],
+        "2": [
+          78,
+          97,
+          355,
+          396
+        ],
+        "3": [
+          126,
+          52,
+          259,
+          445
+        ],
+        "4": [
+          105,
+          26,
+          301,
+          472
+        ],
+        "5": [
+          63,
+          12,
+          383,
+          487
+        ]
+      },
+      "combatRoleLabel": "Ombre",
+      "elementName": "Ombre",
+      "elementGameplay": "Les projectiles et ricochets conservent l’élément du gardien.",
+      "passiveDescription": "Une vague d’ombre éclate autour des ennemis proches.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "crepuscule",
+      "visualFamilyColor": "#ad8bf2"
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "family_ids": [
+        "souffle",
+        "maree"
+      ],
+      "class_id": "controleur",
+      "cost": 58,
+      "attack_damage": 16,
+      "attack_cooldown_seconds": 0.85,
+      "color": "#d7f2eb",
+      "familyId": "souffle",
+      "familyIds": [
+        "souffle",
+        "maree"
+      ],
+      "classId": "controleur",
+      "traitIds": [
+        "family-souffle",
+        "family-maree",
+        "class-controleur"
+      ],
+      "unlocked": true,
+      "portraitKey": "cirrus",
+      "description": "Une bourrasque repousse les ennemis le long du chemin.. Point faible : investissement élevé et dépendance au placement.",
+      "abilitySummary": "Front des nuages · 100 mana. 40 dégâts de base à 1★. Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "unlockHint": "Disponible dans la collection de test complète. Déblocages définitifs à concevoir.",
+      "rarity": 3,
+      "role": "Une bourrasque repousse les ennemis le long du chemin.",
+      "passiveName": "Cirrus · Affinité légendaire",
+      "skill": {
+        "id": "skill-cirrus",
+        "name": "Front des nuages",
+        "mana_cost": 100,
+        "targeting": {
+          "selector": "within_radius_of_guardian",
+          "radius_board_units": 160,
+          "max_targets": 4
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "base": 40
+          }
+        ],
+        "bolts_per_cast": 1,
+        "vfx_id": "wing-trails",
+        "status": "PROPOSÉ"
+      },
+      "portrait": "./art/galaxy/cirrus-r1.webp",
+      "rankImages": {
+        "1": "./art/galaxy/cirrus-r1.webp",
+        "2": "./art/galaxy/cirrus-r2.webp",
+        "3": "./art/galaxy/cirrus-r3.webp",
+        "4": "./art/galaxy/cirrus-r4.webp",
+        "5": "./art/galaxy/cirrus-r5.webp"
+      },
+      "skillArt": "./art/engine/vfx_skills_tidal_wave.webp",
+      "portraitBounds": [
+        108,
+        128,
+        294,
+        364
+      ],
+      "allPortraitBounds": {
+        "1": [
+          108,
+          128,
+          294,
+          364
+        ],
+        "2": [
+          56,
+          128,
+          399,
+          366
+        ],
+        "3": [
+          97,
+          52,
+          318,
+          445
+        ],
+        "4": [
+          89,
+          26,
+          330,
+          472
+        ],
+        "5": [
+          45,
+          12,
+          419,
+          487
+        ]
+      },
+      "combatRoleLabel": "Vent · recul",
+      "elementName": "Vent",
+      "elementGameplay": "Compétence : repousse les ennemis de 38 unités le long du chemin (boss : 9,5), avec une résistance au recul de 3,5 s par ennemi.",
+      "passiveDescription": "Une bourrasque repousse les ennemis le long du chemin.. Point faible : investissement élevé et dépendance au placement.",
+      "primaryFamilyId": "souffle",
+      "visualFamilyColor": "#d7f2eb"
+    }
+  ],
+  "chapters": [],
+  "objectives": [],
+  "game": {
+    "version": "0.17.0",
+    "board_width": 360,
+    "fusion": {
+      "copies_required": 2,
+      "max_star": 5,
+      "allowed_during_combat": true,
+      "hybrid_fusion_enabled": false
+    },
+    "synergies": {
+      "only_deployed": true,
+      "count_distinct_guardian_ids": true,
+      "tiers_stack": false,
+      "max_families_per_guardian": 2
+    },
+    "economy": {
+      "sell_ratio": 0.6,
+      "sell_ratio_note": "Revente = 60 % de l'or total investi (copies fusionnées comprises)"
+    },
+    "board": {
+      "coordinate_system": "arena_px_360x500",
+      "slots": [
+        {
+          "id": "S1",
+          "x": 232.22,
+          "y": 127.01
+        },
+        {
+          "id": "S2",
+          "x": 133.9,
+          "y": 132.75
+        },
+        {
+          "id": "S3",
+          "x": 84.93,
+          "y": 203.53
+        },
+        {
+          "id": "S4",
+          "x": 236.05,
+          "y": 213.09
+        },
+        {
+          "id": "S5",
+          "x": 156.85,
+          "y": 215.01
+        },
+        {
+          "id": "S6",
+          "x": 174.84,
+          "y": 287.69
+        },
+        {
+          "id": "S7",
+          "x": 87.99,
+          "y": 364.21
+        },
+        {
+          "id": "S8",
+          "x": 279.28,
+          "y": 364.21
+        }
+      ],
+      "slots_note": "Huit socles peints historiques, géométrie tactique restaurée en 0.15."
+    },
+    "waves": {
+      "intermission_seconds": 18,
+      "first_wave_manual": true,
+      "note": "Préparation de 18 secondes avec départ automatique et lancement anticipé.",
+      "count": 12,
+      "count_note": "v0.11 : 12 vagues (GDD V1.1, PROPOSÉ) ; boss et fenêtres d'augments dans data/v011.json. Mode court en debug : newGame('story',{waves:6})."
+    }
+  },
+  "mapPreview": "./art/engine/arena-map.webp",
+  "visualVersion": "families-0.25.0"
+}

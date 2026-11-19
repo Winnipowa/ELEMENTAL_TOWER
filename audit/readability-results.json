@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "name": "Boutique et réserve : portraits contenus, rareté visible, probabilités de rareté et rang sur une ligne",
+      "status": "pass"
+    },
+    {
+      "name": "Bouclier blanc à la suite des PV : proportions réelles, barres HP et mana plus visibles",
+      "status": "pass"
+    },
+    {
+      "name": "Mana par impact : tir simple, ricochets et tirs multiples ; aucun gain sans cible",
+      "status": "pass"
+    },
+    {
+      "name": "Cadenas stable pendant un clic et plusieurs mises à jour, puis stock et RNG conservés en fin de vague",
+      "status": "pass"
+    },
+    {
+      "name": "Compétences offensives sans halo de lanceur ; soin et bouclier conservent leurs effets de zone",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

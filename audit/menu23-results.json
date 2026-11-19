@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "name": "Accueil : branding Luma, actions directes et icône du classement existante",
+      "status": "pass"
+    },
+    {
+      "name": "Collection : trois colonnes, trois onglets distincts, sans recherche ni sélecteur global de rang",
+      "status": "pass"
+    },
+    {
+      "name": "Prévisualisation 1★ à 5★ : images et statistiques changent sans changer le gardien",
+      "status": "pass"
+    },
+    {
+      "name": "Boutique : toutes les catégories, prix et règles de gain visibles sans sous-menu",
+      "status": "pass"
+    },
+    {
+      "name": "Classement : renommage immédiat des anciens scores, identifiant stable et modes distincts",
+      "status": "pass"
+    },
+    {
+      "name": "Pass : tout récupérer ne donne ni doublon ni récompense encore verrouillée",
+      "status": "pass"
+    },
+    {
+      "name": "Trois tailles mobiles : menus, fiches, boutique et classement sans débordement horizontal",
+      "status": "pass"
+    },
+    {
+      "name": "Les cinq nouveaux gardiens se déploient et exécutent feu, bouclier, gel, recul et poison",
+      "status": "pass"
+    },
+    {
+      "name": "Fin de partie : étoiles créditées immédiatement, bilan et solde cohérents",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

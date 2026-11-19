@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Une place libre : deux copies restent séparées, en préparation comme en attaque",
+      "status": "pass"
+    },
+    {
+      "name": "Réserve pleine : une seule fusion du même rang pour recevoir la copie, sans cascade ni terrain modifié",
+      "status": "pass"
+    },
+    {
+      "name": "Destruction définitive : ni rémanence, ni remboursement, ni retour après fin de vague et reprise",
+      "status": "pass"
+    },
+    {
+      "name": "Forge : copie immédiate si possible, perdue sans place, jamais gardée après libération ou sauvegarde",
+      "status": "pass"
+    },
+    {
+      "name": "Forge et réserve pleine compatible : fusion forcée immédiate de la copie offerte, une seule réception",
+      "status": "pass"
+    },
+    {
+      "name": "Perte de PV : segment rouge détaché sur Nexus et tourelle, pas de doublon ni effet sur les soins",
+      "status": "pass"
+    },
+    {
+      "name": "Reprise d’un Nexus blessé : aucune fausse animation de dégâts ni déplacement de barre",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

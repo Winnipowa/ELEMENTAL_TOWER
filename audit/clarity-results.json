@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "name": "Portraits agrandis, monstres plus gros, raretés lisibles et réserve 2×4 à 320/390/430",
+      "status": "pass"
+    },
+    {
+      "name": "Tous les augments sont visibles, doublons groupés avec niveau et détail chiffré accessible",
+      "status": "pass"
+    },
+    {
+      "name": "Pause au toucher pendant une vague : fenêtre visible, temps arrêté et reprise",
+      "status": "pass"
+    },
+    {
+      "name": "Sanctuaire ouvert au toucher pendant une vague : probabilités lisibles et combat suspendu",
+      "status": "pass"
+    },
+    {
+      "name": "Information des huit emplacements au clic, sans sélectionner ou déplacer de tourelle",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

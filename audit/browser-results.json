@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-18T22:48:08.343Z",
+  "browser": "157.0.4341.60",
+  "checks": [
+    {
+      "name": "Accueil, collection et bibliothèque des 13 pouvoirs",
+      "status": "pass"
+    },
+    {
+      "name": "Polices locales, visuels prêts et galerie de gardiens sans effet sur la partie",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation et lisibilité horizontale à 320, 390 et 430 px",
+      "status": "pass"
+    },
+    {
+      "name": "Ouverture directe à froid des missions et du sanctuaire",
+      "status": "pass"
+    },
+    {
+      "name": "Accueil : trois onglets et Jouer accessible sans ouvrir les options",
+      "status": "pass"
+    },
+    {
+      "name": "Tirage initial, trois augments, achats et placement via interface",
+      "status": "pass"
+    },
+    {
+      "name": "Le nouveau sprite Élya est utilisable dans le moteur, sans changement de classe",
+      "status": "pass"
+    },
+    {
+      "name": "Fusion guidée par deux touches, réserve vide visible et vie du Nexus en bas",
+      "status": "pass"
+    },
+    {
+      "name": "Sauver et reprendre conserve équipe, or, boutique, augments et flux RNG",
+      "status": "pass"
+    },
+    {
+      "name": "Rejouer la même graine reproduit les offres et augments de départ",
+      "status": "pass"
+    },
+    {
+      "name": "Mesures de la fixture combo",
+      "status": "pass",
+      "details": {
+        "mana": 15,
+        "skills": 0,
+        "bounces": 4,
+        "slowed": 3,
+        "damaged": 3
+      }
+    },
+    {
+      "name": "Mécaniques combinées : projectiles + rebonds + mana ; fixture de combat contrôlée",
+      "status": "pass"
+    },
+    {
+      "name": "Mesures des effets transformateurs",
+      "status": "pass",
+      "details": {
+        "explosion": {
+          "count": 1,
+          "neighborHp": 886
+        },
+        "echo": {
+          "count": 1,
+          "damage": 55.100000000000364
+        },
+        "forged": 1
+      }
+    },
+    {
+      "name": "Supernova, écho de compétence et forge : effets exécutés dans le moteur",
+      "status": "pass"
+    },
+    {
+      "name": "Les animations réduites préservent exactement les dégâts du combo",
+      "status": "pass"
+    },
+    {
+      "name": "Fiche en combat : mana, portée et forme d’attaque reflètent les augments",
+      "status": "pass"
+    },
+    {
+      "name": "Frontière infinie : vague 13 et boss 15, sans victoire automatique ; fixture de frontière",
+      "status": "pass"
+    },
+    {
+      "name": "Mesures du combat réel accéléré",
+      "status": "pass",
+      "details": {
+        "finished": true,
+        "life": 0,
+        "wave": 8,
+        "clock": 497.42010000007866,
+        "paused": false,
+        "active": false,
+        "augments": [
+          "reach",
+          "bounty",
+          "detonate"
+        ],
+        "towersLost": 1,
+        "fx": 18
+      }
+    },
+    {
+      "name": "Run calculée accélérée, défaite réelle, résultat et record persistants",
+      "status": "pass"
+    },
+    {
+      "name": "Expédition classique disponible et distincte du mode infini",
+      "status": "pass"
+    },
+    {
+      "name": "Aucune erreur JavaScript ou ressource manquante",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "resources": []
+}

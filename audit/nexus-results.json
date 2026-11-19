@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "Nexus XP : la fin de vague passe réellement au niveau suivant et modifie raretés et étoiles",
+      "status": "pass"
+    },
+    {
+      "name": "Rangs automatiques : tirage 2★ puis 3★ sans achat, offres et reprise validées sans redistribution",
+      "status": "pass"
+    },
+    {
+      "name": "Double famille : Luma et Élya activent Aurore et Écho ; une copie supplémentaire ne double pas les compteurs",
+      "status": "pass"
+    },
+    {
+      "name": "HUD : augments en bas à gauche, familles complètes en bas à droite, ni Retour ni petit i, symboles toujours cliquables",
+      "status": "pass"
+    },
+    {
+      "name": "Trois formats mobiles : XP au centre, HUD sans chevaucher portraits, noms ou Nexus",
+      "status": "pass"
+    },
+    {
+      "name": "Barre du Nexus au toucher : prochaines probabilités et XP lisibles ; niveau maximal sans débordement",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

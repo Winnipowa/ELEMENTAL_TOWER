@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Fougri recentré et rôles Poison / Feu / Vent visibles dans la boutique et sur le terrain",
+      "status": "pass"
+    },
+    {
+      "name": "Pouvoirs : explication courte et chiffres directement visibles, aucun bouton Détails",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeur : approche au contact sans dégâts à distance, puis cible maintenue à 28 unités",
+      "status": "pass"
+    },
+    {
+      "name": "Morts superposées : animation et compteur du nombre éliminé, récompenses uniques",
+      "status": "pass"
+    },
+    {
+      "name": "Poison de Fougri : dégâts dans la durée, propagation aux voisins et indicateur visuel",
+      "status": "pass"
+    },
+    {
+      "name": "Feu de Solis : zone persistante, brûle les nouvelles cibles entrant dedans et continue après leur sortie",
+      "status": "pass"
+    },
+    {
+      "name": "Zéphyr : recul réel sur le chemin, boss moins repoussés, répétition immédiate bloquée",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

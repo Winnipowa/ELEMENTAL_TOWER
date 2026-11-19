@@ -1,0 +1,345 @@
+{
+  "newGuardians": [
+    {
+      "id": "helia",
+      "name": "Hélia",
+      "family": "aurore",
+      "cls": "gardien",
+      "template": "solis",
+      "color": "#ffd68a",
+      "damage": 29,
+      "cooldown": 0.95,
+      "skill": "Couronne solaire",
+      "base": 82,
+      "role": "explosion solaire et boucliers de proximité"
+    },
+    {
+      "id": "sylvar",
+      "name": "Sylvar",
+      "family": "sylve",
+      "cls": "gardien",
+      "template": "mousse",
+      "color": "#9de6a9",
+      "damage": 25,
+      "cooldown": 0.9,
+      "skill": "Éveil du bosquet",
+      "base": 64,
+      "role": "ralentissement de zone et soins de proximité"
+    },
+    {
+      "id": "tempest",
+      "name": "Tempest",
+      "family": "foudre",
+      "cls": "arcaniste",
+      "template": "volt",
+      "color": "#91ddff",
+      "damage": 27,
+      "cooldown": 0.86,
+      "skill": "Cœur de la tempête",
+      "base": 76,
+      "role": "éclairs multiples sur les groupes"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "family": "echo",
+      "cls": "arcaniste",
+      "template": "mira",
+      "color": "#d3c1ff",
+      "damage": 26,
+      "cooldown": 0.88,
+      "skill": "Symphonie astrale",
+      "base": 72,
+      "role": "ondes arcaniques et charge de compétence accélérée"
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "family": "sylve",
+      "cls": "gardien",
+      "template": "mousse",
+      "color": "#a6d6ba",
+      "damage": 6,
+      "cooldown": 1.3,
+      "skill": "Rempart du bosquet",
+      "base": 8,
+      "role": "tank : beaucoup de PV, faibles dégâts, boucliers de proximité"
+    },
+    {
+      "id": "aegis",
+      "name": "Égide",
+      "family": "aurore",
+      "cls": "gardien",
+      "template": "solis",
+      "color": "#b8ddff",
+      "damage": 7,
+      "cooldown": 1.35,
+      "skill": "Dôme astral",
+      "base": 10,
+      "role": "tank : résiste au premier contact et protège les tourelles voisines"
+    },
+    {
+      "id": "zephyr",
+      "name": "Zéphyr",
+      "family": "echo",
+      "cls": "chasseur",
+      "template": "aeri",
+      "color": "#b6f0df",
+      "damage": 10,
+      "cooldown": 0.95,
+      "skill": "Bourrasque",
+      "base": 22,
+      "role": "vent : repousse les ennemis sur le chemin"
+    },
+    {
+      "id": "vigie",
+      "name": "Vigie",
+      "family": "aurore",
+      "cls": "chasseur",
+      "template": "aeri",
+      "color": "#ace8ef",
+      "damage": 21,
+      "cooldown": 1.05,
+      "skill": "Marque du rempart",
+      "base": 50,
+      "role": "sentinelle : vise les sapeurs en priorité"
+    },
+    {
+      "id": "cendre",
+      "name": "Cendre",
+      "template": "solis",
+      "family": "braise",
+      "cls": "devastateur",
+      "color": "#ffb267",
+      "damage": 25,
+      "cooldown": 1.05,
+      "skill": "Fournaise persistante",
+      "base": 72,
+      "role": "Brûle le chemin : dégâts continus sur les ennemis qui le traversent."
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "template": "aegis",
+      "family": "maree",
+      "cls": "gardien",
+      "color": "#81e4dd",
+      "damage": 8,
+      "cooldown": 1.1,
+      "skill": "Récif protecteur",
+      "base": 16,
+      "role": "Tank aquatique : protège les tourelles proches avec un bouclier."
+    },
+    {
+      "id": "givre",
+      "name": "Givre",
+      "template": "noctis",
+      "family": "givre",
+      "cls": "controleur",
+      "color": "#b2eaff",
+      "damage": 24,
+      "cooldown": 1.2,
+      "skill": "Prison de cristal",
+      "base": 76,
+      "role": "Gèle les ennemis, interrompant brièvement leur progression."
+    },
+    {
+      "id": "alize",
+      "name": "Alizé",
+      "template": "zephyr",
+      "family": "souffle",
+      "cls": "controleur",
+      "color": "#c5edda",
+      "damage": 18,
+      "cooldown": 0.85,
+      "skill": "Souffle du firmament",
+      "base": 54,
+      "role": "Repousse les ennemis sur le chemin ; les boss résistent davantage."
+    },
+    {
+      "id": "ronce",
+      "name": "Ronce",
+      "template": "fougri",
+      "family": "sylve",
+      "cls": "devastateur",
+      "color": "#a5dc79",
+      "damage": 20,
+      "cooldown": 1.05,
+      "skill": "Floraison toxique",
+      "base": 60,
+      "role": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins."
+    },
+    {
+      "id": "pyra",
+      "name": "Pyra",
+      "family": "braise",
+      "cls": "devastateur",
+      "template": "solis",
+      "color": "#ffb16d",
+      "damage": 18,
+      "cooldown": 0.8,
+      "skill": "Gerbe de braises",
+      "base": 36,
+      "role": "Brûle le chemin et les ennemis qui le traversent."
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "family": "maree",
+      "cls": "chasseur",
+      "template": "aeri",
+      "color": "#78dfe7",
+      "damage": 13,
+      "cooldown": 0.7,
+      "skill": "Perle de marée",
+      "base": 24,
+      "role": "Projette des perles d’eau sur les ennemis proches."
+    },
+    {
+      "id": "ondine",
+      "name": "Ondine",
+      "family": "maree",
+      "cls": "arcaniste",
+      "template": "aeri",
+      "color": "#78dfe7",
+      "damage": 22,
+      "cooldown": 0.95,
+      "skill": "Ressac de perles",
+      "base": 68,
+      "role": "Une vague frappe plusieurs ennemis proches."
+    },
+    {
+      "id": "flocon",
+      "name": "Flocon",
+      "family": "givre",
+      "cls": "controleur",
+      "template": "noctis",
+      "color": "#b8eeff",
+      "damage": 10,
+      "cooldown": 1,
+      "skill": "Souffle givré",
+      "base": 18,
+      "role": "Ralentit les ennemis puis les immobilise dans la glace."
+    },
+    {
+      "id": "cristal",
+      "name": "Cristal",
+      "family": "givre",
+      "cls": "arcaniste",
+      "template": "givre",
+      "color": "#b8eeff",
+      "damage": 18,
+      "cooldown": 0.9,
+      "skill": "Éclats de givre",
+      "base": 45,
+      "role": "Des cristaux frappent et gèlent les ennemis."
+    },
+    {
+      "id": "rune",
+      "name": "Rune",
+      "family": "echo",
+      "cls": "arcaniste",
+      "template": "lyra",
+      "color": "#cda8ff",
+      "damage": 23,
+      "cooldown": 1,
+      "skill": "Sceau résonnant",
+      "base": 62,
+      "role": "Une impulsion runique frappe plusieurs ennemis."
+    },
+    {
+      "id": "ombre",
+      "name": "Ombre",
+      "family": "crepuscule",
+      "cls": "chasseur",
+      "template": "nyx",
+      "color": "#ad8bf2",
+      "damage": 17,
+      "cooldown": 0.85,
+      "skill": "Éclat nocturne",
+      "base": 26,
+      "role": "Concentre une frappe d’ombre sur les ennemis proches."
+    },
+    {
+      "id": "nyma",
+      "name": "Nyma",
+      "family": "crepuscule",
+      "cls": "chasseur",
+      "template": "nyx",
+      "color": "#ad8bf2",
+      "damage": 19,
+      "cooldown": 0.78,
+      "skill": "Croissant obscur",
+      "base": 42,
+      "role": "Des éclats d’ombre frappent plusieurs cibles."
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "family": "crepuscule",
+      "cls": "arcaniste",
+      "template": "nyx",
+      "color": "#ad8bf2",
+      "damage": 30,
+      "cooldown": 0.9,
+      "skill": "Couronne de la nuit",
+      "base": 90,
+      "role": "Une vague d’ombre éclate autour des ennemis proches."
+    },
+    {
+      "id": "cirrus",
+      "name": "Cirrus",
+      "family": "souffle",
+      "cls": "controleur",
+      "template": "zephyr",
+      "color": "#d7f2eb",
+      "damage": 16,
+      "cooldown": 0.85,
+      "skill": "Front des nuages",
+      "base": 40,
+      "role": "Une bourrasque repousse les ennemis le long du chemin."
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "x": 232.22,
+      "y": 127.01
+    },
+    {
+      "id": "S2",
+      "x": 133.9,
+      "y": 132.75
+    },
+    {
+      "id": "S3",
+      "x": 84.93,
+      "y": 203.53
+    },
+    {
+      "id": "S4",
+      "x": 236.05,
+      "y": 213.09
+    },
+    {
+      "id": "S5",
+      "x": 156.85,
+      "y": 215.01
+    },
+    {
+      "id": "S6",
+      "x": 174.84,
+      "y": 287.69
+    },
+    {
+      "id": "S7",
+      "x": 87.99,
+      "y": 364.21
+    },
+    {
+      "id": "S8",
+      "x": 279.28,
+      "y": 364.21
+    }
+  ]
+}

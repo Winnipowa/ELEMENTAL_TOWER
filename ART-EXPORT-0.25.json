@@ -1,0 +1,532 @@
+{
+  "images": 85,
+  "assets": [
+    {
+      "id": "pyra",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1672,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "aqua",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1651,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "ondine",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1642,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "flocon",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 761,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1138,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1592,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "cristal",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1207,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1623,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "rune",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1657,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "ombre",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1654,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "nyma",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1211,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1649,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "nocturne",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1643,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "cirrus",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1206,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1632,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "elya",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1199,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1655,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "aegis",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1194,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1610,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "vigie",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1671,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "volt",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1216,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1661,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "noctis",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1183,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1614,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "brume",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1172,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1621,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    },
+    {
+      "id": "alize",
+      "rankImages": 5,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "cuts": [
+        {
+          "fraction": 0.18,
+          "cut": 391,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.37,
+          "cut": 804,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.56,
+          "cut": 1197,
+          "opaque": 0
+        },
+        {
+          "fraction": 0.77,
+          "cut": 1657,
+          "opaque": 0
+        }
+      ],
+      "alphaPreserved": true
+    }
+  ]
+}

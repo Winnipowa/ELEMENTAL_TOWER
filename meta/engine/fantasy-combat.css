@@ -1,0 +1,30 @@
+@font-face{font-family:ETDisplay;src:url('../fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:ETText;src:url('../fonts/Nunito.ttf') format('truetype');font-weight:200 1000;font-style:normal;font-display:swap}
+html body{font-family:ETText,'Trebuchet MS',sans-serif;background:#130b2b;color:#fff2e4}
+#battle{background:#140b2b}
+html body #battle .battle-top,html body #battle .battle-bottom{background:linear-gradient(135deg,#28143e,#190e31)!important;border-color:#a76cb43b!important}
+html body #battle #waveText{font-family:ETDisplay,Georgia,serif;font-size:21px!important;font-weight:700;color:#f7e8d1}
+html body #battle #goldText{color:#f5d394;font-family:ETText,sans-serif;font-weight:800}
+html body #battle #pauseBtn{border:1px solid #ad7cc36b;background:linear-gradient(#4a235e,#2d173f);color:#f4d495}
+html body #battle #waveNowBtn{font-family:ETDisplay,Georgia,serif!important;font-size:20px!important;font-weight:700;background:linear-gradient(115deg,#edbb78,#ffecb4 50%,#dfaa68)!important;color:#361340!important;border:1px solid #fbe2ab!important;box-shadow:inset 0 1px #fff7cd88,0 0 0 2px #af5bd42e!important}
+html body #battle .offer-card{background:linear-gradient(145deg,#47225c99,#28133e)!important;border-color:#b17dbe66!important}
+html body #battle .offer-card>strong{font-family:ETDisplay,Georgia,serif!important;font-size:15px!important;color:#fff0db!important}
+html body #battle .offer-price{color:#f5d390;font-family:ETText,sans-serif}
+html body #battle .bench-cell{background:#39204a66!important;border-color:#a46fbc5c!important}
+html body #battle .simple-tools button{font-family:ETText,sans-serif;color:#c9b4df;font-size:11px}
+html body #battle #simple-hint{font-family:ETText,sans-serif;color:#dac8e8}
+html body #battle #rerollBtn{background:#47245388!important;border-color:#aa74bc66;color:#f0d194}
+.family-modal,.pause-card,.modal,.coach.unit-focus{background:linear-gradient(145deg,#3e1d57,#211037)!important;border-color:#b882c176!important;box-shadow:inset 0 1px #edca9c22,0 16px 40px #09031766!important}
+.family-modal h2,.pause-card>strong,.modal h2,.family-modal h3{font-family:ETDisplay,Georgia,serif!important;color:#fff1db;font-size:27px}
+.family-modal p,.family-modal small,.modal p{font-family:ETText,sans-serif}
+.family-modal>header{background:transparent!important;border-color:#a76db239!important}
+.chaos-choice{background:linear-gradient(130deg,#49205b,#29163f)!important;border-color:color-mix(in srgb,var(--chaos-color) 45%,#6f3b87)!important;box-shadow:inset 0 1px #ffdab322}
+.chaos-choice strong{font:700 23px/1.1 ETDisplay,Georgia,serif;color:#ffedcc}
+.chaos-choice .simple-power-benefit{font:500 13px/1.5 ETText,sans-serif;color:#dcccdf}
+.chaos-choice .simple-power-icon{font-family:ETDisplay,Georgia,serif;text-shadow:0 0 8px color-mix(in srgb,var(--chaos-color) 20%,transparent)}
+.chaos-choice>details{color:#c3a9d5;font-family:ETText,sans-serif}
+.chaos-choice>button:hover,.chaos-choice>button:focus-visible{background:#bf7fc00d;outline-color:#edc786}
+.pause-card #resumeBtn,.gamebridge #endOverlay #replayBtn{font-family:ETDisplay,Georgia,serif!important;font-size:22px!important;background:linear-gradient(115deg,#efbf7b,#ffeab2,#e3ad6b)!important;color:#36123e!important;border:1px solid #f8dc9c!important;border-radius:14px!important;box-shadow:none!important}
+.simple-pause-actions button{border-color:#a670b04d;background:#49215355;color:#e5cbe8}
+.kw-grid,.fam-card,.combo{border-color:#945ca65c;background-color:#29123c}
+@media(max-width:344px){.chaos-choice strong{font-size:21px}.chaos-choice .simple-power-benefit{font-size:12px}html body #battle .offer-card>strong{font-size:13px!important}}

@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "Réserve vide affichée, 8 cases, barre de Nexus en bas, probabilités visibles",
+      "status": "pass"
+    },
+    {
+      "name": "Familles sous les noms dans boutique, réserve et terrain ; Mira identifiée comme revenu",
+      "status": "pass"
+    },
+    {
+      "name": "La chance modifie les taux affichés et conserve un total de 100 %",
+      "status": "pass"
+    },
+    {
+      "name": "Forge : trois choix chiffrés, paiement au choix, augment effectif et prix croissant",
+      "status": "pass"
+    },
+    {
+      "name": "Annuler ne coûte rien et ne relance pas les choix ; reprise conserve forge et mesures",
+      "status": "pass"
+    },
+    {
+      "name": "Forge disponible pendant une vague, refusée sans or et aucun débit avant le choix",
+      "status": "pass"
+    },
+    {
+      "name": "Or gagné une seule fois, revenus de Mira mesurés, dépense de boutique exacte",
+      "status": "pass"
+    },
+    {
+      "name": "Les dégâts comptent les PV réellement perdus sans doublon des compétences imbriquées",
+      "status": "pass"
+    },
+    {
+      "name": "15 sprites peints distincts, transparents et évolutions utilisées par le moteur",
+      "status": "pass"
+    },
+    {
+      "name": "HUD utilisable sans débordement à 320 / 390 / 430 px, réserve et Nexus visibles",
+      "status": "pass"
+    },
+    {
+      "name": "Bilan détaillé transmis au menu et conservé dans le carnet",
+      "status": "pass"
+    },
+    {
+      "name": "Collection : revenu de Mira et prévisualisation des cinq rangs",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "resources": []
+}

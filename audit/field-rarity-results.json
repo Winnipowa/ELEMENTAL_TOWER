@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {
+      "name": "Rareté visible sur les tourelles déployées : couleur et lettre distinctes du rang, sur trois formats",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

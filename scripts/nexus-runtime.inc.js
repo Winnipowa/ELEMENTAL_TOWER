@@ -1,0 +1,11 @@
+// NEXUS_RUNTIME_BEGIN
+defenseBack.remove();
+const nexusXP=document.createElement('button');nexusXP.id='nexus-xp';nexusXP.type='button';nexusXP.innerHTML='<span class="nexus-xp-caption"></span><span class="nexus-xp-track"><i></i></span>';$('stage').appendChild(nexusXP);
+nexusXP.style.left=MAP15.sanctuary.x/W*100+'%';
+nexusXP.onclick=()=>{const p=GALAXY.nexusProgress(game.completedWaves),odds=currentOdds(defenseShopLevel()),stars=GALAXY.rankOddsFor(game.shopTier||1,game.completedWaves);showClarity('Nexus · niveau '+p.level,(p.max?'Niveau maximal.':p.xp+' / '+p.required+' XP · +1 XP par vague franchie.\nNiveau suivant dans '+(p.required-p.xp)+' vague(s).')+'\n\nRaretés au prochain tirage : '+SANC.rarities.map(r=>r.name+' '+Math.round(odds[r.id]||0)+' %').join(' · ')+'\n\nÉtoiles : '+stars.map((n,i)=>'★'.repeat(i+1)+' '+n+' %').join(' · ')+'\n\nLe Nexus améliore les raretés et les étoiles. Les paliers achetés accélèrent les étoiles. Chance modifie uniquement le niveau de rareté. Les cartes déjà proposées restent inchangées.');};
+// One writer for the XP bar: repeated HUD/paint calls must never reset its fractional progress.
+function nexusPaint(){if(!game)return;nexusXP.hidden=!chaosActive();if(!chaosActive())return;const p=GALAXY.nexusProgress(game.completedWaves),fraction=game.waveActive?Math.min(.99,Math.max(0,(game.kills-(game.nexusStartKills23||0))/Math.max(1,game.nexusTotal23||game.waveTotal||1))):0,xp=p.xp+fraction,fill=p.max?100:Math.min(100,xp/p.required*100),text='Niv. '+p.level+' · '+(p.max?'MAX':xp.toLocaleString('fr-FR',{maximumFractionDigits:1})+'/'+p.required+' XP'),caption=nexusXP.querySelector('.nexus-xp-caption'),bar=nexusXP.querySelector('i');if(caption.textContent!==text)caption.textContent=text;const width=Number(fill.toFixed(4))+'%';if(bar.style.width!==width)bar.style.width=width;nexusXP.setAttribute('aria-label','Nexus niveau '+p.level+', '+(p.max?'maximum':xp.toLocaleString('fr-FR',{maximumFractionDigits:1})+' XP sur '+p.required)+'. Voir les probabilités.');nexusXP.title='Chaque vague franchie donne 1 XP. Touchez pour voir les probabilités.';}
+{const original=defensePaint;defensePaint=function(){original();nexusPaint();};}
+{const original=redraw;redraw=function(){original();nexusPaint();};}
+{const original=updateHUD;updateHUD=function(){original();nexusPaint();};}
+// NEXUS_RUNTIME_END

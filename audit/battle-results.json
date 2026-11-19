@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "name": "Réserve 2×4 : huit gardiens avec noms, familles et étoiles dans leurs cases",
+      "status": "pass"
+    },
+    {
+      "name": "Début de vague : tous les survivants retrouvent leurs PV max, aucune résurrection",
+      "status": "pass"
+    },
+    {
+      "name": "Pas de soin périodique des plantes ni de skill sans 100 mana",
+      "status": "pass"
+    },
+    {
+      "name": "Compétence de Mousse : soin de zone local, mana consommé une fois, cible lointaine exclue",
+      "status": "pass"
+    },
+    {
+      "name": "Le Nexus est soigné seulement si le lanceur est à portée ; boucliers également locaux",
+      "status": "pass"
+    },
+    {
+      "name": "Les six monstres peints sont distincts et remplacent les SVG procéduraux",
+      "status": "pass"
+    },
+    {
+      "name": "Ricochets : arcs ramifiés animés ; même résolution des dégâts en animations réduites",
+      "status": "pass"
+    },
+    {
+      "name": "Boutique permanente sans bouton de repli, réserve visible et pause accessible",
+      "status": "pass"
+    },
+    {
+      "name": "Réserve 2×4 et libellés sans débordement à 320/390/430, combat lisible",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "resources": []
+}

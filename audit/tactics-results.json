@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "name": "Socles historiques restaurés : huit ancres exactes, chemin intact, pas de faux socles",
+      "status": "pass"
+    },
+    {
+      "name": "Plateau rempli : pieds sur les socles et portraits/noms distincts à 320/390/430",
+      "status": "pass"
+    },
+    {
+      "name": "Gardiens boucliers : PV élevés, faibles dégâts, bouclier de compétence sur soi et alliés proches",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeurs : première cible rencontrée ; les dégâts consomment le bouclier avant les PV",
+      "status": "pass"
+    },
+    {
+      "name": "Boucliers se chargent sans cible, et n’obtiennent aucune mana pendant une pause",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

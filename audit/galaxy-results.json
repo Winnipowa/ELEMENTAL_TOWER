@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "name": "Luma égérie fixe et âme cosmétique gratuite",
+      "status": "pass"
+    },
+    {
+      "name": "Les 37 gardiens ont 5 images nouvelles, distinctes, décodables et de haute définition",
+      "status": "pass"
+    },
+    {
+      "name": "Achat d’un palier : coût exact, taux changés, ancien stock conservé",
+      "status": "pass"
+    },
+    {
+      "name": "Un 2★ tiré en boutique est acheté au bon prix et rejoint réellement la réserve en 2★",
+      "status": "pass"
+    },
+    {
+      "name": "Le palier 4 débloque les 3★ ; prix et rang affichés correspondent à l’achat",
+      "status": "pass"
+    },
+    {
+      "name": "Boutique verrouillée et reprise conservent paliers, rangs du stock et flux aléatoire",
+      "status": "pass"
+    },
+    {
+      "name": "Une réserve pleine fusionne une copie du même rang, sans fusionner une 1★ avec une 3★",
+      "status": "pass"
+    },
+    {
+      "name": "Paliers payants indisponibles pendant une vague ou sans or ; plafond 5 respecté",
+      "status": "pass"
+    },
+    {
+      "name": "Les sanctuaires ne changent ni le chemin, ni les tirages, ni les statistiques ennemies",
+      "status": "pass"
+    },
+    {
+      "name": "Les effets réduits et complets produisent les mêmes dégâts, sans dépasser 32 éléments visuels",
+      "status": "pass"
+    },
+    {
+      "name": "Combat animé : effets courts et lisibles sous le budget, capture de contrôle",
+      "status": "pass"
+    },
+    {
+      "name": "Retour explicite dans les fenêtres, trois sanctuaires illustrés et choix conservé",
+      "status": "pass"
+    },
+    {
+      "name": "Nouveaux contrôles sans débordement en portrait 320 / 390 / 430",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "resources": []
+}

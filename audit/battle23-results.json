@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "name": "Achats en préparation et en attaque : réserve seule, jamais de placement automatique",
+      "status": "pass"
+    },
+    {
+      "name": "Réserve pleine : fusion automatique autorisée pendant une attaque, terrain inchangé",
+      "status": "pass"
+    },
+    {
+      "name": "Revente en réserve pendant une attaque, et placement/fusion manuels en préparation",
+      "status": "pass"
+    },
+    {
+      "name": "Réserve : fusion manuelle en combat et achat refusé sans place ni correspondance",
+      "status": "pass"
+    },
+    {
+      "name": "Anciennes copies en attente ignorées, sans modification du terrain ni de la réserve",
+      "status": "pass"
+    },
+    {
+      "name": "Vigie : tous les tirs normaux prioritaires sur les sapeurs à portée, même avec plusieurs projectiles",
+      "status": "pass"
+    },
+    {
+      "name": "Modales : panneau de sélection masqué et un seul Retour visible en bas",
+      "status": "pass"
+    },
+    {
+      "name": "Fiche en jeu : grand visuel, poison vert puis statistiques et choix 1★–5★ sans modifier la tourelle",
+      "status": "pass"
+    },
+    {
+      "name": "XP entre Réserve et Vague, progression par élimination, vie collée en bas de carte",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeur : impacts visibles et nombre de dégâts sans envahir le terrain",
+      "status": "pass"
+    },
+    {
+      "name": "Typographie arrondie unifiée et HUD lisible à 320, 390 et 430 px",
+      "status": "pass"
+    },
+    {
+      "name": "Recommencer : nouvelle session, nouvelle partie vide et ancien combat fermé",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

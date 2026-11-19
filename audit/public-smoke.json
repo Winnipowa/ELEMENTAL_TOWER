@@ -1,0 +1,10 @@
+{
+  "version": "0.27.0",
+  "url": "https://elemental-tower-playtest.winnipowa.chatgpt.site",
+  "publicWithoutAccount": true,
+  "home": true,
+  "scoreAPI": true,
+  "combat": true,
+  "errors": [],
+  "bad": []
+}

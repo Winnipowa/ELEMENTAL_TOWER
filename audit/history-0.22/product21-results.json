@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Toutes les familles restent affichées, même à zéro, avec actuel / maximum",
+      "status": "pass"
+    },
+    {
+      "name": "Fusions immédiates 2 et 3 étoiles sur terrain plein, même avec réserve libre",
+      "status": "pass"
+    },
+    {
+      "name": "Rangs différents et réserve pleine ne provoquent aucune fusion ni perte d’or",
+      "status": "pass"
+    },
+    {
+      "name": "PV restaurés dès la fin de vague et soin du Nexus sans limite de distance",
+      "status": "pass"
+    },
+    {
+      "name": "Sapeurs : deux frappeurs maximum, rémanence et renfort protégé après destruction",
+      "status": "pass"
+    },
+    {
+      "name": "Vigie vise le sapeur en priorité pour ses tirs",
+      "status": "pass"
+    },
+    {
+      "name": "Âme visible près du Nexus ; fiche complète et portraits sans erreur",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

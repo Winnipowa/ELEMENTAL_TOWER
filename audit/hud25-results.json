@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "PV Nexus : hauteur, nom et valeur lisibles, variation réelle et alerte sous 25 PV sur trois formats",
+      "status": "pass"
+    },
+    {
+      "name": "XP : le progrès partiel ne revient jamais à zéro entre deux affichages et le cadre reste fixe",
+      "status": "pass"
+    },
+    {
+      "name": "Sélection : nom, étoiles et Détails alignés à gauche dans un panneau compact sans Vendre",
+      "status": "pass"
+    },
+    {
+      "name": "Revente au glisser-déposer vers la boutique : une seule vente, aucune modification du terrain",
+      "status": "pass"
+    },
+    {
+      "name": "Augment en pleine vague : coût au choix, simulation totalement suspendue, annulation gratuite et terrain inchangé",
+      "status": "pass"
+    },
+    {
+      "name": "Nouveaux gardiens : feu persistant, gel, recul et dégâts eau/arcane/ombre réellement exécutés",
+      "status": "pass"
+    },
+    {
+      "name": "Collection : familles visuelles et quatre raretés documentées, 185 portraits entiers décodables",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

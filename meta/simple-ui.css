@@ -1,0 +1,57 @@
+:root{--ui-muted:#b4bdd2}
+#app>header{padding:10px 18px!important;min-height:62px;box-sizing:border-box;align-items:center}
+#app>header .brand{display:block!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;font-size:15px;letter-spacing:.02em;line-height:1.2;text-decoration:none;white-space:nowrap;color:#f7e6c6;text-align:left!important}
+.header-actions{display:flex;gap:8px}
+.header-actions a{display:grid;place-items:center;min-width:40px;min-height:40px;font-size:19px;border-radius:50%}
+#app>nav{grid-template-columns:repeat(3,1fr)!important}
+#app>nav a{font-size:12px}
+#app main{padding:16px 18px 24px}
+main h1{font-size:28px;margin:8px 0 20px}
+main[data-view=prepare]>h1,main[data-view=results]>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.simple-hero{min-height:260px;padding:26px 22px}
+.simple-hero h1{font-size:36px!important;line-height:1.14;margin:32px 0 14px}
+.simple-hero p{max-width:220px;font-size:14px;line-height:1.55}
+.hero-record{display:inline-block;font-size:12px;color:#e2cfa8;margin-top:14px}
+.play-primary{margin:24px 0 12px;text-align:center}
+.play-primary .primary{font-size:18px;min-height:56px}
+.text-action{display:block;width:fit-content;margin:16px auto;min-height:32px;padding:5px 4px;background:transparent;border:0;box-shadow:none;color:#c2cce3;font:inherit;text-align:center;text-decoration:none}
+.text-action:hover{text-decoration:underline}
+.home-shortcuts{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ui-muted);margin-top:24px}
+.home-shortcuts a{padding:10px 0;color:inherit;text-decoration:none}
+.prep-summary p{color:var(--ui-muted);font-size:14px}
+.prep-summary h2{font-size:26px}
+main details.card{padding:16px 18px!important}
+main details summary{font-size:14px;min-height:24px;align-content:center;color:#d8def0}
+main details label{display:block;margin:14px 0 8px}
+main details li{padding:4px 0;line-height:1.5;font-size:14px}
+.simple-search{display:block;margin:4px 0 12px}
+.simple-search input{width:100%;font-size:15px;padding:14px}
+.simple-filters{margin-bottom:20px}
+.simple-filters summary{color:#bfc9df;font-size:13px;cursor:pointer;padding:8px 0}
+.simple-collection .guardian{padding:12px 8px 16px!important;text-align:center;border-radius:22px}
+.simple-collection .guardian h2{font-size:18px;margin:8px 0 4px}
+.simple-collection .guardian small{font-size:12px;color:var(--ui-muted)}
+.simple-collection .portrait{height:135px}
+.simple-guardian{text-align:center;margin:4px 0 24px}
+.simple-guardian .portrait{height:180px;max-width:230px;margin:0 auto}
+.simple-guardian p{font-size:15px;color:#c4cde0}
+.simple-stats{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:13px}
+.simple-stats dd{margin:0;text-align:right;color:#f4d6a8}
+.simple-record,.simple-result{text-align:center}
+.simple-record>strong,.simple-result>strong{display:block;font-size:68px;line-height:1.4;color:#f0d09b}
+.simple-record>span,.simple-result>span{display:block;color:#c1c9dc;font-size:13px}
+.simple-result{padding:30px 0}
+.simple-result>p{font-size:14px;color:var(--ui-muted)}
+.simple-stat-pair{display:flex;justify-content:space-around;gap:18px;margin:24px 0}
+.simple-stat-pair span{font-size:12px;color:var(--ui-muted);text-align:center}
+.simple-stat-pair b{display:block;color:#e6eaf5;font-size:22px;margin-bottom:6px}
+.history-row{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border-bottom:1px solid #ffffff15}
+.history-row strong{font-size:15px}
+.history-row small{display:block;color:var(--ui-muted);font-size:12px;margin-top:4px}
+.history-row>span{color:var(--ui-muted);font-size:12px}
+.simple-settings .setting{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;border-bottom:1px solid #ffffff12}
+.simple-settings input{width:22px;height:22px;accent-color:#a7dcf4}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:344px){#app main{padding:12px 14px 20px}.simple-hero{min-height:230px;padding:22px 18px}.simple-hero h1{font-size:32px!important}.simple-collection .portrait{height:112px}.home-shortcuts{font-size:11px}#app>header .brand{font-size:14px}}
+
+.engine-overlay.play-ready>header{display:none!important}

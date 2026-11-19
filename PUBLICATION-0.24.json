@@ -1,0 +1,21 @@
+{
+  "version": "0.24.0",
+  "project_id": "appgprj_6afd65a9a76c8191a6eaf8e8553b2aa6",
+  "commit_sha": "9e8006cc0607b4479372819cac84cfc64f8151e6",
+  "saved_version_id": "appgprj_6afd65a9a76c8191a6eaf8e8553b2aa6~appgver_491944c411ac8191bbc20dd8d4f3ddf2",
+  "deployment_id": "appgdep_6afdb97bd5588191a5ab75e85d3d578a",
+  "status": "succeeded",
+  "url": "https://elemental-tower-playtest.winnipowa.chatgpt.site",
+  "unit_tests": 103,
+  "browser_checks": 138,
+  "public_smoke": {
+    "version": "0.24.0",
+    "url": "https://elemental-tower-playtest.winnipowa.chatgpt.site",
+    "publicWithoutAccount": true,
+    "home": true,
+    "scoreAPI": true,
+    "combat": true,
+    "errors": [],
+    "bad": []
+  }
+}
