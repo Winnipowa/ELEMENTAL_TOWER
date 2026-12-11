@@ -1,0 +1,76 @@
+{
+  "checks": [
+    "home: 390px, 5 onglets, pas de débordement horizontal",
+    "play: 390px, 5 onglets, pas de débordement horizontal",
+    "missions: 390px, 5 onglets, pas de débordement horizontal",
+    "pass: 390px, 5 onglets, pas de débordement horizontal",
+    "ranking: 390px, 5 onglets, pas de débordement horizontal",
+    "9 familles : textes du moteur, 2 paliers chacun, sans exception JS"
+  ],
+  "families": [
+    {
+      "id": "aurore",
+      "rows": [
+        "Les gardiens dans la constellation gagnent +10 % de cadence et +15 % de dégâts de compétence. Toutes les familles peuvent en profiter.",
+        "Les gardiens dans la constellation gagnent +15 % de cadence et +25 % de dégâts de compétence. Toutes les 6 s, leur prochaine attaque et la compétence déclenchée sont renforcées."
+      ]
+    },
+    {
+      "id": "sylve",
+      "rows": [
+        "Les gardiens Sylve gagnent +15 % de portée.",
+        "Les gardiens Sylve gagnent +30 % de portée."
+      ]
+    },
+    {
+      "id": "crepuscule",
+      "rows": [
+        "Invoque jusqu’à 2 sentinelles alliées. Chacune tire toutes les 0,5 s et inflige 80 % des dégâts d’attaque moyens des Crépuscule (bonus selon leurs rangs). Elles alternent 3,5 s de présence et 3,5 s de repos.",
+        "Invoque jusqu’à 4 sentinelles alliées. Chacune tire toutes les 0,5 s et inflige 80 % des dégâts d’attaque moyens des Crépuscule (bonus selon leurs rangs). Elles alternent 3,5 s de présence et 3,5 s de repos."
+      ]
+    },
+    {
+      "id": "foudre",
+      "rows": [
+        "Chaque rebond électrique des Foudre remplit une jauge. Après 24 rebonds, leur prochaine attaque touche 2 cibles supplémentaires.",
+        "Les éclairs des Foudre touchent une cible de plus. Après 30 rebonds, une décharge frappe jusqu’à 10 ennemis pour 250 % des dégâts moyens des Foudre (moins contre les boss)."
+      ]
+    },
+    {
+      "id": "echo",
+      "rows": [
+        "Lors d’une compétence, les gardiens Écho ont 30 % de chance de créer un clone ; les alliés proches, 15 %. Le clone répète la compétence avec une puissance réduite. Les Écho gagnent +6 mana par cycle d’attaque et ont 35 % de chance de frapper un autre ennemi à 80 % des dégâts.",
+        "Lors d’une compétence, les gardiens Écho ont 60 % de chance de créer un clone ; les alliés proches, 35 %. Le clone répète la compétence avec une puissance réduite. Les Écho gagnent +12 mana par cycle d’attaque et ont 60 % de chance de frapper un autre ennemi à 100 % des dégâts. Un second clone peut apparaître."
+      ]
+    },
+    {
+      "id": "braise",
+      "rows": [
+        "Les Braise brûlent les ennemis proches de leur socle : 10 % des dégâts moyens des Braise par seconde, plus 8 % par charge de brûlure (max. 5).",
+        "Les Braise brûlent les ennemis proches de leur socle : 18 % des dégâts moyens des Braise par seconde, plus 14 % par charge de brûlure (max. 5). À 4 charges, une explosion de flammes se déclenche."
+      ]
+    },
+    {
+      "id": "maree",
+      "rows": [
+        "Les gardiens Marée commencent chaque vague avec un bouclier de 10 % de leurs PV max, subissent 10 % de dégâts de siège en moins et gagnent +2 mana par cycle d’attaque.",
+        "Les gardiens Marée commencent chaque vague avec un bouclier de 16 % de leurs PV max, subissent 15 % de dégâts de siège en moins et gagnent +3 mana par cycle d’attaque. Les alliés proches reçoivent aussi un bouclier ; tous ces boucliers se régénèrent toutes les 8 s."
+      ]
+    },
+    {
+      "id": "givre",
+      "rows": [
+        "Quand un gardien Givre lance sa compétence, 5 éclats de glace frappent les ennemis proches de la cible pour 60 % des dégâts de la compétence.",
+        "Quand un gardien Givre lance sa compétence, 8 éclats de glace frappent les ennemis proches de la cible pour 90 % des dégâts de la compétence. Les ennemis ralentis ou gelés subissent une fracture supplémentaire."
+      ]
+    },
+    {
+      "id": "souffle",
+      "rows": [
+        "Les attaques des gardiens Souffle repoussent les ennemis (au maximum une fois toutes les 2,5 s par ennemi).",
+        "Les attaques des gardiens Souffle repoussent les ennemis (au maximum une fois toutes les 2,5 s par ennemi). Toutes les 12 s, une tornade remonte le chemin : elle blesse, ralentit et repousse les ennemis."
+      ]
+    }
+  ],
+  "pageErrors": []
+}

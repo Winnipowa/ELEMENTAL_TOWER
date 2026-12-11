@@ -1,0 +1,93 @@
+{
+ "method": "Valeur = baisse du temps de vague moyen par rapport à la même partie sans aucun bonus de la famille (mécanique neutralisée). Mêmes compositions, vagues 12-20, 30 graines.",
+ "results": {
+  "aurore": {
+   "pairs": 150,
+   "secondsWithout": 27,
+   "secondsLegacy": 25.9,
+   "secondsV030": 25.7,
+   "valueLegacy": 4.1,
+   "valueV030": 4.7,
+   "towerDamageWithout": 912,
+   "towerDamageLegacy": 832,
+   "towerDamageV030": 822
+  },
+  "crepuscule": {
+   "pairs": 150,
+   "secondsWithout": 54.4,
+   "secondsLegacy": 48.7,
+   "secondsV030": 46.2,
+   "valueLegacy": 10.4,
+   "valueV030": 15,
+   "towerDamageWithout": 5481,
+   "towerDamageLegacy": 4925,
+   "towerDamageV030": 4830
+  },
+  "echo": {
+   "pairs": 150,
+   "secondsWithout": 48.4,
+   "secondsLegacy": 30.4,
+   "secondsV030": 40.1,
+   "valueLegacy": 37.2,
+   "valueV030": 17.2,
+   "towerDamageWithout": 2674,
+   "towerDamageLegacy": 1176,
+   "towerDamageV030": 2064
+  },
+  "foudre": {
+   "pairs": 150,
+   "secondsWithout": 19.9,
+   "secondsLegacy": 19.9,
+   "secondsV030": 19.9,
+   "valueLegacy": 0.2,
+   "valueV030": 0.4,
+   "towerDamageWithout": 177,
+   "towerDamageLegacy": 163,
+   "towerDamageV030": 161
+  },
+  "braise": {
+   "pairs": 150,
+   "secondsWithout": 36.5,
+   "secondsLegacy": 33.4,
+   "secondsV030": 33.7,
+   "valueLegacy": 8.4,
+   "valueV030": 7.7,
+   "towerDamageWithout": 1835,
+   "towerDamageLegacy": 1567,
+   "towerDamageV030": 1582
+  },
+  "maree": {
+   "pairs": 150,
+   "secondsWithout": 74.2,
+   "secondsLegacy": 73.6,
+   "secondsV030": 43.1,
+   "valueLegacy": 0.7,
+   "valueV030": 41.9,
+   "towerDamageWithout": 8722,
+   "towerDamageLegacy": 8596,
+   "towerDamageV030": 5301
+  },
+  "givre": {
+   "pairs": 150,
+   "secondsWithout": 77.8,
+   "secondsLegacy": 78.4,
+   "secondsV030": 62.9,
+   "valueLegacy": -0.8,
+   "valueV030": 19.2,
+   "towerDamageWithout": 8388,
+   "towerDamageLegacy": 8410,
+   "towerDamageV030": 7544
+  },
+  "souffle": {
+   "pairs": 150,
+   "secondsWithout": 63.9,
+   "secondsLegacy": 61.9,
+   "secondsV030": 53.6,
+   "valueLegacy": 3.2,
+   "valueV030": 16.2,
+   "towerDamageWithout": 5918,
+   "towerDamageLegacy": 5763,
+   "towerDamageV030": 4377
+  }
+ }
+}

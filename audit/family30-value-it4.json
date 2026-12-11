@@ -1,0 +1,27 @@
+{
+ "method": "Valeur = baisse du temps de vague moyen par rapport à la même partie sans aucun bonus de la famille (mécanique neutralisée). Mêmes compositions, vagues 12-20, 30 graines.",
+ "results": {
+  "crepuscule": {
+   "pairs": 150,
+   "secondsWithout": 56.2,
+   "secondsLegacy": 50.4,
+   "secondsV030": 44.9,
+   "valueLegacy": 10.2,
+   "valueV030": 20.1,
+   "towerDamageWithout": 5616,
+   "towerDamageLegacy": 5005,
+   "towerDamageV030": 4602
+  },
+  "souffle": {
+   "pairs": 150,
+   "secondsWithout": 64.9,
+   "secondsLegacy": 62.9,
+   "secondsV030": 61,
+   "valueLegacy": 3.1,
+   "valueV030": 6.1,
+   "towerDamageWithout": 5973,
+   "towerDamageLegacy": 5794,
+   "towerDamageV030": 5253
+  }
+ }
+}

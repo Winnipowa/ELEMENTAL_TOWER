@@ -1,14 +1,28 @@
+# Elemental Tower V36 — fusion Winni × Warwi
+
+Avec Node.js 24+, lancer `npm start` puis ouvrir [le jeu](http://127.0.0.1:4199/meta/index.html). Sous Windows, `LANCER-LE-JEU.cmd` démarre le même serveur.
+
+La fusion P0 reprend les cases achetables et leur sauvegarde, Givre, Ronce, Sylve et l’accueil de Winni. Elle conserve le siège, la difficulté, les boss évolutifs, la boutique, la collection et l’animation du classement de Warwi. En Infini, le joueur démarre avec S3, S4 et S5 et 110 or de base. L’âme Étincelle conserve son bonus de 20 or.
+
+Installer les dépendances avec `npm ci`. Lancer `npm test` pour les règles et `npm run test:v36` pour la recette Chromium ciblée, avec Microsoft Edge installé ou `PLAYWRIGHT_EXECUTABLE` défini.
+
+Rapports sources de [Warwi](docs/V035-NETTOYAGE.md) et de [Winni](README-V35.1.md). La documentation V29/V30 est conservée ci-dessous pour l’historique.
+
+---
+
 # Elemental Tower 0.29 — Pression infinie et élites de siège
 
 [Jouer](https://elemental-tower-playtest.winnipowa.chatgpt.site) · [Courbe interactive](https://elemental-tower-playtest.winnipowa.chatgpt.site/meta/difficulty29.html) · [Tableau des gardiens](https://elemental-tower-playtest.winnipowa.chatgpt.site/meta/balance.html)
+
+> Branche `feature/v030-family-identities` : prototype 0.30 des identités de familles, en mode Chaos uniquement. Voir [README-0.30.0.md](README-0.30.0.md), [conception](docs/V030-FAMILLES.md) et [mesures](docs/V030-MESURES.md).
 
 ## Courbe mathématique
 
 Pour une vague `w`, les PV ordinaires valent :
 
-`(base + progression × w) × 1.05^max(0,w−12) × 1.015^max(0,w−40)`.
+`(base + progression × w) × 1.05^max(0,w−12) × 1.022^max(0,w−40)` (0.30 ; 1.015 en 0.29).
 
-Les vagues 1–40 restent identiques. Au-delà de 40, le facteur exponentiel effectif est 1,06575 par vague, en plus de la composante linéaire. À 100, les PV sont multipliés par environ 2,44 par rapport à la 0.28. La progression reste continue.
+Les vagues 1–40 restent identiques. Au-delà de 40, le facteur exponentiel effectif est 1,0731 par vague (0.29 : 1,06575), en plus de la composante linéaire. À 100, les PV sont multipliés par environ 1,5 par rapport à la 0.29 : la vague 100 devient un vrai palier. La progression reste continue.
 
 À partir de 100 : deux élites remplacent des monstres ordinaires, puis une de plus tous les dix niveaux, huit maximum. Le plafond reste de 81 ennemis avec le boss. Les boss restent présents toutes les cinq vagues, avec 5 à 25 PV de dégâts au Nexus.
 

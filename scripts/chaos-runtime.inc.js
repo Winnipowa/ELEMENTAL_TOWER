@@ -19,7 +19,7 @@ function chaosBurst(pos,label,color='#e3b8ff'){
 function chaosExplosion(e){
  const m=chaosMods();if(!chaosActive()||!m.explosion||e.hp>0||e.reached||e._chaosDetonated)return;e._chaosDetonated=true;
  const damage=e.maxHp*(e.kind==='boss'?Math.min(.03,m.explosion):m.explosion);
- for(const target of game.enemies)if(target.hp>0&&Math.hypot(target.x-e.x,target.y-e.y)<=64){target.hp-=target.elite29||target.kind==='boss'?Math.min(damage,target.maxHp*.03):damage;if(target.hp<=0)target._chaosDetonated=true;}
+ for(const target of game.enemies)if(target.hp>0&&Math.hypot(target.x-e.x,target.y-e.y)<=64){target.hp-=(target.elite29||target.kind==='boss'?Math.min(damage,target.maxHp*.03):damage)*(1-(typeof enemyProtection344==='function'?enemyProtection344(target):0))*(typeof is344==='function'&&is344('damage')?1.15:1);if(target.hp<=0)target._chaosDetonated=true;}
  game.chaosStats.explosions++;
  if(!document.documentElement.classList.contains('reduce-motion')&&fx.childElementCount<70)artSprite('art-skill',ART17.guardians.luma.skill_vfx.key,e,24,550);
  chaosBurst(e,'SUPERNOVA','#ffbd86');
@@ -76,7 +76,7 @@ function chaosCard(id,choose){const a=CHAOS.AUGMENT[id],level=(CHAOS.counts(game
 {const original=augmentSectionHTML;augmentSectionHTML=function(){return chaosActive()?'<h3>Votre combinaison du Chaos</h3>'+[...new Set(game.chaosAugments)].map(id=>chaosCard(id,false)).join(''):original();};}
 {const original=completeWave;completeWave=function(){
  if(!chaosActive())return original();game.waveActive=false;game.completedWaves=game.wave;game.enemies=[];game.spawn=[];for(const u of [...game.board,...game.bench])if(u)u.mana=0;updateSanctuaryLevel();
- const m=chaosMods(),reward=ElementalBalance.waveReward(game.wave)+m.gold;game.gold+=reward;game.life=Math.min(100,game.life+m.heal);game.freeRerolls=Math.min(9,game.freeRerolls+1+m.rerolls);game.prep=0;
+ const m=chaosMods(),reward=ElementalBalance.waveReward(game.wave)+m.gold;game.gold+=reward;game.life=Math.min(100,game.life+m.heal);game.freeRerolls=game.freeRerolls+1+m.rerolls;game.prep=0;
  track('wave_end',{wave:game.wave,life:game.life,gold:game.gold,mode:'endless'});if(game.wave%4===0)openAugmentWindow(game.wave);
  chaosBurst({x:180,y:350},'VAGUE '+game.wave+' · +'+reward+' OR','#b7f2c8');toast('VAGUE '+game.wave+' REPOUSSÉE · +'+reward+' OR · relance gratuite');redraw();
 };}

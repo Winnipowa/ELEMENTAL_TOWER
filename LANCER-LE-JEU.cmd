@@ -6,9 +6,10 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Elemental Tower - version 0.29
+echo Elemental Tower - version 0.36.0
 echo Fermez l ancienne version avant de lancer celle-ci.
-echo Ouvrez http://127.0.0.1:4187/meta/index.html dans votre navigateur.
+set PORT=4199
+echo Ouvrez http://127.0.0.1:4199/meta/index.html dans votre navigateur.
 echo Gardez cette fenetre ouverte. Ctrl+C pour arreter.
 node scripts\serve.mjs
 pause

@@ -1,0 +1,5 @@
+
+> elemental-tower-chaos@0.34.0 build:catalog
+> node scripts/sync-balance-data.mjs && node scripts/sync-chaos.mjs && node scripts/sync-ux.mjs && node scripts/sync-fantasy.mjs && node scripts/sync-defense.mjs && node scripts/sync-economy.mjs && node scripts/sync-galaxy.mjs && node scripts/sync-battle.mjs && node scripts/sync-elements.mjs && node scripts/sync-clarity.mjs && node scripts/sync-balance.mjs && node scripts/sync-tactics.mjs && node scripts/sync-readability.mjs && node scripts/sync-cards.mjs && node scripts/sync-world.mjs && node scripts/sync-journey.mjs && node scripts/sync-nexus.mjs && node scripts/sync-product.mjs && node scripts/sync-family30.mjs && node scripts/sync-fusion31.mjs && node scripts/sync-ux32.mjs && node scripts/sync-v34.mjs && node scripts/build-catalog.mjs && node scripts/decorate-catalog.mjs
+
+Catalogue généré : 37 gardiens, 9 familles, 6 classes, 40 assets WebP extraits du moteur.

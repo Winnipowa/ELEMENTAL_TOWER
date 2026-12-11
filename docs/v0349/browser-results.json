@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "Nine family filters",
+    "One filter returns matching guardians",
+    "Pair matches first, no duplicates",
+    "Third family disabled",
+    "All 37 after clearing",
+    "Family memberships include secondary family",
+    "Explicit quests exist",
+    "Two simultaneous sappers independently damage Aqua",
+    "Aqua is destroyed without support",
+    "Boss ahead and behind using common depth",
+    "No nexus impact title",
+    "Combat family planner renders",
+    "No JS exceptions"
+  ],
+  "errors": []
+}

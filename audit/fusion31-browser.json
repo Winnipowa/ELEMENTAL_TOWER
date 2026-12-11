@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "Les trois fusions pilotes se déclenchent, restent bornées et ne bouclent pas",
+      "status": "pass"
+    },
+    {
+      "name": "Fusion acquise mais inactive sans ses deux familles ; réactivée quand elles reviennent",
+      "status": "pass"
+    },
+    {
+      "name": "Reproductible ; effets visuels coupés → mêmes calculs ; sans l’augment, la partie est identique à la V0.30",
+      "status": "pass"
+    },
+    {
+      "name": "Sauvegarde : une fusion acquise et un choix d’Emblème en cours passent la validation de reprise",
+      "status": "pass"
+    },
+    {
+      "name": "Carte d’offre : rareté, familles, condition remplie et effet affichés ; pause : aucun déclenchement",
+      "status": "pass"
+    },
+    {
+      "name": "Deux fusions ensemble et avec Ricochets, Supernova, Résonance : bornées, sans boucle",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

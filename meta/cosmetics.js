@@ -1,13 +1,16 @@
+import './engine/rules347.js';
+import './engine/souls345.js';
 export const SOULS=[
- {id:'glint',name:'Étincelle',image:'./art/cosmetics/soul-glint.webp',text:'Une petite lumière pour veiller sur votre Nexus.'},
- {id:'azure',name:'Azurine',image:'./art/cosmetics/soul-azure.webp',text:'Une raie stellaire aux nageoires de cristal.'},
- {id:'bloom',name:'Pétaline',image:'./art/cosmetics/soul-bloom.webp',text:'Un esprit floral qui sème de petites étoiles.'},
- {id:'comet',name:'Comète',image:'./art/cosmetics/soul-comet.webp',text:'Une luciole dorée avec une queue de comète.'}
+ {id:'glint',name:'Étincelle',image:'./art/cosmetics/soul-glint.webp',text:ET345.get('glint').description},
+ {id:'azure',name:'Azurine',image:'./art/cosmetics/soul-azure.webp',text:ET345.get('azure').description},
+ {id:'bloom',name:'Pétaline',image:'./art/cosmetics/soul-bloom.webp',text:ET345.get('bloom').description},
+ {id:'comet',name:'Comète',image:'./art/cosmetics/soul-comet.webp',text:ET345.get('comet').description}
 ];
 export const MAPS=[
- {id:'night',board:'starlit-v1',name:'Jardin stellaire',image:'./art/galaxy/sanctuary-night.png',text:'Le sanctuaire de départ. Huit emplacements dans une forêt bleutée.'},
- {id:'jade',board:'starlit-v1',name:'Lagune cosmique',image:'./art/galaxy/sanctuary-jade.png',text:'Une apparence turquoise du terrain de départ. Même parcours et mêmes règles.'},
- {id:'dawn',board:'starlit-v1',name:'Ruines de comète',image:'./art/galaxy/sanctuary-dawn.png',text:'Une apparence dorée sous un ciel d’azur. Même parcours et mêmes règles.'}
+ {id:'night',board:'foret-v1',name:'Clairière des gardiens',image:'./art/galaxy/sanctuary-forest.png',text:'La carte de base. Une clairière sobre, huit socles le long d’un chemin de pierre.'},
+ {id:'jade',board:'starlit-v1',name:'Lagune cosmique',image:'./art/galaxy/sanctuary-jade.png',text:'Une apparence turquoise de l’ancien terrain (Jardin stellaire), avec son propre parcours.'},
+ {id:'dawn',board:'starlit-v1',name:'Ruines de comète',image:'./art/galaxy/sanctuary-dawn.png',text:'Une apparence dorée de l’ancien terrain (Jardin stellaire), avec son propre parcours.'},
+ {id:'dusk',board:'crepuscule-v1',name:'Vallée du crépuscule',image:'./art/galaxy/sanctuary-dusk.png',text:'La seconde carte de base. Une vallée de pierre violette au crépuscule, offerte.'}
 ];
 export const COSMETIC_GOODS=[
  {id:'soul-azure',cosmetic:'soul-azure',kind:'soul',value:'azure',cost:250,label:'Azurine',text:SOULS[1].text,image:SOULS[1].image},
@@ -15,6 +18,7 @@ export const COSMETIC_GOODS=[
  {id:'soul-comet',cosmetic:'soul-comet',kind:'soul',value:'comet',cost:450,label:'Comète',text:SOULS[3].text,image:SOULS[3].image},
  {id:'map-jade',cosmetic:'map-jade',kind:'map',value:'jade',cost:650,label:'Lagune cosmique',text:MAPS[1].text,image:MAPS[1].image},
  {id:'map-dawn',cosmetic:'map-dawn',kind:'map',value:'dawn',cost:800,label:'Ruines de comète',text:MAPS[2].text,image:MAPS[2].image},
+ {id:'map-dusk',cosmetic:'map-dusk',kind:'map',value:'dusk',cost:0,label:'Vallée du crépuscule',text:MAPS[3].text,image:MAPS[3].image},
  {id:'banner-tide',cosmetic:'banner-tide',kind:'banner',value:'banner-tide',cost:250,label:'Marée astrale',text:'Une bannière bleu lagon pour votre profil.',image:'./art/cosmetics/banner-tide.svg'},
  {id:'banner-crown',cosmetic:'banner-crown',kind:'banner',value:'banner-crown',cost:450,label:'Couronne stellaire',text:'Une bannière de profil aux reflets dorés.',image:'./art/cosmetics/banner-crown.svg'},
 {"id": "banner-moon", "cosmetic": "banner-moon", "kind": "banner", "value": "banner-moon", "cost": 300, "label": "Lune de nacre", "text": "Bannière de profil · lune de nacre.", "image": "./art/cosmetics/banner-moon.svg"},
@@ -24,7 +28,7 @@ export const COSMETIC_GOODS=[
 {"id": "banner-nebula", "cosmetic": "banner-nebula", "kind": "banner", "value": "banner-nebula", "cost": 400, "label": "Nébuleuse", "text": "Bannière de profil · nébuleuse.", "image": "./art/cosmetics/banner-nebula.svg"},
 {"id": "banner-dawn", "cosmetic": "banner-dawn", "kind": "banner", "value": "banner-dawn", "cost": 400, "label": "Première aurore", "text": "Bannière de profil · première aurore.", "image": "./art/cosmetics/banner-dawn.svg"}
 ];
-export const UNLOCKS=[{"id": "pyra", "name": "Pyra", "wave": 4},{"id": "ondine", "name": "Ondine", "wave": 12},{"id": "cristal", "name": "Cristal", "wave": 6},{"id": "rune", "name": "Rune", "wave": 12},{"id": "nyma", "name": "Nyma", "wave": 8},{"id": "nocturne", "name": "Nocturne", "wave": 28},{"id": "cirrus", "name": "Cirrus", "wave": 16},{id:'elya',name:'Élya',wave:12},{id:'cendre',name:'Cendre',wave:16},{id:'corail',name:'Corail',wave:20},{id:'givre',name:'Givre',wave:24},{id:'alize',name:'Alizé',wave:28},{id:'ronce',name:'Ronce',wave:32},{id:'vigie',name:'Vigie',wave:6},{id:'helia',name:'Hélia',wave:12},{id:'sylvar',name:'Sylvar',wave:20},{id:'lyra',name:'Lyra',wave:30}];
+export const UNLOCKS=globalThis.ET347.UNLOCKS;
 export function nextUnlock(j){return [...UNLOCKS].sort((a,b)=>a.wave-b.wave).find(g=>!j.state.guardians.includes(g.id))||null;}
 export const soulOf=j=>SOULS.find(s=>s.id===j.state.soul)||SOULS[0];
 export const mapOf=j=>MAPS.find(m=>m.id===j.state.skin)||MAPS[0];

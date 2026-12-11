@@ -419,7 +419,7 @@
         "crepuscule"
       ],
       "class_id": "devastateur",
-      "cost": 96,
+      "cost": 58,
       "attack_damage": 20,
       "attack_cooldown_seconds": 1.05,
       "color": "#90edbd"
@@ -1528,12 +1528,12 @@
         "crepuscule"
       ],
       "class_id": "devastateur",
-      "rarity": 4,
-      "cost_gold_v092": 96,
+      "rarity": 3,
+      "cost_gold_v092": 58,
       "attack_damage_v092": 20,
       "attack_cooldown_seconds_v092": 1.05,
       "role": "Poison contagieux : dégâts pendant 4 s et propagation aux voisins.",
-      "weakness": "investissement élevé et dépendance au placement",
+      "weakness": "dépendance au placement",
       "countered_by": "armées lourdes",
       "passive_id": "passive-ronce",
       "skill_id": "skill-ronce",
@@ -2151,7 +2151,7 @@
       },
       {
         "id": "passive-ronce",
-        "name": "Ronce · Affinité légendaire",
+        "name": "Ronce · Affinité épique",
         "hook": "before_hit",
         "condition": {
           "type": "enemy_kind",

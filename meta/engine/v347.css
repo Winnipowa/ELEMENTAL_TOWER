@@ -1,0 +1,20 @@
+/* Actors share one stacking context. UI/effects are not part of the actor sort. */
+html body #battle #stage{isolation:isolate}
+html body #battle #stage>#board,html body #battle #stage>#enemies,html body #battle #stage>#family30-fx{z-index:auto!important;isolation:auto!important;filter:none!important;opacity:1!important;transform:none!important}
+html body #battle #stage #board>.board-slot,html body #battle #stage #enemies>.enemy,html body #battle #stage #family30-fx>:is(.f30-sentinel,.f30-summon,.f30-ghost){z-index:var(--depth347,100)!important}
+html body #battle #stage #family30-fx>:not(.f30-sentinel,.f30-summon,.f30-ghost){z-index:1200!important}
+html body #battle #stage>:is(#fx,#combat-feedback,#gold-feedback342,#vitals32,#family30-marks,#family30-stars,#player-soul,#nexus-impact346,.sanct-life){z-index:1210!important}
+html body #battle #stage>#vitals32{z-index:1220!important}html body #battle #stage>#gold-feedback342{z-index:1230!important}
+html body #battle #stage #board>.range-ring{z-index:6!important}
+html body #battle.paused #stage #board>.board-slot{filter:grayscale(.85) brightness(.7)}
+/* Sentinel: guardian-like floating sphere, celestial gold crown and pale dusk-purple core. */
+html body #battle .f30-sentinel{width:38px;height:42px;transform:translate(-50%,-80%)}
+html body #battle .f30-sentinel img{filter:drop-shadow(0 2px 2px #10293fbb) drop-shadow(0 0 3px #bce8ef77)!important}
+html body #battle .f30-sentinel .aura{background:radial-gradient(ellipse,#b7d2ff26,transparent 72%)!important}
+html body #battle .f30-sentinel .rune{border-color:#edd49c!important;box-shadow:0 0 5px #9fcecf!important}
+
+/* Shared depth: remove remaining compositor stacking triggers on layer parents. */
+html body #battle #stage>:is(#board,#enemies,#family30-fx){contain:none!important;will-change:auto!important;perspective:none!important;mix-blend-mode:normal!important;clip-path:none!important;backdrop-filter:none!important;container-type:normal!important}
+#nexus-impact346{display:none!important}
+
+.family-planner349{margin-top:12px;border-top:1px solid #6d779655;padding-top:10px}.family-planner349 h3{font-size:14px;margin:0 0 6px}.family-planner349 p{font-size:11px;line-height:1.4}.family-grid349{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.family-grid349 button{min-height:34px;font-size:10px;padding:3px;overflow-wrap:anywhere}.family-grid349 button[aria-pressed=true]{border-color:#9bd4db;background:#31505e}.family-results349{max-height:150px;overflow:auto;margin-top:7px}.family-results349>div{display:grid;grid-template-columns:1fr auto;gap:2px;padding:6px;border-bottom:1px solid #647b8b55;font-size:11px}.family-results349 small{grid-column:1;color:#a9c1d5}.family-results349 span{grid-column:2;grid-row:1/3;color:#e7cd95;align-self:center;font-size:10px}html body #battle #clarity-info .modal{max-height:85dvh;overflow:auto}

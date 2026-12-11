@@ -1,3 +1,7 @@
+import {home346,pass346,credit346} from './experience346.js';
+import {GOODS,PREMIUM_GOODS,PREMIUM_PRICE} from './journey.js';
+import {daily345,play345} from './experience345.js';
+import {wallet343,economy343,pass343,questQA343,expedition343,friends343,packDialog343} from './economy343.js';
 import {collection23,guardian23,shop23,ranking23,taxonomy23} from './roster23.js';
 import {ScoreClient} from './score-client.js';
 import {home21,shop21,guardian21,ranking21,scoreCard21} from './product-views.js';
@@ -15,10 +19,12 @@ import {guardianVisual,elementBadge,referenceStudy,abilityArt,codexArt,GUARDIAN_
 import {DemoProgression,completedChapters,chapterAvailable} from './progression.js';
 import { bridge } from './bridge.js';
 import { ExpeditionSession } from './expedition.js';
+import {home341,play341,ranking341,quests341,pass341} from './experience341.js';
+import {openMapPreview} from './meta32.js';
 const main=document.querySelector('main'), nav=document.querySelector('nav'), dialog=document.querySelector('dialog');
-const sections=[['home','⌂','Jouer'],['collection','✦','Gardiens'],['shop','◇','Boutique'],['ranking','♜','Classement']];
+const sections=[['home','⌂','Accueil'],['collection','✦','Gardiens'],['play','▶','Jouer'],['shop','◇','Boutique'],['ranking','♜','Classement']];
 const names={profile:'Mon carnet',missions:'Objectifs','shop-demo':'Boutique · Maquette',augments:'Les pouvoirs du Chaos','missions-demo':'Missions · Maquette',product:'Cosmétique',demo:'Démonstration et outils QA',run:'GameBridge · Démonstration',settings:'Paramètres',pass:'Pass',challenges:'Défis',prepare:'Préparation',results:'Résultats',synergies:'Synergies',guardian:'Gardien'};
-let viewRank=1,rosterTab="guardians";
+let viewRank=1,rosterTab="guardians",rankScope='global';
 let data,loadState='loading',filter={family:'Toutes',classId:'Toutes',status:'Tous',query:''};
 let scenario='victory',progression;let heroIndex=0,shopTab='soul',startPending=false;
 let catalogData;
@@ -26,8 +32,11 @@ function preferenceStorage(){try{return window.localStorage;}catch{return {getIt
 const career=new LocalCareer(preferenceStorage());
 function hasLegacyProgress(){try{return career.state.runs.some(r=>r.rulesetVersion!==Chaos.VERSION)||!!(JSON.parse(preferenceStorage().getItem(Chaos.CHECKPOINT_KEY))?.rulesetVersion?.match(/0\.(?:[7-9]|1[0-9]|20)\./));}catch{return false;}}
 const journey=new Journey(preferenceStorage(),{veteran:hasLegacyProgress()});journey.syncCareer(career.state.runs);
-const scores=new ScoreClient(()=>{if(data&&['results','ranking'].includes(location.hash.replace(/^#\//,'').split('/')[0]))render();});
-const chaosSettings=loadChaosPreferences(preferenceStorage());
+window.etRosterQA347=()=>journey.state.qaRoster347===true;
+window.etUnlock347=wave=>{const ok=journey.unlockAtWave347(wave);if(ok&&data)projectProgression();return ok;};
+window.etPremiumBalance346=()=>journey.state.premium.balance;window.etShowCredit346=cost=>credit346(journey,{currency:'premium',cost,changed:()=>{if(data)projectProgression();render();}});window.etAssist344=(session,kind,id,wave)=>journey.assist344(session,kind,id,wave);window.etWasAssisted344=session=>journey.isAssisted344(session);
+const scores=new ScoreClient(()=>{if(data&&['results','ranking','home',''].includes(location.hash.replace(/^#\//,'').split('/')[0]))render();});
+const chaosSettings=loadChaosPreferences(preferenceStorage());chaosSettings.mode='endless';
 if(journey.state.cosmetics.includes('map-'+chaosSettings.skin)&&journey.state.skin!==chaosSettings.skin)journey.equip('map-'+chaosSettings.skin);chaosSettings.skin=journey.state.skin;
 const preferences=new DemoPreferences(preferenceStorage());
 applyPreferences(preferences.values);
@@ -36,13 +45,13 @@ const products=new ProductScreens({preferences,onChange:()=>{const route=locatio
 function projectProgression(){data={...catalogData,guardians:catalogData.guardians.map(g=>({...g,unlocked:!GATED.includes(g.id)||journey.state.guardians.includes(g.id)}))};bridge.setDemoCollection(data.guardians.filter(g=>g.unlocked).map(g=>g.id));}
 
 const expedition=new ExpeditionSession(bridge,()=>{
- if(expedition.state==='completed'){try{journey.record(expedition.result);career.record(expedition.result);projectProgression();scores.submit(expedition.result,career.state.name);}catch{career.status='Résultat incompatible : aucun historique modifié.';}if(expedition.result.restart){setTimeout(()=>startChaos(false),0);}else location.hash='/results';}
+ if(expedition.state==='completed'){try{journey.record(expedition.result);career.record(expedition.result);projectProgression();scores.submit(expedition.result,career.state.name);}catch{career.status='Résultat incompatible : aucun historique modifié.';}if(expedition.result.restart){location.hash='/play';}else location.hash='/results';}
  else if(expedition.state==='running')location.hash='/run';
  render();
 });
-window.addEventListener('elemental-run-finished',async e=>{const r=e.detail;try{journey.record(r);career.record(r);projectProgression();}catch{}const receipt=await scores.submit(r,career.state.name);document.querySelector('.engine-overlay iframe')?.contentWindow?.postMessage({type:'elemental-tower:rank',sessionId:r.sessionId,receipt:receipt?{...receipt,stars:journey.state.runs[r.sessionId||r.runId]?.stars||0}:null},location.origin);});
+window.addEventListener('elemental-run-finished',async e=>{const r=e.detail;try{journey.record(r);career.record(r);projectProgression();}catch{}const receipt=await scores.submit(r,career.state.name);document.querySelector('.engine-overlay iframe')?.contentWindow?.postMessage({type:'elemental-tower:rank',sessionId:r.sessionId,receipt:receipt?{...receipt,stars:journey.state.runs[r.sessionId||r.runId]?.stars||0}:null,assisted:!!r.assisted||r.chapter>1},location.origin);});
 const outcomes={victory:'Victoire',defeat:'Défaite',abandoned:'Abandon'};
-function preparation(){return preparationPage(data,scenario,expedition,ui());}
+function preparation(){return play345(ui());}
 function runView(){if(expedition.state==='running'&&bridge.engine==='real')return `<span class="pill">Combat · Chaos en cours</span>${card('Combat en cours','Le combat se joue au premier plan. En mode infini, la reprise conserve le dernier point de préparation.')}<button class="wide" data-abandon>Quitter le combat</button>`;return expedition.state==='running'?`<span class="pill">Démonstration · Connecteur fictif</span>${card('Session ouverte','Session de démonstration. Affichez son résultat fictif quand vous le souhaitez.')}<button class="primary wide" data-finish>Afficher le résultat simulé</button><button class="wide" data-abandon>Abandonner la démonstration</button><p>Quitter cet écran abandonne la session. Un rechargement efface cette session locale.</p>`:empty('Aucune session active','Retournez au monde pour préparer une démonstration.')+link('home','Retour au monde','primary wide');}
 function resultsView(){const r=expedition.result,stars=journey.state.runs[r?.sessionId||r?.runId]?.stars||0;return (r?.outcome!=='suspended'?'<section class="card run-stars"><strong>★ +'+stars+' étoiles</strong><p>Ajoutées à votre solde · utilisables dans la boutique.</p></section>':'')+scoreCard21(expedition.result,scores)+resultsPage(expedition.result,outcomes,ui())+journeyHome(journey);}
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,21 +65,22 @@ function profileView(){return profilePage(data,progression,completedChapters(pro
 function notice(title,copy,visual=''){document.querySelector('#dialog-preview').innerHTML=visual;document.querySelector('#dialog-title').textContent=title;document.querySelector('#dialog-copy').textContent=copy;dialog.showModal();bindArtFallbacks(dialog);}
 document.querySelector('#close-dialog').onclick=()=>dialog.close();
 dialog.addEventListener('click',e=>{if(e.target===dialog && (e.clientX<dialog.getBoundingClientRect().left || e.clientX>dialog.getBoundingClientRect().right))dialog.close();});
-function parent(route){return ({'shop-demo':'shop',augments:'home','missions-demo':'missions',product:'shop',demo:'settings',settings:'home',pass:'shop',challenges:'home',prepare:'home',results:'home',synergies:'collection',guardian:'collection'})[route]||'home';}
-function home(){return home21(data,ui())+journeyHome(journey);}
+function parent(route){return ({'shop-demo':'shop',augments:'home','missions-demo':'missions',product:'shop',demo:'settings',settings:'home',pass:'home',missions:'home',challenges:'play',prepare:'play',results:'home',synergies:'collection',guardian:'collection'})[route]||'home';}
+function home(){return home346(data,ui());}
 function collection(){return collection23(data,filter,ui());}
 function content(route,id){switch(route){
  case 'home':return home();
+ case 'play':return play345(ui());
  case 'augments':return augmentPage(ui());
  case 'collection':return collection();
  case 'guardian':{const g=data.guardians.find(g=>g.id===id);return g?guardian23(g,ui()):empty('Gardien introuvable','Revenez à la collection pour choisir un gardien.');}
- case 'missions':return questPage(journey);
+ case 'missions':return wallet343(journey)+quests341(journey)+`<details class="card econ343"><summary>Outils de test des quêtes</summary>${questQA343(journey)}</details>`;
  case 'missions-demo':return products.render('missions');
- case 'shop':return shop23(data,ui(),journey);
- case 'ranking':return ranking23(scores,career);
+ case 'shop':return '<div class="shop346-links"><a href="#maps32" data-shop-jump346="maps32">Cartes</a><a href="#soul346" data-shop-jump346="soul346">Âmes</a><a href="#/pass">Pass</a><button data-open-credit346>✦ Crédits</button></div>'+shop23(data,ui(),journey).replace(/<div class="shop21-wallet">[\s\S]*?<\/div>/,'')+'<details class="card"><summary>Autres offres et outils de test</summary>'+economy343(journey)+'</details>';
+ case 'ranking':return rankScope==='friends'?friends343(scores):ranking341(scores,career,rankScope);
  case 'shop-demo':return products.render('shop');
  case 'settings':return settingsPage(ui());
- case 'pass':return passPage(journey);
+ case 'pass':return pass346(journey);
  case 'product':return products.render(route,id);
  case 'profile':return profileView();
  case 'demo':return demoPage(data,progression,completedChapters(progression.state,data),scenario,expedition.result,ui())+products.qaView()+`<h2>Tester les états UI</h2><div class="row"><button data-state="empty">Catalogue vide</button><button data-state="error">Erreur catalogue</button><button data-reload>Recharger</button></div>`;
@@ -78,11 +88,12 @@ function content(route,id){switch(route){
  case 'run':return runView();
  case 'results':return resultsView();
  case 'synergies':return codex();
- case 'challenges':return `${card('Défis d’expédition · Concept','Comparaison future avec la collection personnelle réellement débloquée. Règles et vérification serveur à concevoir.')}${empty('Aucun défi disponible','Aucun adversaire ni classement connecté.')}`;
+ case 'challenges':return play345(ui());
  default:return empty('Page introuvable','Utilisez la navigation pour retrouver le monde.');
 }}
 function render(focus=false){
  document.querySelector('#header-player-name').textContent=career.state.name;
+ document.querySelector('#coins346').textContent='★ '+journey.state.coins.toLocaleString('fr-FR');document.querySelector('#premium346').textContent='✦ '+journey.state.premium.balance.toLocaleString('fr-FR');
  document.querySelector('.player-chip').dataset.banner=journey.state.equipped;
  document.querySelector('.player-avatar img').src=soulOf(journey).image;document.querySelector('.player-avatar img').alt=soulOf(journey).name;
  if(dialog.open)dialog.close();
@@ -93,14 +104,14 @@ function render(focus=false){
  const focusSelector=focused?.id?'#'+CSS.escape(focused.id):focused?[...focused.attributes].filter(a=>a.name.startsWith('data-')).map(a=>'['+a.name+']').join(''):'';
  let active=route;
  while(!sections.some(([r])=>r===active))active=parent(active);
- nav.innerHTML=sections.map(([r,icon,label])=>`<a href="#/${r}" ${r===active?'aria-current="page"':''}><span aria-hidden="true"><svg><use href="./art/brand28.svg#${r==='home'?'home':r==='collection'?'guardians':r==='ranking'?'ranking':'shop'}"></use></svg></span>${label}</a>`).join('');
+ nav.innerHTML=sections.map(([r,icon,label])=>`<a href="#/${r}" ${r===active?'aria-current="page"':''}><span aria-hidden="true"><svg><use href="./art/brand28.svg#${r==='home'?'home':r==='play'?'play':r==='collection'?'guardians':r==='ranking'?'ranking':'shop'}"></use></svg></span>${label}</a>`).join('');
  const guardian=route==='guardian'&&loadState==='ready'?data.guardians.find(g=>g.id===id):null;
  const title=(route==='product'?products.title(id):null)||guardian?.name||sections.find(([r])=>r===route)?.[2]||names[route]||'Page introuvable';
  const destination=parent(route),destinationName=sections.find(([r])=>r===destination)?.[2]||names[destination]||'Monde';
  document.title=`${title} · Elemental Tower · Chaos`;
  main.dataset.view=route;
  main.setAttribute('aria-label',title);
- const back=['home'].includes(route)?'':`<a class="back" href="#/${destination}" aria-label="Retour à ${esc(destinationName)}">‹ Retour</a>`;
+ const back=sections.some(([r])=>r===route)?'':`<a class="back" href="#/${destination}" aria-label="Retour à ${esc(destinationName)}">‹ Retour</a>`;
  const standalone=['product','pass','settings','missions-demo','shop-demo'].includes(route);
  const body=standalone?content(route,id):loadState==='loading'?'<p role="status" class="loading">Chargement…</p>':loadState==='error'?empty('Catalogue indisponible','Réessayez pour retrouver le catalogue.')+'<button data-reload>Réessayer</button>':content(route,id);
  main.innerHTML=`${back}${route==='home'?'':`<h1>${esc(title)}</h1>`}${body}`;
@@ -110,23 +121,53 @@ function render(focus=false){
 }
 async function startChaos(resume){
   if(startPending||['starting','running'].includes(expedition.state))return;
-  chaosSettings.seed=main.querySelector('#seed-input')?.value||'';
+  chaosSettings.mode='endless';chaosSettings.seed='';chaosSettings.skin=journey.state.skin;
   if(!resume&&bridge.engine==='real'&&chaosSettings.mode==='endless'){try{if(preferenceStorage().getItem(Chaos.CHECKPOINT_KEY)&&!window.confirm('Une partie est sauvegardée. La remplacer par une nouvelle partie ?'))return;}catch{}}
   const saved=resume?checkpointInfo(preferenceStorage(),data.guardians.map(g=>g.id)):null,sessionId=saved?.sessionId||'run-'+crypto.randomUUID();
   startPending=true;render();
-  try{if(bridge.engine==='real')await scores.start(sessionId,chaosSettings.mode,career.state.name,saved?.boardId||MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');bridge.configureDemo(scenario);await expedition.start({regionId:'demo-dawn',rulesetVersion:data.rulesetVersion,playerUnlockedGuardianIds:data.guardians.filter(g=>g.unlocked).map(g=>g.id),mode:chaosSettings.mode,skin:chaosSettings.skin,seed:chaosSettings.seed,resume,sessionId,settings:{reduceMotion:document.body.classList.contains('reduce-motion')}});}finally{startPending=false;render();}
+  try{if(bridge.engine==='real')await scores.start(sessionId,chaosSettings.mode,career.state.name,saved?.boardId||MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');bridge.configureDemo(scenario);await expedition.start({regionId:'demo-dawn',rulesetVersion:data.rulesetVersion,playerUnlockedGuardianIds:data.guardians.filter(g=>g.unlocked).map(g=>g.id),mode:chaosSettings.mode,chapter:0,skin:chaosSettings.skin,soul:journey.state.soul,seed:chaosSettings.seed,resume,sessionId,settings:{reduceMotion:document.body.classList.contains('reduce-motion')}});}finally{startPending=false;render();}
  }
 function bind(){
+ const tx=()=>crypto.randomUUID();
+ const topup=(currency='premium',cost=0)=>credit346(journey,{currency,cost,changed:()=>{if(data)projectProgression();render();}});
+ document.querySelector('#wallet346').onclick=()=>topup();
+ main.querySelector('[data-open-credit346]')?.addEventListener('click',()=>topup());
+ main.querySelectorAll('[data-shop-jump346]').forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById(b.dataset.shopJump346)?.scrollIntoView({behavior:'smooth'});});
+ const change=(fn)=>{const ok=fn();if(data)projectProgression();render();if(!ok)notice('Opération impossible',journey.message||'Vérifiez votre solde et vos récompenses.');};
+ main.querySelector('[data-credit343]')?.addEventListener('click',()=>change(()=>journey.testCredit(tx())));
+ main.querySelector('[data-buy-pass343]')?.addEventListener('click',()=>{if(journey.state.premium.balance<PREMIUM_PRICE)return topup('premium',PREMIUM_PRICE);if(confirm('Activer le pass premium pour 500 étoiles premium fictives ? La voie gratuite reste incluse.'))change(()=>journey.buyPremiumPass(tx()));});
+ main.querySelector('[data-claim-all346]')?.addEventListener('click',()=>change(()=>journey.claimPass346()));
+ main.querySelectorAll('[data-claim-level346]').forEach(b=>b.onclick=()=>change(()=>journey.claimPass346(Number(b.dataset.claimLevel346))));
+ main.querySelector('[data-premium-all343]')?.addEventListener('click',()=>change(()=>journey.claimAllPremium()));
+ main.querySelectorAll('[data-premium-claim343]').forEach(b=>b.onclick=()=>change(()=>journey.claimPremium(Number(b.dataset.premiumClaim343))));
+ main.querySelectorAll('[data-premium-good343]').forEach(b=>b.onclick=()=>{const g=PREMIUM_GOODS.find(x=>x.id===b.dataset.premiumGood343);if(g&&journey.state.premium.balance<g.price)return topup('premium',g.price);if(confirm('Confirmer cet achat fictif ?'))change(()=>journey.buyPremiumGood(tx(),b.dataset.premiumGood343));});
+ main.querySelectorAll('[data-refund343]').forEach(b=>b.onclick=()=>{if(confirm('Simuler le remboursement de ce pack et retirer son crédit premium ?'))change(()=>journey.refundPack(tx(),b.dataset.refund343));});
+ main.querySelector('[data-qa-unlock347]')?.addEventListener('click',()=>change(()=>journey.unlockAll347()));
+ main.querySelector('[data-qa-run343]')?.addEventListener('click',()=>change(()=>journey.simulateQuestRun('qa-'+tx())));
+ main.querySelectorAll('[data-pack343]').forEach(b=>b.onclick=()=>packDialog343(b.dataset.pack343,(status)=>change(()=>journey.purchasePack(tx(),b.dataset.pack343,status))));
+ main.querySelector('[data-friend-add343]')?.addEventListener('click',async()=>{const tag=main.querySelector('#friend-tag343').value;await scores.changeFriend(tag,'add');render();});
+ main.querySelectorAll('[data-friend-accept344]').forEach(b=>b.onclick=async()=>{await scores.changeFriend(b.dataset.friendAccept344,'accept');render();});
+ main.querySelectorAll('[data-friend-remove343]').forEach(b=>b.onclick=async()=>{await scores.changeFriend(b.dataset.friendRemove343,'remove');render();});
+ main.querySelector('[data-friends-refresh343]')?.addEventListener('click',()=>scores.refreshFriends());
+ main.querySelectorAll('[data-friends-mode343]').forEach(b=>b.onclick=()=>scores.refreshFriends('endless'));
+
  main.querySelectorAll("[data-roster-tab]").forEach(b=>b.onclick=()=>{rosterTab=b.dataset.rosterTab;render();main.querySelector(`[data-roster-tab="${rosterTab}"]`)?.focus({preventScroll:true});});
  main.querySelectorAll('[data-shop-tab]').forEach(b=>b.onclick=()=>{shopTab=b.dataset.shopTab;render();});
  main.querySelector('[data-pass-all]')?.addEventListener('click',()=>{journey.claimAllPass();projectProgression();render();});
  main.querySelectorAll('[data-view-rank]').forEach(b=>b.onclick=()=>{viewRank=Number(b.dataset.viewRank);render();});
+ main.querySelectorAll('[data-family349]').forEach(b=>b.onclick=()=>{const id=b.dataset.family349,ids=filter.families||[];filter.families=ids.includes(id)?ids.filter(x=>x!==id):ids.length<2?[...ids,id]:ids;render();});
+ main.querySelector('[data-family-clear349]')?.addEventListener('click',()=>{filter.families=[];render();});
+ main.querySelectorAll('[data-family-open349]').forEach(b=>b.onclick=()=>{filter.families=[b.dataset.familyOpen349];rosterTab='guardians';render();});
  main.querySelectorAll('[data-pick-family]').forEach(b=>b.onclick=()=>{filter.family=b.dataset.pickFamily;render();});
  main.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth'}));
- main.querySelectorAll('[data-rank-mode]').forEach(b=>b.onclick=()=>scores.refresh('starlit-v1',b.dataset.rankMode));
+ main.querySelectorAll('[data-rank-scope]').forEach(b=>b.onclick=()=>{rankScope=b.dataset.rankScope;render();if(rankScope==='friends')scores.refreshFriends();});
+ main.querySelector('[data-quests-all]')?.addEventListener('click',()=>{journey.claimAllQuests();projectProgression();render();});
+ main.querySelectorAll('[data-rank-mode]').forEach(b=>b.onclick=()=>scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'foret-v1','endless'));
  main.querySelector('[data-refresh-ranking]')?.addEventListener('click',()=>scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1'));
  main.querySelector('[data-retry-score]')?.addEventListener('click',()=>scores.submit(expedition.result,career.state.name));
- for(const [attr,action] of [['quest',id=>journey.claimQuest(id)],['pass',id=>journey.claimPass(Number(id))],['good',id=>journey.buy(id)],['equip',id=>journey.equip(id)]])main.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>{const ok=action(b.dataset[attr]);if(ok&&attr==='equip'){chaosSettings.skin=journey.state.skin;saveChaosPreferences(preferenceStorage(),chaosSettings);}projectProgression();render();if(!ok)notice('Progression',journey.message);});
+ for(const [attr,action] of [['quest',id=>journey.claimQuest(id)],['pass',id=>journey.claimPass(Number(id))],['good',id=>journey.buy(id)],['equip',id=>journey.equip(id)]])main.querySelectorAll('[data-'+attr+']').forEach(b=>b.onclick=()=>{if(attr==='good'){const g=GOODS.find(x=>x.id===b.dataset.good);if(g&&journey.state.coins<g.cost)return topup('game',g.cost);if(g&&!confirm('Acheter '+g.label+' pour '+g.cost+' étoiles de jeu ?'))return;}const ok=action(b.dataset[attr]);if(ok&&attr==='equip'){chaosSettings.skin=journey.state.skin;saveChaosPreferences(preferenceStorage(),chaosSettings);}projectProgression();render();if(!ok)notice('Progression',journey.message);});
+ main.querySelectorAll('.shop21-item[data-cosmetic]').forEach(el=>{el.onclick=e=>{if(!e.target.closest('button,a'))el.querySelector('[data-good]:not(:disabled)')?.click();};});
+ main.querySelectorAll('[data-map-preview]').forEach(b=>b.onclick=()=>openMapPreview(b.dataset.mapPreview,{journey,topup:cost=>topup('game',cost),notify:m=>notice('Boutique',m),onChange:(kind,id,ok)=>{if(ok&&kind==='equip'){chaosSettings.skin=journey.state.skin;saveChaosPreferences(preferenceStorage(),chaosSettings);}projectProgression();render();}}));
  main.querySelector('[data-hero-prev]')?.addEventListener('click',()=>{heroIndex=(heroIndex+3)%4;render();});
  main.querySelector('[data-hero-next]')?.addEventListener('click',()=>{heroIndex=(heroIndex+1)%4;render();});
  products.bind(main,{render,preview:notice,confirmReset:()=>window.confirm('Effacer uniquement les préférences de démonstration sur cet appareil ?')});
@@ -148,10 +189,11 @@ function bind(){
 
  main.querySelector('[data-start]')?.addEventListener('click',()=>startChaos(false));
  main.querySelector('[data-resume]')?.addEventListener('click',()=>startChaos(true));
- main.querySelector('[data-quick-play]')?.addEventListener('click',()=>{chaosSettings.mode='endless';chaosSettings.seed='';saveChaosPreferences(preferenceStorage(),chaosSettings);startChaos(false);});
+ main.querySelector('[data-quick-play]')?.addEventListener('click',()=>{location.hash='/play';});
+ main.querySelectorAll('[data-map345],[data-soul345]').forEach(b=>b.onclick=()=>change(()=>{const map=b.dataset.map345,id=(map?'map-'+map:'soul-'+b.dataset.soul345);const ok=journey.equip(id);if(ok&&map){chaosSettings.skin=journey.state.skin;saveChaosPreferences(preferenceStorage(),chaosSettings);}return ok;}));
  main.querySelector('[data-quick-resume]')?.addEventListener('click',()=>{chaosSettings.mode='endless';startChaos(true);});
  main.querySelector('[data-finish]')?.addEventListener('click',()=>expedition.finish());
  main.querySelector('[data-abandon]')?.addEventListener('click',()=>expedition.abandon());
 main.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{const r=data.regions.find(r=>r.id===b.dataset.region);if(r.status==='available')location.hash='/prepare';else notice(r.title,r.status==='locked'?'Région verrouillée dans cette démonstration. Condition définitive à valider.':'Région conceptuelle, indisponible dans cette démonstration.');});main.querySelector('[data-launch]')?.addEventListener('click',async()=>{notice('Moteur Chaos intégré','Le combat se lance depuis la préparation. La simulation reste disponible dans les outils de test.');});main.querySelectorAll('[data-reload]').forEach(b=>b.onclick=load);main.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>{if(b.dataset.state==='error')loadState='error';else {data={...data,guardians:[]};loadState='ready';}location.hash='/collection';render();});main.querySelector('[data-reset]')?.addEventListener('click',()=>{filter={family:'Toutes',classId:'Toutes',status:'Tous',query:''};render();});for(const [selector,key] of [['#class-filter','classId'],['#family','family'],['#status','status'],['#search','query']])main.querySelector(selector)?.addEventListener('change',e=>{filter[key]=e.target.value;render();});}
 async function load(){loadState='loading';render();try{catalogData=await bridge.getCatalog();let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw new Error('Stockage inaccessible');}};}progression=new DemoProgression(storage,catalogData,{saveKey:"elemental-tower.chaos.meta.v1"});projectProgression();loadState='ready';}catch{loadState='error';}render();}
-window.addEventListener('hashchange',()=>{if(location.hash==='#/ranking')scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');if(expedition.state==='running' && location.hash!=='#/run'){expedition.abandon();return;}render(true);});load();products.load();scores.flush(career.state.name);scores.api('player').then(p=>{scores.identity=p;}).catch(()=>{});if(location.hash==='#/ranking')scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');
+window.addEventListener('hashchange',()=>{if(location.hash==='#/ranking'&&rankScope==='friends')scores.refreshFriends();if(['#/ranking','#/home',''].includes(location.hash))scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');if(expedition.state==='running' && location.hash!=='#/run'){expedition.abandon();return;}render(true);});load();products.load();scores.flush(career.state.name);scores.api('player').then(p=>{scores.identity=p;}).catch(()=>{});if(location.hash==='#/ranking'&&rankScope==='friends')scores.refreshFriends();if(['#/ranking','#/home',''].includes(location.hash))scores.refresh(MAPS.find(m=>m.id===chaosSettings.skin)?.board||'starlit-v1');

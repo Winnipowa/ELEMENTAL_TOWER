@@ -1,0 +1,56 @@
+{
+  "mechanics": {
+    "base": 18,
+    "buff": 21.599999999999994,
+    "healRatio": 1.1999999999999997,
+    "poisonRatio": 1.2,
+    "upgrade": true,
+    "persisted": true,
+    "snapshot": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "resume": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "gold": 960
+  },
+  "opening": [
+    {
+      "seed": 3501,
+      "start": 165,
+      "deployed": 3,
+      "wave": 1,
+      "life": 100,
+      "gold": 106,
+      "seconds": 11.3,
+      "finished": false
+    },
+    {
+      "seed": 3502,
+      "start": 165,
+      "deployed": 3,
+      "wave": 1,
+      "life": 100,
+      "gold": 107,
+      "seconds": 11.05,
+      "finished": false
+    },
+    {
+      "seed": 3503,
+      "start": 165,
+      "deployed": 3,
+      "wave": 1,
+      "life": 100,
+      "gold": 107,
+      "seconds": 10.4,
+      "finished": false
+    }
+  ],
+  "errors": []
+}

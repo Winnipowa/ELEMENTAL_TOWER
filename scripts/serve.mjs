@@ -18,7 +18,7 @@ export function createAppServer({scoreFile=':memory:'}={}){const scores=new Scor
  }catch{res.writeHead(404);res.end('Fichier introuvable');}
 });server.on('close',()=>scores.close());return server;}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const port=Number(process.env.PORT||4187),server=createAppServer({scoreFile:process.env.SCORE_DB||fileURLToPath(new URL('../server-data/scores.sqlite',import.meta.url))});
+ const port=Number(process.env.PORT||4199),server=createAppServer({scoreFile:process.env.SCORE_DB||fileURLToPath(new URL('../server-data/scores-v351.sqlite',import.meta.url))});
  server.on('error',e=>{console.error(e.message);process.exitCode=1;});
  server.listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`Elemental Tower : http://127.0.0.1:${server.address().port}/meta/index.html`));
 }

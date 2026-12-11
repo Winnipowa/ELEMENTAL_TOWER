@@ -1,2 +1,2 @@
-export const PROTOTYPE_VERSION='0.21.0';
-export const REFERENCE_LOT='DA-05';
+export const PROTOTYPE_VERSION='0.36.0';
+export const REFERENCE_LOT='V36 · fusion P0';

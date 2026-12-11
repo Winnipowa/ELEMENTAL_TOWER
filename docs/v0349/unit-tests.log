@@ -1,0 +1,1176 @@
+
+> elemental-tower-chaos@0.34.9 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: legendary gate transfers locked odds to common without losing normalization or mutating input
+ok 1 - legendary gate transfers locked odds to common without losing normalization or mutating input
+  ---
+  duration_ms: 1.130743
+  type: 'test'
+  ...
+# Subtest: reward curve and all gold generators are reduced and bounded
+ok 2 - reward curve and all gold generators are reduced and bounded
+  ---
+  duration_ms: 0.489077
+  type: 'test'
+  ...
+# Subtest: every family has a legendary, new passives are unique and historic slots retain tactical separation
+ok 3 - every family has a legendary, new passives are unique and historic slots retain tactical separation
+  ---
+  duration_ms: 4.99824
+  type: 'test'
+  ...
+# Subtest: every guardian gains real damage, cadence and HP at five stars without changing ranks one to four
+ok 4 - every guardian gains real damage, cadence and HP at five stars without changing ranks one to four
+  ---
+  duration_ms: 2.445043
+  type: 'test'
+  ...
+# Subtest: late enemy HP remains increasing but grows much slower than the previous exponential curve
+ok 5 - late enemy HP remains increasing but grows much slower than the previous exponential curve
+  ---
+  duration_ms: 0.50455
+  type: 'test'
+  ...
+# Subtest: a boss appears exactly every fifth wave across seeds and never removes more than 25 nexus HP
+ok 6 - a boss appears exactly every fifth wave across seeds and never removes more than 25 nexus HP
+  ---
+  duration_ms: 4.008609
+  type: 'test'
+  ...
+# Subtest: support area includes caster and boundary, excludes distant, dead and empty units
+ok 7 - support area includes caster and boundary, excludes distant, dead and empty units
+  ---
+  duration_ms: 1.233268
+  type: 'test'
+  ...
+# Subtest: support descriptions announce skill, mana and radius instead of timed global healing
+ok 8 - support descriptions announce skill, mana and radius instead of timed global healing
+  ---
+  duration_ms: 0.326742
+  type: 'test'
+  ...
+# Subtest: 0.10 checkpoints migrate while preserving damage, shields, shop ranks and spending
+ok 9 - 0.10 checkpoints migrate while preserving damage, shields, shop ranks and spending
+  ---
+  duration_ms: 1.468573
+  type: 'test'
+  ...
+# Subtest: isolated catalog and missing request rejection
+ok 10 - isolated catalog and missing request rejection
+  ---
+  duration_ms: 8.525653
+  type: 'test'
+  ...
+# Subtest: lifecycle victory, exactly one result, no catalog mutation
+ok 11 - lifecycle victory, exactly one result, no catalog mutation
+  ---
+  duration_ms: 3.196947
+  type: 'test'
+  ...
+# Subtest: lifecycle defeat, exactly one result, no catalog mutation
+ok 12 - lifecycle defeat, exactly one result, no catalog mutation
+  ---
+  duration_ms: 2.383731
+  type: 'test'
+  ...
+# Subtest: lifecycle abandoned, exactly one result, no catalog mutation
+ok 13 - lifecycle abandoned, exactly one result, no catalog mutation
+  ---
+  duration_ms: 5.772817
+  type: 'test'
+  ...
+# Subtest: locked regions, locked guardians, invalid version and doctrines refused
+ok 14 - locked regions, locked guardians, invalid version and doctrines refused
+  ---
+  duration_ms: 1.619851
+  type: 'test'
+  ...
+# Subtest: recover from connection-error
+ok 15 - recover from connection-error
+  ---
+  duration_ms: 1.223673
+  type: 'test'
+  ...
+# Subtest: recover from open-error
+ok 16 - recover from open-error
+  ---
+  duration_ms: 1.101249
+  type: 'test'
+  ...
+# Subtest: duplicate start guarded and unsubscribe supported
+ok 17 - duplicate start guarded and unsubscribe supported
+  ---
+  duration_ms: 1.097023
+  type: 'test'
+  ...
+# Subtest: foreign and duplicate results cannot replace the active result
+ok 18 - foreign and duplicate results cannot replace the active result
+  ---
+  duration_ms: 0.58428
+  type: 'test'
+  ...
+# Subtest: mixed augment rarities follow 55/35/10 weights and remain deterministic without duplicate choices
+ok 19 - mixed augment rarities follow 55/35/10 weights and remain deterministic without duplicate choices
+  ---
+  duration_ms: 133.521765
+  type: 'test'
+  ...
+# Subtest: augment rarity selection falls back to eligible tiers when capped powers are exhausted
+ok 20 - augment rarity selection falls back to eligible tiers when capped powers are exhausted
+  ---
+  duration_ms: 0.667445
+  type: 'test'
+  ...
+# Subtest: card framing covers all 185 portraits with valid in-image bounds
+ok 21 - card framing covers all 185 portraits with valid in-image bounds
+  ---
+  duration_ms: 4.957889
+  type: 'test'
+  ...
+# Subtest: same seed and stream state reproduce draws; different streams remain independent
+ok 22 - same seed and stream state reproduce draws; different streams remain independent
+  ---
+  duration_ms: 1.704427
+  type: 'test'
+  ...
+# Subtest: infinite waves continue beyond 12, have periodic bosses and bounded entity counts
+ok 23 - infinite waves continue beyond 12, have periodic bosses and bounded entity counts
+  ---
+  duration_ms: 1.165316
+  type: 'test'
+  ...
+# Subtest: augment offers are three distinct, valid options across empty and developed boards
+ok 24 - augment offers are three distinct, valid options across empty and developed boards
+  ---
+  duration_ms: 3.163986
+  type: 'test'
+  ...
+# Subtest: prism and relay combine projectiles with chains; control and spell builds accumulate
+ok 25 - prism and relay combine projectiles with chains; control and spell builds accumulate
+  ---
+  duration_ms: 0.555727
+  type: 'test'
+  ...
+# Subtest: checkpoint validation rejects corrupt data, foreign IDs, duplicate units and bad pending choices
+ok 26 - checkpoint validation rejects corrupt data, foreign IDs, duplicate units and bad pending choices
+  ---
+  duration_ms: 1.279378
+  type: 'test'
+  ...
+# Subtest: endless results above 12 persist, suspended sessions do not count and classic records stay separate
+ok 27 - endless results above 12 persist, suspended sessions do not count and classic records stay separate
+  ---
+  duration_ms: 0.938503
+  type: 'test'
+  ...
+# Subtest: bonuses are a seeded permutation, independent from the shop stream
+ok 28 - bonuses are a seeded permutation, independent from the shop stream
+  ---
+  duration_ms: 1.333379
+  type: 'test'
+  ...
+# Subtest: shield absorbs before HP, caps at 100%, healing caps at maximum HP
+ok 29 - shield absorbs before HP, caps at 100%, healing caps at maximum HP
+  ---
+  duration_ms: 0.277168
+  type: 'test'
+  ...
+# Subtest: support economy only counts occupied slots and deployed support guardians
+ok 30 - support economy only counts occupied slots and deployed support guardians
+  ---
+  duration_ms: 0.303147
+  type: 'test'
+  ...
+# Subtest: all enemy archetypes have faster speeds, finite growth and raiders remain bounded
+ok 31 - all enemy archetypes have faster speeds, finite growth and raiders remain bounded
+  ---
+  duration_ms: 0.407003
+  type: 'test'
+  ...
+# Subtest: forge prices grow predictably and reject invalid purchase counts
+ok 32 - forge prices grow predictably and reject invalid purchase counts
+  ---
+  duration_ms: 1.41366
+  type: 'test'
+  ...
+# Subtest: all thirteen summaries show actual numbers, including repeat levels and caps
+ok 33 - all thirteen summaries show actual numbers, including repeat levels and caps
+  ---
+  duration_ms: 17.115174
+  type: 'test'
+  ...
+# Subtest: run statistics reject invalid values, strip unknown fields and survive local history reload
+ok 34 - run statistics reject invalid values, strip unknown fields and survive local history reload
+  ---
+  duration_ms: 1.028789
+  type: 'test'
+  ...
+# Subtest: forge checkpoint validates price, cached offer and chosen options
+ok 35 - forge checkpoint validates price, cached offer and chosen options
+  ---
+  duration_ms: 1.486108
+  type: 'test'
+  ...
+# Subtest: 0.8 checkpoints migrate without modifying the stored object or inventing old measurements
+ok 36 - 0.8 checkpoints migrate without modifying the stored object or inventing old measurements
+  ---
+  duration_ms: 0.271669
+  type: 'test'
+  ...
+# Subtest: only lightning guardians emit electricity; every guardian has a typed shape
+ok 37 - only lightning guardians emit electricity; every guardian has a typed shape
+  ---
+  duration_ms: 1.396464
+  type: 'test'
+  ...
+# Subtest: poison damage respects remaining lifetime and stops after expiration
+ok 38 - poison damage respects remaining lifetime and stops after expiration
+  ---
+  duration_ms: 0.399081
+  type: 'test'
+  ...
+# Subtest: poison spreads to two nearby living targets with diminishing strength and finite generations
+ok 39 - poison spreads to two nearby living targets with diminishing strength and finite generations
+  ---
+  duration_ms: 1.461141
+  type: 'test'
+  ...
+# Subtest: freeze blocks movement, releases partial time, prevents permanent locking and shortens boss control
+ok 40 - freeze blocks movement, releases partial time, prevents permanent locking and shortens boss control
+  ---
+  duration_ms: 0.297829
+  type: 'test'
+  ...
+# Subtest: all 37 live guardians have matching rarity/family profiles and real star progression
+ok 41 - all 37 live guardians have matching rarity/family profiles and real star progression
+  ---
+  duration_ms: 18.433149
+  type: 'test'
+  ...
+# Subtest: common ice scales from one frozen target to groups; legendary adds post-freeze slow and cross-element fragility
+ok 42 - common ice scales from one frozen target to groups; legendary adds post-freeze slow and cross-element fragility
+  ---
+  duration_ms: 0.178319
+  type: 'test'
+  ...
+# Subtest: fragility never boosts its own element and humidity amplifies only lightning
+ok 43 - fragility never boosts its own element and humidity amplifies only lightning
+  ---
+  duration_ms: 0.16585
+  type: 'test'
+  ...
+# Subtest: multiple shields add independently, survive damage/save validation above 30%, cap at one health bar
+ok 44 - multiple shields add independently, survive damage/save validation above 30%, cap at one health bar
+  ---
+  duration_ms: 0.237758
+  type: 'test'
+  ...
+# Subtest: enemy gold rises at milestones with a modest cap and is unchanged in the opening waves
+ok 45 - enemy gold rises at milestones with a modest cap and is unchanged in the opening waves
+  ---
+  duration_ms: 0.393002
+  type: 'test'
+  ...
+# Subtest: poison propagation retains the source-specific radius and target limit
+ok 46 - poison propagation retains the source-specific radius and target limit
+  ---
+  duration_ms: 0.409256
+  type: 'test'
+  ...
+# Subtest: V0.30 : drapeaux — huit familles en 0.30, Sylve toujours historique
+ok 47 - V0.30 : drapeaux — huit familles en 0.30, Sylve toujours historique
+  ---
+  duration_ms: 2.539176
+  type: 'test'
+  ...
+# Subtest: Sylve : bonus historique et paliers inchangés (non-régression)
+ok 48 - Sylve : bonus historique et paliers inchangés (non-régression)
+  ---
+  duration_ms: 0.370258
+  type: 'test'
+  ...
+# Subtest: V0.30 : les paliers comptent des gardiens distincts et le palier supérieur remplace le précédent
+ok 49 - V0.30 : les paliers comptent des gardiens distincts et le palier supérieur remplace le précédent
+  ---
+  duration_ms: 0.607275
+  type: 'test'
+  ...
+# Subtest: Aurore : constellation déterministe, étoiles au-dessus des socles, couverture croissante au palier 4
+ok 50 - Aurore : constellation déterministe, étoiles au-dessus des socles, couverture croissante au palier 4
+  ---
+  duration_ms: 0.824902
+  type: 'test'
+  ...
+# Subtest: Crépuscule : âmes, invocations bornées par le palier, évolution et plafond de puissance
+ok 51 - Crépuscule : âmes, invocations bornées par le palier, évolution et plafond de puissance
+  ---
+  duration_ms: 0.374704
+  type: 'test'
+  ...
+# Subtest: Écho : un seul tirage par compétence, deux clones maximum, aucun mana ni soin du Nexus
+ok 52 - Écho : un seul tirage par compétence, deux clones maximum, aucun mana ni soin du Nexus
+  ---
+  duration_ms: 0.830662
+  type: 'test'
+  ...
+# Subtest: Écho : résonance des membres bornée (mana sous le plafond de 18, un écho d’attaque au plus par cycle)
+ok 53 - Écho : résonance des membres bornée (mana sous le plafond de 18, un écho d’attaque au plus par cycle)
+  ---
+  duration_ms: 20.175794
+  type: 'test'
+  ...
+# Subtest: Crépuscule — Sentinelles : 2 puis 4, cycle 3,5 s / 3,5 s décalé, placement hors socles et près du chemin
+ok 54 - Crépuscule — Sentinelles : 2 puis 4, cycle 3,5 s / 3,5 s décalé, placement hors socles et près du chemin
+  ---
+  duration_ms: 143.106303
+  type: 'test'
+  ...
+# Subtest: Classes simplifiées : un bonus clair par classe, Chasseur inchangé, réglage indépendant
+ok 55 - Classes simplifiées : un bonus clair par classe, Chasseur inchangé, réglage indépendant
+  ---
+  duration_ms: 1.551878
+  type: 'test'
+  ...
+# Subtest: Relances gratuites sans plafond ; Givre figé en début de vague ; V34 progression tardive maîtrisée
+ok 56 - Relances gratuites sans plafond ; Givre figé en début de vague ; V34 progression tardive maîtrisée
+  ---
+  duration_ms: 42.640966
+  type: 'test'
+  ...
+# Subtest: Foudre : chaînes conservées et renforcées au palier 4, décharge limitée contre les boss
+ok 57 - Foudre : chaînes conservées et renforcées au palier 4, décharge limitée contre les boss
+  ---
+  duration_ms: 0.521175
+  type: 'test'
+  ...
+# Subtest: Braise : charges plafonnées, dégâts linéaires par charge, zones utiles depuis chaque socle
+ok 58 - Braise : charges plafonnées, dégâts linéaires par charge, zones utiles depuis chaque socle
+  ---
+  duration_ms: 3.49166
+  type: 'test'
+  ...
+# Subtest: Givre : éclats non récursifs, fracture réservée au sort original
+ok 59 - Givre : éclats non récursifs, fracture réservée au sort original
+  ---
+  duration_ms: 0.183657
+  type: 'test'
+  ...
+# Subtest: Souffle : recul plafonné par vague, tornade sur les coordonnées réelles du chemin
+ok 60 - Souffle : recul plafonné par vague, tornade sur les coordonnées réelles du chemin
+  ---
+  duration_ms: 0.291188
+  type: 'test'
+  ...
+# Subtest: Marée : boucliers et mana bornés, le palier 4 protège aussi les alliés proches
+ok 61 - Marée : boucliers et mana bornés, le palier 4 protège aussi les alliés proches
+  ---
+  duration_ms: 0.089024
+  type: 'test'
+  ...
+# Subtest: Reproductibilité : bonus d’emplacement dérivés de la graine, sauvegardes inchangées
+ok 62 - Reproductibilité : bonus d’emplacement dérivés de la graine, sauvegardes inchangées
+  ---
+  duration_ms: 1.96488
+  type: 'test'
+  ...
+# Subtest: V0.30 : couche moteur injectée une seule fois, après toutes les autres couches, avec ses fichiers
+ok 63 - V0.30 : couche moteur injectée une seule fois, après toutes les autres couches, avec ses fichiers
+  ---
+  duration_ms: 6.849959
+  type: 'test'
+  ...
+# Subtest: registre : six fusions, identifiants stables, deux familles chacune, raretés Or ou Prismatique, trois activées (lot B)
+ok 64 - registre : six fusions, identifiants stables, deux familles chacune, raretés Or ou Prismatique, trois activées (lot B)
+  ---
+  duration_ms: 1.150333
+  type: 'test'
+  ...
+# Subtest: éligibilité : 2 gardiens distincts par famille ; un bi-famille compte pour ses deux familles, jamais deux fois dans la même
+ok 65 - éligibilité : 2 gardiens distincts par famille ; un bi-famille compte pour ses deux familles, jamais deux fois dans la même
+  ---
+  duration_ms: 0.304509
+  type: 'test'
+  ...
+# Subtest: tirage : fusion jamais proposée si impossible, environ 50 % quand éligible, jamais deux fois, graines sans fusion inchangées
+ok 66 - tirage : fusion jamais proposée si impossible, environ 50 % quand éligible, jamais deux fois, graines sans fusion inchangées
+  ---
+  duration_ms: 52.129791
+  type: 'test'
+  ...
+# Subtest: sauvegarde : fusion acquise et choix d’Emblème en cours acceptés par la reprise ; résumés chiffrés présents
+ok 67 - sauvegarde : fusion acquise et choix d’Emblème en cours acceptés par la reprise ; résumés chiffrés présents
+  ---
+  duration_ms: 12.376184
+  type: 'test'
+  ...
+# Subtest: réglages : plafonds présents pour chaque fusion activée
+ok 68 - réglages : plafonds présents pour chaque fusion activée
+  ---
+  duration_ms: 0.206401
+  type: 'test'
+  ...
+# Subtest: paid shop tiers unlock two stars then three stars with explicit normalized probabilities
+ok 69 - paid shop tiers unlock two stars then three stars with explicit normalized probabilities
+  ---
+  duration_ms: 1.340469
+  type: 'test'
+  ...
+# Subtest: rank drawing respects exact boundaries, paid tier caps and its own seeded stream
+ok 70 - rank drawing respects exact boundaries, paid tier caps and its own seeded stream
+  ---
+  duration_ms: 0.403988
+  type: 'test'
+  ...
+# Subtest: rank price equals the underlying copy value and cannot yield an invented resale investment
+ok 71 - rank price equals the underlying copy value and cannot yield an invented resale investment
+  ---
+  duration_ms: 0.147783
+  type: 'test'
+  ...
+# Subtest: stock rank validation rejects locked tiers and malformed RNG state
+ok 72 - stock rank validation rejects locked tiers and malformed RNG state
+  ---
+  duration_ms: 0.296927
+  type: 'test'
+  ...
+# Subtest: 0.9 checkpoints retain money and metrics while starting the new paid rank progression at tier one
+ok 73 - 0.9 checkpoints retain money and metrics while starting the new paid rank progression at tier one
+  ---
+  duration_ms: 0.872454
+  type: 'test'
+  ...
+# (node:2944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalogue généré et moteur : même empreinte, 37 IDs et données de combat
+ok 74 - catalogue généré et moteur : même empreinte, 37 IDs et données de combat
+  ---
+  duration_ms: 12.079196
+  type: 'test'
+  ...
+# Subtest: assets des fiches présents et locaux
+ok 75 - assets des fiches présents et locaux
+  ---
+  duration_ms: 126.452245
+  type: 'test'
+  ...
+# Subtest: historique local : résultat idempotent, relecture et statistiques
+ok 76 - historique local : résultat idempotent, relecture et statistiques
+  ---
+  duration_ms: 2.478103
+  type: 'test'
+  ...
+# Subtest: simulation et erreur de chargement exclues du carnet
+ok 77 - simulation et erreur de chargement exclues du carnet
+  ---
+  duration_ms: 0.11963
+  type: 'test'
+  ...
+# Subtest: résultats invalides et versions étrangères refusés
+ok 78 - résultats invalides et versions étrangères refusés
+  ---
+  duration_ms: 0.270298
+  type: 'test'
+  ...
+# Subtest: quota, historique corrompu/futur et conflit entre onglets préservent les données
+ok 79 - quota, historique corrompu/futur et conflit entre onglets préservent les données
+  ---
+  duration_ms: 0.388124
+  type: 'test'
+  ...
+# Subtest: historique borné et réinitialisation isolée
+ok 80 - historique borné et réinitialisation isolée
+  ---
+  duration_ms: 49.080898
+  type: 'test'
+  ...
+# Subtest: adaptateur réel refuse collection et règles incompatibles avant le montage
+ok 81 - adaptateur réel refuse collection et règles incompatibles avant le montage
+  ---
+  duration_ms: 1.97133
+  type: 'test'
+  ...
+# Subtest: serveur : entrée, types MIME, lecture seule et dépôt non exposé
+ok 82 - serveur : entrée, types MIME, lecture seule et dépôt non exposé
+  ---
+  duration_ms: 33.081996
+  type: 'test'
+  ...
+# Subtest: all ordinary enemies cost one nexus HP; boss leak rises by five every five waves and stays capped at 25
+ok 83 - all ordinary enemies cost one nexus HP; boss leak rises by five every five waves and stays capped at 25
+  ---
+  duration_ms: 1.415763
+  type: 'test'
+  ...
+# Subtest: siege rejoin projects on the nearest forward path instead of rewinding to the encounter
+ok 84 - siege rejoin projects on the nearest forward path instead of rewinding to the encounter
+  ---
+  duration_ms: 0.243387
+  type: 'test'
+  ...
+# Subtest: new pass powers remain unavailable by default and become eligible after unlock
+ok 85 - new pass powers remain unavailable by default and become eligible after unlock
+  ---
+  duration_ms: 7.954533
+  type: 'test'
+  ...
+# Subtest: Paris quest periods follow midnight, Mondays and year boundaries
+ok 86 - Paris quest periods follow midnight, Mondays and year boundaries
+  ---
+  duration_ms: 14.821688
+  type: 'test'
+  ...
+# Subtest: new players earn guardians through run milestones; veterans keep their previous guardians
+ok 87 - new players earn guardians through run milestones; veterans keep their previous guardians
+  ---
+  duration_ms: 1.576525
+  type: 'test'
+  ...
+# Subtest: suspension and resume count cumulative waves/fusions once and award completion only once
+ok 88 - suspension and resume count cumulative waves/fusions once and award completion only once
+  ---
+  duration_ms: 1.345777
+  type: 'test'
+  ...
+# Subtest: quest claim is single-use, persists, and cannot be claimed early
+ok 89 - quest claim is single-use, persists, and cannot be claimed early
+  ---
+  duration_ms: 3.512702
+  type: 'test'
+  ...
+# Subtest: daily reset preserves weekly progression, currency and pass; clock rollback cannot reset claims
+ok 90 - daily reset preserves weekly progression, currency and pass; clock rollback cannot reset claims
+  ---
+  duration_ms: 1.230714
+  type: 'test'
+  ...
+# Subtest: run milestones unlock guardians; pass powers require earned XP and a single claim
+ok 91 - run milestones unlock guardians; pass powers require earned XP and a single claim
+  ---
+  duration_ms: 1.199347
+  type: 'test'
+  ...
+# Subtest: store purchase deducts currency once, prevents overdraft, equips owned cosmetic only
+ok 92 - store purchase deducts currency once, prevents overdraft, equips owned cosmetic only
+  ---
+  duration_ms: 1.14836
+  type: 'test'
+  ...
+# Subtest: duplicate cosmetic pass item converts to currency without taking away ownership
+ok 93 - duplicate cosmetic pass item converts to currency without taking away ownership
+  ---
+  duration_ms: 0.874368
+  type: 'test'
+  ...
+# Subtest: blocked, corrupt and concurrent storage never grant false purchases or overwrite previous data
+ok 94 - blocked, corrupt and concurrent storage never grant false purchases or overwrite previous data
+  ---
+  duration_ms: 1.768705
+  type: 'test'
+  ...
+# Subtest: mock and invalid results cannot award XP
+ok 95 - mock and invalid results cannot award XP
+  ---
+  duration_ms: 0.711432
+  type: 'test'
+  ...
+# Subtest: each Nexus level improves star odds, and paid tiers can only improve them further
+ok 96 - each Nexus level improves star odds, and paid tiers can only improve them further
+  ---
+  duration_ms: 1.711258
+  type: 'test'
+  ...
+# Subtest: Nexus XP derives from cleared waves, levels at each fourth wave and stops at level six
+ok 97 - Nexus XP derives from cleared waves, levels at each fourth wave and stops at level six
+  ---
+  duration_ms: 0.368365
+  type: 'test'
+  ...
+# Subtest: Nexus ranks unlock automatically; purchases accelerate and cannot reduce earned probabilities
+ok 98 - Nexus ranks unlock automatically; purchases accelerate and cannot reduce earned probabilities
+  ---
+  duration_ms: 0.346432
+  type: 'test'
+  ...
+# Subtest: all 37 guardians have exactly two distinct canonical families in both source and interface catalogs
+ok 99 - all 37 guardians have exactly two distinct canonical families in both source and interface catalogs
+  ---
+  duration_ms: 11.844754
+  type: 'test'
+  ...
+# Subtest: V34 opening remains identical and late HP increases continuously with tapered growth
+ok 100 - V34 opening remains identical and late HP increases continuously with tapered growth
+  ---
+  duration_ms: 2.37691
+  type: 'test'
+  ...
+# Subtest: one elite at a time from 101, alternating species by decade, never on a boss wave
+ok 101 - one elite at a time from 101, alternating species by decade, never on a boss wave
+  ---
+  duration_ms: 7.389702
+  type: 'test'
+  ...
+# Subtest: elites remain weaker than the main boss and retain different identities
+ok 102 - elites remain weaker than the main boss and retain different identities
+  ---
+  duration_ms: 1.705369
+  type: 'test'
+  ...
+# Subtest: late siege damage has a finite cap instead of one-shot exponential damage
+ok 103 - late siege damage has a finite cap instead of one-shot exponential damage
+  ---
+  duration_ms: 0.394715
+  type: 'test'
+  ...
+# Subtest: V0.30 : elites are immune to freeze and push, normal enemies have a per-wave wind cap
+ok 104 - V0.30 : elites are immune to freeze and push, normal enemies have a per-wave wind cap
+  ---
+  duration_ms: 0.349136
+  type: 'test'
+  ...
+# Subtest: siege rage starts after 20 seconds and is bounded even during very long fights
+ok 105 - siege rage starts after 20 seconds and is bounded even during very long fights
+  ---
+  duration_ms: 0.126671
+  type: 'test'
+  ...
+# Subtest: shop and pass contain no guardian purchases; starter soul and board are free
+ok 106 - shop and pass contain no guardian purchases; starter soul and board are free
+  ---
+  duration_ms: 13.697465
+  type: 'test'
+  ...
+# Subtest: guardians unlock at actual wave milestones and remain available after death and reload
+ok 107 - guardians unlock at actual wave milestones and remain available after death and reload
+  ---
+  duration_ms: 2.271482
+  type: 'test'
+  ...
+# Subtest: cosmetic soul/map purchases persist and cannot equip unowned items or change combat data
+ok 108 - cosmetic soul/map purchases persist and cannot equip unowned items or change combat data
+  ---
+  duration_ms: 1.446689
+  type: 'test'
+  ...
+# Subtest: 5-star bonuses actually differentiate HP, damage, cadence, DOT, healing and control
+ok 109 - 5-star bonuses actually differentiate HP, damage, cadence, DOT, healing and control
+  ---
+  duration_ms: 0.34506
+  type: 'test'
+  ...
+# Subtest: future boards accept different path and slot counts while refusing duplicate or off-board placements
+ok 110 - future boards accept different path and slot counts while refusing duplicate or off-board placements
+  ---
+  duration_ms: 0.541456
+  type: 'test'
+  ...
+# (node:3010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: finished run grants stars once; suspensions, duplicates, abandoned zero-wave runs and mock results cannot farm them
+ok 111 - finished run grants stars once; suspensions, duplicates, abandoned zero-wave runs and mock results cannot farm them
+  ---
+  duration_ms: 16.001976
+  type: 'test'
+  ...
+# Subtest: legacy completed sessions receive missing stars once; unfinished sessions are not paid
+ok 112 - legacy completed sessions receive missing stars once; unfinished sessions are not paid
+  ---
+  duration_ms: 2.131912
+  type: 'test'
+  ...
+# Subtest: claim-all pass awards only ready unclaimed tiers atomically and is idempotent
+ok 113 - claim-all pass awards only ready unclaimed tiers atomically and is idempotent
+  ---
+  duration_ms: 2.46304
+  type: 'test'
+  ...
+# Subtest: rename updates all existing leaderboard rows immediately and keeps the same stable public tag
+ok 114 - rename updates all existing leaderboard rows immediately and keeps the same stable public tag
+  ---
+  duration_ms: 2.266855
+  type: 'test'
+  ...
+# Subtest: rank previews exactly match base combat HP, attacks, cadence and skill scaling through 5 stars
+ok 115 - rank previews exactly match base combat HP, attacks, cadence and skill scaling through 5 stars
+  ---
+  duration_ms: 8.746596
+  type: 'test'
+  ...
+# Subtest: nine coherent families and six roles cover 37 guardians; no family bonus silently targets the entire team
+ok 116 - nine coherent families and six roles cover 37 guardians; no family bonus silently targets the entire team
+  ---
+  duration_ms: 2.596311
+  type: 'test'
+  ...
+# Subtest: each primary visual family has a Common, Rare, Epic and Legendary guardian
+ok 117 - each primary visual family has a Common, Rare, Epic and Legendary guardian
+  ---
+  duration_ms: 0.973066
+  type: 'test'
+  ...
+# Subtest: new family guardians execute the declared element and have complete evolution frames
+ok 118 - new family guardians execute the declared element and have complete evolution frames
+  ---
+  duration_ms: 0.463598
+  type: 'test'
+  ...
+# Subtest: versioned external catalogs cover all cosmetic categories, mission periods and cosmetic-only Pass refs
+ok 119 - versioned external catalogs cover all cosmetic categories, mission periods and cosmetic-only Pass refs
+  ---
+  duration_ms: 2.75491
+  type: 'test'
+  ...
+# Subtest: catalog port propagates transport failures and supports a completely empty bundle
+ok 120 - catalog port propagates transport failures and supports a completely empty bundle
+  ---
+  duration_ms: 0.503308
+  type: 'test'
+  ...
+# Subtest: mission QA handles all four states, prerequisite rollback and invalid/mock caller rejection
+ok 121 - mission QA handles all four states, prerequisite rollback and invalid/mock caller rejection
+  ---
+  duration_ms: 0.538131
+  type: 'test'
+  ...
+# Subtest: Pass markers require QA, do not grant anything and reconcile when points are lowered
+ok 122 - Pass markers require QA, do not grant anything and reconcile when points are lowered
+  ---
+  duration_ms: 0.933226
+  type: 'test'
+  ...
+# Subtest: preference changes persist only in the new key, reset preserves META-03/V0.9
+ok 123 - preference changes persist only in the new key, reset preserves META-03/V0.9
+  ---
+  duration_ms: 0.517439
+  type: 'test'
+  ...
+# Subtest: corrupt/future preferences, quota and cross-tab writes never overwrite originals or report success
+ok 124 - corrupt/future preferences, quota and cross-tab writes never overwrite originals or report success
+  ---
+  duration_ms: 0.218189
+  type: 'test'
+  ...
+# Subtest: preference presentation applies only the requested UI classes
+ok 125 - preference presentation applies only the requested UI classes
+  ---
+  duration_ms: 0.193832
+  type: 'test'
+  ...
+# Subtest: module is replaceable, preserves loading/error/retry, and ignores stale catalog responses
+ok 126 - module is replaceable, preserves loading/error/retry, and ignores stale catalog responses
+  ---
+  duration_ms: 0.744732
+  type: 'test'
+  ...
+# Subtest: external catalog validation, references, duplicates, empty catalog, cycles
+ok 127 - external catalog validation, references, duplicates, empty catalog, cycles
+  ---
+  duration_ms: 5.443279
+  type: 'test'
+  ...
+# Subtest: save/reopen, deterministic chapter progression, duplicate objective, V0.9 untouched
+ok 128 - save/reopen, deterministic chapter progression, duplicate objective, V0.9 untouched
+  ---
+  duration_ms: 1.370654
+  type: 'test'
+  ...
+# Subtest: known V1 migration deferred until save; corrupt/future saves preserved
+ok 129 - known V1 migration deferred until save; corrupt/future saves preserved
+  ---
+  duration_ms: 0.301284
+  type: 'test'
+  ...
+# Subtest: catalog change preserves known IDs, archives missing, no automatic grant or unarchive
+ok 130 - catalog change preserves known IDs, archives missing, no automatic grant or unarchive
+  ---
+  duration_ms: 0.273672
+  type: 'test'
+  ...
+# Subtest: quota, blocked storage and concurrent edits fail without false success; reset only dedicated key
+ok 131 - quota, blocked storage and concurrent edits fail without false success; reset only dedicated key
+  ---
+  duration_ms: 0.29186
+  type: 'test'
+  ...
+# (node:3054) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: score derives from waves and bounded secondary metrics; malformed scores are rejected
+ok 132 - score derives from waves and bounded secondary metrics; malformed scores are rejected
+  ---
+  duration_ms: 1.209522
+  type: 'test'
+  ...
+# Subtest: every finished session gets a row; best rank is kept after a worse game and gains places only on a new record
+ok 133 - every finished session gets a row; best rank is kept after a worse game and gains places only on a new record
+  ---
+  duration_ms: 4.083552
+  type: 'test'
+  ...
+# Subtest: score submission is idempotent and a different player cannot hijack a session
+ok 134 - score submission is idempotent and a different player cannot hijack a session
+  ---
+  duration_ms: 2.000374
+  type: 'test'
+  ...
+# Subtest: SQLite persistence survives server restart without mixing players
+ok 135 - SQLite persistence survives server restart without mixing players
+  ---
+  duration_ms: 15.478087
+  type: 'test'
+  ...
+# Subtest: HTTP API isolates two anonymous players, shares real rankings and refuses foreign origins and static writes
+ok 136 - HTTP API isolates two anonymous players, shares real rankings and refuses foreign origins and static writes
+  ---
+  duration_ms: 48.664942
+  type: 'test'
+  ...
+# Subtest: shield carriers have large HP pools and rank scaling, vitality still applies
+ok 137 - shield carriers have large HP pools and rank scaling, vitality still applies
+  ---
+  duration_ms: 0.957182
+  type: 'test'
+  ...
+# Subtest: shield carrier shield absorbs incoming damage, caps at one full health bar and cannot resurrect
+ok 138 - shield carrier shield absorbs incoming damage, caps at one full health bar and cannot resurrect
+  ---
+  duration_ms: 0.726224
+  type: 'test'
+  ...
+# Subtest: fill : {clé} → valeur à virgule, {clé%} → pourcentage, clé inconnue laissée telle quelle
+ok 139 - fill : {clé} → valeur à virgule, {clé%} → pourcentage, clé inconnue laissée telle quelle
+  ---
+  duration_ms: 1.889556
+  type: 'test'
+  ...
+# Subtest: Aucun texte affiché ne contient de modèle non rempli
+ok 140 - Aucun texte affiché ne contient de modèle non rempli
+  ---
+  duration_ms: 0.429777
+  type: 'test'
+  ...
+# Subtest: Choc thermique : charges, délai, cibles et plafond boss affichés = réglages du moteur
+ok 141 - Choc thermique : charges, délai, cibles et plafond boss affichés = réglages du moteur
+  ---
+  duration_ms: 0.323547
+  type: 'test'
+  ...
+# Subtest: Foudre noire et Constellation miroir : plafonds et bonus affichés = réglages
+ok 142 - Foudre noire et Constellation miroir : plafonds et bonus affichés = réglages
+  ---
+  duration_ms: 0.288985
+  type: 'test'
+  ...
+# Subtest: Un réglage modifié change le texte rendu (pas de valeur recopiée)
+ok 143 - Un réglage modifié change le texte rendu (pas de valeur recopiée)
+  ---
+  duration_ms: 0.232641
+  type: 'test'
+  ...
+# Subtest: V34 normal wave count is unchanged to 40 and tapers to 58 at 60
+ok 144 - V34 normal wave count is unchanged to 40 and tapers to 58 at 60
+  ---
+  duration_ms: 6.862528
+  type: 'test'
+  ...
+# Subtest: V34 boss summons bounded and boss wave cadence preserved
+ok 145 - V34 boss summons bounded and boss wave cadence preserved
+  ---
+  duration_ms: 1.098525
+  type: 'test'
+  ...
+# Subtest: V34 paths are registered, continuous, valid, and preserve nexus endpoints
+ok 146 - V34 paths are registered, continuous, valid, and preserve nexus endpoints
+  ---
+  duration_ms: 7.496123
+  type: 'test'
+  ...
+# Subtest: V34 push visual metadata tracks actual logical movement and cannot affect immune bosses
+ok 147 - V34 push visual metadata tracks actual logical movement and cannot affect immune bosses
+  ---
+  duration_ms: 0.323076
+  type: 'test'
+  ...
+# Subtest: V34 thermal shock numbers use live registry, not hardcoded text
+ok 148 - V34 thermal shock numbers use live registry, not hardcoded text
+  ---
+  duration_ms: 0.137077
+  type: 'test'
+  ...
+# (node:3093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: progression quests: 5 milestones, atomic claim all, persistence, no repeated reward
+ok 149 - progression quests: 5 milestones, atomic claim all, persistence, no repeated reward
+  ---
+  duration_ms: 27.40889
+  type: 'test'
+  ...
+# Subtest: legacy saves migrate and progression claims survive daily and weekly resets
+ok 150 - legacy saves migrate and progression claims survive daily and weekly resets
+  ---
+  duration_ms: 2.612495
+  type: 'test'
+  ...
+# Subtest: claim all remains atomic when storage fails or another tab changed it
+ok 151 - claim all remains atomic when storage fails or another tab changed it
+  ---
+  duration_ms: 3.271708
+  type: 'test'
+  ...
+# Subtest: views display real state, progression quests, two modes and honest locked previews
+ok 152 - views display real state, progression quests, two modes and honest locked previews
+  ---
+  duration_ms: 7.135729
+  type: 'test'
+  ...
+# Subtest: leaderboard neighbors reach outside top 50 and actual rank transitions, mode separation
+ok 153 - leaderboard neighbors reach outside top 50 and actual rank transitions, mode separation
+  ---
+  duration_ms: 20.792603
+  type: 'test'
+  ...
+# Subtest: score client filters cannot display stale results from a previous mode
+ok 154 - score client filters cannot display stale results from a previous mode
+  ---
+  duration_ms: 8.144238
+  type: 'test'
+  ...
+# (node:3109) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: credit gives both currencies exactly once per transaction; survives reload; stale tab blocked
+ok 155 - credit gives both currencies exactly once per transaction; survives reload; stale tab blocked
+  ---
+  duration_ms: 15.0021
+  type: 'test'
+  ...
+# Subtest: pack confirmed, cancelled, declined and duplicate; no debit or reward on refusal
+ok 156 - pack confirmed, cancelled, declined and duplicate; no debit or reward on refusal
+  ---
+  duration_ms: 1.155901
+  type: 'test'
+  ...
+# Subtest: premium pass costs exactly 500, retroactive XP, free claims remain separate and unique
+ok 157 - premium pass costs exactly 500, retroactive XP, free claims remain separate and unique
+  ---
+  duration_ms: 2.14396
+  type: 'test'
+  ...
+# Subtest: premium exchange, cosmetic ownership and equip, insufficient balance atomic
+ok 158 - premium exchange, cosmetic ownership and equip, insufficient balance atomic
+  ---
+  duration_ms: 0.680706
+  type: 'test'
+  ...
+# Subtest: quest test run uses normal rewards and no career score, daily/weekly reset preserves progress claims and pass
+ok 159 - quest test run uses normal rewards and no career score, daily/weekly reset preserves progress claims and pass
+  ---
+  duration_ms: 1.33425
+  type: 'test'
+  ...
+# Subtest: legacy storage migration, corrupt premium rejected, all 12 premium tiers deliver exactly once
+ok 160 - legacy storage migration, corrupt premium rejected, all 12 premium tiers deliver exactly once
+  ---
+  duration_ms: 4.05569
+  type: 'test'
+  ...
+# Subtest: friends are actual server players, pending request and acceptance, deduplicated, filtered by mode, removable
+ok 161 - friends are actual server players, pending request and acceptance, deduplicated, filtered by mode, removable
+  ---
+  duration_ms: 4.106787
+  type: 'test'
+  ...
+# Subtest: HTTP friends endpoints use actual cookie identities, not client supplied owner
+ok 162 - HTTP friends endpoints use actual cookie identities, not client supplied owner
+  ---
+  duration_ms: 47.978157
+  type: 'test'
+  ...
+# Subtest: views expose actual balances, 12 dual-track rows, 4 maps and honest follow state
+ok 163 - views expose actual balances, 12 dual-track rows, 4 maps and honest follow state
+  ---
+  duration_ms: 4.962165
+  type: 'test'
+  ...
+# Subtest: simulated pack refund reverses credit exactly once; refuses spent balance or cancelled packs
+ok 164 - simulated pack refund reverses credit exactly once; refuses spent balance or cancelled packs
+  ---
+  duration_ms: 1.205706
+  type: 'test'
+  ...
+# Subtest: protection ramps by wave and decreases continuously until midpoint
+ok 165 - protection ramps by wave and decreases continuously until midpoint
+  ---
+  duration_ms: 0.752433
+  type: 'test'
+  ...
+# Subtest: expedition gates require actual victory and full chapter length
+ok 166 - expedition gates require actual victory and full chapter length
+  ---
+  duration_ms: 0.61039
+  type: 'test'
+  ...
+# Subtest: premium revive is affordable, debited once, persistent and mutually exclusive with ad
+ok 167 - premium revive is affordable, debited once, persistent and mutually exclusive with ad
+  ---
+  duration_ms: 17.101613
+  type: 'test'
+  ...
+# Subtest: free simulated ad and unique per-run revive; separate run allowed
+ok 168 - free simulated ad and unique per-run revive; separate run allowed
+  ---
+  duration_ms: 0.809489
+  type: 'test'
+  ...
+# Subtest: boost prices and transaction idempotency, invalid aids rejected
+ok 169 - boost prices and transaction idempotency, invalid aids rejected
+  ---
+  duration_ms: 1.829776
+  type: 'test'
+  ...
+# Subtest: temporary effect duration and retry difficulty
+ok 170 - temporary effect duration and retry difficulty
+  ---
+  duration_ms: 0.188154
+  type: 'test'
+  ...
+# Subtest: assisted and advanced chapter results never queue or submit classic scores
+ok 171 - assisted and advanced chapter results never queue or submit classic scores
+  ---
+  duration_ms: 0.48514
+  type: 'test'
+  ...
+# Subtest: free path never requires premium; both paths are claimed atomically after premium purchase, including retroactive tiers
+ok 172 - free path never requires premium; both paths are claimed atomically after premium purchase, including retroactive tiers
+  ---
+  duration_ms: 29.38728
+  type: 'test'
+  ...
+# Subtest: all 12 reached tiers grant both rewards once
+ok 173 - all 12 reached tiers grant both rewards once
+  ---
+  duration_ms: 2.135608
+  type: 'test'
+  ...
+# Subtest: mobile views retain three daily quests, a pass shortcut and no duplicate bottom shortcuts; insufficient pass remains clickable
+ok 174 - mobile views retain three daily quests, a pass shortcut and no duplicate bottom shortcuts; insufficient pass remains clickable
+  ---
+  duration_ms: 4.522373
+  type: 'test'
+  ...
+# Subtest: world cards use covers not board for free maps and no redundant preview callout
+ok 175 - world cards use covers not board for free maps and no redundant preview callout
+  ---
+  duration_ms: 0.793936
+  type: 'test'
+  ...
+# Subtest: wave unlocks use exact thresholds, cover every rarity and retain previous unlocks
+ok 176 - wave unlocks use exact thresholds, cover every rarity and retain previous unlocks
+  ---
+  duration_ms: 1.164435
+  type: 'test'
+  ...
+# Subtest: immediate progression persists without granting run XP or coins and never lowers best wave
+ok 177 - immediate progression persists without granting run XP or coins and never lowers best wave
+  ---
+  duration_ms: 15.556365
+  type: 'test'
+  ...
+# Subtest: QA collection toggle persists without generating XP or scores
+ok 178 - QA collection toggle persists without generating XP or scores
+  ---
+  duration_ms: 0.99573
+  type: 'test'
+  ...
+# Subtest: depth increases with screen y, clamped to stage, independent of path order
+ok 179 - depth increases with screen y, clamped to stage, independent of path order
+  ---
+  duration_ms: 0.15316
+  type: 'test'
+  ...
+# Subtest: Emblem +1 on absent family appears in counts without activating tier
+ok 180 - Emblem +1 on absent family appears in counts without activating tier
+  ---
+  duration_ms: 1.638829
+  type: 'test'
+  ...
+# Subtest: Emblem +2 activates absent family at tier 2, upgrades 2 to 4, does not mutate real counts
+ok 181 - Emblem +2 activates absent family at tier 2, upgrades 2 to 4, does not mutate real counts
+  ---
+  duration_ms: 0.20592
+  type: 'test'
+  ...
+# Subtest: Split points upgrade both families independently, replace prior active tier
+ok 182 - Split points upgrade both families independently, replace prior active tier
+  ---
+  duration_ms: 0.592383
+  type: 'test'
+  ...
+# Subtest: Old single-point saves preserved and invalid IDs or >2 rejected
+ok 183 - Old single-point saves preserved and invalid IDs or >2 rejected
+  ---
+  duration_ms: 14.264684
+  type: 'test'
+  ...
+# Subtest: Protection stronger at 40 and 65, capped, still fades to zero at midpoint
+ok 184 - Protection stronger at 40 and 65, capped, still fades to zero at midpoint
+  ---
+  duration_ms: 0.21883
+  type: 'test'
+  ...
+# Subtest: family filter indexes both memberships, then exact pairs before partial matches, no duplicates
+ok 185 - family filter indexes both memberships, then exact pairs before partial matches, no duplicates
+  ---
+  duration_ms: 7.995285
+  type: 'test'
+  ...
+# Subtest: boss kills and combat gold count once across suspension and completion; peak balance is not summed
+ok 186 - boss kills and combat gold count once across suspension and completion; peak balance is not summed
+  ---
+  duration_ms: 11.268976
+  type: 'test'
+  ...
+# Subtest: legacy save migrates new stats and daily/week rollover resets counters
+ok 187 - legacy save migrates new stats and daily/week rollover resets counters
+  ---
+  duration_ms: 1.33371
+  type: 'test'
+  ...
+# Subtest: Aqua can take lethal damage; shield absorption does not make it immortal
+ok 188 - Aqua can take lethal damage; shield absorption does not make it immortal
+  ---
+  duration_ms: 0.300483
+  type: 'test'
+  ...
+# Subtest: wind pushes backward across segments without crossing the spawn boundary
+ok 189 - wind pushes backward across segments without crossing the spawn boundary
+  ---
+  duration_ms: 0.83683
+  type: 'test'
+  ...
+# Subtest: wind: bosses immune (V0.30), cooldown respected, dead or escaped enemies ignored
+ok 190 - wind: bosses immune (V0.30), cooldown respected, dead or escaped enemies ignored
+  ---
+  duration_ms: 0.187623
+  type: 'test'
+  ...
+# Subtest: wind guardian remains separate from water and lightning, and elemental roles have explicit mechanics
+ok 191 - wind guardian remains separate from water and lightning, and elemental roles have explicit mechanics
+  ---
+  duration_ms: 0.249065
+  type: 'test'
+  ...
+# Subtest: rank-five tank checkpoints accept their real HP and shields, reject values above their caps
+ok 192 - rank-five tank checkpoints accept their real HP and shields, reject values above their caps
+  ---
+  duration_ms: 1.747663
+  type: 'test'
+  ...
+1..192
+# tests 192
+# suites 0
+# pass 192
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1212.525414

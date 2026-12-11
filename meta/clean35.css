@@ -1,0 +1,34 @@
+/* V0.35 — nettoyage de l'existant (interface hors combat). Chargée en dernier. */
+
+/* Collection : onglets répartis sur toute la largeur quel que soit leur nombre (Classes retiré en V34.1). */
+#app .roster24-tabs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+#app .roster24-tabs button{font-size:13px;font-weight:800}
+
+/* Boutique : barre de raccourcis en bandeau arrondi translucide (plus de bloc uni à bords droits). */
+#app .shop346-links{gap:5px;padding:5px;margin:4px 0 14px;border:1px solid #7db2bb44;border-radius:15px;background:rgba(10,30,50,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px #020b1b55}
+#app .shop346-links a,#app .shop346-links button{min-height:40px;border:0;border-radius:10px;background:transparent;color:#cfe4ee;font-size:12.5px;font-weight:800;text-decoration:none}
+#app .shop346-links a:hover,#app .shop346-links a:focus-visible,#app .shop346-links button:hover,#app .shop346-links button:focus-visible{background:#ffffff14}
+#app .shop346-links [data-open-credit346]{background:linear-gradient(180deg,#3b2466,#2a1a4c);color:#ffe9a8;box-shadow:inset 0 0 0 1px #c9a2ff55}
+@media (max-width:359px){#app .shop346-links a,#app .shop346-links button{font-size:11px}}
+
+/* Fiches plein écran : croix dessinée en SVG, centrée géométriquement (sans dépendre de la police ni des marges globales). */
+.m32-sheet .m32-x{padding:0!important;line-height:0;display:grid;place-items:center}
+.m32-sheet .m32-x svg{width:16px;height:16px;display:block}
+
+/* V35 (ET-044) : progression au classement */
+.rank35{display:grid;justify-items:center;gap:4px;text-align:center}
+.rank35-line{display:flex;align-items:center;gap:10px;font-size:15px}
+.rank35-line s{color:#8ea6b8;opacity:.8}.rank35-line i{color:#e7cd95;font-style:normal}
+.rank35-new{font-size:30px;color:#ffe9a8;text-shadow:0 0 14px #ffd36a66}
+.rank35.up .rank35-line s{animation:rank35fade .6s ease-out .2s both}
+.rank35.up .rank35-line i{animation:rank35slide .45s ease-out .5s both}
+.rank35.up .rank35-new{display:inline-block;animation:rank35pop .55s cubic-bezier(.2,1.6,.4,1) .75s both}
+.rank35-gain{padding:3px 10px;border-radius:999px;background:#1f5a3a;color:#bff5cf;font-weight:800;font-size:12px;animation:rank35slide .45s ease-out 1.15s both}
+.rank35-same{color:#a9c1d5;font-size:12px}
+.rank35-rec s{color:#8ea6b8}.rank35-rec b{color:#ffe9a8}
+@keyframes rank35pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rank35slide{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rank35fade{from{opacity:1}to{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.rank35 *{animation:none!important}}
+/* V35 : le focus programmatique de la zone principale (changement de page, lecteurs d'écran) ne dessine plus de liseré blanc autour de la page. */
+#screen:focus,#screen:focus-visible{outline:none}

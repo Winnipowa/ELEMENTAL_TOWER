@@ -1,0 +1,51 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "actual": 12,
+      "lastBoss": true,
+      "bossWaves": [
+        4,
+        8,
+        12
+      ]
+    },
+    {
+      "id": 2,
+      "actual": 18,
+      "lastBoss": true,
+      "bossWaves": [
+        6,
+        12,
+        18
+      ]
+    },
+    {
+      "id": 3,
+      "actual": 24,
+      "lastBoss": true,
+      "bossWaves": [
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "id": 4,
+      "actual": 30,
+      "lastBoss": true,
+      "bossWaves": [
+        6,
+        12,
+        18,
+        24,
+        30
+      ]
+    }
+  ],
+  "first": 6,
+  "mid": 100,
+  "p": 0.6550420484564126,
+  "recoil": 100
+}

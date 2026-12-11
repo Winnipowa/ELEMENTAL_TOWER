@@ -1,6 +1,6 @@
 {
   "name": "elemental-tower-chaos",
-  "version": "0.29.0",
+  "version": "0.36.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,11 +8,13 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "build:catalog": "node scripts/sync-balance-data.mjs && node scripts/sync-chaos.mjs && node scripts/sync-ux.mjs && node scripts/sync-fantasy.mjs && node scripts/sync-defense.mjs && node scripts/sync-economy.mjs && node scripts/sync-galaxy.mjs && node scripts/sync-battle.mjs && node scripts/sync-elements.mjs && node scripts/sync-clarity.mjs && node scripts/sync-balance.mjs && node scripts/sync-tactics.mjs && node scripts/sync-readability.mjs && node scripts/sync-cards.mjs && node scripts/sync-world.mjs && node scripts/sync-journey.mjs && node scripts/sync-nexus.mjs && node scripts/sync-product.mjs && node scripts/build-catalog.mjs && node scripts/decorate-catalog.mjs",
+    "build:catalog": "node scripts/sync-balance-data.mjs && node scripts/sync-chaos.mjs && node scripts/sync-ux.mjs && node scripts/sync-fantasy.mjs && node scripts/sync-defense.mjs && node scripts/sync-economy.mjs && node scripts/sync-galaxy.mjs && node scripts/sync-battle.mjs && node scripts/sync-elements.mjs && node scripts/sync-clarity.mjs && node scripts/sync-balance.mjs && node scripts/sync-tactics.mjs && node scripts/sync-readability.mjs && node scripts/sync-cards.mjs && node scripts/sync-world.mjs && node scripts/sync-journey.mjs && node scripts/sync-nexus.mjs && node scripts/sync-product.mjs && node scripts/sync-family30.mjs && node scripts/sync-fusion31.mjs && node scripts/sync-ux32.mjs && node scripts/sync-v34.mjs && node scripts/build-catalog.mjs && node scripts/decorate-catalog.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/integration-browser.mjs && node tests/defense-browser.mjs && node tests/economy-browser.mjs && node tests/galaxy-browser.mjs && node tests/battle-browser.mjs && node tests/elements-browser.mjs && node tests/clarity-browser.mjs && node tests/balance-browser.mjs && node tests/tactics-browser.mjs && node tests/readability-browser.mjs && node tests/cards-browser.mjs && node tests/field-rarity-browser.mjs && node tests/world-browser.mjs && node tests/journey-browser.mjs && node tests/nexus-browser.mjs && node tests/menu23-browser.mjs && node tests/battle23-browser.mjs && node tests/hud25-browser.mjs && node tests/rules26-browser.mjs && node tests/balance27-browser.mjs && node tests/experience28-browser.mjs && node tests/pressure29-browser.mjs",
+    "test:v36": "node tests/v36-browser.mjs",
+    "test:browser": "node tests/integration-browser.mjs && node tests/defense-browser.mjs && node tests/economy-browser.mjs && node tests/galaxy-browser.mjs && node tests/battle-browser.mjs && node tests/elements-browser.mjs && node tests/clarity-browser.mjs && node tests/balance-browser.mjs && node tests/tactics-browser.mjs && node tests/readability-browser.mjs && node tests/cards-browser.mjs && node tests/field-rarity-browser.mjs && node tests/world-browser.mjs && node tests/journey-browser.mjs && node tests/nexus-browser.mjs && node tests/menu23-browser.mjs && node tests/battle23-browser.mjs && node tests/hud25-browser.mjs && node tests/rules26-browser.mjs && node tests/balance27-browser.mjs && node tests/experience28-browser.mjs && node tests/pressure29-browser.mjs && node tests/family30-browser.mjs",
     "prepare:hosting": "node scripts/prepare-hosting.mjs",
-    "export:balance": "node scripts/export-balance28.mjs"
+    "export:balance": "node scripts/export-balance28.mjs",
+    "measure:families": "node tests/family30-measure-browser.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.0"

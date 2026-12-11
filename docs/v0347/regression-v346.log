@@ -1,0 +1,44 @@
+OK Accueil: 3 quêtes et aucun raccourci redondant
+OK Solde premium visible au-dessus de l’accueil
+OK 12 paliers et XP requis explicite
+OK Pass sans solde ouvre la recharge
+OK Pack 4,99 € fictif crédité: 700
+OK Pass activé: débit 500
+OK XP 232 et deux voies accessibles
+OK Un clic palier 1: les deux récompenses
+OK Récupération groupée unique
+OK 4 cartes illustrées sans Aperçu
+OK Aperçu réel du terrain dans la fiche
+OK Carte insuffisante: recharge et conversion
+OK Échange explicite: 100 premium contre 500 jeu
+OK Achat carte confirmé après recharge
+OK Âme sans solde ouvre la recharge
+OK Crédit test ajoute les deux soldes
+OK home 320px sans débordement horizontal et solde visible
+OK shop 320px sans débordement horizontal et solde visible
+OK pass 320px sans débordement horizontal et solde visible
+OK missions 320px sans débordement horizontal et solde visible
+OK play 320px sans débordement horizontal et solde visible
+OK home 390px sans débordement horizontal et solde visible
+OK shop 390px sans débordement horizontal et solde visible
+OK pass 390px sans débordement horizontal et solde visible
+OK missions 390px sans débordement horizontal et solde visible
+OK play 390px sans débordement horizontal et solde visible
+OK home 430px sans débordement horizontal et solde visible
+OK shop 430px sans débordement horizontal et solde visible
+OK pass 430px sans débordement horizontal et solde visible
+OK missions 430px sans débordement horizontal et solde visible
+OK play 430px sans débordement horizontal et solde visible
+OK Solde premium visible en combat
+COMBAT {'boss': {'life': 95, 'leak': 5, 'reached': True, 'message': 'Boss · −5 PV'}, 'shield': {'life': 100, 'shield': 20, 'message': 'Boss · Bouclier : 5'}, 'heal': {'before': 95, 'after': 100}, 'speed': {'empty': 0.00417470338192362, 'occupied': 0.0025301232617718915, 'ratio': 1.6499999999999997}, 'fire': {'cast': True, 'zone': True, 'dps': 3.74, 'loss': 1.8699999991804361, 'afterExit': 1.8699999991804361, 'burn': True, 'stackLoss': 3.7400000002235174, 'zones': 2, 'nodes': 2, 'expired': True}, 'rank5': {'persist': True, 'zones': 1, 'cleared': True}}
+OK Boss vague 5: 5 PV débités et signalés
+OK Bouclier absorbe réellement 5 PV
+OK Pétaline peut compenser le dégât du boss
+OK Plateau vide: vitesse x1,65
+OK Solis crée la zone et inflige des dégâts au sol
+OK Brûlure persiste après sortie
+OK Zones cumulables
+OK Zones normales expirent
+OK Solis 5 étoiles: sol brûlant jusqu’à fin de vague
+OK Aucune erreur JavaScript
+42 checks; errors []

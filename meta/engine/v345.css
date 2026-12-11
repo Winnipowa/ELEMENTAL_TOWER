@@ -1,0 +1,6 @@
+/* Hide HUD panels and controls whenever a modal or pause overlay is open. */
+html body:has(.modal-shade:not(.hidden),#pauseVeil:not(.hidden)) #battle #battleZone>.side344,
+html body:has(.modal-shade:not(.hidden),#pauseVeil:not(.hidden)) #battle #battleZone>#run-powers,
+html body:has(.modal-shade:not(.hidden),#pauseVeil:not(.hidden)) #battle #battleZone>#defense-synergies,
+html body:has(.modal-shade:not(.hidden),#pauseVeil:not(.hidden)) #battle #battleZone>#aid344{visibility:hidden!important;pointer-events:none!important}
+html body #augmentModal #simple-augment-exit:not(.forge-exit345){display:none!important}

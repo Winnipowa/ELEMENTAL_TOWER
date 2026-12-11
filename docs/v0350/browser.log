@@ -1,0 +1,15 @@
+OK Narrative restored
+OK Redundant quest links removed
+{'initial': 3, 'blocked': True, 'bought': True, 'fourth': 4, 'charge': 40, 'visible': True, 'snapshot': 4, 'denied': True, 'sylve': 1.2, 'range': [], 'tankHp': [420, 440]}
+OK Initial capacity three
+OK Fourth placement blocked
+OK Upgrade charges 40 and permits fourth
+OK Capacity button visible
+OK Capacity persisted
+OK Combat upgrade blocked
+OK Sylve two-piece multiplier replaces range
+OK Two hybrid tanks HP
+OK No JS exceptions
+OK Upgrade price accessible via existing Nexus control
+OK Actual upgrade button spends gold and increases capacity
+13 checks

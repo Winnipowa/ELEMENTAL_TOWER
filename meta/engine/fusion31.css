@@ -1,0 +1,31 @@
+/* V0.31 — effets provisoires des Augments de fusion (CSS, transform/opacity). Assets définitifs : voir docs/V031-FUSIONS.md. */
+.f31-black-arc{height:3px;transform-origin:0 50%;pointer-events:none;
+ width:var(--distance);transform:translate(0,-50%) rotate(var(--angle));
+ background:linear-gradient(90deg,#2a0a4a,#b07cff 45%,#efe0ff 55%,#2a0a4a);box-shadow:0 0 6px #8a4dff,0 0 12px #3b0f73;border-radius:2px;animation:f31arc .26s ease-out forwards}
+@keyframes f31arc{0%{opacity:1;filter:brightness(1.6)}100%{opacity:0}}
+.f31-shadow-burst{border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(20,0,40,.75) 0,rgba(110,50,200,.55) 38%,rgba(190,140,255,.35) 55%,transparent 70%);box-shadow:0 0 14px rgba(150,90,255,.6);animation:f31burst .52s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes f31burst{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}60%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1.05);opacity:0}}
+.f31-steam{border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.85) 0,rgba(255,170,90,.6) 22%,rgba(150,220,255,.45) 45%,rgba(230,240,250,.25) 62%,transparent 72%);animation:f31steam .76s ease-out forwards}
+.f31-steam::after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(170,230,255,.8);animation:f31ring .5s ease-out forwards}
+@keyframes f31steam{0%{transform:translate(-50%,-50%) scale(.25);opacity:1}100%{transform:translate(-50%,-56%) scale(1.15);opacity:0}}
+@keyframes f31ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.f31-astral{width:44px;height:44px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,245,200,.9) 0,rgba(255,214,120,.5) 35%,transparent 70%);animation:f31astral .76s ease-out forwards}
+@keyframes f31astral{0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:1}100%{transform:translate(-50%,-50%) scale(1.4) rotate(90deg);opacity:0}}
+.f31-star{width:18px;height:18px;pointer-events:none;background:#ffe08a;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 6px #ffd36b);animation:f31star .9s ease-out forwards}
+@keyframes f31star{0%{transform:translate(-50%,-120%) scale(.3);opacity:0}30%{opacity:1;transform:translate(-50%,-160%) scale(1.1)}100%{transform:translate(-50%,-190%) scale(.8);opacity:0}}
+.f31-star-beam{height:2px;transform-origin:0 50%;pointer-events:none;width:var(--distance);transform:translate(0,-50%) rotate(var(--angle));background:linear-gradient(90deg,transparent,#ffe9a8,transparent);animation:f31arc .42s ease-out forwards}
+/* Interface : condition de la fusion, augment acquis mais inactif. */
+.f31-why,.f31-cond{display:block;margin-top:3px;font-size:.78em;font-weight:700;color:#ffe3a8}
+.f31-cond.off{color:#ff9aa8}.f31-cond.on{color:#9cf0c0}
+#run-powers .f31-power{box-shadow:0 0 0 1.5px var(--power-color,#ffe08a)}
+#run-powers .f31-inactive{opacity:.45;filter:grayscale(.8)}
+@media (prefers-reduced-motion:reduce){.f31-black-arc,.f31-shadow-burst,.f31-steam,.f31-steam::after,.f31-astral,.f31-star,.f31-star-beam{animation-duration:.01s}}
+/* Laboratoire VFX Painted Spells : deux calques de canevas (arrière / avant) couvrant la scène. */
+.vfx31{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vfx31-back{z-index:2}.vfx31-front{z-index:7}
+#vfx31-lab{position:fixed;left:6px;right:6px;bottom:6px;z-index:9999;background:#0d1a3aee;border:1px solid #8fb5ff;border-radius:12px;padding:8px;color:#e8f0ff;font:700 12px system-ui;display:grid;gap:6px}
+#vfx31-lab .row{display:flex;flex-wrap:wrap;gap:5px}
+#vfx31-lab button{flex:1 1 auto;padding:7px 6px;border-radius:8px;border:1px solid #5b7fbf;background:#1c2f5c;color:#fff;font:700 11.5px system-ui}
+#vfx31-lab button.on{background:#ffe08a;color:#1a1230;border-color:#ffe08a}

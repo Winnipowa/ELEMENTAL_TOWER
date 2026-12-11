@@ -1,0 +1,21 @@
+pair fixture {'gold': 1757, 'plan': {'type': 'cristal', 'rank': 1, 'offers': [3, 4], 'target': {'kind': 'bench', 'i': 0, 'id': 9}, 'result': 3, 'cost': 76, 'enough': True, 'missing': 0}, 'enabled': True, 'price': '✦ 76'}
+pair result {'gold': 1681, 'offers': [None, None], 'rank': 3, 'other': 2, 'full': True, 'fusions': 2}
+Cristal : clic réel sur offre 3, deux copies consommées, 3★, réserve toujours pleine, prix exact
+pair fixture {'gold': 1757, 'plan': {'type': 'cristal', 'rank': 1, 'offers': [3, 4], 'target': {'kind': 'bench', 'i': 0, 'id': 9}, 'result': 3, 'cost': 76, 'enough': True, 'missing': 0}, 'enabled': True, 'price': '✦ 76'}
+pair result {'gold': 1681, 'offers': [None, None], 'rank': 3, 'other': 2, 'full': True, 'fusions': 2}
+Cristal : clic réel sur offre 4, deux copies consommées, 3★, réserve toujours pleine, prix exact
+Or insuffisant : carte désactivée
+Sans cible compatible : carte désactivée
+Plateau verrouillé pendant combat : carte désactivée
+Réserve non pleine : achat simple conservé
+Emblème 320×568 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle
+Emblème 390×844 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle
+Emblème 430×932 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle
+{'body': [294, 294], 'cards': [{'r': {'x': 25, 'y': 103.71875, 'width': 270, 'height': 229.859375, 'top': 103.71875, 'right': 295, 'bottom': 333.578125, 'left': 25}, 'scroll': 228, 'client': 228, 'style': '', 'button': {'x': 26, 'y': 104.71875, 'width': 268, 'height': 227.859375, 'top': 104.71875, 'right': 294, 'bottom': 332.578125, 'left': 26}}, {'r': {'x': 25, 'y': 343.578125, 'width': 270, 'height': 203.796875, 'top': 343.578125, 'right': 295, 'bottom': 547.375, 'left': 25}, 'scroll': 202, 'client': 202, 'style': '', 'button': {'x': 26, 'y': 344.578125, 'width': 268, 'height': 201.796875, 'top': 344.578125, 'right': 294, 'bottom': 546.375, 'left': 26}}, {'r': {'x': 25, 'y': 557.375, 'width': 270, 'height': 118.859375, 'top': 557.375, 'right': 295, 'bottom': 676.234375, 'left': 25}, 'scroll': 117, 'client': 117, 'style': '', 'button': {'x': 26, 'y': 558.375, 'width': 268, 'height': 116.859375, 'top': 558.375, 'right': 294, 'bottom': 675.234375, 'left': 26}}]}
+Sélecteur d’augments standard 320×568 : trois cartes, sans chevauchement ni débordement
+Gains or 320×568 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation
+Gains or 390×844 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation
+Gains or 430×932 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation
+V34.3 : bonus de classes neutralisés, familles toujours actives
+Aucune exception JavaScript pendant les contrôles
+15 checks passed
