@@ -1,0 +1,33 @@
+OK Crédit test : 1 000 + 1 000
+OK Refus : aucun crédit
+OK Annulation : aucun crédit
+OK Achat fictif pack : +300
+OK Cosmétique acheté : inventaire et débit
+OK Cosmétique équipé
+OK Simulation expédition : XP réel
+OK Quêtes récupérées en groupe
+OK Double récupération impossible
+OK 12 paliers premium
+OK Activation premium : débit 500
+OK Récompenses gratuites et premium indépendantes
+OK Double réclamation bloquée
+OK home 320px : pas de débordement horizontal
+OK shop 320px : pas de débordement horizontal
+OK pass 320px : pas de débordement horizontal
+OK missions 320px : pas de débordement horizontal
+OK play 320px : pas de débordement horizontal
+OK home 390px : pas de débordement horizontal
+OK shop 390px : pas de débordement horizontal
+OK pass 390px : pas de débordement horizontal
+OK missions 390px : pas de débordement horizontal
+OK play 390px : pas de débordement horizontal
+OK home 430px : pas de débordement horizontal
+OK shop 430px : pas de débordement horizontal
+OK pass 430px : pas de débordement horizontal
+OK missions 430px : pas de débordement horizontal
+OK play 430px : pas de débordement horizontal
+OK Choix du terrain expédition
+OK Interface Amis : suivi par code (API simulée)
+OK Interface Amis : retrait
+OK Aucune exception JS
+32 checks

@@ -1,0 +1,356 @@
+{
+ "checks": [
+  {
+   "name": "A1 — Vague de boss invocateur : la barre ne recule jamais malgré les invocations (l’ancien calcul reculait)",
+   "status": "pass",
+   "data": {
+    "drops": 0,
+    "oldDrops": 12,
+    "last": 0.9263040703395559,
+    "maxSummons": 16,
+    "boss": true,
+    "labels": [
+     "Boss 0 %",
+     "Boss 1 %",
+     "Boss 2 %",
+     "Boss 3 %",
+     "Boss 3 % · 5 invocations",
+     "Boss 4 % · 5 invocations"
+    ],
+    "steps": 1881,
+    "ended": true
+   }
+  },
+  {
+   "name": "A1 — Morts simultanées, invocations multiples forcées, pause puis reprise : progression monotone",
+   "status": "pass",
+   "data": {
+    "drops": 0,
+    "pausedSame": true,
+    "ended": true,
+    "maxSummons": 11
+   }
+  },
+  {
+   "name": "A1 — Vague normale : la barre progresse normalement et atteint la fin, sans étiquette de boss",
+   "status": "pass",
+   "data": {
+    "drops": 0,
+    "last": 0.9444444444444444,
+    "labels": [
+     ""
+    ],
+    "ended": true
+   }
+  },
+  {
+   "name": "A2 — Réserve pleine, plateau plein, Volt 2★ déployé + 2 Volt 1★ en boutique : un appui sur l’une des copies achète les 2, Volt passe 3★, sans fenêtre",
+   "status": "pass",
+   "data": {
+    "price": 68,
+    "goldBefore": 10000,
+    "goldAfter": 9932,
+    "rank": 3,
+    "countBefore": 16,
+    "countAfter": 16,
+    "offers": [
+     null,
+     null
+    ],
+    "noModal": true,
+    "fusions": 2
+   }
+  },
+  {
+   "name": "A2 — Or insuffisant : simple message temporaire « Pas assez d’or », aucune fenêtre, aucun changement",
+   "status": "pass",
+   "data": {
+    "toast": "Pas assez d’or · il faut 68 or pour les 2 copies.",
+    "noModal": true,
+    "ok": false,
+    "same": true
+   }
+  },
+  {
+   "name": "A2 — Atomicité : offre disparue, gardien vendu ou déplacé entre l’ouverture et la confirmation → rien n’est dépensé",
+   "status": "pass",
+   "data": {
+    "offerGone": {
+     "ok": false,
+     "same": true
+    },
+    "targetSold": {
+     "ok": false,
+     "same": true
+    },
+    "targetChanged": {
+     "ok": false,
+     "same": true
+    }
+   }
+  },
+  {
+   "name": "A2 — Cas impossibles : pas de paire, pas de 2★, rang maximal, fusion sur le plateau pendant un combat",
+   "status": "pass",
+   "data": {
+    "single": {
+     "modal": false,
+     "same": true
+    },
+    "noTarget": {
+     "plan": null,
+     "same": true
+    },
+    "max": {
+     "plan": {
+      "type": "volt",
+      "rank": 3,
+      "offers": [
+       0,
+       1
+      ],
+      "target": {
+       "kind": "board",
+       "i": 0,
+       "id": 1
+      },
+      "result": 5,
+      "cost": 272,
+      "enough": true,
+      "missing": 0
+     }
+    },
+    "combat": {
+     "txt": "Ton Volt 2★ est sur le plateau : fusion possible entre les vagues.",
+     "hasGo": false,
+     "same": true
+    }
+   }
+  },
+  {
+   "name": "A2 — Mode histoire : même achat groupé ; et avec une case libre, l’achat simple habituel est conservé",
+   "status": "pass",
+   "data": {
+    "story": {
+     "rank": 3,
+     "count": 16,
+     "before": 16
+    },
+    "free": {
+     "modal": false,
+     "bench": 1
+    }
+   }
+  },
+  {
+   "name": "C3 — Choc thermique inactif (Braise 3/2, Givre 1/2) : statut, phrase d’action, conditions ligne par ligne, comptes du moteur",
+   "status": "pass",
+   "data": {
+    "counts": {
+     "braise": 3,
+     "foudre": 1,
+     "crepuscule": 1,
+     "aurore": 1,
+     "givre": 1,
+     "souffle": 1
+    },
+    "status": "inactive",
+    "pill": "INACTIF",
+    "action": "Ajoute 1 gardien Givre distinct pour activer cet Augment.",
+    "rows": [
+     "Braise : 3/2 — Condition remplie.",
+     "Givre : 1/2 — Encore 1 gardien nécessaire."
+    ],
+    "effect": "EffetUn ennemi très brûlé frappé par la glace explose en vapeur.",
+    "detailsOpen": false,
+    "details": "DétailsFonctionnementQuand une compétence, un éclat ou une fracture de Givre frappe un ennemi portant au moins 2 charges de brûlure, une explosion de vapeur touche les ennemis proches. Elle consomme 2 charges de brûlure ; une fois par ennemi toutes les 2,5 s.DéclencheurCompétence, éclat ou fracture de Givre sur un ennemi portant au moins 2 charges de brûlure (pas les attaques de base).Charges consommées2 charges de brûlure par explosion.Récupération2,5 s par ennemi.Cibles6 au plus, rayon 40.Boss et élitesDégâts réduits à 50 %.ÉchoLes clones Écho de Givre peuvent déclencher la vapeur, avec le même délai par ennemi."
+   }
+  },
+  {
+   "name": "C3 — Conditions remplies : ACTIF ; l’ajout du gardien manquant réactive l’Augment sans autre action",
+   "status": "pass",
+   "data": {
+    "before": "inactive",
+    "after": "active",
+    "active": true,
+    "short": "Active"
+   }
+  },
+  {
+   "name": "C3 — Logique générique : famille manquante, palier, rang, placement, effet suspendu",
+   "status": "pass",
+   "data": {
+    "t-family": {
+     "status": "inactive",
+     "action": "Ajoute 2 gardiens Givre distincts et 1 gardien Braise distinct pour activer cet Augment.",
+     "rows": [
+      "Encore 2 gardiens nécessaires.",
+      "Encore 1 gardien nécessaire."
+     ]
+    },
+    "t-tier": {
+     "status": "inactive",
+     "action": "Atteins le palier 4 de Aurore pour activer cet Augment.",
+     "rows": [
+      "Palier 4 requis."
+     ]
+    },
+    "t-rank": {
+     "status": "inactive",
+     "action": "Monte 1 gardien au rang 3★ pour activer cet Augment.",
+     "rows": [
+      "Encore 1 gardien au rang 3★."
+     ]
+    },
+    "t-place": {
+     "status": "inactive",
+     "action": "Place un gardien Marée à côté du Nexus.",
+     "rows": [
+      "Place un gardien Marée à côté du Nexus."
+     ]
+    },
+    "t-susp": {
+     "status": "suspended",
+     "action": "Effet suspendu pendant la canalisation du boss.",
+     "rows": [
+      "Condition remplie.",
+      "Effet suspendu pendant la canalisation du boss."
+     ]
+    }
+   }
+  },
+  {
+   "name": "C3 — Bouton de pouvoir en combat : ouvre la nouvelle fiche (et non l’ancien bloc de texte), fermeture par Retour et Échap",
+   "status": "pass",
+   "data": {
+    "opened": true,
+    "oldHidden": true,
+    "closed": true,
+    "esc": true,
+    "title": "Choc thermique · Inactive · Il manque 1 gardien Givre"
+   }
+  },
+  {
+   "name": "B1 — Barres de PV et bouclier au-dessus de tous les calques d’effets, recopiées fidèlement (dégâts, soin, bouclier)",
+   "status": "pass",
+   "data": {
+    "z": 9,
+    "slots": 8
+   }
+  },
+  {
+   "name": "B2 — Ennemis superposés : le plus avancé devant, départage stable par identifiant, ordre du tableau et ciblage inchangés",
+   "status": "pass",
+   "data": {
+    "order": [
+     106,
+     104,
+     102,
+     103,
+     101,
+     105
+    ],
+    "after": [
+     104,
+     102,
+     103,
+     101,
+     105,
+     106
+    ],
+    "n": 6,
+    "sameArray": true
+   }
+  },
+  {
+   "name": "C1/C2 — 360×800 : âme visible, zone du Nexus dégagée (pouvoirs à gauche, familles à droite), effets atténués au-dessus du Nexus",
+   "status": "pass",
+   "data": {
+    "soulTop": true,
+    "soulFam": false,
+    "soulPow": false,
+    "soulLife": false,
+    "famLeft": 204.96875,
+    "powRight": 105.96875,
+    "nx": 172.975390625,
+    "G": 32,
+    "nexusCovered": false,
+    "inView": true,
+    "mask": true
+   }
+  },
+  {
+   "name": "C1/C2 — 390×844 : âme visible, zone du Nexus dégagée (pouvoirs à gauche, familles à droite), effets atténués au-dessus du Nexus",
+   "status": "pass",
+   "data": {
+    "soulTop": true,
+    "soulFam": false,
+    "soulPow": false,
+    "soulLife": false,
+    "famLeft": 219.65625,
+    "powRight": 116.859375,
+    "nx": 187.2703125,
+    "G": 32.3990625,
+    "nexusCovered": false,
+    "inView": true,
+    "mask": true
+   }
+  },
+  {
+   "name": "C1/C2 — 430×932 : âme visible, zone du Nexus dégagée (pouvoirs à gauche, familles à droite), effets atténués au-dessus du Nexus",
+   "status": "pass",
+   "data": {
+    "soulTop": true,
+    "soulFam": false,
+    "soulPow": false,
+    "soulLife": false,
+    "famLeft": 244.125,
+    "powRight": 123.609375,
+    "nx": 205.8765625,
+    "G": 38.2528125,
+    "nexusCovered": false,
+    "inView": true,
+    "mask": true
+   }
+  },
+  {
+   "name": "C4 — 360×800 : liste des gardiens en pause (en-tête fixe, liste défilante, bouton du bas toujours accessible, tri stable)",
+   "status": "pass",
+   "data": {
+    "at0": {
+     "scroll": 0,
+     "head": true
+    },
+    "closeOk": true,
+    "headOk": true,
+    "sorted": true,
+    "okInGroup": true,
+    "first": "pyra",
+    "twice": true,
+    "hidden": true,
+    "count": 37,
+    "overflowX": false
+   }
+  },
+  {
+   "name": "C4 — 430×932 : liste des gardiens en pause (en-tête fixe, liste défilante, bouton du bas toujours accessible, tri stable)",
+   "status": "pass",
+   "data": {
+    "at0": {
+     "scroll": 0,
+     "head": true
+    },
+    "closeOk": true,
+    "headOk": true,
+    "sorted": true,
+    "okInGroup": true,
+    "first": "pyra",
+    "twice": true,
+    "hidden": true,
+    "count": 37,
+    "overflowX": false
+   }
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,190 @@
+{
+ "method": "Paires (composition, vague, graine) : famille testée seule en 0.30, autres familles en bonus historiques, contre la même partie entièrement en bonus historiques. IC 95 % de la différence moyenne.",
+ "results": {
+  "echo": {
+   "pairs": 150,
+   "clearRate": {
+    "v030": 100,
+    "legacy": 100
+   },
+   "metrics": {
+    "seconds": {
+     "label": "Temps de vague (s)",
+     "v030": 43.91,
+     "legacy": 30.43,
+     "delta": 13.47,
+     "ci95": 0.77,
+     "relative": 44.27
+    },
+    "nexusLost": {
+     "label": "PV du Nexus perdus",
+     "v030": 3.19,
+     "legacy": 0.8,
+     "delta": 2.39,
+     "ci95": 1.03,
+     "relative": 298.33
+    },
+    "towersLost": {
+     "label": "Tourelles perdues",
+     "v030": 3.82,
+     "legacy": 1.5,
+     "delta": 2.32,
+     "ci95": 0.14,
+     "relative": 154.67
+    },
+    "towerDamage": {
+     "label": "Dégâts subis par les tourelles",
+     "v030": 2363.81,
+     "legacy": 1175.5,
+     "delta": 1188.31,
+     "ci95": 68.44,
+     "relative": 101.09
+    },
+    "shield": {
+     "label": "Boucliers accordés",
+     "v030": 273.42,
+     "legacy": 227.77,
+     "delta": 45.65,
+     "ci95": 15.96,
+     "relative": 20.04
+    },
+    "heal": {
+     "label": "Soins",
+     "v030": 100.41,
+     "legacy": 85.65,
+     "delta": 14.76,
+     "ci95": 10.02,
+     "relative": 17.23
+    },
+    "mana": {
+     "label": "Mana gagné",
+     "v030": 1533.17,
+     "legacy": 1147.18,
+     "delta": 385.99,
+     "ci95": 22.82,
+     "relative": 33.65
+    },
+    "skills": {
+     "label": "Compétences lancées",
+     "v030": 13.72,
+     "legacy": 9.95,
+     "delta": 3.77,
+     "ci95": 0.25,
+     "relative": 37.84
+    },
+    "control": {
+     "label": "Ennemis contrôlés (s)",
+     "v030": 13.68,
+     "legacy": 9,
+     "delta": 4.68,
+     "ci95": 0.9,
+     "relative": 51.98
+    },
+    "hordeDps": {
+     "label": "DPS sur les hordes",
+     "v030": 318.35,
+     "legacy": 472.93,
+     "delta": -154.58,
+     "ci95": 12.08,
+     "relative": -32.69
+    },
+    "bossDps": {
+     "label": "DPS sur les boss",
+     "v030": 109.53,
+     "legacy": 152.64,
+     "delta": -43.11,
+     "ci95": 5.59,
+     "relative": -28.24
+    },
+    "raiderKill": {
+     "label": "Sapeurs éliminés (%)",
+     "v030": 98.15,
+     "legacy": 100,
+     "delta": -1.85,
+     "ci95": 1.24,
+     "relative": -1.85
+    },
+    "reach": {
+     "label": "Progression moyenne des ennemis à leur mort (% du chemin)",
+     "v030": 26.03,
+     "legacy": 12.96,
+     "delta": 13.06,
+     "ci95": 0.52,
+     "relative": 100.77
+    },
+    "reachMax": {
+     "label": "Progression maximale atteinte (% du chemin)",
+     "v030": 52.49,
+     "legacy": 30.49,
+     "delta": 21.99,
+     "ci95": 1.62,
+     "relative": 72.13
+    },
+    "bossTtk": {
+     "label": "Temps pour abattre le boss (s)",
+     "v030": 22.58,
+     "legacy": 9.74,
+     "delta": 12.84,
+     "ci95": 1.93,
+     "relative": 131.72
+    }
+   },
+   "perWave": {
+    "12": {
+     "v030": 31.77,
+     "legacy": 19.79,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "14": {
+     "v030": 46.7,
+     "legacy": 30.55,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "15": {
+     "v030": 33.27,
+     "legacy": 22.55,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "17": {
+     "v030": 33.17,
+     "legacy": 20.83,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "20": {
+     "v030": 74.63,
+     "legacy": 58.45,
+     "v030Clear": 100,
+     "legacyClear": 100
+    }
+   },
+   "mechanic": {
+    "summonDmg": 0,
+    "souls": 0,
+    "exaltee": 0,
+    "clones": 4.47,
+    "rolls": 10.66,
+    "cloneDmg": 603.85,
+    "cloneShield": 12.81,
+    "discharges": 0,
+    "dischargeDmg": 0,
+    "burnDmg": 0,
+    "pulses": 0,
+    "shardDmg": 0,
+    "fractures": 0,
+    "mareeShield": 0,
+    "resisted": 0,
+    "mareeMana": 0,
+    "push": 0,
+    "tornados": 0
+   },
+   "secondsSpread": {
+    "v030": 17.47,
+    "legacy": 15.73
+   }
+  }
+ }
+}

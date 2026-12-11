@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "Crédit de test réel de l’app",
+    "4 chapitres, seuls les précédents gagnés déverrouillent les suivants",
+    "GameBridge réel : iframe prête",
+    "Panneaux masqués au départ",
+    "Panneaux ouverts 320px",
+    "Panneaux dans le terrain 320px",
+    "Panneaux repliés 320px",
+    "Panneaux ouverts 390px",
+    "Panneaux dans le terrain 390px",
+    "Panneaux repliés 390px",
+    "Panneaux ouverts 430px",
+    "Panneaux dans le terrain 430px",
+    "Panneaux repliés 430px",
+    "Boost dégâts : débit exact par GameBridge",
+    "Même boost non cumulable",
+    "Boost or : débit 60",
+    "Boost bouclier : débit 50",
+    "Boost shield : 25 PV temporaires",
+    "Dégâts boostés réellement de 15 %",
+    "Pas de résultat définitif avant choix de résurrection",
+    "Résurrection premium : débit 100 et snapshot début de vague restauré",
+    "Seconde résurrection impossible",
+    "Partie assistée exclue du classement",
+    "Annulation de publicité sans récompense",
+    "Publicité simulée : reprise gratuite après délai",
+    "Aucune erreur JavaScript"
+  ],
+  "errors": [],
+  "scope": "Real app and engine in srcdoc, opaque origin fixture, API mocked for browser; actual API tests in Node."
+}

@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "Narrative restored",
+    "Redundant quest links removed",
+    "Initial capacity three",
+    "Fourth placement blocked",
+    "Upgrade charges 40 and permits fourth",
+    "Capacity button visible",
+    "Capacity persisted",
+    "Combat upgrade blocked",
+    "Sylve two-piece multiplier replaces range",
+    "Two hybrid tanks HP",
+    "No JS exceptions",
+    "Upgrade price accessible via existing Nexus control",
+    "Actual upgrade button spends gold and increases capacity"
+  ],
+  "errors": []
+}

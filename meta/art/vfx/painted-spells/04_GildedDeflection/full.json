@@ -1,0 +1,1350 @@
+{
+  "frames": {
+    "GildedDeflection_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_001": {
+      "frame": {
+        "x": 292,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_002": {
+      "frame": {
+        "x": 584,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_003": {
+      "frame": {
+        "x": 876,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_004": {
+      "frame": {
+        "x": 1168,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_005": {
+      "frame": {
+        "x": 1460,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_006": {
+      "frame": {
+        "x": 1752,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_007": {
+      "frame": {
+        "x": 0,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_008": {
+      "frame": {
+        "x": 292,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_009": {
+      "frame": {
+        "x": 584,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_010": {
+      "frame": {
+        "x": 876,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_011": {
+      "frame": {
+        "x": 1168,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_012": {
+      "frame": {
+        "x": 1460,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_013": {
+      "frame": {
+        "x": 1752,
+        "y": 176,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_014": {
+      "frame": {
+        "x": 0,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_015": {
+      "frame": {
+        "x": 292,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_016": {
+      "frame": {
+        "x": 584,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_017": {
+      "frame": {
+        "x": 876,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_018": {
+      "frame": {
+        "x": 1168,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_019": {
+      "frame": {
+        "x": 1460,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_020": {
+      "frame": {
+        "x": 1752,
+        "y": 352,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_021": {
+      "frame": {
+        "x": 0,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_022": {
+      "frame": {
+        "x": 292,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_023": {
+      "frame": {
+        "x": 584,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_024": {
+      "frame": {
+        "x": 876,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_025": {
+      "frame": {
+        "x": 1168,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_026": {
+      "frame": {
+        "x": 1460,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_027": {
+      "frame": {
+        "x": 1752,
+        "y": 528,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_028": {
+      "frame": {
+        "x": 0,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_029": {
+      "frame": {
+        "x": 292,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_030": {
+      "frame": {
+        "x": 584,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_031": {
+      "frame": {
+        "x": 876,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_032": {
+      "frame": {
+        "x": 1168,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_033": {
+      "frame": {
+        "x": 1460,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_034": {
+      "frame": {
+        "x": 1752,
+        "y": 704,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_035": {
+      "frame": {
+        "x": 0,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_036": {
+      "frame": {
+        "x": 292,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_037": {
+      "frame": {
+        "x": 584,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_038": {
+      "frame": {
+        "x": 876,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_039": {
+      "frame": {
+        "x": 1168,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_040": {
+      "frame": {
+        "x": 1460,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_041": {
+      "frame": {
+        "x": 1752,
+        "y": 880,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_042": {
+      "frame": {
+        "x": 0,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_043": {
+      "frame": {
+        "x": 292,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_044": {
+      "frame": {
+        "x": 584,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_045": {
+      "frame": {
+        "x": 876,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_046": {
+      "frame": {
+        "x": 1168,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_047": {
+      "frame": {
+        "x": 1460,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_048": {
+      "frame": {
+        "x": 1752,
+        "y": 1056,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_049": {
+      "frame": {
+        "x": 0,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_050": {
+      "frame": {
+        "x": 292,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_051": {
+      "frame": {
+        "x": 584,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_052": {
+      "frame": {
+        "x": 876,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_053": {
+      "frame": {
+        "x": 1168,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_054": {
+      "frame": {
+        "x": 1460,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_055": {
+      "frame": {
+        "x": 1752,
+        "y": 1232,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_056": {
+      "frame": {
+        "x": 0,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_057": {
+      "frame": {
+        "x": 292,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_058": {
+      "frame": {
+        "x": 584,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_059": {
+      "frame": {
+        "x": 876,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_060": {
+      "frame": {
+        "x": 1168,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_061": {
+      "frame": {
+        "x": 1460,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    },
+    "GildedDeflection_062": {
+      "frame": {
+        "x": 1752,
+        "y": 1408,
+        "w": 292,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 292,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 292,
+        "h": 176
+      }
+    }
+  },
+  "animations": {
+    "GildedDeflection": [
+      "GildedDeflection_000",
+      "GildedDeflection_001",
+      "GildedDeflection_002",
+      "GildedDeflection_003",
+      "GildedDeflection_004",
+      "GildedDeflection_005",
+      "GildedDeflection_006",
+      "GildedDeflection_007",
+      "GildedDeflection_008",
+      "GildedDeflection_009",
+      "GildedDeflection_010",
+      "GildedDeflection_011",
+      "GildedDeflection_012",
+      "GildedDeflection_013",
+      "GildedDeflection_014",
+      "GildedDeflection_015",
+      "GildedDeflection_016",
+      "GildedDeflection_017",
+      "GildedDeflection_018",
+      "GildedDeflection_019",
+      "GildedDeflection_020",
+      "GildedDeflection_021",
+      "GildedDeflection_022",
+      "GildedDeflection_023",
+      "GildedDeflection_024",
+      "GildedDeflection_025",
+      "GildedDeflection_026",
+      "GildedDeflection_027",
+      "GildedDeflection_028",
+      "GildedDeflection_029",
+      "GildedDeflection_030",
+      "GildedDeflection_031",
+      "GildedDeflection_032",
+      "GildedDeflection_033",
+      "GildedDeflection_034",
+      "GildedDeflection_035",
+      "GildedDeflection_036",
+      "GildedDeflection_037",
+      "GildedDeflection_038",
+      "GildedDeflection_039",
+      "GildedDeflection_040",
+      "GildedDeflection_041",
+      "GildedDeflection_042",
+      "GildedDeflection_043",
+      "GildedDeflection_044",
+      "GildedDeflection_045",
+      "GildedDeflection_046",
+      "GildedDeflection_047",
+      "GildedDeflection_048",
+      "GildedDeflection_049",
+      "GildedDeflection_050",
+      "GildedDeflection_051",
+      "GildedDeflection_052",
+      "GildedDeflection_053",
+      "GildedDeflection_054",
+      "GildedDeflection_055",
+      "GildedDeflection_056",
+      "GildedDeflection_057",
+      "GildedDeflection_058",
+      "GildedDeflection_059",
+      "GildedDeflection_060",
+      "GildedDeflection_061",
+      "GildedDeflection_062"
+    ]
+  },
+  "meta": {
+    "app": "Painted Spells",
+    "image": "GildedDeflection_sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2044,
+      "h": 1584
+    },
+    "scale": "0.5",
+    "grid": {
+      "columns": 7,
+      "rows": 9,
+      "cell_w": 585,
+      "cell_h": 351,
+      "frames": 63
+    },
+    "fps": 30,
+    "loop": false
+  }
+}

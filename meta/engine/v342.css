@@ -1,0 +1,34 @@
+#augmentModal .aug-modal #augmentBody{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#augmentModal #augmentBody>.aug-card,#augmentModal #augmentBody>.chaos-choice{flex:0 0 auto;min-height:max-content;height:auto;max-height:none;overflow:visible}
+#augmentModal #augmentBody .aug-desc,#augmentModal #augmentBody .power-explanation,#augmentModal #augmentBody .power-numbers{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#augmentModal #augmentBody.emblem342{display:flex;flex-direction:column;gap:12px;padding:12px;align-items:stretch}
+#augmentModal .emblem342-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:none}
+#augmentModal .emblem342-grid button{min-width:0;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#211b36;border:1px solid #68517d;border-radius:10px;padding:7px 3px;color:var(--family-ink);white-space:normal;overflow-wrap:anywhere;line-height:1.2;font:inherit}
+#augmentModal .emblem342-grid button[aria-pressed=true]{background:#443454;border:2px solid var(--family-ink);padding:6px 2px}
+#augmentModal .emblem342-grid button span{font-size:19px;line-height:1.1}
+#augmentModal .emblem342-grid button strong{font-size:12px;text-align:center}
+#augmentModal .emblem342-grid button small{font-size:11px;color:#f0e5fa}
+#emblem342-details{flex:none;color:#eee5f7;font-size:13px;line-height:1.5;min-width:0}
+#emblem342-details h3{font-size:16px;margin:0 0 6px}
+#emblem342-details>p{margin:0 0 8px}
+.emblem342-status{padding:8px;background:#191c37;border-radius:8px}
+#emblem342-details .v34-family-line,#clarity-body .v34-family-line{height:auto;min-height:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45;margin:0 0 8px;padding:8px}
+#emblem342-details .v34-family-line p,#clarity-body .v34-family-line p{margin:4px 0 0;color:inherit;font-size:13px;line-height:1.45}
+#augmentModal #emblem342-confirm{flex:none;min-height:44px;border-radius:10px;border:1px solid #ffdf9c;background:#eac58b;color:#302039;font-weight:800;padding:8px;position:sticky;bottom:0;z-index:2}
+#augmentModal #emblem342-confirm:disabled{opacity:.55}
+html body #battle .offer-card.pair342:not(:disabled){opacity:1!important;outline:2px solid #83e2cf;outline-offset:-2px}
+html body #battle .offer-card.pair342:after{content:'2 → ' attr(data-pair-rank) '★'!important;background:#b5f2e1;color:#123b42;font-size:8px!important}
+/* Standard augments previously used equal-height grid tracks that overlapped on small screens. */
+#augmentModal .aug-modal #augmentBody:has(.chaos-choice),#augmentModal .aug-modal #augmentBody:has(>.aug-card){display:flex!important;flex-direction:column!important;align-items:stretch;gap:10px}
+#augmentModal #augmentBody>.chaos-choice>button{height:auto!important;max-height:none!important}
+
+/* Gold feedback remains legible near the portal and all stage boundaries. */
+#combat-feedback .enemy-death b{display:none!important}
+#stage>#gold-feedback342{position:absolute;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+#gold-feedback342 .gold-gain342{position:absolute;left:clamp(56px,var(--gain-x),calc(100% - 56px));top:clamp(42px,calc(var(--gain-y) - 14px),calc(100% - 32px));max-width:104px;box-sizing:border-box;padding:3px 6px;border:0;border-radius:0;background:transparent;color:#ffe097;font:900 12px/1.2 ETText,system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 2px #071520,0 0 3px #071520,1px 0 #071520,-1px 0 #071520;animation:gain342-rise .9s ease-out both;pointer-events:none}
+@keyframes gain342-rise{0%{opacity:1;transform:translate(-50%,-100%)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-100% - 12px))}}
+html.reduce-motion #gold-feedback342 .gold-gain342{animation:none;transform:translate(-50%,-100%)}
+@media(prefers-reduced-motion:reduce){#gold-feedback342 .gold-gain342{animation:none;transform:translate(-50%,-100%)}}
+
+#emblem342-budget{font-weight:800;color:#ffe097;text-align:center}
+#emblem342-reset{min-height:36px;flex:none;background:#29213f;color:#f5e8ff;border:1px solid #78629c;border-radius:8px}

@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "name": "Drapeaux : bonus historique retiré seulement pour les familles en 0.30, mode Aventure inchangé",
+      "status": "pass"
+    },
+    {
+      "name": "Sylve : bonus historique de portée conservé avec toutes les autres familles en 0.30",
+      "status": "pass"
+    },
+    {
+      "name": "Aurore : petite constellation visible à 2, grande à 4, couverts accélérés, bénédiction consommée une seule fois",
+      "status": "pass"
+    },
+    {
+      "name": "Crépuscule — Sentinelles : 2 au palier 2, cycle présence/absence, tirs, jamais plus de 2, disparition en fin de vague",
+      "status": "pass"
+    },
+    {
+      "name": "Crépuscule — Sentinelles : 4 au palier 4, jamais plus, palier figé après la perte de membres, aucun chevauchement des gardiens ni des socles",
+      "status": "pass"
+    },
+    {
+      "name": "Crépuscule — variante de comparaison « Moisson des âmes » : invocations, sans sentinelles",
+      "status": "pass"
+    },
+    {
+      "name": "Écho : un seul tirage même avec deux Écho proches, deux clones maximum, effets sans délai perceptible, aucun mana ni récursion",
+      "status": "pass"
+    },
+    {
+      "name": "Écho : clone de bouclier sans soin du Nexus, plus faible que l’original ; clone de Givre sans fracture",
+      "status": "pass"
+    },
+    {
+      "name": "Foudre : rebonds → jauge, arc surchargé au palier 2, décharge au palier 4, boss limités",
+      "status": "pass"
+    },
+    {
+      "name": "Braise : charges plafonnées à 5, une seule zone par ennemi même quand les zones se chevauchent, pulsations au palier 3",
+      "status": "pass"
+    },
+    {
+      "name": "Givre : éclats autour de la cible, fracture sur les ennemis ralentis ou gelés au palier 4",
+      "status": "pass"
+    },
+    {
+      "name": "Marée : boucliers aqueux en début de vague, alliés protégés au palier 4, résistance et mana bornés ; Écho + Marée sans boucle",
+      "status": "pass"
+    },
+    {
+      "name": "Souffle : recul plafonné par ennemi, tornade sur le chemin, boss résistants, la vague se termine",
+      "status": "pass"
+    },
+    {
+      "name": "Reproductibilité : même graine → mêmes emplacements et même combat ; effets coupés → mêmes calculs",
+      "status": "pass"
+    },
+    {
+      "name": "Sauvegarde : drapeaux sérialisés, emplacements dérivés de la graine acceptés par la reprise",
+      "status": "pass"
+    },
+    {
+      "name": "Pause et effets : les effets V0.30 se figent en pause, aucun indicateur ne recouvre un gardien",
+      "status": "pass"
+    },
+    {
+      "name": "État sérialisable : ennemis, tourelles et état V0.30 sans référence circulaire pendant une vague",
+      "status": "pass"
+    },
+    {
+      "name": "Classes simplifiées, palier Givre figé, relances gratuites sans plafond",
+      "status": "pass"
+    },
+    {
+      "name": "Interface : fenêtre Synergies et fiche décrivent la mécanique 0.30",
+      "status": "pass"
+    },
+    {
+      "name": "Démonstration : ?family30demo ouvre directement une famille à son palier",
+      "status": "pass"
+    },
+    {
+      "name": "Souffle : la tornade part du Nexus et parcourt tout le chemin ; recul non continu",
+      "status": "pass"
+    },
+    {
+      "name": "Boss et élites : insensibles au gel, au ralentissement et au recul ; aucun coup ne détruit une tourelle d’un seul coup",
+      "status": "pass"
+    },
+    {
+      "name": "Un légendaire par famille, Ronce Épique ; minuteur « Fin de vague » masqué ; fiche aérée et colorée",
+      "status": "pass"
+    },
+    {
+      "name": "Crépuscule — Sentinelles : plusieurs points d’apparition, chaque apparition se fait près des ennemis",
+      "status": "pass"
+    },
+    {
+      "name": "Sentinelles : plus fortes avec le rang des Crépuscule et avec les augments ; apparaissent à portée des démons",
+      "status": "pass"
+    },
+    {
+      "name": "Tornade Souffle : plus forte avec le rang des membres (dégâts, largeur)",
+      "status": "pass"
+    },
+    {
+      "name": "Vague spéciale 20 : ALERTE, un seul boss invocateur qui s’arrête pour invoquer 3 stades d’Ombres, priorité des gardiens, boss tuable",
+      "status": "pass"
+    },
+    {
+      "name": "Vague spéciale : désactivable (?family30boss=off), vagues 19 et 21 normales, fenêtre de famille aérée",
+      "status": "pass"
+    },
+    {
+      "name": "Augment prismatique « Emblème des familles » : choix d’une famille, +1 gardien distinct, une seule fois, sauvegardé",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

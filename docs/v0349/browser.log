@@ -1,0 +1,16 @@
+OK Nine family filters
+OK One filter returns matching guardians
+OK Pair matches first, no duplicates
+OK Third family disabled
+OK All 37 after clearing
+OK Family memberships include secondary family
+OK Explicit quests exist
+{'before': 200, 'hp1': 142, 'hp2': 84, 'removed': True}
+OK Two simultaneous sappers independently damage Aqua
+OK Aqua is destroyed without support
+{'base': 283, 'behind': 193, 'front': 339, 'parents': [['auto', 'none', 'none', 'none', 'auto'], ['auto', 'none', 'none', 'none', 'auto'], ['auto', 'none', 'none', 'none', 'auto']], 'sprite': None, 'impact': 'none'}
+OK Boss ahead and behind using common depth
+OK No nexus impact title
+OK Combat family planner renders
+OK No JS exceptions
+13 checks

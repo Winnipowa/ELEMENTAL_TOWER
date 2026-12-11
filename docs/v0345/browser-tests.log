@@ -1,0 +1,20 @@
+OK 3 quêtes quotidiennes
+OK Carte et âme, sans campagne
+OK Possession vérifiée
+OK Préparation sans débordement 320
+OK Préparation sans débordement 390
+OK Préparation sans débordement 430
+{'mode': 'endless', 'skin': 'dusk', 'soul': 'glint', 'gold': 130}
+OK Moteur infini, carte choisie, âme active
+OK Modale sans panneaux ni retour 320
+OK Modale sans panneaux ni retour 390
+OK Modale sans panneaux ni retour 430
+OK Panneaux réapparaissent
+OK Panneaux ouverts
+OK Panneaux ouverts masqués pendant modale
+OK État ouvert conservé
+OK Aucune erreur JS
+Soul effects {'glint': {'gold': 130, 'rerolls': 1, 'soul': 'glint', 'afterGold': 127, 'afterLife': 70}, 'azure': {'gold': 110, 'rerolls': 3, 'soul': 'azure', 'afterGold': 127, 'afterLife': 70}, 'bloom': {'gold': 110, 'rerolls': 1, 'soul': 'bloom', 'afterGold': 127, 'afterLife': 75}, 'comet': {'gold': 110, 'rerolls': 1, 'soul': 'comet', 'afterGold': 135, 'afterLife': 70}}
+OK Quatre bonus réellement appliqués
+OK Âme conservée dans le checkpoint
+17 checks; errors []

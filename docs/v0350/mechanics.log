@@ -1,0 +1,4 @@
+{'base': 18, 'buff': 21.599999999999994, 'healRatio': 1.1999999999999997, 'poisonRatio': 1.2, 'upgrade': True, 'persisted': True, 'snapshot': 4, 'resume': 4, 'gold': 960}
+{'seed': 3501, 'start': 165, 'deployed': 3, 'wave': 1, 'life': 100, 'gold': 107, 'seconds': 8.200000000000001, 'finished': False}
+{'seed': 3502, 'start': 165, 'deployed': 3, 'wave': 1, 'life': 100, 'gold': 107, 'seconds': 8.4, 'finished': False}
+{'seed': 3503, 'start': 165, 'deployed': 3, 'wave': 1, 'life': 100, 'gold': 106, 'seconds': 8.4, 'finished': False}

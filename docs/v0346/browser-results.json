@@ -1,0 +1,87 @@
+{
+  "checks": [
+    "Accueil: 3 quêtes et aucun raccourci redondant",
+    "Solde premium visible au-dessus de l’accueil",
+    "12 paliers et XP requis explicite",
+    "Pass sans solde ouvre la recharge",
+    "Pack 4,99 € fictif crédité: 700",
+    "Pass activé: débit 500",
+    "XP 232 et deux voies accessibles",
+    "Un clic palier 1: les deux récompenses",
+    "Récupération groupée unique",
+    "4 cartes illustrées sans Aperçu",
+    "Aperçu réel du terrain dans la fiche",
+    "Carte insuffisante: recharge et conversion",
+    "Échange explicite: 100 premium contre 500 jeu",
+    "Achat carte confirmé après recharge",
+    "Âme sans solde ouvre la recharge",
+    "Crédit test ajoute les deux soldes",
+    "home 320px sans débordement horizontal et solde visible",
+    "shop 320px sans débordement horizontal et solde visible",
+    "pass 320px sans débordement horizontal et solde visible",
+    "missions 320px sans débordement horizontal et solde visible",
+    "play 320px sans débordement horizontal et solde visible",
+    "home 390px sans débordement horizontal et solde visible",
+    "shop 390px sans débordement horizontal et solde visible",
+    "pass 390px sans débordement horizontal et solde visible",
+    "missions 390px sans débordement horizontal et solde visible",
+    "play 390px sans débordement horizontal et solde visible",
+    "home 430px sans débordement horizontal et solde visible",
+    "shop 430px sans débordement horizontal et solde visible",
+    "pass 430px sans débordement horizontal et solde visible",
+    "missions 430px sans débordement horizontal et solde visible",
+    "play 430px sans débordement horizontal et solde visible",
+    "Solde premium visible en combat",
+    "Boss vague 5: 5 PV débités et signalés",
+    "Bouclier absorbe réellement 5 PV",
+    "Pétaline peut compenser le dégât du boss",
+    "Plateau vide: vitesse x1,65",
+    "Solis crée la zone et inflige des dégâts au sol",
+    "Brûlure persiste après sortie",
+    "Zones cumulables",
+    "Zones normales expirent",
+    "Solis 5 étoiles: sol brûlant jusqu’à fin de vague",
+    "Aucune erreur JavaScript"
+  ],
+  "errors": [],
+  "combat": {
+    "boss": {
+      "life": 95,
+      "leak": 5,
+      "reached": true,
+      "message": "Boss · −5 PV"
+    },
+    "shield": {
+      "life": 100,
+      "shield": 20,
+      "message": "Boss · Bouclier : 5"
+    },
+    "heal": {
+      "before": 95,
+      "after": 100
+    },
+    "speed": {
+      "empty": 0.00417470338192362,
+      "occupied": 0.0025301232617718915,
+      "ratio": 1.6499999999999997
+    },
+    "fire": {
+      "cast": true,
+      "zone": true,
+      "dps": 3.74,
+      "loss": 1.8699999991804361,
+      "afterExit": 1.8699999991804361,
+      "burn": true,
+      "stackLoss": 3.7400000002235174,
+      "zones": 2,
+      "nodes": 2,
+      "expired": true
+    },
+    "rank5": {
+      "persist": true,
+      "zones": 1,
+      "cleared": true
+    }
+  },
+  "scope": "srcdoc app and engine, API mocked, assets blocked"
+}

@@ -1,0 +1,197 @@
+{
+ "method": "Paires (composition, vague, graine) : famille testée seule en 0.30, autres familles en bonus historiques, contre la même partie entièrement en bonus historiques. IC 95 % de la différence moyenne.",
+ "results": {
+  "crepuscule": {
+   "pairs": 150,
+   "clearRate": {
+    "v030": 100,
+    "legacy": 100
+   },
+   "metrics": {
+    "seconds": {
+     "label": "Temps de vague (s)",
+     "v030": 33.34,
+     "legacy": 34.52,
+     "delta": -1.18,
+     "ci95": 0.45,
+     "relative": -3.42
+    },
+    "nexusLost": {
+     "label": "PV du Nexus perdus",
+     "v030": 1.48,
+     "legacy": 1.89,
+     "delta": -0.41,
+     "ci95": 0.45,
+     "relative": -21.83
+    },
+    "towersLost": {
+     "label": "Tourelles perdues",
+     "v030": 1.93,
+     "legacy": 2.01,
+     "delta": -0.09,
+     "ci95": 0.06,
+     "relative": -4.3
+    },
+    "towerDamage": {
+     "label": "Dégâts subis par les tourelles",
+     "v030": 1751.63,
+     "legacy": 1859.49,
+     "delta": -107.86,
+     "ci95": 47.65,
+     "relative": -5.8
+    },
+    "shield": {
+     "label": "Boucliers accordés",
+     "v030": 682.99,
+     "legacy": 724.02,
+     "delta": -41.03,
+     "ci95": 39.96,
+     "relative": -5.67
+    },
+    "heal": {
+     "label": "Soins",
+     "v030": 15.57,
+     "legacy": 15.43,
+     "delta": 0.15,
+     "ci95": 1.25,
+     "relative": 0.95
+    },
+    "mana": {
+     "label": "Mana gagné",
+     "v030": 1431.67,
+     "legacy": 1467.57,
+     "delta": -35.91,
+     "ci95": 8.79,
+     "relative": -2.45
+    },
+    "skills": {
+     "label": "Compétences lancées",
+     "v030": 12.03,
+     "legacy": 12.51,
+     "delta": -0.49,
+     "ci95": 0.12,
+     "relative": -3.89
+    },
+    "control": {
+     "label": "Ennemis contrôlés (s)",
+     "v030": 40.82,
+     "legacy": 42.44,
+     "delta": -1.62,
+     "ci95": 0.91,
+     "relative": -3.82
+    },
+    "hordeDps": {
+     "label": "DPS sur les hordes",
+     "v030": 437.78,
+     "legacy": 425.92,
+     "delta": 11.86,
+     "ci95": 3.66,
+     "relative": 2.78
+    },
+    "bossDps": {
+     "label": "DPS sur les boss",
+     "v030": 132.85,
+     "legacy": 130.14,
+     "delta": 2.71,
+     "ci95": 2.26,
+     "relative": 2.08
+    },
+    "raiderKill": {
+     "label": "Sapeurs éliminés (%)",
+     "v030": 100,
+     "legacy": 100,
+     "delta": 0,
+     "ci95": 0,
+     "relative": 0
+    },
+    "reach": {
+     "label": "Progression moyenne des ennemis à leur mort (% du chemin)",
+     "v030": 15.8,
+     "legacy": 16.36,
+     "delta": -0.57,
+     "ci95": 0.19,
+     "relative": -3.46
+    },
+    "reachMax": {
+     "label": "Progression maximale atteinte (% du chemin)",
+     "v030": 33.27,
+     "legacy": 35.61,
+     "delta": -2.34,
+     "ci95": 0.82,
+     "relative": -6.56
+    },
+    "bossTtk": {
+     "label": "Temps pour abattre le boss (s)",
+     "v030": 19.49,
+     "legacy": 21.32,
+     "delta": -1.83,
+     "ci95": 1.09,
+     "relative": -8.6
+    }
+   },
+   "perWave": {
+    "12": {
+     "v030": 20.77,
+     "legacy": 21.14,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "14": {
+     "v030": 32.05,
+     "legacy": 34.58,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "15": {
+     "v030": 26.29,
+     "legacy": 26.24,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "17": {
+     "v030": 22.4,
+     "legacy": 22.71,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "20": {
+     "v030": 65.2,
+     "legacy": 67.95,
+     "v030Clear": 100,
+     "legacyClear": 100
+    }
+   },
+   "mechanic": {
+    "sentinelDmg": 895.61,
+    "sentinelShots": 73.8,
+    "sentinelHits": 46.53,
+    "sentinelAppear": 10.39,
+    "sentinelActive": 34.76,
+    "maxSentinels": 2,
+    "arcaneProcs": 0,
+    "summonDmg": 0,
+    "souls": 0,
+    "exaltee": 0,
+    "clones": 0,
+    "rolls": 0,
+    "cloneDmg": 0,
+    "cloneShield": 0,
+    "discharges": 0,
+    "dischargeDmg": 0,
+    "burnDmg": 0,
+    "pulses": 0,
+    "shardDmg": 0,
+    "fractures": 0,
+    "mareeShield": 0,
+    "resisted": 0,
+    "mareeMana": 0,
+    "push": 0,
+    "tornados": 0
+   },
+   "secondsSpread": {
+    "v030": 17.53,
+    "legacy": 18.25
+   }
+  }
+ }
+}

@@ -1,0 +1,563 @@
+{
+  "ui": {
+    "boardOnlyHighlight": false,
+    "reserveHighlight": true,
+    "shield1": {
+      "original": "54.1667%",
+      "mirror": "54.1667%"
+    },
+    "shield2": {
+      "original": "25%",
+      "mirror": "25%"
+    },
+    "emblem": [
+      {
+        "id": "aurore",
+        "text": "☀Aurore02/4 — Cadence +10 % · sorts +15 % · alliés couverts4/4 — Cadence +15 % · sorts +25 % · alliés couverts · bénédiction toutes les 6 sActif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "sylve",
+        "text": "❀Sylve1 → 22/4 — Portée +15 % · membres de la famille4/4 — Portée +30 % · membres de la famille",
+        "rows": 2
+      },
+      {
+        "id": "crepuscule",
+        "text": "☾Crépuscule1 → 22/4 — 2 sentinelles · 80 % dégâts moyens / tir · 0.5 s entre tirs (actives 3.5 s)4/4 — 4 sentinelles · 80 % dégâts moyens / tir · 0.5 s entre tirs (actives 3.5 s)",
+        "rows": 2
+      },
+      {
+        "id": "foudre",
+        "text": "⚡Foudre02/4 — Arc surchargé à 24 charges · +2 cibles · 90 % / rebond4/4 — +1 cible · 85 % / rebond · décharge 250 % à 30 chargesActif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "echo",
+        "text": "◎Écho02/4 — Clones : 30 % membres / 15 % alliés proches · +6 mana · écho d’attaque 35 %4/4 — Clones : 60 % membres / 35 % alliés proches · +12 mana · écho d’attaque 60 % · second clone possibleActif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "braise",
+        "text": "♨Braise02/3 — Chaleur : 10 % + 8 % / charge par seconde3/3 — Chaleur : 18 % + 14 % / charge par seconde · pulsation à 4 chargesActif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "maree",
+        "text": "◈Marée02/4 — Bouclier 10 % PV max · siège −10 % · +2 mana4/4 — Bouclier 16 % PV max · siège −15 % · +3 mana · protection des alliés et restaurationActif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "givre",
+        "text": "❄Givre02/4 — 5 éclats · 60 % du sort4/4 — 8 éclats · 90 % du sort · fracture +100 %Actif dès le premier gardien déployé.",
+        "rows": 2
+      },
+      {
+        "id": "souffle",
+        "text": "≈Souffle02/4 — Recul 6 / impact (toutes les 2.5 s)4/4 — Recul 8 / impact (toutes les 2.5 s) · tornade toutes les 12 s, 120 % dégâts moyensActif dès le premier gardien déployé.",
+        "rows": 2
+      }
+    ],
+    "thermal": "Vapeur : 200 % à 260 % des dégâts moyens Braise (≈ 140–182 dégâts bruts/cible avec votre équipe) · boss/élites ×0.5 · 6 cibles max.",
+    "thermalFiche": "Vapeur : 200 % à 260 % des dégâts moyens Braise (≈ 140–182 dégâts bruts/cible avec votre équipe) · boss/élites ×0.5 · 6 cibles max.",
+    "family": "2/3 — Chaleur : 10 % + 8 % / charge par seconde\n3/3 — Chaleur : 18 % + 14 % / charge par seconde · pulsation à 4 charges\nDétails des effets",
+    "push": {
+      "before": {
+        "x": 98.936,
+        "y": 71.112
+      },
+      "moved": 35,
+      "p0": {
+        "x": 98.93592,
+        "y": 71.112
+      },
+      "p1": {
+        "x": 124.91315999999999,
+        "y": 67.5
+      },
+      "p2": {
+        "x": 133.63596,
+        "y": 66.812
+      },
+      "logical": {
+        "x": 133.6359039028207,
+        "y": 66.81179437863382
+      },
+      "expired": true
+    }
+  },
+  "uiPassed": true,
+  "v34": [
+    {
+      "wave": 60,
+      "seed": 3360,
+      "seconds": 12.95,
+      "wallMs": 322,
+      "peak": 7,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 80,
+      "seed": 3380,
+      "seconds": 24.15,
+      "wallMs": 354,
+      "peak": 8,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 81,
+      "seed": 3381,
+      "seconds": 11.05,
+      "wallMs": 442,
+      "peak": 17,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 99,
+      "seed": 3399,
+      "seconds": 15.5,
+      "wallMs": 388,
+      "peak": 28,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 100,
+      "seed": 3400,
+      "seconds": 26.2,
+      "wallMs": 367,
+      "peak": 8,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 101,
+      "seed": 3401,
+      "seconds": 24.15,
+      "wallMs": 458,
+      "peak": 28,
+      "life": 100,
+      "alive": 7,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 111,
+      "seed": 3411,
+      "seconds": 23.15,
+      "wallMs": 407,
+      "peak": 30,
+      "life": 100,
+      "alive": 7,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 150,
+      "seed": 3450,
+      "seconds": 48.55,
+      "wallMs": 441,
+      "peak": 8,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 200,
+      "seed": 3500,
+      "seconds": 79.4,
+      "wallMs": 734,
+      "peak": 11,
+      "life": 74,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 60,
+      "seed": 3360,
+      "seconds": 16.1,
+      "wallMs": 231,
+      "peak": 7,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 80,
+      "seed": 3380,
+      "seconds": 26.95,
+      "wallMs": 335,
+      "peak": 8,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 81,
+      "seed": 3381,
+      "seconds": 17.65,
+      "wallMs": 694,
+      "peak": 31,
+      "life": 100,
+      "alive": 6,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 99,
+      "seed": 3399,
+      "seconds": 31.5,
+      "wallMs": 1043,
+      "peak": 47,
+      "life": 100,
+      "alive": 5,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 100,
+      "seed": 3400,
+      "seconds": 46.95,
+      "wallMs": 463,
+      "peak": 10,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 101,
+      "seed": 3401,
+      "seconds": 50.4,
+      "wallMs": 1124,
+      "peak": 47,
+      "life": 100,
+      "alive": 5,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 111,
+      "seed": 3411,
+      "seconds": 66.1,
+      "wallMs": 1072,
+      "peak": 47,
+      "life": 100,
+      "alive": 3,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 150,
+      "seed": 3450,
+      "seconds": 85.15,
+      "wallMs": 698,
+      "peak": 11,
+      "life": 39,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 200,
+      "seed": 3500,
+      "seconds": 85.15,
+      "wallMs": 749,
+      "peak": 11,
+      "life": 49,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    }
+  ],
+  "v33": [
+    {
+      "wave": 60,
+      "seed": 3360,
+      "seconds": 35.05,
+      "wallMs": 325,
+      "peak": 7,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 80,
+      "seed": 3380,
+      "seconds": 94.05,
+      "wallMs": 834,
+      "peak": 11,
+      "life": 44,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 81,
+      "seed": 3381,
+      "seconds": 78.4,
+      "wallMs": 3748,
+      "peak": 79,
+      "life": 100,
+      "alive": 7,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 99,
+      "seed": 3399,
+      "seconds": 228.45,
+      "wallMs": 7925,
+      "peak": 80,
+      "life": 100,
+      "alive": 3,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 100,
+      "seed": 3400,
+      "seconds": 91.65,
+      "wallMs": 1133,
+      "peak": 19,
+      "life": 32,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 101,
+      "seed": 3401,
+      "seconds": 115.85,
+      "wallMs": 3865,
+      "peak": 80,
+      "life": 29,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 111,
+      "seed": 3411,
+      "seconds": 109.6,
+      "wallMs": 2897,
+      "peak": 80,
+      "life": 29,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 150,
+      "seed": 3450,
+      "seconds": 90.45,
+      "wallMs": 1180,
+      "peak": 19,
+      "life": 25,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 200,
+      "seed": 3500,
+      "seconds": 90.45,
+      "wallMs": 1131,
+      "peak": 19,
+      "life": 17,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "legendary"
+    },
+    {
+      "wave": 60,
+      "seed": 3360,
+      "seconds": 59.3,
+      "wallMs": 583,
+      "peak": 10,
+      "life": 100,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 80,
+      "seed": 3380,
+      "seconds": 94.05,
+      "wallMs": 1110,
+      "peak": 19,
+      "life": 38,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 81,
+      "seed": 3381,
+      "seconds": 115,
+      "wallMs": 2994,
+      "peak": 80,
+      "life": 59,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 99,
+      "seed": 3399,
+      "seconds": 85.1,
+      "wallMs": 2789,
+      "peak": 80,
+      "life": 34,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 100,
+      "seed": 3400,
+      "seconds": 92.85,
+      "wallMs": 1161,
+      "peak": 19,
+      "life": 24,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 101,
+      "seed": 3401,
+      "seconds": 96.3,
+      "wallMs": 3448,
+      "peak": 80,
+      "life": 34,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 111,
+      "seed": 3411,
+      "seconds": 95.6,
+      "wallMs": 2587,
+      "peak": 80,
+      "life": 36,
+      "alive": 0,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 150,
+      "seed": 3450,
+      "seconds": 91.65,
+      "wallMs": 1183,
+      "peak": 19,
+      "life": 19,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    },
+    {
+      "wave": 200,
+      "seed": 3500,
+      "seconds": 91.65,
+      "wallMs": 975,
+      "peak": 19,
+      "life": 3,
+      "alive": 8,
+      "cleared": true,
+      "defeat": false,
+      "spawnLeft": 0,
+      "composition": "typical"
+    }
+  ],
+  "pageErrors": [],
+  "fixture": "local scripts and styles in memory; images and network disabled; isolated waves, not a complete playthrough; 390×844"
+}

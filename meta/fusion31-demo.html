@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fusions 0.31 · Elemental Tower</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Nunito;src:url('./fonts/Nunito.ttf');font-weight:200 900}
+*{box-sizing:border-box}
+body{margin:0;background:#0b2034;color:#e3edf0;font:15px/1.55 Nunito,system-ui,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:22px 16px}
+header{background:radial-gradient(ellipse at 60% 0,#3b2a6e,#0b2034);border-bottom:1px solid #8a6ab844}
+header p.kicker{color:#cbb6ff;font-size:12px;font-weight:900;letter-spacing:.12em;margin:18px 0 0}
+h1{font-size:clamp(26px,4vw,40px);color:#ffe5ad;line-height:1.15;margin:8px 0 12px}
+.lead{max-width:760px;color:#d4dcea}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:1px solid #7295a85c;border-left:4px solid var(--ink);border-radius:12px;padding:14px;background:#17374c;display:flex;flex-direction:column;gap:8px}
+.card h2{margin:0;font-size:19px;color:#fff1cf}
+.card h2 b{color:var(--ink)}
+.card p{margin:0;font-size:14px;color:#d4e6ec}
+.card small{color:#b8cfdc}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.actions a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:9px 10px;border-radius:9px;background:#24506b;color:#fff;border:1px solid #6fa2c2}
+.actions a.main{background:var(--ink);color:#1a1230;border-color:transparent}
+</style></head><body>
+<header><p class="kicker">ELEMENTAL TOWER · V0.31 · PROTOTYPE</p><h1>Augments de fusion — trois fusions pilotes</h1>
+<p class="lead">Chaque lien ouvre une vraie partie Chaos (vague 16, gardiens 3★) avec la composition qui réunit les deux familles. « Avec » : l'augment est acquis. « Sans » : même partie sans l'augment, pour comparer. « Inactif » : l'augment est acquis mais une famille manque, il reste affiché et suspendu.</p></header>
+<main><div class="grid" id="cards"></div></main>
+<script src="./engine/fusion-augments.js"></script>
+<script>
+const F=window.ElementalFusions31,names={foudre:'Foudre',crepuscule:'Crépuscule',braise:'Braise',givre:'Givre',aurore:'Aurore',echo:'Écho',maree:'Marée',souffle:'Souffle',sylve:'Sylve'};
+document.getElementById('cards').innerHTML=F.FUSIONS.filter(f=>f.enabled).map(f=>{const u='./engine/elemental-tower.html?fusion31demo='+f.id;return `<article class="card" style="--ink:${f.color}"><h2><b>${f.icon}</b> ${f.title}</h2><small>${f.families.map(x=>names[x]).join(' + ')} · ${f.tier==='prismatic'?'Prismatique':'Or'}</small><p>${f.short}</p><p><small>${f.caps}</small></p><div class="actions"><a class="main" href="${u}">Avec</a><a href="${u}&avant=1">Sans</a><a href="${u}&inactive=1">Inactif</a></div></article>`;}).join('');
+</script></body></html>

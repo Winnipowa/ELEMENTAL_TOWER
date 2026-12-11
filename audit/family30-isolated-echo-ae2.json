@@ -1,0 +1,190 @@
+{
+ "method": "Paires (composition, vague, graine) : famille testée seule en 0.30, autres familles en bonus historiques, contre la même partie entièrement en bonus historiques. IC 95 % de la différence moyenne.",
+ "results": {
+  "echo": {
+   "pairs": 150,
+   "clearRate": {
+    "v030": 100,
+    "legacy": 100
+   },
+   "metrics": {
+    "seconds": {
+     "label": "Temps de vague (s)",
+     "v030": 44.65,
+     "legacy": 30.43,
+     "delta": 14.21,
+     "ci95": 0.73,
+     "relative": 46.7
+    },
+    "nexusLost": {
+     "label": "PV du Nexus perdus",
+     "v030": 3.57,
+     "legacy": 0.8,
+     "delta": 2.77,
+     "ci95": 1.1,
+     "relative": 345.83
+    },
+    "towersLost": {
+     "label": "Tourelles perdues",
+     "v030": 3.87,
+     "legacy": 1.5,
+     "delta": 2.37,
+     "ci95": 0.12,
+     "relative": 158.22
+    },
+    "towerDamage": {
+     "label": "Dégâts subis par les tourelles",
+     "v030": 2386.86,
+     "legacy": 1175.5,
+     "delta": 1211.36,
+     "ci95": 63.55,
+     "relative": 103.05
+    },
+    "shield": {
+     "label": "Boucliers accordés",
+     "v030": 277.61,
+     "legacy": 227.77,
+     "delta": 49.84,
+     "ci95": 16.67,
+     "relative": 21.88
+    },
+    "heal": {
+     "label": "Soins",
+     "v030": 70.64,
+     "legacy": 85.65,
+     "delta": -15.01,
+     "ci95": 9.39,
+     "relative": -17.52
+    },
+    "mana": {
+     "label": "Mana gagné",
+     "v030": 1287.87,
+     "legacy": 1147.18,
+     "delta": 140.69,
+     "ci95": 22.71,
+     "relative": 12.26
+    },
+    "skills": {
+     "label": "Compétences lancées",
+     "v030": 10.65,
+     "legacy": 9.95,
+     "delta": 0.69,
+     "ci95": 0.25,
+     "relative": 6.97
+    },
+    "control": {
+     "label": "Ennemis contrôlés (s)",
+     "v030": 9.3,
+     "legacy": 9,
+     "delta": 0.3,
+     "ci95": 0.81,
+     "relative": 3.28
+    },
+    "hordeDps": {
+     "label": "DPS sur les hordes",
+     "v030": 311.33,
+     "legacy": 472.93,
+     "delta": -161.61,
+     "ci95": 12.22,
+     "relative": -34.17
+    },
+    "bossDps": {
+     "label": "DPS sur les boss",
+     "v030": 105.61,
+     "legacy": 152.64,
+     "delta": -47.03,
+     "ci95": 5.8,
+     "relative": -30.81
+    },
+    "raiderKill": {
+     "label": "Sapeurs éliminés (%)",
+     "v030": 98.05,
+     "legacy": 100,
+     "delta": -1.95,
+     "ci95": 1.32,
+     "relative": -1.95
+    },
+    "reach": {
+     "label": "Progression moyenne des ennemis à leur mort (% du chemin)",
+     "v030": 27.8,
+     "legacy": 12.96,
+     "delta": 14.84,
+     "ci95": 0.45,
+     "relative": 114.48
+    },
+    "reachMax": {
+     "label": "Progression maximale atteinte (% du chemin)",
+     "v030": 53.75,
+     "legacy": 30.49,
+     "delta": 23.26,
+     "ci95": 1.63,
+     "relative": 76.27
+    },
+    "bossTtk": {
+     "label": "Temps pour abattre le boss (s)",
+     "v030": 21.79,
+     "legacy": 8.28,
+     "delta": 13.51,
+     "ci95": 1.63,
+     "relative": 163.14
+    }
+   },
+   "perWave": {
+    "12": {
+     "v030": 32.32,
+     "legacy": 19.79,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "14": {
+     "v030": 46.28,
+     "legacy": 30.54,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "15": {
+     "v030": 34.81,
+     "legacy": 22.55,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "17": {
+     "v030": 33.93,
+     "legacy": 20.83,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "20": {
+     "v030": 75.91,
+     "legacy": 58.45,
+     "v030Clear": 100,
+     "legacyClear": 100
+    }
+   },
+   "mechanic": {
+    "summonDmg": 0,
+    "souls": 0,
+    "exaltee": 0,
+    "clones": 1.92,
+    "rolls": 7.26,
+    "cloneDmg": 275.34,
+    "cloneShield": 2.73,
+    "discharges": 0,
+    "dischargeDmg": 0,
+    "burnDmg": 0,
+    "pulses": 0,
+    "shardDmg": 0,
+    "fractures": 0,
+    "mareeShield": 0,
+    "resisted": 0,
+    "mareeMana": 0,
+    "push": 0,
+    "tornados": 0
+   },
+   "secondsSpread": {
+    "v030": 17.56,
+    "legacy": 15.73
+   }
+  }
+ }
+}

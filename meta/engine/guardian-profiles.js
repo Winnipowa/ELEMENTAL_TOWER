@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const definitions={
 luma:[1,'aurore','Cadence des alliés proches'],vigie:[2,'aurore','Traque les sapeurs et les marque'],aegis:[3,'aurore','Bouclier astral cumulable'],elya:[4,'aurore','Chance et impulsion de mana'],
-mousse:[1,'sylve','Soins de proximité'],bastion:[2,'sylve','Rempart végétal cumulable'],fougri:[3,'sylve','Poison contagieux'],sylvar:[4,'sylve','Soins et bouclier végétal'],ronce:[4,'sylve','Épidémie de spores'],
+mousse:[1,'sylve','Soins de proximité'],bastion:[2,'sylve','Rempart végétal cumulable'],fougri:[3,'sylve','Poison contagieux'],sylvar:[4,'sylve','Soins et bouclier végétal'],ronce:[3,'sylve','Épidémie de spores'],
 nema:[1,'echo','Soins et petite recharge de mana'],mira:[2,'echo','Revenus et recharge arcanique'],rune:[3,'echo','Marque de vulnérabilité élémentaire'],lyra:[4,'echo','Écho de compétence'],
 ombre:[1,'crepuscule','Frappe les ennemis affaiblis'],nyma:[2,'crepuscule','Marque obscure'],nyx:[3,'crepuscule','Éclats d’ombre autour de la cible'],nocturne:[4,'crepuscule','Détonation sur les ennemis affaiblis'],
 orage:[1,'foudre','Étincelle et premier rebond'],volt:[2,'foudre','Arc électrique prolongé'],raika:[3,'foudre','Chaîne sur les groupes'],tempest:[4,'foudre','Tempête électrique et surcharge'],
@@ -39,7 +39,7 @@ function text(id,rank=1){const p=profile(id,rank),pct=n=>Math.round(n*100)+' %',
  if(p.weakness)a.push('Fragilité : +'+pct(p.weakness)+' de dégâts des autres éléments pendant '+sec(3+(rank-1)*.5)+'.');
  if(p.wet)a.push('Humidité : dégâts de foudre reçus +'+pct(p.wet)+' pendant 4 s.');
  if(p.poison)a.push('Poison : '+pct(p.poison)+' des dégâts de base/s pendant '+sec(p.poisonTime)+', propagation à '+p.spreadTargets+' voisins.');
- if(p.burn)a.push('Sol brûlant : '+pct(p.burn)+' des dégâts de base/s pendant '+sec(p.burnTime)+' ; rayon '+p.burnRadius+'. Brûlure 1,5 s après la sortie.');
+ if(p.burn)a.push('Sol brûlant : '+pct(p.burn)+' des dégâts de base/s pendant '+(rank===5?'la fin de la vague':sec(p.burnTime))+' ; rayon '+p.burnRadius+'. Les zones se cumulent (8 par gardien, 48 au total). Brûlure 1,5 s après la sortie.');
  if(p.push)a.push('Repousse de '+Math.round(p.push)+' unités (boss : un quart).');
  if(p.mana)a.push('Alliés proches : +'+p.mana+' mana, une fois par compétence ; aucun relancement en chaîne.');
  if(p.inspire)a.push('Alliés proches : cadence +'+pct(p.inspire)+' pendant '+sec(2+(rank-1)*.5)+'.');

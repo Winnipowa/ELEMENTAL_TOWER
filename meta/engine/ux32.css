@@ -1,0 +1,65 @@
+/* V0.32 — correctifs d'interface de partie */
+.wave-hud{position:relative}
+.wave32-tag{position:absolute;right:0;top:100%;margin-top:2px;font:800 10px/1.2 Nunito,system-ui,sans-serif;font-style:normal;color:#ffd7a8;background:#2a0f2acc;border:1px solid #ff9a6b66;border-radius:8px;padding:1px 7px;white-space:nowrap;pointer-events:none;z-index:3}
+.wave32-tag.hidden{display:none}
+#hudTrack.boss32 #healthFill{background:linear-gradient(90deg,#ff6b6b,#ffb36b)}
+/* C3 — fiche des Augments conditionnels */
+.cond32{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:#07041acc}
+.cond32-card{width:min(100%,380px);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#1f2f55,#141c39);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:18px;color:#eef3ff;font:600 14.5px/1.45 Nunito,system-ui,sans-serif;box-shadow:0 14px 44px #000b;overflow:hidden}
+.cond32-card header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #ffffff14}
+.cond32-icon{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ink) 25%,#0d1530);color:var(--ink)}
+.cond32-card header div{flex:1;min-width:0}
+.cond32-card h3{margin:0;font-size:18px;line-height:1.2;color:#fff1cf}
+.cond32-card header small{color:#aebfdc;font-size:12px}
+.cond32-pill{flex:none;font:900 11px/1 Nunito,system-ui,sans-serif;letter-spacing:.06em;padding:6px 9px;border-radius:999px;background:#ff6b6b26;color:#ff9c9c;border:1px solid #ff6b6b66}
+.cond32.active .cond32-pill{background:#4ade8026;color:#86efac;border-color:#4ade8066}
+.cond32.suspended .cond32-pill{background:#facc1526;color:#fde68a;border-color:#facc1566}
+.cond32-body{padding:12px 16px;overflow:auto;display:grid;gap:10px}
+.cond32-action{margin:0;padding:10px 12px;border-radius:12px;background:#ff6b6b1c;border:1px solid #ff8a8a55;font-weight:800;color:#ffe2dc}
+.cond32-action.ok{background:#4ade801a;border-color:#4ade8055;color:#d9fbe5}
+.cond32-effect{margin:0}
+.cond32-effect small{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9fb3d6}
+.cond32-conds{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cond32-conds li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#0e1631}
+.cond32-conds i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:12px}
+.cond32-conds li.ok i{background:#4ade80;color:#06240f}
+.cond32-conds li.no i{background:#ff6b6b;color:#2a0606}
+.cond32-details summary{cursor:pointer;font-weight:800;color:#ffe3a3;min-height:32px;display:flex;align-items:center}
+.cond32-details dl{margin:6px 0 0;display:grid;gap:4px}
+.cond32-details dt{font-size:12px;font-weight:900;color:#9fb3d6}
+.cond32-details dd{margin:0 0 6px;font-size:13.5px}
+.cond32-close{margin:4px 16px 16px;min-height:44px;border-radius:12px;border:1px solid #7f9bd6;background:#24345f;color:#fff;font:800 14px Nunito,system-ui,sans-serif}
+/* ============ Lot 2 — lisibilité des combats */
+/* B1 : calque miroir des barres de vie au-dessus des effets (canevas avant z7, effets z5/z6) ; sous l'âme (z11). */
+#stage>#vitals32{position:absolute;inset:0;z-index:9;pointer-events:none}
+#vitals32[hidden]{display:none}
+#vitals32 .v32-slot{position:absolute;inset:0}
+#vitals32 .v32-slot[hidden]{display:none}
+#vitals32 .v32-p{position:absolute;box-sizing:border-box;filter:drop-shadow(0 0 1px #000c)}
+#vitals32 .v32-p1,#vitals32 .v32-p2,#vitals32 .v32-p4{filter:none}
+#vitals32 .v32-p0,#vitals32 .v32-p3{overflow:hidden}
+html.vitals32-on #battle #board .board-slot .tower-vitals{visibility:hidden!important}
+/* C1 : âme lisible (halo sombre pour se détacher des effets) */
+#battle #player-soul.soul32{z-index:11}
+#battle #player-soul.soul32>span{background:#0b1a2ecc;border-radius:6px;padding:0 4px}
+/* C2 : familles en deux colonnes compactes à droite de la zone protégée du Nexus */
+html body #battle #battleZone>#defense-synergies.fam32{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 3px!important;padding:0!important;align-content:start}
+html body #battle #battleZone>#defense-synergies.fam32[data-cols32="3"] button,html body #battle #battleZone>#defense-synergies.fam32[data-cols32="4"] button{font-size:8.5px!important;padding:1px 3px!important}
+html body #battle #battleZone>#defense-synergies.fam32 button{min-height:20px!important;padding:1px 5px!important;font-size:9.5px!important;display:flex;justify-content:space-between;gap:3px;min-width:0}
+html body #battle #battleZone>#defense-synergies.fam32 button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* C4 : liste des gardiens en pause */
+#combat-roster section.roster32{display:flex!important;flex-direction:column;overflow:hidden!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0!important;margin-top:max(12px,env(safe-area-inset-top))!important}
+#combat-roster section.roster32>header{flex:none;position:relative!important;padding:14px 16px 8px!important;border-bottom:1px solid #ffffff1a;background:inherit}
+#combat-roster section.roster32>header h2{margin:0}
+#combat-roster .r32-sub{margin:2px 0 0;font-size:12px;color:#a9bdd6}
+#combat-roster section.roster32>#roster-body{flex:1 1 auto;min-height:0;overflow:auto!important;padding:8px 14px 12px;overscroll-behavior:contain}
+#combat-roster .r32-group{margin:10px 2px 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#ffe3a3}
+#combat-roster .r32-group small{color:#9fb3d6;font-weight:700}
+#combat-roster .roster-grid button{position:relative}
+#combat-roster .r32-tag{position:absolute;top:6px;left:6px;font:800 10px/1 Nunito,system-ui,sans-serif;font-style:normal;background:#ffe08a;color:#2a1a05;border-radius:999px;padding:3px 6px}
+#combat-roster .r32-g1 .r32-tag{background:#9fd8ff}
+#combat-roster .r32-g3{opacity:.6}
+#combat-roster .r32-foot{flex:none;padding:10px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid #ffffff1a;background:inherit}
+#combat-roster .r32-foot #roster-close{position:static!important;width:100%;min-height:44px;margin:0!important}
+html body #battle #battleZone>#defense-synergies.fam32.fam32-tight{gap:1px 2px!important}
+html body #battle #battleZone>#defense-synergies.fam32.fam32-tight button{min-height:15px!important;font-size:8px!important;padding:0 3px!important;line-height:1.1}

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Emblème 320×568 : acquisition, 2 points, compteur famille absente, confirmation, snapshot, grille sans chevauchement",
+    "Emblème 320 : points conservés sans gardien",
+    "Emblème 390×844 : acquisition, 2 points, compteur famille absente, confirmation, snapshot, grille sans chevauchement",
+    "Emblème 390 : points conservés sans gardien",
+    "Emblème 430×932 : acquisition, 2 points, compteur famille absente, confirmation, snapshot, grille sans chevauchement",
+    "Emblème 430 : points conservés sans gardien",
+    "Gains or 320×568 : sans fond ni bordure, montant exact et non coupé",
+    "Gains or 390×844 : sans fond ni bordure, montant exact et non coupé",
+    "Gains or 430×932 : sans fond ni bordure, montant exact et non coupé",
+    "Aucune exception JavaScript"
+  ],
+  "errors": [],
+  "scope": "Moteur réel, JS/CSS intégrés, images externes bloquées"
+}

@@ -1,0 +1,324 @@
+/* V0.30 — Identités des familles. Effets PROVISOIRES dessinés en code : ils servent à valider les mécaniques
+   et la lisibilité, pas de direction artistique définitive (voir docs/V030-FAMILLES.md, section Assets).
+   Toutes les couches sont décoratives : pointer-events:none partout, y compris sur les copies d'illustrations. */
+#family30-ground{position:absolute;inset:0;z-index:2;pointer-events:none}
+#family30-sky{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+#family30-stars{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+#family30-marks{position:absolute;inset:0;z-index:4;pointer-events:none}
+#family30-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
+#family30-fx *,#family30-marks *,#family30-ground *{pointer-events:none!important}
+#family30-hud{position:absolute;left:6px;top:6px;z-index:6;display:flex;flex-wrap:wrap;gap:3px;pointer-events:none;max-width:46%}
+.f30-chip{position:relative;display:inline-flex;align-items:center;gap:3px;width:max-content;max-width:100%;padding:2px 6px 2px 4px;border-radius:999px;font:700 9.5px/1.25 system-ui,sans-serif;letter-spacing:.01em;color:#fff6dd;background:rgba(14,18,40,.66);border:1px solid rgba(255,255,255,.14);box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f30-chip b{font-size:10.5px}
+.f30-chip[style*="--gauge"]::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--gauge)*100%);background:#8fe0ff;box-shadow:0 0 4px #8fe0ff}
+.f30-chip.aurore{border-color:rgba(255,224,160,.55)}.f30-chip.aurore b{color:#ffe0a0}
+.f30-chip.crepuscule{border-color:rgba(173,139,242,.6)}.f30-chip.crepuscule b{color:#c9adff}
+.f30-chip.echo{border-color:rgba(214,172,255,.6)}.f30-chip.echo b{color:#e6c6ff}
+.f30-chip.foudre{border-color:rgba(112,203,255,.6)}.f30-chip.foudre b{color:#9fe3ff}
+.f30-chip.braise{border-color:rgba(255,160,100,.6)}.f30-chip.braise b{color:#ffb27a}
+.f30-chip.maree{border-color:rgba(112,223,255,.6)}.f30-chip.maree b{color:#7fe6ff}
+.f30-chip.givre{border-color:rgba(166,232,255,.6)}.f30-chip.givre b{color:#c8f2ff}
+.f30-chip.souffle{border-color:rgba(186,244,228,.6)}.f30-chip.souffle b{color:#c9f7ea}
+.f30-fx{position:absolute;display:block;pointer-events:none;transform:translate(-50%,-50%)}
+
+/* ---- Aurore : constellation (petite à 2, grande et ornée à 4) */
+#family30-sky .f30-zone{fill:rgba(255,224,160,.06);stroke:rgba(255,224,160,.5);stroke-width:.7;stroke-dasharray:2 4;vector-effect:non-scaling-stroke;transition:opacity .4s}
+#family30-sky .f30-zone.mid{stroke-dasharray:1 5;opacity:.7}
+#family30-sky.in-wave .f30-zone{opacity:.28}
+#family30-sky .f30-link-glow{stroke:rgba(255,206,110,.22);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#family30-sky .f30-link{stroke:#ffe1a0;stroke-width:1.1;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke;stroke-dasharray:5 3;animation:f30-flow 3.2s linear infinite}
+#family30-sky.tier4 .f30-link{stroke-width:1.4;opacity:.85}
+#family30-sky.tier4 .f30-link-glow{stroke:rgba(255,206,110,.3);stroke-width:6}
+#family30-sky .f30-dust{fill:#fff6da;animation:f30-twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.37s)}
+#family30-stars .f30-star .halo{fill:rgba(255,214,120,.25)}
+#family30-stars .f30-star .core{fill:#fff4cc;stroke:#ffbf45;stroke-width:.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2.5px #ffcf6a)}
+#family30-stars .f30-star .ray{fill:rgba(255,226,150,.35);animation:f30-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}
+#family30-stars .f30-star .heart{fill:#fff}
+#family30-stars .f30-star{animation:f30-twinkle 2.8s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.53s)}
+#family30-stars .f30-star.mid .core{fill:#ffecb8}
+#family30-stars.pulse .f30-star .halo{animation:f30-halo .9s ease-out}
+#family30-stars.pulse2 .f30-star .halo{animation:f30-halo2 .9s ease-out}
+#family30-sky.pulse .f30-link{animation:f30-flow 3.2s linear infinite,f30-link-pulse .9s ease-out}
+#family30-sky.pulse2 .f30-link{animation:f30-flow 3.2s linear infinite,f30-link-pulse2 .9s ease-out}
+.f30-mark{position:absolute;width:44px;height:44px;transform:translate(-50%,-78%);pointer-events:none}
+.f30-mark b,.f30-mark em{position:absolute;opacity:0;transition:opacity .3s}
+.f30-mark b{width:4px;height:4px;border-radius:50%;background:#fff3c8;box-shadow:0 0 5px #ffd36e;animation:f30-sparkle 2.6s ease-in-out infinite}
+.f30-mark b:nth-child(1){left:4px;top:8px}.f30-mark b:nth-child(2){right:3px;top:16px;animation-delay:-.9s}.f30-mark b:nth-child(3){left:20px;top:-2px;animation-delay:-1.7s;width:3px;height:3px}
+.f30-mark.covered b{opacity:1}
+.f30-mark.blessed b{width:6px;height:6px;background:#fff;box-shadow:0 0 8px #ffd36e,0 0 2px #fff;animation-duration:1.1s}
+.f30-mark.blessed::before{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,130,.35),transparent 68%);animation:f30-twinkle 1.4s ease-in-out infinite}
+/* Foudre : crépitements des membres quand la jauge dépasse 60 % ; Marée : bulle d'eau tant que le bouclier aqueux tient. */
+.f30-mark.charged b{opacity:1;background:#c9f2ff;box-shadow:0 0 6px #6fd2ff;border-radius:1px;width:2px;height:7px;animation:f30-crackle .35s steps(2) infinite}
+.f30-mark.aqua em{opacity:1;left:4px;top:8px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(140,230,255,.75);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55) 0 3px,rgba(120,220,255,.12) 4px 60%,transparent 72%);box-shadow:inset 0 0 8px rgba(110,215,255,.45);animation:f30-bubble-bob 2.2s ease-in-out infinite}
+.f30-bless{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,224,150,.9);box-shadow:0 0 12px rgba(255,214,120,.7);animation:f30-ring .7s ease-out forwards}
+.f30-bless-hit{width:20px;height:20px;background:radial-gradient(circle,#fff7d8 0 25%,rgba(255,214,120,.6) 40%,transparent 70%);animation:f30-pop .45s ease-out forwards}
+
+/* ---- Crépuscule : âmes et invocations à trois stades */
+.f30-soul{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#f3e8ff 0 30%,#a77cff 60%,transparent 75%);box-shadow:0 0 8px #9b6cff;animation:f30-travel .62s cubic-bezier(.4,.1,.6,1) forwards}
+.f30-summon{position:absolute;width:44px;height:44px;transform:translate(-50%,-62%);pointer-events:none;filter:drop-shadow(0 0 5px rgba(150,90,240,.65));transition:width .35s,height .35s}
+.f30-summon b,.f30-summon img{position:absolute;display:block}
+.f30-summon .aura{inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(150,80,240,.32),transparent 70%)}
+.f30-summon img{inset:0;width:100%;height:100%;object-fit:contain;animation:f30-bob 1.8s ease-in-out infinite}
+.f30-summon img.hit{opacity:0}
+.f30-summon.flip img{transform:scaleX(-1)}
+.f30-summon[data-stage="eveillee"]{width:54px;height:54px;filter:drop-shadow(0 0 7px rgba(170,110,255,.8))}
+.f30-summon[data-stage="exaltee"]{width:68px;height:68px;filter:drop-shadow(0 0 10px rgba(200,130,255,.9))}
+.f30-summon[data-stage="exaltee"] .aura{animation:f30-aura 1.6s ease-in-out infinite;background:radial-gradient(circle,rgba(190,110,255,.45),transparent 70%)}
+/* Frappe : pose dédiée pendant 0,3 s pour chaque stade. */
+.f30-summon.strike img.idle{animation:f30-hide .3s steps(1) both}
+.f30-summon.strike img.hit{animation:f30-show .3s steps(1) both}
+.f30-summon.strike2 img.idle{animation:f30-hide2 .3s steps(1) both}
+.f30-summon.strike2 img.hit{animation:f30-show2 .3s steps(1) both}
+.f30-summon.born{animation:f30-born .7s ease-out}
+.f30-summon.evolve{animation:f30-evolve .8s ease-out}
+.f30-summon.evolve2{animation:f30-evolve2 .8s ease-out}
+.f30-summon.dissipate{animation:f30-dissipate .65s ease-in forwards}
+.f30-shade-bolt,.f30-echo-beam,.f30-shade-cleave,.f30-bolt,.f30-gust{height:2px;width:var(--distance);transform-origin:0 50%;transform:translate(0,-50%) rotate(var(--angle));border-radius:2px;animation:f30-beam .3s ease-out forwards}
+.f30-shade-bolt{background:linear-gradient(90deg,rgba(80,40,160,0),#b28cff 40%,#efe2ff);box-shadow:0 0 6px #8f5cff}
+.f30-shade-bolt.stage-eveillee{height:2.5px}
+.f30-shade-bolt.stage-exaltee{height:3.5px;box-shadow:0 0 10px #c79bff}
+.f30-shade-cleave{background:linear-gradient(90deg,#d9c2ff,rgba(120,70,220,0));height:1.5px}
+.f30-shade-slash{width:34px;height:34px;border-radius:50%;border-top:3px solid #efe2ff;border-right:2px solid rgba(200,160,255,.6);animation:f30-slash .36s ease-out forwards}
+
+/* ---- Écho : silhouette spectrale (apparition, lancement, réplication, dissolution) */
+.f30-ghost{width:46px;height:46px;opacity:0;transform:translate(-50%,-50%) scale(.6);animation:f30-ghost var(--presence,.85s) ease-out forwards;filter:grayscale(.3) sepia(.2) hue-rotate(220deg) saturate(2.2) brightness(1.4) drop-shadow(0 0 5px #c890ff) drop-shadow(0 0 1px #fff)}
+.f30-ghost .f30-ghost-art{position:absolute;inset:-4%;width:108%;height:108%;object-fit:contain;transform:rotate(var(--lean,0deg));opacity:.85;mix-blend-mode:screen}
+.f30-ghost-fallback{position:absolute;inset:8%;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 50% 35%,#f4e4ff,#a675f0 55%,transparent 72%)}
+.f30-ghost.clone-2{filter:grayscale(.3) hue-rotate(275deg) saturate(2.2) brightness(1.45) drop-shadow(0 0 5px #ff9df2) drop-shadow(0 0 1px #fff)}
+.f30-ghost-badge{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font:900 8.5px/1 system-ui,sans-serif;letter-spacing:.06em;color:#fff;padding:1px 4px;border-radius:4px;background:rgba(120,60,200,.85);box-shadow:0 0 6px #b77cff;white-space:nowrap;filter:none}
+.f30-ghost.clone-2 .f30-ghost-badge{background:rgba(190,60,170,.85)}
+.f30-motes{width:44px;height:44px}
+.f30-motes b{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#e8cdff;box-shadow:0 0 5px #b77cff;opacity:0;animation:f30-mote .55s ease-out forwards;animation-delay:calc(var(--presence,.85s)*.72)}
+.f30-motes b:nth-child(1){--mx:-16px;--my:-14px}.f30-motes b:nth-child(2){--mx:14px;--my:-18px}.f30-motes b:nth-child(3){--mx:19px;--my:3px}.f30-motes b:nth-child(4){--mx:-20px;--my:6px}.f30-motes b:nth-child(5){--mx:-6px;--my:-22px}.f30-motes b:nth-child(6){--mx:8px;--my:16px}.f30-motes b:nth-child(7){--mx:-11px;--my:15px}
+.f30-echo-beam{height:2.5px;background:linear-gradient(90deg,#f6e2ff,rgba(200,140,255,.25));box-shadow:0 0 7px #c890ff}
+.f30-echo-impact{width:24px;height:24px;border-radius:50%;border:2px solid #e4c4ff;box-shadow:0 0 8px #b77cff;animation:f30-ring .42s ease-out forwards}
+.f30-resonance{width:40px;height:40px;border-radius:50%;border:2px solid rgba(214,172,255,.95);box-shadow:0 0 10px #b77cff,inset 0 0 8px rgba(214,172,255,.6);animation:f30-ring .52s ease-out forwards}
+
+/* ---- Foudre : arc surchargé et décharge */
+.f30-overcharge{width:36px;height:36px;border-radius:50%;border:2px dashed #bff0ff;box-shadow:0 0 12px #6fd2ff;animation:f30-ring .5s ease-out forwards}
+.f30-bolt{height:2px;background:linear-gradient(90deg,#fff,#8fe0ff);box-shadow:0 0 6px #6fd2ff}
+.f30-discharge{border-radius:50%;border:2px solid #dff8ff;background:radial-gradient(circle,rgba(160,230,255,.35),rgba(80,170,255,.12) 55%,transparent 70%);box-shadow:0 0 18px #6fd2ff,inset 0 0 14px #9fe3ff;animation:f30-discharge .7s ease-out forwards}
+
+/* ---- Braise : sol brûlant, charges sur les ennemis, pulsations */
+.f30-heat{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed rgba(255,150,80,.55);background:radial-gradient(circle,rgba(255,170,80,.42),rgba(255,100,40,.26) 42%,rgba(255,70,20,.12) 66%,rgba(255,60,20,.04) 72%);box-shadow:inset 0 0 18px rgba(255,120,60,.35),0 0 10px rgba(255,100,40,.25);animation:f30-heat 2.4s ease-in-out infinite}
+.f30-heat.tier3{border:2px solid rgba(255,170,90,.7);background:radial-gradient(circle,rgba(255,200,100,.5),rgba(255,110,40,.34) 42%,rgba(255,70,20,.16) 66%,rgba(255,60,20,.06) 72%);box-shadow:inset 0 0 22px rgba(255,140,60,.45),0 0 14px rgba(255,110,40,.4);animation-duration:1.6s}
+.f30-heat b{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 4px #ff8a3c;bottom:40%;animation:f30-ember 1.8s ease-out infinite}
+.f30-heat b:nth-child(1){left:30%}.f30-heat b:nth-child(2){left:52%;animation-delay:-.6s}.f30-heat b:nth-child(3){left:66%;animation-delay:-1.1s}.f30-heat b:nth-child(4){left:42%;animation-delay:-1.4s}
+.enemy[data-f30burn]::after{content:"";position:absolute;left:50%;top:-4px;transform:translateX(-50%);height:5px;width:calc(var(--n,1)*5px);background:radial-gradient(circle at 2.5px 2.5px,#ffd27a 0 1.6px,#ff6a2c 2px,transparent 2.6px) 0 0/5px 5px repeat-x;filter:drop-shadow(0 0 2px #ff7a3a)}
+.enemy[data-f30burn="1"]::after{--n:1}.enemy[data-f30burn="2"]::after{--n:2}.enemy[data-f30burn="3"]::after{--n:3}.enemy[data-f30burn="4"]::after{--n:4}.enemy[data-f30burn="5"]::after{--n:5;filter:drop-shadow(0 0 4px #ffb04a)}
+.f30-flame-pulse{border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.55),rgba(255,110,40,.35) 50%,transparent 70%);box-shadow:0 0 14px #ff8a3c;animation:f30-ring .6s ease-out forwards}
+
+/* ---- Givre : cristaux, fractures */
+.f30-shard{width:12px;height:12px;background:linear-gradient(135deg,#ffffff,#a6e8ff 55%,#5bbfe8);clip-path:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%);filter:drop-shadow(0 0 3px #a6e8ff);animation:f30-shard .48s ease-out forwards}
+.f30-shard-burst{border-radius:50%;border:1.5px solid rgba(200,240,255,.8);background:radial-gradient(circle,rgba(200,240,255,.18),transparent 70%);animation:f30-ring .52s ease-out forwards}
+.f30-fracture{width:30px;height:30px;background:conic-gradient(from 10deg,transparent 0 8%,#fff 8% 10%,transparent 10% 30%,#d8f6ff 30% 32%,transparent 32% 55%,#fff 55% 57%,transparent 57% 80%,#d8f6ff 80% 82%,transparent 82%);border-radius:50%;filter:drop-shadow(0 0 4px #a6e8ff);animation:f30-fracture .56s ease-out forwards}
+
+/* ---- Marée : vague protectrice */
+.f30-bubble{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(150,235,255,.9);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6) 0 3px,rgba(120,220,255,.15) 4px,transparent 70%);animation:f30-pop .7s ease-out forwards}
+.f30-tide{border-radius:50%;border:2px solid rgba(120,225,255,.85);box-shadow:0 0 10px rgba(90,200,255,.7),inset 0 0 10px rgba(120,225,255,.4);animation:f30-ring .8s ease-out forwards}
+
+/* ---- Souffle : rafales et tornade */
+.f30-gust{height:1.5px;background:linear-gradient(90deg,rgba(220,255,245,0),#dffff5);opacity:.8}
+.f30-tornado{width:44px;height:62px;transform:translate(-50%,-72%);filter:drop-shadow(0 0 6px rgba(200,255,240,.85));background:radial-gradient(ellipse at 50% 40%,rgba(210,255,240,.28),transparent 65%)}
+.f30-tornado b{position:absolute;left:50%;height:9px;border-radius:50%;border:2.5px solid rgba(225,255,248,.95);border-left-color:transparent;border-bottom-color:rgba(170,240,220,.5);transform:translateX(-50%);animation:f30-swirl .45s linear infinite}
+.f30-tornado b:nth-child(1){top:0;width:44px}.f30-tornado b:nth-child(2){top:15px;width:32px;animation-delay:-.11s}.f30-tornado b:nth-child(3){top:30px;width:21px;animation-delay:-.22s}.f30-tornado b:nth-child(4){top:44px;width:11px;animation-delay:-.33s}
+.f30-tornado em{position:absolute;width:6px;height:4px;border-radius:50% 0;background:#a9e88c;top:22px;left:50%;animation:f30-leaf 1s linear infinite}
+.f30-tornado em:nth-of-type(2){animation-delay:-.5s;background:#d7f7c0}
+
+.f30-fiche p{margin:.5em 0 0;padding:.45em .6em;border-left:3px solid var(--family-ink,#ffe0a0);background:rgba(255,255,255,.05);border-radius:6px;font-size:.92em;line-height:1.35}
+.f30-fiche em{opacity:.75;font-style:normal;font-size:.9em}
+
+/* Pause : toutes les couches V0.30 se figent (leur durée de vie est aussi mesurée en temps de jeu). */
+#family30-fx.paused *,#family30-sky.paused *,#family30-stars.paused *,#family30-ground.paused *,#family30-marks.paused *{animation-play-state:paused!important}
+
+@keyframes f30-flow{to{stroke-dashoffset:-16}}
+@keyframes f30-spin{to{transform:rotate(360deg)}}
+@keyframes f30-twinkle{0%,100%{opacity:.9}50%{opacity:.5}}
+@keyframes f30-halo{0%{opacity:1;fill:rgba(255,230,160,.85)}100%{opacity:.4}}
+@keyframes f30-halo2{0%{opacity:1;fill:rgba(255,230,160,.85)}100%{opacity:.4}}
+@keyframes f30-link-pulse{0%{opacity:1;stroke-width:2.6}100%{opacity:.75}}
+@keyframes f30-link-pulse2{0%{opacity:1;stroke-width:2.6}100%{opacity:.75}}
+@keyframes f30-sparkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes f30-crackle{0%{transform:rotate(20deg) translateY(0)}100%{transform:rotate(-25deg) translateY(-2px)}}
+@keyframes f30-bubble-bob{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes f30-ring{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+@keyframes f30-pop{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes f30-travel{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}80%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);opacity:0}}
+@keyframes f30-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes f30-wisp{0%,100%{transform:scaleY(1);opacity:.85}50%{transform:scaleY(.7);opacity:.45}}
+@keyframes f30-aura{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+@keyframes f30-claw{0%,100%{translate:0 0}50%{translate:0 2px}}
+@keyframes f30-swipe{0%{translate:0 -4px;scale:1.3}100%{translate:0 0;scale:1}}
+@keyframes f30-born{0%{transform:translate(-50%,-30%) scale(.2);opacity:0}100%{transform:translate(-50%,-60%) scale(1);opacity:1}}
+@keyframes f30-evolve{0%{transform:translate(-50%,-60%) scale(1.45);filter:drop-shadow(0 0 2px #fff) brightness(2.4)}100%{transform:translate(-50%,-60%) scale(1)}}
+@keyframes f30-evolve2{0%{transform:translate(-50%,-60%) scale(1.45);filter:drop-shadow(0 0 2px #fff) brightness(2.4)}100%{transform:translate(-50%,-60%) scale(1)}}
+@keyframes f30-hide{0%{opacity:0}100%{opacity:1}}
+@keyframes f30-hide2{0%{opacity:0}100%{opacity:1}}
+@keyframes f30-show{0%{opacity:1}100%{opacity:0}}
+@keyframes f30-show2{0%{opacity:1}100%{opacity:0}}
+@keyframes f30-lunge{0%{scale:1.22;translate:0 -4px;filter:brightness(1.5)}100%{scale:1;translate:0 0}}
+@keyframes f30-strike{0%{scale:1.18}100%{scale:1}}
+@keyframes f30-slash{from{transform:translate(-50%,-50%) rotate(-60deg) scale(.6);opacity:1}to{transform:translate(-50%,-50%) rotate(80deg) scale(1.2);opacity:0}}
+@keyframes f30-dissipate{to{opacity:0;transform:translate(-50%,-90%) scale(.6);filter:blur(3px)}}
+@keyframes f30-beam{from{opacity:1}to{opacity:0}}
+/* Silhouette : 0–18 % apparition, 18–34 % pose de lancement (élan et éclat), 34–70 % maintien, 70–100 % dissolution. */
+@keyframes f30-ghost{0%{opacity:0;transform:translate(-50%,-38%) scale(.6)}18%{opacity:.95;transform:translate(-50%,-50%) scale(1.02)}26%{opacity:1;transform:translate(-50%,-56%) scale(1.14);filter:brightness(2) drop-shadow(0 0 9px #e6c8ff)}34%{opacity:.9;transform:translate(-50%,-52%) scale(1.04)}70%{opacity:.8;transform:translate(-50%,-54%) scale(1.04)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.15);filter:blur(2.5px) brightness(1.6)}}
+@keyframes f30-mote{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) scale(.4)}}
+@keyframes f30-discharge{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}60%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1.05);opacity:0}}
+@keyframes f30-heat{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes f30-ember{0%{opacity:0;translate:0 0}20%{opacity:1}100%{opacity:0;translate:0 -18px}}
+@keyframes f30-shard{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:1}60%{transform:translate(-50%,-50%) scale(1.2) rotate(30deg);opacity:1}100%{transform:translate(-50%,-50%) scale(.6) rotate(45deg);opacity:0}}
+@keyframes f30-fracture{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5) rotate(25deg);opacity:0}}
+@keyframes f30-swirl{0%{transform:translateX(-50%) rotateY(0)}100%{transform:translateX(-50%) rotateY(360deg)}}
+@keyframes f30-leaf{0%{transform:translate(-14px,10px) rotate(0)}50%{transform:translate(12px,-8px) rotate(180deg)}100%{transform:translate(-14px,10px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#family30-stars *,#family30-sky *,#family30-fx *,#family30-ground *,#family30-marks *{animation:none!important}}
+.reduce-motion #family30-stars *,.reduce-motion #family30-sky *,.reduce-motion #family30-fx *,.reduce-motion #family30-ground *,.reduce-motion #family30-marks *{animation:none!important}
+
+/* ---- Crépuscule : Sentinelles (illustration Naissante en attendant les fichiers dédiés) */
+.f30-sentinel{width:34px;height:34px;transform:translate(-50%,-62%);opacity:0;visibility:hidden;transition:opacity .3s ease-out,visibility 0s .35s}
+.f30-sentinel img,.f30-sentinel b{position:absolute;display:block}
+.f30-sentinel img{inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 4px rgba(170,90,255,.8))}
+.f30-sentinel img.hit{opacity:0}
+.f30-sentinel.flip img{transform:scaleX(-1)}
+.f30-sentinel .aura{inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(160,80,255,.35),transparent 70%);animation:f30-twinkle 1.6s ease-in-out infinite}
+.f30-sentinel .rune{left:50%;top:86%;width:30px;height:10px;transform:translate(-50%,-50%) scale(0);border-radius:50%;border:1.5px solid rgba(214,150,255,.9);box-shadow:0 0 6px #b06cff;opacity:0}
+.f30-sentinel .motes{inset:0}
+.f30-sentinel .motes i{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#e2c2ff;box-shadow:0 0 4px #b06cff;opacity:0}
+.f30-sentinel .motes i:nth-child(1){--mx:-16px;--my:-12px}.f30-sentinel .motes i:nth-child(2){--mx:15px;--my:-14px}.f30-sentinel .motes i:nth-child(3){--mx:17px;--my:8px}.f30-sentinel .motes i:nth-child(4){--mx:-15px;--my:10px}.f30-sentinel .motes i:nth-child(5){--mx:0;--my:-19px}
+/* Apparition (0,3 s) : cercle runique, particules qui convergent, petit rebond ; puis flottement. */
+.f30-sentinel.on{opacity:1;visibility:visible;transition:opacity .2s ease-out,visibility 0s}
+.f30-sentinel.on img.idle{animation:f30-sent-in .3s cubic-bezier(.3,1.6,.5,1) both,f30-bob 1.6s .3s ease-in-out infinite}
+.f30-sentinel.on .rune{animation:f30-sent-rune .55s ease-out both}
+.f30-sentinel.on .motes i{animation:f30-sent-converge .3s ease-in both}
+/* Tir : pose de frappe 0,22 s, impulsion vers l'avant (classes alternées : aucun recalcul de mise en page). */
+.f30-sentinel.on.shoot img.idle{animation:f30-hide .22s steps(1) both}
+.f30-sentinel.on.shoot img.hit{animation:f30-show .22s steps(1) both,f30-sent-kick .22s ease-out}
+.f30-sentinel.on.shoot2 img.idle{animation:f30-hide2 .22s steps(1) both}
+.f30-sentinel.on.shoot2 img.hit{animation:f30-show2 .22s steps(1) both,f30-sent-kick2 .22s ease-out}
+/* Disparition : translucide, dispersion en particules, le cercle se referme. */
+.f30-sentinel.off img.idle{animation:f30-sent-out .35s ease-in both}
+.f30-sentinel.off .motes i{animation:f30-mote .35s ease-out both}
+.f30-sentinel.off .rune{animation:f30-sent-rune-close .35s ease-in both}
+.f30-sentinel.off{opacity:1;visibility:visible;transition:visibility 0s .36s}
+.f30-sentinel.off:not(.gone){animation:f30-sent-fade 0s .36s both}
+.f30-sentinel-shot{height:2px;width:var(--distance);transform-origin:0 50%;transform:translate(0,-50%) rotate(var(--angle));border-radius:2px;background:linear-gradient(90deg,rgba(150,70,240,0),#c58cff 55%,#f6e6ff);box-shadow:0 0 5px #a35cff;animation:f30-beam .24s ease-out forwards}
+#family30-fx.paused .f30-sentinel *{animation-play-state:paused!important}
+@keyframes f30-sent-in{0%{opacity:0;transform:scale(.3) translateY(6px)}70%{opacity:1;transform:scale(1.12) translateY(-2px)}100%{opacity:1;transform:scale(1)}}
+@keyframes f30-sent-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.7) translateY(-6px);filter:blur(2px)}}
+@keyframes f30-sent-rune{0%{opacity:0;transform:translate(-50%,-50%) scale(0)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:.35;transform:translate(-50%,-50%) scale(1)}}
+@keyframes f30-sent-rune-close{0%{opacity:.6;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(0)}}
+@keyframes f30-sent-converge{0%{opacity:0;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my)))}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%)}}
+@keyframes f30-sent-kick{0%{translate:0 0}40%{translate:0 -3px;scale:1.12}100%{translate:0 0;scale:1}}
+@keyframes f30-sent-kick2{0%{translate:0 0}40%{translate:0 -3px;scale:1.12}100%{translate:0 0;scale:1}}
+@keyframes f30-sent-fade{to{opacity:0;visibility:hidden}}
+.reduce-motion .f30-sentinel *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.f30-sentinel *{animation:none!important}}
+
+/* 0.30 : le minuteur « Fin de vague » en haut à droite est retiré. */
+#waveEndTimer{display:none!important}
+
+/* 0.30 : descriptions aérées et mots-clés colorés (fiche). */
+.rich30{list-style:none;margin:.35em 0 0;padding:0;display:grid;gap:.42em}
+.rich30 li{position:relative;padding-left:1.05em;line-height:1.38}
+.rich30 li::before{content:"";position:absolute;left:0;top:.5em;width:.48em;height:.48em;border-radius:50%;background:var(--kw,#cad1ea);box-shadow:0 0 6px var(--kw,#cad1ea)}
+.kw30{font-weight:700}
+.num30{font-weight:800;color:#fff}
+.kw30-dt::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.4em;border-radius:50%;background:var(--kw);box-shadow:0 0 5px var(--kw);vertical-align:.08em}
+.f30-logo{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;color:var(--family-ink,#ffe0a0);background:color-mix(in srgb,var(--family-ink,#ffe0a0) 22%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--family-ink,#ffe0a0) 55%,transparent)}
+.f30-fiche strong{color:var(--family-ink,#ffe0a0)}
+.rich30-block{margin:.2em 0 .5em}
+.rich30-name{display:block;font-size:1.02em;margin-bottom:.1em;color:#ffe3a8}
+#clarity-body .family-tier28 .rich30{margin-top:.45em}
+.f30-tornado{scale:var(--tor-scale,1)}
+
+/* 0.30 : vagues spéciales — ALERTE, boss invocateur, Ombres invoquées (illustrations de l'ancienne Moisson des âmes, teinte hostile). */
+.alert30{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:9000;pointer-events:none;text-align:center;color:#ff2e40;padding:10px 26px 12px;border-radius:14px;background:rgba(30,0,6,.82);border:2px solid #ff2e40;box-shadow:0 0 0 4px rgba(255,46,64,.18),0 0 34px rgba(255,20,40,.65);animation:alert30 .6s ease-in-out infinite alternate}
+.alert30 strong{display:block;font-size:44px;line-height:1;font-weight:900;letter-spacing:.14em;text-shadow:0 0 12px #ff1a2e,0 2px 0 #3a0008}
+.alert30 span{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#ffd7db;text-transform:uppercase}
+@keyframes alert30{from{box-shadow:0 0 0 4px rgba(255,46,64,.18),0 0 20px rgba(255,20,40,.45)}to{box-shadow:0 0 0 8px rgba(255,46,64,.3),0 0 46px rgba(255,20,40,.9)}}
+.enemy.boss30{scale:1.25;filter:drop-shadow(0 0 10px #ff2a44) saturate(1.3)}
+.enemy.boss30.summoning30{animation:summoning30 .4s ease-in-out infinite alternate}
+@keyframes summoning30{to{filter:drop-shadow(0 0 22px #c45cff) brightness(1.35)}}
+.enemy.summon30 .summon30-art{display:block;width:34px;height:34px;margin:-6px auto 0;object-fit:contain;filter:hue-rotate(-40deg) saturate(1.5) drop-shadow(0 0 5px #ff3355)}
+.enemy.summon30.stage-eveillee .summon30-art{width:40px;height:40px}
+.enemy.summon30.stage-exaltee .summon30-art{width:48px;height:48px;filter:hue-rotate(-40deg) saturate(1.7) drop-shadow(0 0 8px #ff2244)}
+@media (prefers-reduced-motion:reduce){.alert30,.enemy.boss30.summoning30{animation:none}}
+
+/* 0.30 : puces de bonus en haut à gauche retirées (itération 6). */
+#family30-hud{display:none!important}
+/* Emblème des familles : choix d'une famille. */
+.emblem30-card{border-color:var(--family-ink)!important}
+.emblem30-card .aug-head{display:flex;align-items:center;gap:8px}
+.emblem30-card .aug-head em{margin-left:auto;font-style:normal;font-weight:800;color:var(--family-ink)}
+
+/* Corrections d'interface 0.30 */
+/* Un clic sur le gardien (et pas seulement sur son socle) le sélectionne, aussi pendant une vague. */
+html body #battle .board-slot .item-unit{pointer-events:auto!important;cursor:pointer}
+/* Socle en haut à gauche : son étiquette est décalée à droite (pour ne pas chevaucher le voisin) ; la pastille d'emplacement
+   passe à droite de l'étiquette pour ne plus cacher les étoiles. */
+html body #battle .board-slot[data-drop="board:1"] .slot-bonus.slot-info{right:calc(-27 * var(--arena-unit,1px))!important}
+/* Mira : pas de texte de revenu en boutique (aucune autre carte n'en a). */
+.offer-card .guardian-income{display:none!important}
+/* Familles : seules celles présentes sur le terrain sont affichées (comme dans TFT). */
+html body #battle #defense-synergies button.is-empty{display:none!important}
+/* Boutique : une carte à laquelle il manque de l'or est atténuée (seule la pastille reste lisible) ;
+   une carte dont le gardien est déjà déployé ou en réserve, quel que soit son rang, reste allumée. */
+html body #battle .offer-card.needs-gold28>:not(.gold-short28){opacity:.5}
+html body #battle .offer-card.owned30:not(.needs-gold28){opacity:1!important}
+html body #battle .offer-card.owned30{box-shadow:0 0 0 2px #ffd86b,0 0 12px #ffd86b88!important}
+/* Gains à la mort d'un ennemi : or gagné, en positif. */
+.enemy-death b.gain30{color:#ffe08a}
+.enemy-death b.gain30 i{font-style:normal;color:#ffd24a}
+/* 0.30 : cartes de base « Clairière des gardiens » et « Vallée du crépuscule » : illustration telle quelle (sobre),
+   sans le filtre de teinte ni le décor animé positionné pour l'ancienne carte (portail, lanternes, eau, socle supplémentaire). */
+html[data-board="foret-v1"] #mapImg,html[data-board="crepuscule-v1"] #mapImg{filter:none!important}
+html[data-board="foret-v1"] #ambient,html[data-board="crepuscule-v1"] #ambient{display:none!important}
+/* Cartes 0.30 : le gardien du socle central (violet) est un peu plus petit pour ne pas toucher l'étiquette du socle en haut à gauche. */
+html[data-board] body #battle .board-slot[data-drop="board:4"] .item-unit{width:calc(39 * var(--arena-unit,1px))!important;height:calc(39 * var(--arena-unit,1px))!important}
+
+/* 0.30 : décor animé des nouvelles cartes (CSS uniquement, au-dessus de l'illustration, sous les gardiens). */
+.ambient30{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ambient30 i{position:absolute;pointer-events:none;display:block}
+/* Chutes d'eau : filets clairs qui descendent, deux couches à vitesses différentes, bords adoucis. */
+.a30-fall{overflow:hidden;opacity:.7;mix-blend-mode:screen;border-radius:35% 35% 15% 15%/12% 12% 25% 25%;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+ background:repeating-linear-gradient(180deg,rgba(190,240,255,0) 0,rgba(225,250,255,.75) 3px,rgba(190,240,255,0) 9px,rgba(190,240,255,0) 16px);background-size:100% 16px;animation:a30fall .55s linear infinite}
+.a30-fall b{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(160,225,255,0) 0,rgba(200,240,255,.45) 5px,rgba(160,225,255,0) 12px,rgba(160,225,255,0) 26px);background-size:100% 26px;animation:a30fall2 1.05s linear infinite;
+ -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 7px);mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 7px)}
+@keyframes a30fall{to{background-position:0 16px}}
+@keyframes a30fall2{to{background-position:0 26px}}
+/* Écume au pied des chutes : halo clair qui respire. */
+.a30-pool{border-radius:50%;mix-blend-mode:screen;background:radial-gradient(ellipse at center,rgba(220,250,255,.75) 0,rgba(150,225,255,.35) 38%,transparent 70%);animation:a30pool 1.7s ease-in-out infinite}
+@keyframes a30pool{0%,100%{transform:scale(.88);opacity:.45}50%{transform:scale(1.08);opacity:.85}}
+/* Ruisseaux : petits scintillements. */
+.a30-glint{border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(235,252,255,.95) 0,rgba(160,230,255,.4) 35%,transparent 70%);animation:a30glint 2.6s ease-in-out infinite;opacity:0}
+@keyframes a30glint{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.9;transform:scale(1.1)}60%{opacity:.2;transform:scale(.7)}}
+/* Portail : anneaux tournants en sens opposés et cœur lumineux qui pulse. */
+.a30-portal{border-radius:50%;mix-blend-mode:screen}
+.a30-portal b{position:absolute;inset:8%;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 12%,color-mix(in srgb,var(--a30-color) 85%,#fff) 20%,transparent 32% 50%,color-mix(in srgb,var(--a30-color) 85%,#fff) 62%,transparent 74%);
+ -webkit-mask-image:radial-gradient(circle,transparent 52%,#000 58%,#000 66%,transparent 72%);mask-image:radial-gradient(circle,transparent 52%,#000 58%,#000 66%,transparent 72%);opacity:.8;animation:a30spin 5s linear infinite}
+.a30-portal b+b{inset:24%;opacity:.6;animation-duration:3.2s;animation-direction:reverse}
+.a30-portal em{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a30-color) 60%,#fff) 0,var(--a30-color) 35%,transparent 70%);opacity:.55;animation:a30core 2.4s ease-in-out infinite}
+@keyframes a30spin{to{transform:rotate(360deg)}}
+@keyframes a30core{0%,100%{transform:scale(.85);opacity:.35}50%{transform:scale(1.12);opacity:.75}}
+/* Pause, réduction du mouvement, effets coupés. */
+#battle.paused .ambient30 *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ambient30 *{animation:none!important}}
+html[data-f30fx="off"] .ambient30{display:none}
+
+/* 0.30 : décor 2.5D (Canvas masqué). Calque au-dessus de l'illustration et du décor CSS, sous les gardiens. */
+.decor30{position:absolute;inset:0;z-index:1;pointer-events:none}
+.decor30 canvas{position:absolute;display:block;pointer-events:none}
+html[data-decor30="nouveau"] .ambient30 .a30-portal,html[data-decor30="nouveau"] .ambient30 .a30-fall,html[data-decor30="nouveau"] .ambient30 .a30-pool,html[data-decor30="nouveau"] .ambient30 .a30-glint{display:none}
+html[data-decor30="off"] .ambient30,html[data-decor30="off"] .decor30{display:none}
+#decor30-dev{position:fixed;left:6px;bottom:6px;z-index:9999;font:700 12px system-ui;padding:6px 10px;border-radius:8px;border:1px solid #9fc4ff;background:#0d1a3acc;color:#e8f3ff}
+/* Cartes 0.30, petits écrans : le gardien du socle de droite (milieu) garde une marge sous l'étiquette du socle en haut à droite. */
+html[data-board] body #battle .board-slot[data-drop="board:3"] .item-unit{width:calc(43 * var(--arena-unit,1px))!important;height:calc(43 * var(--arena-unit,1px))!important}
+
+body:has(#augmentModal:not(.hidden)) .alert30{display:none}
+.enemy.summon30.appearing30{opacity:.65}
+@media (prefers-reduced-motion:no-preference){
+ .enemy.summon30.appearing30 .summon30-art{animation:appear30 .35s ease-out both}
+ @keyframes appear30{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+}

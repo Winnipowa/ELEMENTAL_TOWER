@@ -1,0 +1,1287 @@
+{
+  "frames": {
+    "EmberCrescent_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_001": {
+      "frame": {
+        "x": 341,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_002": {
+      "frame": {
+        "x": 682,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_003": {
+      "frame": {
+        "x": 1023,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_004": {
+      "frame": {
+        "x": 1364,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_005": {
+      "frame": {
+        "x": 1705,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_006": {
+      "frame": {
+        "x": 0,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_007": {
+      "frame": {
+        "x": 341,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_008": {
+      "frame": {
+        "x": 682,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_009": {
+      "frame": {
+        "x": 1023,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_010": {
+      "frame": {
+        "x": 1364,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_011": {
+      "frame": {
+        "x": 1705,
+        "y": 194,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_012": {
+      "frame": {
+        "x": 0,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_013": {
+      "frame": {
+        "x": 341,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_014": {
+      "frame": {
+        "x": 682,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_015": {
+      "frame": {
+        "x": 1023,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_016": {
+      "frame": {
+        "x": 1364,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_017": {
+      "frame": {
+        "x": 1705,
+        "y": 388,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_018": {
+      "frame": {
+        "x": 0,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_019": {
+      "frame": {
+        "x": 341,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_020": {
+      "frame": {
+        "x": 682,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_021": {
+      "frame": {
+        "x": 1023,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_022": {
+      "frame": {
+        "x": 1364,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_023": {
+      "frame": {
+        "x": 1705,
+        "y": 582,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_024": {
+      "frame": {
+        "x": 0,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_025": {
+      "frame": {
+        "x": 341,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_026": {
+      "frame": {
+        "x": 682,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_027": {
+      "frame": {
+        "x": 1023,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_028": {
+      "frame": {
+        "x": 1364,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_029": {
+      "frame": {
+        "x": 1705,
+        "y": 776,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_030": {
+      "frame": {
+        "x": 0,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_031": {
+      "frame": {
+        "x": 341,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_032": {
+      "frame": {
+        "x": 682,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_033": {
+      "frame": {
+        "x": 1023,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_034": {
+      "frame": {
+        "x": 1364,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_035": {
+      "frame": {
+        "x": 1705,
+        "y": 970,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_036": {
+      "frame": {
+        "x": 0,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_037": {
+      "frame": {
+        "x": 341,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_038": {
+      "frame": {
+        "x": 682,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_039": {
+      "frame": {
+        "x": 1023,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_040": {
+      "frame": {
+        "x": 1364,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_041": {
+      "frame": {
+        "x": 1705,
+        "y": 1164,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_042": {
+      "frame": {
+        "x": 0,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_043": {
+      "frame": {
+        "x": 341,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_044": {
+      "frame": {
+        "x": 682,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_045": {
+      "frame": {
+        "x": 1023,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_046": {
+      "frame": {
+        "x": 1364,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_047": {
+      "frame": {
+        "x": 1705,
+        "y": 1358,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_048": {
+      "frame": {
+        "x": 0,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_049": {
+      "frame": {
+        "x": 341,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_050": {
+      "frame": {
+        "x": 682,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_051": {
+      "frame": {
+        "x": 1023,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_052": {
+      "frame": {
+        "x": 1364,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_053": {
+      "frame": {
+        "x": 1705,
+        "y": 1552,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_054": {
+      "frame": {
+        "x": 0,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_055": {
+      "frame": {
+        "x": 341,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_056": {
+      "frame": {
+        "x": 682,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_057": {
+      "frame": {
+        "x": 1023,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_058": {
+      "frame": {
+        "x": 1364,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    },
+    "EmberCrescent_059": {
+      "frame": {
+        "x": 1705,
+        "y": 1746,
+        "w": 341,
+        "h": 194
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 341,
+        "h": 194
+      },
+      "sourceSize": {
+        "w": 341,
+        "h": 194
+      }
+    }
+  },
+  "animations": {
+    "EmberCrescent": [
+      "EmberCrescent_000",
+      "EmberCrescent_001",
+      "EmberCrescent_002",
+      "EmberCrescent_003",
+      "EmberCrescent_004",
+      "EmberCrescent_005",
+      "EmberCrescent_006",
+      "EmberCrescent_007",
+      "EmberCrescent_008",
+      "EmberCrescent_009",
+      "EmberCrescent_010",
+      "EmberCrescent_011",
+      "EmberCrescent_012",
+      "EmberCrescent_013",
+      "EmberCrescent_014",
+      "EmberCrescent_015",
+      "EmberCrescent_016",
+      "EmberCrescent_017",
+      "EmberCrescent_018",
+      "EmberCrescent_019",
+      "EmberCrescent_020",
+      "EmberCrescent_021",
+      "EmberCrescent_022",
+      "EmberCrescent_023",
+      "EmberCrescent_024",
+      "EmberCrescent_025",
+      "EmberCrescent_026",
+      "EmberCrescent_027",
+      "EmberCrescent_028",
+      "EmberCrescent_029",
+      "EmberCrescent_030",
+      "EmberCrescent_031",
+      "EmberCrescent_032",
+      "EmberCrescent_033",
+      "EmberCrescent_034",
+      "EmberCrescent_035",
+      "EmberCrescent_036",
+      "EmberCrescent_037",
+      "EmberCrescent_038",
+      "EmberCrescent_039",
+      "EmberCrescent_040",
+      "EmberCrescent_041",
+      "EmberCrescent_042",
+      "EmberCrescent_043",
+      "EmberCrescent_044",
+      "EmberCrescent_045",
+      "EmberCrescent_046",
+      "EmberCrescent_047",
+      "EmberCrescent_048",
+      "EmberCrescent_049",
+      "EmberCrescent_050",
+      "EmberCrescent_051",
+      "EmberCrescent_052",
+      "EmberCrescent_053",
+      "EmberCrescent_054",
+      "EmberCrescent_055",
+      "EmberCrescent_056",
+      "EmberCrescent_057",
+      "EmberCrescent_058",
+      "EmberCrescent_059"
+    ]
+  },
+  "meta": {
+    "app": "Painted Spells",
+    "image": "EmberCrescent_sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2046,
+      "h": 1940
+    },
+    "scale": "0.5",
+    "grid": {
+      "columns": 6,
+      "rows": 10,
+      "cell_w": 682,
+      "cell_h": 388,
+      "frames": 60
+    },
+    "fps": 30,
+    "loop": false
+  }
+}

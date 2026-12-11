@@ -1,0 +1,72 @@
+/* Elemental Tower V0.32 — composants partagés de la méta : cartes illustrées, badges d'état, fenêtres plein écran.
+   Indigo, violet, bleu et touches dorées ; zones de sécurité ; animations discrètes coupées en mouvement réduit. */
+:root{--m32-bg:#121a3a;--m32-panel:#1a2550;--m32-line:#ffffff1f;--m32-gold:#ffd98a;--m32-text:#eef3ff;--m32-dim:#a9b8d8}
+
+/* ---- Badges d'état */
+.m32-state{display:inline-flex;align-items:center;gap:4px;font:900 10.5px/1 Nunito,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid #ffffff33;background:#0d1433d9;color:#e8eeff;white-space:nowrap}
+.m32-state.s-equipped{background:linear-gradient(180deg,#ffe8a8,#f2bb4f);color:#2b1a02;border-color:transparent}
+.m32-state.s-owned,.m32-state.s-free{background:#1e3d5ce6;color:#bfe6ff;border-color:#7cc7ff66}
+.m32-state.s-buy{background:#2a1a48e6;color:#f0dcff;border-color:#c39bff77}
+.m32-state.s-claim{background:linear-gradient(180deg,#9ff2b8,#3fcf7a);color:#06301a;border-color:transparent}
+.m32-state.s-claimed{background:#22304f;color:#9fb0cf}
+.m32-state.s-done{background:#1f4b38;color:#a8f0c6;border-color:#4ade8066}
+.m32-state.s-locked{background:#2a2f45;color:#8d97b3}
+
+/* ---- Cartes du monde (boutique) */
+.map32-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.map32-card{position:relative;display:block;aspect-ratio:3/4.2;border-radius:18px;overflow:hidden;padding:0;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);background:#0b1230;cursor:pointer;text-align:left;box-shadow:0 10px 24px #02061a99,inset 0 0 0 1px #ffffff10;transition:transform .18s ease,box-shadow .18s ease}
+.map32-card:active{transform:scale(.98)}
+.map32-card:focus-visible{outline:3px solid var(--m32-gold);outline-offset:2px}
+.map32-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.map32-card.base .map32-art{filter:saturate(.82) brightness(.9)}
+.map32-card.paid{border-width:2px;box-shadow:0 12px 30px #02061acc,0 0 22px color-mix(in srgb,var(--ink) 30%,transparent)}
+.map32-card.paid::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff22 48%,transparent 60%);transform:translateX(-120%);animation:m32shine 5.5s ease-in-out infinite;pointer-events:none}
+.map32-card .m32-state{position:absolute;top:10px;left:10px}
+.map32-foot{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(180deg,transparent,#060a1fcc 45%,#060a1ff2);display:grid;gap:4px}
+.map32-foot strong{font:900 16px/1.15 Nunito,system-ui,sans-serif;color:#fff7e3;text-shadow:0 2px 6px #000}
+.map32-foot small{display:flex;justify-content:space-between;align-items:center;font:800 12px Nunito,system-ui,sans-serif;color:var(--ink)}
+.map32-foot small i{font-style:normal;color:#dbe4ff;opacity:.85}
+.map32-card.s-equipped{border-color:var(--m32-gold);box-shadow:0 0 0 2px #ffd98a55,0 10px 26px #02061acc}
+@keyframes m32shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* ---- Fenêtre plein écran */
+html.m32-locked,html.m32-locked body{overflow:hidden}
+.m32-modal{position:fixed;inset:0;z-index:10060;display:grid;place-items:end center;background:#050817d9;padding:max(10px,env(safe-area-inset-top)) 10px 0;animation:m32fade .18s ease-out}
+.m32-sheet{width:min(100%,460px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top)));display:flex;flex-direction:column;background:linear-gradient(180deg,#1b2553,#111838 60%);border:1px solid color-mix(in srgb,var(--ink) 50%,transparent);border-bottom:0;border-radius:22px 22px 0 0;color:var(--m32-text);font:600 14.5px/1.45 Nunito,system-ui,sans-serif;box-shadow:0 -10px 40px #000a;overflow:hidden;animation:m32rise .22s ease-out}
+.m32-sheet .m32-head{display:block;position:relative;flex:none;padding:14px 56px 10px 16px;border-bottom:1px solid var(--m32-line)}
+.m32-kicker{display:block;font:900 11px Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.m32-head h2{margin:2px 0 0;font:900 22px/1.15 Nunito,system-ui,sans-serif;color:#fff3d6}
+.m32-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#0b1230;color:#fff;font:900 18px system-ui;display:grid;place-items:center}
+.m32-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.m32-scroll>*{flex:none}
+.m32-hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;flex:none;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--ink) 25%,transparent)}
+.m32-hero img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 32%;display:block}
+.m32-hero.base img{object-position:50% 50%}
+.m32-mood{margin:0;font:800 16px/1.35 Nunito,system-ui,sans-serif;color:#fff1cf}
+.m32-text{margin:0;color:var(--m32-dim);font-size:13.5px}
+.m32-terrain{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#0c1431;border:1px solid var(--m32-line)}
+.m32-board{position:relative;aspect-ratio:360/500;border-radius:10px;overflow:hidden;background:#0a0f26}
+.m32-board img{position:absolute;left:0;width:100%;height:127.93%;object-fit:fill}
+.m32-board svg{position:absolute;inset:0;width:100%;height:100%}
+.m32-path{fill:none;stroke:#0008;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.m32-path-dash{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;animation:m32march 1.6s linear infinite}
+.m32-slots circle{fill:#ffffff26;stroke:#fff;stroke-width:2.5}
+.m32-nexus{fill:var(--ink);stroke:#fff;stroke-width:3}
+.m32-terrain figcaption{font-size:12.5px;color:var(--m32-dim)}
+.m32-terrain figcaption b{display:block;margin-bottom:2px;color:#fff1cf;font-size:13.5px}
+.m32-note{margin:0;font-size:12px;color:#8fa1c6}
+.m32-actions{flex:none;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--m32-line);background:#0f1636;display:grid;gap:8px}
+.m32-status{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#cdd8f2}
+.m32-status.warn{display:block;color:#ffe3a3}
+.m32-row{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.m32-primary,.m32-secondary{min-height:48px;border-radius:14px;font:900 15.5px Nunito,system-ui,sans-serif;padding:8px 14px;border:0}
+.m32-primary{background:linear-gradient(180deg,#ffe8a8,#efb548);color:#2a1a03;box-shadow:0 4px 0 #9b6a1c,0 8px 18px #0008}
+.m32-primary:disabled{background:#2a3459;color:#9aa8c8;box-shadow:none}
+.m32-secondary{background:#26335f;color:#fff;border:1px solid #7f9bd6}
+.m32-link{color:var(--m32-gold);font-weight:800;text-align:center;font-size:13.5px}
+@keyframes m32fade{from{opacity:0}}
+@keyframes m32rise{from{transform:translateY(24px);opacity:.4}}
+@keyframes m32march{to{stroke-dashoffset:-28}}
+@media (min-width:600px){.m32-modal{place-items:center;padding:20px}.m32-sheet{border-radius:22px;border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,transparent)}}
+@media (prefers-reduced-motion:reduce){.map32-card.paid::after,.m32-path-dash,.m32-modal,.m32-sheet{animation:none!important}}
+html.reduce-motion .map32-card.paid::after,html.reduce-motion .m32-path-dash{animation:none!important}

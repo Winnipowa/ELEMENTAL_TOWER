@@ -1,0 +1,190 @@
+{
+ "method": "Paires (composition, vague, graine) : famille testée seule en 0.30, autres familles en bonus historiques, contre la même partie entièrement en bonus historiques. IC 95 % de la différence moyenne.",
+ "results": {
+  "foudre": {
+   "pairs": 150,
+   "clearRate": {
+    "v030": 100,
+    "legacy": 100
+   },
+   "metrics": {
+    "seconds": {
+     "label": "Temps de vague (s)",
+     "v030": 27.95,
+     "legacy": 28.59,
+     "delta": -0.63,
+     "ci95": 0.28,
+     "relative": -2.22
+    },
+    "nexusLost": {
+     "label": "PV du Nexus perdus",
+     "v030": 0,
+     "legacy": 0,
+     "delta": 0,
+     "ci95": 0,
+     "relative": null
+    },
+    "towersLost": {
+     "label": "Tourelles perdues",
+     "v030": 0.77,
+     "legacy": 0.94,
+     "delta": -0.17,
+     "ci95": 0.06,
+     "relative": -17.73
+    },
+    "towerDamage": {
+     "label": "Dégâts subis par les tourelles",
+     "v030": 2903.97,
+     "legacy": 3022.79,
+     "delta": -118.81,
+     "ci95": 41.91,
+     "relative": -3.93
+    },
+    "shield": {
+     "label": "Boucliers accordés",
+     "v030": 2501.35,
+     "legacy": 2541.08,
+     "delta": -39.73,
+     "ci95": 39.15,
+     "relative": -1.56
+    },
+    "heal": {
+     "label": "Soins",
+     "v030": 17.79,
+     "legacy": 21.44,
+     "delta": -3.65,
+     "ci95": 3.24,
+     "relative": -17.04
+    },
+    "mana": {
+     "label": "Mana gagné",
+     "v030": 1101.72,
+     "legacy": 1159.57,
+     "delta": -57.85,
+     "ci95": 5.34,
+     "relative": -4.99
+    },
+    "skills": {
+     "label": "Compétences lancées",
+     "v030": 11.58,
+     "legacy": 12.1,
+     "delta": -0.52,
+     "ci95": 0.13,
+     "relative": -4.3
+    },
+    "control": {
+     "label": "Ennemis contrôlés (s)",
+     "v030": 16.27,
+     "legacy": 17.11,
+     "delta": -0.85,
+     "ci95": 0.39,
+     "relative": -4.94
+    },
+    "hordeDps": {
+     "label": "DPS sur les hordes",
+     "v030": 499.15,
+     "legacy": 484.19,
+     "delta": 14.96,
+     "ci95": 5.33,
+     "relative": 3.09
+    },
+    "bossDps": {
+     "label": "DPS sur les boss",
+     "v030": 146.01,
+     "legacy": 143.73,
+     "delta": 2.28,
+     "ci95": 1.53,
+     "relative": 1.58
+    },
+    "raiderKill": {
+     "label": "Sapeurs éliminés (%)",
+     "v030": 100,
+     "legacy": 100,
+     "delta": 0,
+     "ci95": 0,
+     "relative": 0
+    },
+    "reach": {
+     "label": "Progression moyenne des ennemis à leur mort (% du chemin)",
+     "v030": 9.21,
+     "legacy": 10.76,
+     "delta": -1.55,
+     "ci95": 0.28,
+     "relative": -14.4
+    },
+    "reachMax": {
+     "label": "Progression maximale atteinte (% du chemin)",
+     "v030": 21.4,
+     "legacy": 23.06,
+     "delta": -1.66,
+     "ci95": 0.59,
+     "relative": -7.21
+    },
+    "bossTtk": {
+     "label": "Temps pour abattre le boss (s)",
+     "v030": 19.44,
+     "legacy": 20.11,
+     "delta": -0.67,
+     "ci95": 0.5,
+     "relative": -3.34
+    }
+   },
+   "perWave": {
+    "12": {
+     "v030": 18.2,
+     "legacy": 19.19,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "14": {
+     "v030": 26.29,
+     "legacy": 26.5,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "15": {
+     "v030": 28.97,
+     "legacy": 29.03,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "17": {
+     "v030": 19.75,
+     "legacy": 20.37,
+     "v030Clear": 100,
+     "legacyClear": 100
+    },
+    "20": {
+     "v030": 46.55,
+     "legacy": 47.83,
+     "v030Clear": 100,
+     "legacyClear": 100
+    }
+   },
+   "mechanic": {
+    "summonDmg": 0,
+    "souls": 0,
+    "exaltee": 0,
+    "clones": 0,
+    "rolls": 0,
+    "cloneDmg": 0,
+    "cloneShield": 0,
+    "discharges": 3.99,
+    "dischargeDmg": 2375.3,
+    "burnDmg": 0,
+    "pulses": 0,
+    "shardDmg": 0,
+    "fractures": 0,
+    "mareeShield": 0,
+    "resisted": 0,
+    "mareeMana": 0,
+    "push": 0,
+    "tornados": 0
+   },
+   "secondsSpread": {
+    "v030": 10.81,
+    "legacy": 10.96
+   }
+  }
+ }
+}

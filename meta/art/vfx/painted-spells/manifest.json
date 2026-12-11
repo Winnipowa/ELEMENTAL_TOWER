@@ -1,0 +1,356 @@
+{
+  "title": "Painted Spells - Elemental Tower Web VFX working copy",
+  "source_archive": "PaintedSpells_FreeSample.zip",
+  "original_size_mib": 348.57,
+  "format": "WebP with transparency, frame-resolution 50% of author spritesheets",
+  "quality": 86,
+  "purpose": "private project integration; not an independent redistribution pack",
+  "license_file": "LICENSE.txt",
+  "spells": {
+    "01_FrostBurst": {
+      "name": "Frost Burst",
+      "frames": 60,
+      "fps": 30,
+      "duration_s": 2.0,
+      "anchor": "left",
+      "source_canvas": [
+        1280,
+        768
+      ],
+      "target_feet": {
+        "x": 777,
+        "y": 600,
+        "who": "target"
+      },
+      "target_feet_normalized": {
+        "x": 0.60703,
+        "y": 0.78125
+      },
+      "hits": [
+        {
+          "frame": 16,
+          "x": 777,
+          "y": 410
+        },
+        {
+          "frame": 21,
+          "x": 777,
+          "y": 410
+        }
+      ],
+      "atlases": [
+        {
+          "name": "hit",
+          "image": "01_FrostBurst/hit.webp",
+          "atlas": "01_FrostBurst/hit.json",
+          "frame_count": 16,
+          "cell_px": [
+            160,
+            160
+          ],
+          "atlas_px": [
+            640,
+            640
+          ],
+          "size_kib": 206.7
+        },
+        {
+          "name": "back",
+          "image": "01_FrostBurst/back.webp",
+          "atlas": "01_FrostBurst/back.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            204
+          ],
+          "atlas_px": [
+            2046,
+            2040
+          ],
+          "size_kib": 742.8
+        },
+        {
+          "name": "front",
+          "image": "01_FrostBurst/front.webp",
+          "atlas": "01_FrostBurst/front.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            204
+          ],
+          "atlas_px": [
+            2046,
+            2040
+          ],
+          "size_kib": 182.8
+        },
+        {
+          "name": "full",
+          "image": "01_FrostBurst/full.webp",
+          "atlas": "01_FrostBurst/full.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            204
+          ],
+          "atlas_px": [
+            2046,
+            2040
+          ],
+          "size_kib": 777.8
+        }
+      ]
+    },
+    "02_EmberCrescent": {
+      "name": "Ember Crescent",
+      "frames": 60,
+      "fps": 30,
+      "duration_s": 2.0,
+      "anchor": "left",
+      "source_canvas": [
+        1264,
+        720
+      ],
+      "target_feet": {
+        "x": 809,
+        "y": 584,
+        "who": "target"
+      },
+      "target_feet_normalized": {
+        "x": 0.64003,
+        "y": 0.81111
+      },
+      "hits": [
+        {
+          "frame": 19,
+          "x": 809,
+          "y": 394
+        },
+        {
+          "frame": 20,
+          "x": 809,
+          "y": 394
+        }
+      ],
+      "atlases": [
+        {
+          "name": "hit",
+          "image": "02_EmberCrescent/hit.webp",
+          "atlas": "02_EmberCrescent/hit.json",
+          "frame_count": 16,
+          "cell_px": [
+            160,
+            160
+          ],
+          "atlas_px": [
+            640,
+            640
+          ],
+          "size_kib": 225.3
+        },
+        {
+          "name": "back",
+          "image": "02_EmberCrescent/back.webp",
+          "atlas": "02_EmberCrescent/back.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            194
+          ],
+          "atlas_px": [
+            2046,
+            1940
+          ],
+          "size_kib": 293.0
+        },
+        {
+          "name": "front",
+          "image": "02_EmberCrescent/front.webp",
+          "atlas": "02_EmberCrescent/front.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            194
+          ],
+          "atlas_px": [
+            2046,
+            1940
+          ],
+          "size_kib": 348.2
+        },
+        {
+          "name": "full",
+          "image": "02_EmberCrescent/full.webp",
+          "atlas": "02_EmberCrescent/full.json",
+          "frame_count": 60,
+          "cell_px": [
+            341,
+            194
+          ],
+          "atlas_px": [
+            2046,
+            1940
+          ],
+          "size_kib": 551.3
+        }
+      ]
+    },
+    "03_VerdantMend": {
+      "name": "Verdant Mend",
+      "frames": 84,
+      "fps": 30,
+      "duration_s": 2.8,
+      "anchor": "bottom",
+      "source_canvas": [
+        784,
+        800
+      ],
+      "target_feet": {
+        "x": 378,
+        "y": 540,
+        "who": "caster"
+      },
+      "target_feet_normalized": {
+        "x": 0.48214,
+        "y": 0.675
+      },
+      "hits": [],
+      "atlases": [
+        {
+          "name": "back",
+          "image": "03_VerdantMend/back.webp",
+          "atlas": "03_VerdantMend/back.json",
+          "frame_count": 84,
+          "cell_px": [
+            204,
+            208
+          ],
+          "atlas_px": [
+            2040,
+            1872
+          ],
+          "size_kib": 804.7
+        },
+        {
+          "name": "front",
+          "image": "03_VerdantMend/front.webp",
+          "atlas": "03_VerdantMend/front.json",
+          "frame_count": 84,
+          "cell_px": [
+            204,
+            208
+          ],
+          "atlas_px": [
+            2040,
+            1872
+          ],
+          "size_kib": 313.0
+        },
+        {
+          "name": "full",
+          "image": "03_VerdantMend/full.webp",
+          "atlas": "03_VerdantMend/full.json",
+          "frame_count": 84,
+          "cell_px": [
+            204,
+            208
+          ],
+          "atlas_px": [
+            2040,
+            1872
+          ],
+          "size_kib": 805.6
+        }
+      ]
+    },
+    "04_GildedDeflection": {
+      "name": "Gilded Deflection",
+      "frames": 63,
+      "fps": 30,
+      "duration_s": 2.1,
+      "anchor": "left",
+      "source_canvas": [
+        1120,
+        672
+      ],
+      "target_feet": {
+        "x": 793,
+        "y": 488,
+        "who": "target"
+      },
+      "target_feet_normalized": {
+        "x": 0.70804,
+        "y": 0.72619
+      },
+      "hits": [
+        {
+          "frame": 32,
+          "x": 793,
+          "y": 298
+        }
+      ],
+      "atlases": [
+        {
+          "name": "hit",
+          "image": "04_GildedDeflection/hit.webp",
+          "atlas": "04_GildedDeflection/hit.json",
+          "frame_count": 16,
+          "cell_px": [
+            160,
+            160
+          ],
+          "atlas_px": [
+            640,
+            640
+          ],
+          "size_kib": 253.0
+        },
+        {
+          "name": "back",
+          "image": "04_GildedDeflection/back.webp",
+          "atlas": "04_GildedDeflection/back.json",
+          "frame_count": 63,
+          "cell_px": [
+            292,
+            176
+          ],
+          "atlas_px": [
+            2044,
+            1584
+          ],
+          "size_kib": 140.5
+        },
+        {
+          "name": "front",
+          "image": "04_GildedDeflection/front.webp",
+          "atlas": "04_GildedDeflection/front.json",
+          "frame_count": 63,
+          "cell_px": [
+            292,
+            176
+          ],
+          "atlas_px": [
+            2044,
+            1584
+          ],
+          "size_kib": 496.6
+        },
+        {
+          "name": "full",
+          "image": "04_GildedDeflection/full.webp",
+          "atlas": "04_GildedDeflection/full.json",
+          "frame_count": 63,
+          "cell_px": [
+            292,
+            176
+          ],
+          "atlas_px": [
+            2044,
+            1584
+          ],
+          "size_kib": 612.6
+        }
+      ]
+    }
+  }
+}

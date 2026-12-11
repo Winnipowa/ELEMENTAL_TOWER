@@ -1,0 +1,81 @@
+{
+ "checks": [
+  {
+   "name": "Cartes illustrées 360×800 : 4 territoires, grande illustration chargée, nom, état, prix, 2 colonnes, sans débordement",
+   "status": "pass",
+   "data": {
+    "states": [
+     "Équipée",
+     "Offerte",
+     "À acheter",
+     "À acheter"
+    ]
+   }
+  },
+  {
+   "name": "Cartes illustrées 390×844 : 4 territoires, grande illustration chargée, nom, état, prix, 2 colonnes, sans débordement",
+   "status": "pass",
+   "data": {
+    "states": [
+     "Équipée",
+     "Offerte",
+     "À acheter",
+     "À acheter"
+    ]
+   }
+  },
+  {
+   "name": "Cartes illustrées 430×932 : 4 territoires, grande illustration chargée, nom, état, prix, 2 colonnes, sans débordement",
+   "status": "pass",
+   "data": {
+    "states": [
+     "Équipée",
+     "Offerte",
+     "À acheter",
+     "À acheter"
+    ]
+   }
+  },
+  {
+   "name": "Fiche : un appui ouvre la prévisualisation (grande image, ambiance, terrain réel avec tracé), fermeture par ✕, Échap et fond ; focus rendu",
+   "status": "pass",
+   "data": {
+    "title": "Vallée du crépuscule",
+    "hero": 334,
+    "mood": "Le soleil s’éteint derrière les falaises ; un portail violet s’éveille.",
+    "svgPts": 96,
+    "slots": 8,
+    "role": "dialog",
+    "modal": "true",
+    "closeSize": 44
+   }
+  },
+  {
+   "name": "Solde insuffisant : achat désactivé, montant manquant affiché, lien vers les quêtes, aucun débit",
+   "status": "pass",
+   "data": {
+    "btn": true,
+    "txt": "À acheter Il vous manque ★ 700 (solde ★ 100).Acheter · ★ 800Gagner des étoiles avec les quêtes ›",
+    "link": true
+   }
+  },
+  {
+   "name": "Achat en deux temps sans double débit, puis Équiper ; états Possédée/Équipée dans la grille et persistance après rechargement",
+   "status": "pass",
+   "data": {
+    "grid2": {
+     "night": "Offerte",
+     "dusk": "Offerte",
+     "jade": "Équipée",
+     "dawn": "À acheter"
+    },
+    "coins": 350
+   }
+  },
+  {
+   "name": "Carte offerte : équipable directement, sans achat ni débit",
+   "status": "pass"
+  }
+ ],
+ "errors": []
+}

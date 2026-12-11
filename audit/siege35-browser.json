@@ -1,0 +1,45 @@
+[
+ {
+  "n": 1,
+  "slotFoundAt": 56,
+  "targeting": 1,
+  "hits": [
+   9
+  ],
+  "alive": true
+ },
+ {
+  "n": 2,
+  "slotFoundAt": 56,
+  "targeting": 2,
+  "hits": [
+   9,
+   9
+  ],
+  "alive": true
+ },
+ {
+  "n": 3,
+  "slotFoundAt": 56,
+  "targeting": 3,
+  "hits": [
+   9,
+   9,
+   9
+  ],
+  "alive": true
+ },
+ {
+  "n": 5,
+  "slotFoundAt": 56,
+  "targeting": 5,
+  "hits": [
+   9,
+   9,
+   9,
+   9,
+   10
+  ],
+  "alive": true
+ }
+]

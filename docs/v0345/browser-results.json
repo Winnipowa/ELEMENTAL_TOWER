@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "3 quêtes quotidiennes",
+    "Carte et âme, sans campagne",
+    "Possession vérifiée",
+    "Préparation sans débordement 320",
+    "Préparation sans débordement 390",
+    "Préparation sans débordement 430",
+    "Moteur infini, carte choisie, âme active",
+    "Modale sans panneaux ni retour 320",
+    "Modale sans panneaux ni retour 390",
+    "Modale sans panneaux ni retour 430",
+    "Panneaux réapparaissent",
+    "Panneaux ouverts",
+    "Panneaux ouverts masqués pendant modale",
+    "État ouvert conservé",
+    "Aucune erreur JS",
+    "Quatre bonus réellement appliqués",
+    "Âme conservée dans le checkpoint"
+  ],
+  "errors": [],
+  "scope": "srcdoc app and engine, API mocked, assets blocked"
+}

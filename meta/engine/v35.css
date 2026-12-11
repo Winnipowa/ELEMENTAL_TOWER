@@ -1,0 +1,10 @@
+html body #battle .simple-tools #nexus-xp{font-size:10px!important;gap:3px!important}html body #battle #nexus-xp .nexus-xp-caption{height:11px;line-height:11px!important}#clarity-body details{margin-top:14px;white-space:pre-line}#clarity-body details summary{cursor:pointer;color:#d9e8ff}.battle-top .coin{font-variant-numeric:tabular-nums}
+/* Name, rank, family and vital bars remain visible; detailed roles on selection. */
+html body #battle .board-slot:not(.selected) .unit-name .field-role{display:none!important}
+
+/* Locked terrain pads: distinct from a free unlocked slot, visible on mobile. */
+html body #battle #stage #board>.board-slot.locked351::after{border:2px dashed #d1b27b!important;box-shadow:none!important;background:#18263e99!important;opacity:.85!important}
+html body #battle #stage #board>.board-slot.locked351>.plus,html body #battle #stage #board>.board-slot.locked351>.slot-bonus{display:none!important}
+html body #battle #stage #board>.board-slot.locked351{cursor:pointer}
+.slot-price351{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:50px;min-height:23px;padding:3px 6px;border:1px solid #d5b67c;border-radius:8px;background:#1a263eea;color:#ffe0a2;font-size:11px;font-weight:800;line-height:1;pointer-events:none;z-index:20;box-shadow:0 2px 6px #09111b88}
+.locked351.unaffordable351 .slot-price351{color:#d8b7b7;border-color:#967e88;background:#273044ed}.locked351.busy351 .slot-price351{opacity:.65}.slot-price351 svg{flex:none}

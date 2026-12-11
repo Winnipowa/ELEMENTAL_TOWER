@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Cristal : clic réel sur offre 3, deux copies consommées, 3★, réserve toujours pleine, prix exact",
+    "Cristal : clic réel sur offre 4, deux copies consommées, 3★, réserve toujours pleine, prix exact",
+    "Or insuffisant : carte désactivée",
+    "Sans cible compatible : carte désactivée",
+    "Plateau verrouillé pendant combat : carte désactivée",
+    "Réserve non pleine : achat simple conservé",
+    "Emblème 320×568 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle",
+    "Emblème 390×844 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle",
+    "Emblème 430×932 : 9 familles, 18 descriptions sans débordement, sélection non destructive, confirmation réelle",
+    "Sélecteur d’augments standard 320×568 : trois cartes, sans chevauchement ni débordement",
+    "Gains or 320×568 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation",
+    "Gains or 390×844 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation",
+    "Gains or 430×932 : 4 bords, 170 or réellement crédités, textes non coupés et disparition après animation",
+    "Aucune exception JavaScript pendant les contrôles"
+  ],
+  "pageErrors": [],
+  "fixture": "Moteur réel avec JS/CSS locaux intégrés ; images externes et HTTP bloqués."
+}

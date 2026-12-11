@@ -1,0 +1,29 @@
+OK Crédit de test réel de l’app
+OK 4 chapitres, seuls les précédents gagnés déverrouillent les suivants
+OK GameBridge réel : iframe prête
+OK Panneaux masqués au départ
+OK Panneaux ouverts 320px
+OK Panneaux dans le terrain 320px
+OK Panneaux repliés 320px
+OK Panneaux ouverts 390px
+OK Panneaux dans le terrain 390px
+OK Panneaux repliés 390px
+OK Panneaux ouverts 430px
+OK Panneaux dans le terrain 430px
+OK Panneaux repliés 430px
+OK Boost dégâts : débit exact par GameBridge
+OK Même boost non cumulable
+OK Boost or : débit 60
+OK Boost bouclier : débit 50
+OK Boost shield : 25 PV temporaires
+OK Dégâts boostés réellement de 15 %
+OK Pas de résultat définitif avant choix de résurrection
+restore {'gold': 999, 'kills': 0, 'fusions': 0, 'life': 100, 'wave': 1, 'board': 'luma', 'used': True, 'assisted': True}
+OK Résurrection premium : débit 100 et snapshot début de vague restauré
+OK Seconde résurrection impossible
+completion messages [{'type': 'elemental-tower:run-completed', 'runId': 'engine-c9be5598a9866f04ec8dbcd5281e5101', 'rulesetVersion': 'elemental-tower-chaos-0.21.0', 'outcome': 'defeat', 'wavesCleared': 0, 'durationSeconds': 6, 'mode': 'endless', 'seed': 3105734846, 'chaosAugments': ['power', 'overdrive', 'mana'], 'chaosStats': {'explosions': 0, 'bounces': 0, 'echoes': 0}, 'runStats': {'damageDealt': 0, 'goldEarned': 0, 'goldSpent': 0, 'supportGold': 0, 'towersHealed': 0, 'nexusHealed': 0, 'shieldGranted': 0, 'skillsCast': 0, 'augmentsBought': 0, 'kills': 0, 'fusions': 0, 'highestRank': 1, 'towersLost': 0, 'goldRemaining': 999, 'explosions': 0, 'bounces': 0, 'echoes': 0}, 'metricsPartial': False, 'assisted': True, 'chapter': 0, 'compositionSummary': [{'guardianId': 'luma', 'rank': 3, 'slot': 0}, {'guardianId': 'solis', 'rank': 3, 'slot': 1}, {'guardianId': 'aeri', 'rank': 3, 'slot': 2}, {'guardianId': 'mousse', 'rank': 3, 'slot': 3}, {'guardianId': 'nema', 'rank': 3, 'slot': 4}, {'guardianId': 'fougri', 'rank': 3, 'slot': 5}, {'guardianId': 'nyx', 'rank': 3, 'slot': 6}, {'guardianId': 'brume', 'rank': 3, 'slot': 7}]}]
+OK Partie assistée exclue du classement
+OK Annulation de publicité sans récompense
+OK Publicité simulée : reprise gratuite après délai
+OK Aucune erreur JavaScript
+26 checks; errors []

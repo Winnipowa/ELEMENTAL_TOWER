@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "Narrative restored",
+    "Redundant quest links removed",
+    "Initial three specific slots",
+    "Five locked pads visible",
+    "Reserve to locked blocked even below cap",
+    "Move from unlocked to locked blocked",
+    "No automatic charge for attempted placement",
+    "Price displayed directly on pad",
+    "Specific pad purchased with exact charge",
+    "Other pad remains locked at next price",
+    "Purchased pad loses price tag",
+    "Can move onto purchased pad",
+    "No duplicate purchase",
+    "No purchase during combat",
+    "No purchase while paused",
+    "No purchase with insufficient gold",
+    "Exact slot identities persisted",
+    "Empty purchased pad stays open",
+    "Rejected purchases do not spend gold",
+    "No JS exceptions"
+  ],
+  "errors": []
+}
