@@ -1,0 +1,18 @@
+/* V39 — ET-060 écran de chargement (lancement + avant combat). Les règles du lancement sont aussi en ligne dans index.html. */
+.load39{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 30%,#1d2f5e 0,#0b1631 55%,#07111f 100%);color:#f3ecff;font-family:Nunito,ui-rounded,system-ui,sans-serif;transition:opacity .3s ease}
+.load39.load39-engine{position:absolute;top:auto;bottom:0;left:0;right:0;height:calc(100% - 48px);z-index:5}
+.engine-overlay{position:fixed}
+.load39-card{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(280px,80vw);text-align:center}
+.load39-card strong{font:700 22px/1.15 Georgia,'Cormorant Garamond',serif;letter-spacing:.02em;color:#fff1db}
+.load39-card small{font-size:12px;color:#cbbbe8}
+.load39-crystal{width:46px;height:46px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(135deg,#e9ddff,#9d7bff 55%,#5b3dc4);box-shadow:0 0 24px #a98bff,0 0 60px #6d4cff66;animation:load39-pulse 1.8s ease-in-out infinite}
+.load39-bar{width:100%;height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff22}
+.load39-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffd27a,#ffb36b 60%,#ff8fb0);transform:scaleX(0);transform-origin:left center;transition:transform .2s ease-out}
+.load39-pct{font-size:12px;font-weight:700;color:#e2d6f6;font-variant-numeric:tabular-nums}
+.load39-out{opacity:0;pointer-events:none}
+@keyframes load39-pulse{0%,100%{box-shadow:0 0 18px #a98bff,0 0 40px #6d4cff55;opacity:.9}50%{box-shadow:0 0 30px #c7b2ff,0 0 70px #6d4cff88;opacity:1}}
+@media (prefers-reduced-motion:reduce){.load39-crystal{animation:none}.load39-bar i,.load39{transition:none}}
+html.reduce-motion .load39-crystal{animation:none}
+.load39-busy .load39-bar{background:linear-gradient(90deg,#ffffff14 0,#ffffff38 50%,#ffffff14 100%) 0 0/200% 100%,#ffffff1c;animation:load39-shimmer 1.2s linear infinite}
+@keyframes load39-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.load39-busy .load39-bar{animation:none}}

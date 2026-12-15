@@ -1,0 +1,11 @@
+/* V37 — lot Éléments */
+/* ET-053 : aura de Givre, cercle discret sous les gardiens (au-dessus du décor, sous les ennemis et les effets). */
+#frost-aura37{position:absolute;inset:0;pointer-events:none;z-index:2}
+.frost-aura37{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #bdf0ff66;background:radial-gradient(circle,#9fe6ff00 55%,#9fe6ff1f 82%,#c9f4ff2e 100%);animation:frost37 4s ease-in-out infinite}
+@keyframes frost37{0%,100%{opacity:.75}50%{opacity:1}}
+/* ET-054 : charges de poison (à partir de 2). */
+.enemy .poison37{position:absolute;left:-4px;bottom:-4px;z-index:6;padding:0 3px;border-radius:6px;background:#1c3a1ee6;border:1px solid #a9e67c99;color:#d4ff9e;font:900 9px/12px ETText,system-ui,sans-serif;font-style:normal;pointer-events:none}
+/* ET-056 : impact toxique de l'Orage toxique. */
+.v37-toxic-hit{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#d9ff9a 0,#8fdc4f88 40%,#8fdc4f00 70%);animation:toxic37 .42s ease-out forwards}
+@keyframes toxic37{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.frost-aura37,.v37-toxic-hit{animation:none}}

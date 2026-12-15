@@ -1,0 +1,61 @@
+{
+ "out": {
+  "home": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "collection": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "play": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "shop": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "ranking": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "pass": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "missions": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "settings": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "profile": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "synergies": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  },
+  "guardian/tempest": {
+   "overflow": 0,
+   "qa": 0,
+   "mots": []
+  }
+ },
+ "missing": [],
+ "errors": []
+}

@@ -1,24 +1,9 @@
 {
   "checks": [
     {
-      "name": "Portraits agrandis, monstres plus gros, raretés lisibles et réserve 2×4 à 320/390/430",
-      "status": "pass"
-    },
-    {
-      "name": "Tous les augments sont visibles, doublons groupés avec niveau et détail chiffré accessible",
-      "status": "pass"
-    },
-    {
-      "name": "Pause au toucher pendant une vague : fenêtre visible, temps arrêté et reprise",
-      "status": "pass"
-    },
-    {
-      "name": "Sanctuaire ouvert au toucher pendant une vague : probabilités lisibles et combat suspendu",
-      "status": "pass"
-    },
-    {
-      "name": "Information des huit emplacements au clic, sans sélectionner ou déplacer de tourelle",
-      "status": "pass"
+      "name": "failure",
+      "status": "fail",
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.play-ready') to be visible\u001b[22m\n\n    at C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\clarity-browser.mjs:2:155"
     }
   ],
   "errors": []

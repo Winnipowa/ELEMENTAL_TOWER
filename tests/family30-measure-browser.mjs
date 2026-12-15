@@ -3,7 +3,7 @@
 // Usage : PLAYWRIGHT_PATH=…/playwright/index.mjs [PLAYWRIGHT_EXECUTABLE=…/chromium] [F30_SEEDS=30] [F30_WORKERS=3] node tests/family30-measure-browser.mjs
 // Sorties : audit/family30-measures.json (synthèse) et audit/family30-runs.csv (chaque vague simulée).
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const launch=()=>chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const SEED_COUNT=Number(process.env.F30_SEEDS||30),WORKERS=Number(process.env.F30_WORKERS||3),SEEDS=Array.from({length:SEED_COUNT},(_,i)=>3001+i*7919);
 const ONLY=process.env.F30_ONLY?new Set(process.env.F30_ONLY.split(',')):null;

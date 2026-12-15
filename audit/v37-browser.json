@@ -1,0 +1,95 @@
+{
+ "checks": [
+  {
+   "name": "ET-053 aura de Givre (Noctis rang 3 + Flocon rang 1)",
+   "maxAuraSlow": 0.2,
+   "maxStacks": 0,
+   "badge": 0,
+   "auras": 2,
+   "auraNodes": 2,
+   "stats": {
+    "auraSlowed": 31,
+    "auraBoss": 0,
+    "chainsClamped": 0,
+    "toxicCharges": 0,
+    "maxPoisonStacks": 0
+   },
+   "f31": null,
+   "finished": false
+  },
+  {
+   "name": "ET-054 charges de poison (Fougri rang 3 + Ronce rang 2)",
+   "maxAuraSlow": 0,
+   "maxStacks": 6,
+   "badge": 10,
+   "auras": 0,
+   "auraNodes": 0,
+   "stats": {
+    "auraSlowed": 0,
+    "auraBoss": 0,
+    "chainsClamped": 0,
+    "toxicCharges": 0,
+    "maxPoisonStacks": 6
+   },
+   "f31": null,
+   "finished": false
+  },
+  {
+   "name": "ET-056 Orage toxique (Volt, Raika, Orage + Mousse, Sylvar)",
+   "maxAuraSlow": 0.4,
+   "maxStacks": 6,
+   "badge": 5,
+   "auras": 0,
+   "auraNodes": 0,
+   "stats": {
+    "auraSlowed": 0,
+    "auraBoss": 0,
+    "chainsClamped": 0,
+    "toxicCharges": 127,
+    "maxPoisonStacks": 6
+   },
+   "f31": {
+    "triggers": 127,
+    "damage": 0,
+    "targets": 127,
+    "extra": 0
+   },
+   "finished": false
+  },
+  {
+   "name": "ET-056 témoin : même plateau sans l’augment",
+   "maxAuraSlow": 0.4,
+   "maxStacks": 0,
+   "badge": 0,
+   "auras": 0,
+   "auraNodes": 0,
+   "stats": {
+    "auraSlowed": 0,
+    "auraBoss": 0,
+    "chainsClamped": 0,
+    "toxicCharges": 0,
+    "maxPoisonStacks": 0
+   },
+   "f31": null,
+   "finished": false
+  },
+  {
+   "name": "ET-055 chaînes : Ricochets ×12 + famille Foudre",
+   "maxAuraSlow": 0,
+   "maxStacks": 0,
+   "badge": 0,
+   "auras": 0,
+   "auraNodes": 0,
+   "stats": {
+    "auraSlowed": 0,
+    "auraBoss": 0,
+    "chainsClamped": 0,
+    "toxicCharges": 0,
+    "maxPoisonStacks": 0
+   },
+   "f31": null,
+   "finished": false
+  }
+ ],
+ "errors": []
+}

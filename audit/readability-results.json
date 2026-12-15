@@ -1,24 +1,9 @@
 {
   "checks": [
     {
-      "name": "Boutique et réserve : portraits contenus, rareté visible, probabilités de rareté et rang sur une ligne",
-      "status": "pass"
-    },
-    {
-      "name": "Bouclier blanc à la suite des PV : proportions réelles, barres HP et mana plus visibles",
-      "status": "pass"
-    },
-    {
-      "name": "Mana par impact : tir simple, ricochets et tirs multiples ; aucun gain sans cible",
-      "status": "pass"
-    },
-    {
-      "name": "Cadenas stable pendant un clic et plusieurs mises à jour, puis stock et RNG conservés en fin de vague",
-      "status": "pass"
-    },
-    {
-      "name": "Compétences offensives sans halo de lanceur ; soin et bouclier conservent leurs effets de zone",
-      "status": "pass"
+      "name": "failure",
+      "status": "fail",
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.play-ready') to be visible\u001b[22m\n\n    at C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\readability-browser.mjs:2:155"
     }
   ],
   "errors": []

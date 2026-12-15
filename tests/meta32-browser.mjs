@@ -1,7 +1,7 @@
 // V0.32 — contrôles navigateur de la méta (lot 3 : boutique des cartes illustrées et fiche de prévisualisation).
 // PLAYWRIGHT_PATH vers node_modules/playwright/index.mjs ; Edge par défaut, ou PLAYWRIGHT_EXECUTABLE=/chemin/vers/chromium.
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile,readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const checks=[],errors=[],base='http://127.0.0.1:'+server.address().port+'/meta/index.html';
 const check=async(name,fn)=>{const extra=await fn();checks.push({name,status:'pass',...(extra?{data:extra}:{})});console.log('PASS',name);};

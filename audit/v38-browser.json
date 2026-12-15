@@ -1,0 +1,97 @@
+{
+ "checks": [
+  {
+   "name": "ET-050 Sylve ×4 (Fougri, Ronce, Mousse, Sylvar)",
+   "stats": {
+    "bloomImpacts": 40,
+    "combos": {},
+    "comboDamage": 0,
+    "maxComboDepth": 0
+   },
+   "sylve": 4,
+   "maxStacks": 6,
+   "maxSpread": 4,
+   "finished": false
+  },
+  {
+   "name": "ET-050 témoin Sylve ×2 (Fougri, Ronce + Noctis, Volt)",
+   "stats": null,
+   "sylve": 2,
+   "maxStacks": 6,
+   "maxSpread": 3,
+   "finished": false
+  },
+  {
+   "name": "ET-057 Conduction glacée (Volt, Raika, Orage + Noctis, Flocon)",
+   "stats": {
+    "bloomImpacts": 0,
+    "combos": {
+     "conduction": 13
+    },
+    "comboDamage": 93.95999999999998,
+    "maxComboDepth": 1
+   },
+   "sylve": 0,
+   "maxStacks": 0,
+   "maxSpread": 0,
+   "finished": false
+  },
+  {
+   "name": "ET-057 témoin sans Givre (Volt, Raika, Orage + Aqua)",
+   "stats": {
+    "bloomImpacts": 0,
+    "combos": {
+     "electrolyse": 2
+    },
+    "comboDamage": 23.099999999999998,
+    "maxComboDepth": 1
+   },
+   "sylve": 0,
+   "maxStacks": 0,
+   "maxSpread": 0,
+   "finished": false
+  },
+  {
+   "name": "ET-057 Sève ardente (Solis, Pyra, Helia + Fougri, Ronce)",
+   "stats": {
+    "bloomImpacts": 0,
+    "combos": {
+     "seve-ardente": 31
+    },
+    "comboDamage": 128.07,
+    "maxComboDepth": 1
+   },
+   "sylve": 2,
+   "maxStacks": 5,
+   "maxSpread": 3,
+   "finished": false
+  },
+  {
+   "name": "ET-058 décor + ET-038 pause",
+   "nexus": 1,
+   "lights": 4,
+   "motes": 10,
+   "moteVisible": true,
+   "belowBoard": true,
+   "reducedMotes": false,
+   "reducedLights": true,
+   "offVisible": false,
+   "pausedAnim": "paused",
+   "tiles": [
+    "sound",
+    "help",
+    "collection",
+    "restart",
+    "home"
+   ],
+   "legacyHidden": true,
+   "soundToggled": true,
+   "confirmShown": true,
+   "gridHidden": true,
+   "cancelled": true,
+   "restartFired": true,
+   "helpShown": true
+  }
+ ],
+ "errors": []
+}

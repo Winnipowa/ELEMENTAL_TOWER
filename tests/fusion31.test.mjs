@@ -6,9 +6,9 @@ const catalog={guardian:Object.fromEntries(cat.guardians.map(g=>[g.id,{...g,fami
 const BL=['volt','raika','nyx','ombre'];// Foudre : volt, raika ; Crépuscule : nyx, ombre
 
 test('registre : six fusions, identifiants stables, deux familles chacune, raretés Or ou Prismatique, trois activées (lot B)',()=>{
- assert.deepEqual(F.FUSIONS.map(f=>f.id),['black-lightning','thermal-shock','mirror-constellation','conductive-storm','inferno-cyclone','frost-armor']);
+ assert.deepEqual(F.FUSIONS.map(f=>f.id),['black-lightning','thermal-shock','mirror-constellation','toxic-storm','conductive-storm','inferno-cyclone','frost-armor']);
  for(const f of F.FUSIONS){assert.equal(f.families.length,2);assert.notEqual(f.families[0],f.families[1]);assert.ok(['gold','prismatic'].includes(f.tier));assert.equal(!!C.AUGMENT[f.id],f.enabled,'seules les fusions jouables sont des augments');if(f.enabled)assert.equal(C.CAPS[f.id],1);}
- assert.deepEqual(F.FUSIONS.filter(f=>f.enabled).map(f=>f.id),['black-lightning','thermal-shock','mirror-constellation']);
+ assert.deepEqual(F.FUSIONS.filter(f=>f.enabled).map(f=>f.id),['black-lightning','thermal-shock','mirror-constellation','toxic-storm']);
  assert.ok(F.FUSIONS.some(f=>f.tier==='gold')&&F.FUSIONS.some(f=>f.tier==='prismatic'),'pas toutes prismatiques');});
 
 test('éligibilité : 2 gardiens distincts par famille ; un bi-famille compte pour ses deux familles, jamais deux fois dans la même',()=>{

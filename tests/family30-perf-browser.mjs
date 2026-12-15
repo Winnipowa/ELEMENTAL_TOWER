@@ -2,7 +2,7 @@
 // avec huit gardiens 5★, plusieurs augments, boss et grandes hordes ; plus une mesure en temps réel (images par seconde).
 // Usage : PLAYWRIGHT_PATH=…/playwright/index.mjs [PLAYWRIGHT_EXECUTABLE=…/chromium] node tests/family30-perf-browser.mjs
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const page=await browser.newPage({viewport:{width:390,height:844}});
 const COMPS={sentinelles4:['ombre','nyma','nyx','nocturne','luma','rune','tempest','corail'],pilotes:['luma','vigie','elya','ombre','nyx','nocturne','lyra','rune'],huitFamilles:['luma','nocturne','rune','tempest','cendre','corail','noctis','alize']};

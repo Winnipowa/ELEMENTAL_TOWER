@@ -1,0 +1,21 @@
+/* V39 — ET-059 carte Compte (jetons du design system ds39). */
+#screen section.account39{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:16px;border:1px solid var(--et-line-strong,#ffffff40)}
+.account39 h2,.account39 h3{margin:0;font-size:20px;color:#fff1db}.account39 h3{font-size:17px}
+.account39 .eyebrow{font-size:11px;letter-spacing:.14em;color:var(--et-gold,#f0c27a)}
+.acc39-hint{margin:0;font-size:13px;line-height:1.45;color:var(--et-text-dim,#cbbbe8)}
+.acc39-row{display:flex;flex-wrap:wrap;gap:8px}.acc39-row>button{flex:1 1 120px}
+.acc39-providers button{opacity:.6}
+.acc39-form{display:flex;flex-direction:column;gap:10px}
+.acc39-field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--et-text-dim,#cbbbe8)}
+.acc39-field input{min-height:44px;padding:0 12px;border-radius:var(--et-r-md,14px);border:1px solid var(--et-line-strong,#ffffff40);background:#0b1631;color:var(--et-text,#f6efff);font:600 15px var(--et-font,system-ui)}
+.acc39-field input:focus-visible{outline:none;box-shadow:var(--et-focus)}
+.acc39-link{align-self:flex-start;background:none!important;border:0!important;min-height:32px!important;padding:0!important;color:var(--et-gold-2,#ffe9b0)!important;text-decoration:underline;font-size:13px!important}
+.acc39-link-danger{color:var(--et-danger,#ff9a8a)!important}
+.acc39-notice{margin:0;padding:8px 10px;border-radius:var(--et-r-sm,10px);background:#9ff0b81f;color:var(--et-success,#9ff0b8);font-size:13px}
+.acc39-error{margin:0;padding:8px 10px;border-radius:var(--et-r-sm,10px);background:#ff9a8a1f;color:var(--et-danger,#ff9a8a);font-size:13px}
+.acc39-recovery,.acc39-conflict{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--et-r-md,14px);background:#00000033;border:1px solid #ffe9b066}
+.acc39-recovery code{font-size:20px;letter-spacing:.08em;color:var(--et-gold-2,#ffe9b0);text-align:center;user-select:all}
+.acc39-recovery p,.acc39-conflict p,.acc39-danger p{margin:0;font-size:13px;color:var(--et-text-dim,#cbbbe8)}
+.acc39-danger{padding:12px;border-radius:var(--et-r-md,14px);border:1px solid #ff9a8a66;background:#ff9a8a12}
+html body #screen .acc39-delete{background:#7a2433!important;color:#ffe3de!important;border-color:#ff9a8a66!important}
+html body #screen .account39 button.primary{font-size:15px!important;min-height:44px;padding:0 14px}

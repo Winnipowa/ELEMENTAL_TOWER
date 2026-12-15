@@ -1,20 +1,9 @@
 {
   "checks": [
     {
-      "name": "Cartes : prix en haut à gauche, étoiles sans fond en haut à droite, portraits plus grands sans déborder",
-      "status": "pass"
-    },
-    {
-      "name": "Choix d’augments de raretés mélangées : badge explicite, résumé court chiffré, explication directement visible sans Détails",
-      "status": "pass"
-    },
-    {
-      "name": "Sapeur : arrêt et cible verrouillée jusqu’à destruction, aucune attaque sur le voisin avant",
-      "status": "pass"
-    },
-    {
-      "name": "Sapeur reprend sa route après destruction de la seule tourelle à portée",
-      "status": "pass"
+      "name": "failure",
+      "status": "fail",
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.play-ready') to be visible\u001b[22m\n\n    at C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\cards-browser.mjs:2:222"
     }
   ],
   "errors": []

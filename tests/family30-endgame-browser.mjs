@@ -2,7 +2,7 @@
 // Même protocole que la calibration 0.29 (aucun achat ni déplacement, 120 s simulées par vague), vagues 80 à 130.
 // Diagnostic : ce n'est pas un record de joueur (le record connu avant la 0.30 est la vague 134).
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const launch=()=>chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const AUGMENTS=[...Array(10).fill('power'),...Array(4).fill('shatter'),...Array(3).fill('detonate'),...Array(4).fill('overdrive'),...Array(3).fill('mana'),...Array(3).fill('relay'),...Array(2).fill('echo-skill'),...Array(2).fill('bounty'),...Array(3).fill('frost'),...Array(2).fill('reach')];
 const COMPS={equilibre29:['aegis','sylvar','luma','tempest','lyra','noctis','ronce','vigie'],remparts29:['aegis','bastion','corail','mousse','sylvar','nema','elya','luma'],pilotes:['luma','vigie','elya','ombre','nyx','nocturne','lyra','rune'],huitFamilles:['luma','nocturne','rune','tempest','cendre','corail','noctis','alize']};

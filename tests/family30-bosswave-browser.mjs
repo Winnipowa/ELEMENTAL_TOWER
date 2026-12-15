@@ -2,7 +2,7 @@
 // Compare la vague spéciale et la vague normale qu'elle remplace (même graine, même composition, ?family30boss=off).
 // Protocole proche de la fin de partie : rangs et augments croissants, aucune action du joueur, 180 s simulées au plus.
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const launch=()=>chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const AUG=[...Array(10).fill('power'),...Array(4).fill('shatter'),...Array(3).fill('detonate'),...Array(4).fill('overdrive'),...Array(3).fill('mana'),...Array(3).fill('relay'),...Array(2).fill('echo-skill'),...Array(2).fill('bounty'),...Array(3).fill('frost'),...Array(2).fill('reach')];
 const COMPS={equilibre:['aegis','sylvar','luma','tempest','lyra','noctis','ronce','vigie'],pilotes:['luma','vigie','elya','ombre','nyx','nocturne','lyra','rune'],huitFamilles:['luma','nocturne','rune','tempest','cendre','corail','noctis','alize'],remparts:['aegis','bastion','corail','mousse','sylvar','nema','elya','luma']};

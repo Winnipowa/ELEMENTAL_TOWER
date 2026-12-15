@@ -1,4 +1,18 @@
-# Elemental Tower V36 — fusion Winni × Warwi
+# Elemental Tower V40 — playtest
+
+La V40 réunit le travail de Robin (V36.1) et de Warwi (V37 à V39). Elle raccourcit les vagues avancées, installe un mini-boss aux vagues 5, 15, 25… et un boss majeur aux vagues 10, 20, 30…, corrige les remparts indestructibles et prépare le serveur en ligne et les applications mobiles.
+
+- [Changements et mesures](docs/V040-FINALISATION.md)
+- [Préparer la publication](docs/V040-PUBLICATION.md)
+- [Décisions à prendre](docs/V040-DECISIONS.md)
+
+Recette : `npm test`, puis `npm run test:v40`. Version mobile : `npm run build:mobile`.
+
+## Historique V36.1
+
+Le siège passe de deux à cinq assaillants par tour. Les dégâts par coup progressent linéairement entre 50 % à la vague 1, 60 % à la vague 40, 70 % à la vague 50, 80 % à la vague 60, 90 % à la vague 70 et 100 % à partir de la vague 80. Ces réglages restent à tester en partie.
+
+La case supérieure gauche retrouve un libellé et une pastille alignés avec les autres cases. Une grande étoile et un halo dorés identifient les gardiens de rang 5 sur le terrain, sans bonus supplémentaire.
 
 Avec Node.js 24+, lancer `npm start` puis ouvrir [le jeu](http://127.0.0.1:4199/meta/index.html). Sous Windows, `LANCER-LE-JEU.cmd` démarre le même serveur.
 

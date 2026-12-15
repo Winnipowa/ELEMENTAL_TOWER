@@ -1,0 +1,8 @@
+/* V39 — ET-051 taux d'Augments ; décor : les cascades et lueurs prennent la teinte de l'apparence de la carte (comme l'illustration). */
+.aug-odds39{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:6px 0 0;font-size:11px;line-height:1.3;color:#d9cdee}
+.aug-odds39 span{width:100%;text-align:center;opacity:.8}
+.aug-odds39 b{padding:1px 7px;border-radius:99px;font-weight:800;background:#ffffff14}
+.aug-odds39 .odds39-silver{color:#d6e5ef}.aug-odds39 .odds39-gold{color:#f5d28e}.aug-odds39 .odds39-prismatic{color:#d4bfff}
+html[data-board="starlit-v1"][data-map-skin="night"] :is(.decor30,.env38){filter:hue-rotate(315deg) saturate(.72) brightness(.92)}
+html[data-board="starlit-v1"][data-map-skin="jade"] :is(.decor30,.env38){filter:hue-rotate(290deg) saturate(.68) brightness(1.03)}
+html[data-board="starlit-v1"][data-map-skin="dawn"] :is(.decor30,.env38){filter:hue-rotate(335deg) saturate(.55) brightness(.95)}

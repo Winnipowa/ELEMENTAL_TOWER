@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design system · Elemental Tower</title>
+<link rel="stylesheet" href="./ds39.css"><style>@font-face{font-family:ETFriendly;src:url(./fonts/Nunito.ttf) format("truetype");font-weight:200 1000}@font-face{font-family:ETDisplay;src:url(./fonts/CormorantGaramond.ttf) format("truetype");font-weight:300 700}</style>
+<style>
+body{margin:0;background:var(--et-bg);color:var(--et-text);font-family:var(--et-font);line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-family:var(--et-font-display);font-size:34px;margin:0 0 4px;color:#fff1db}h2{font-size:var(--et-fs-lg);margin:32px 0 12px;color:var(--et-gold-2)}
+p.lead{color:var(--et-text-dim);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--et-s-3)}
+.sw{border-radius:var(--et-r-md);border:1px solid var(--et-line);overflow:hidden;background:var(--et-surface)}.sw i{display:block;height:54px}.sw span{display:block;padding:8px 10px;font-size:var(--et-fs-xs);color:var(--et-text-dim)}.sw b{display:block;color:var(--et-text);font-size:var(--et-fs-sm)}
+.row{display:flex;flex-wrap:wrap;gap:var(--et-s-3);align-items:center}
+.ds-btn{min-height:var(--et-touch);padding:0 18px;border-radius:var(--et-r-md);border:1px solid var(--et-line-strong);background:var(--et-surface-2);color:var(--et-text);font:800 var(--et-fs-sm) var(--et-font);cursor:pointer}
+.ds-btn.primary{border:0;border-radius:var(--et-r-lg);background:var(--et-primary-bg);color:var(--et-primary-ink);font-size:var(--et-fs-lg);box-shadow:var(--et-shadow-1)}
+.ds-btn.ghost{background:transparent}.ds-btn.danger{color:var(--et-danger);border-color:#ff9a8a66}.ds-btn[aria-pressed=true]{background:var(--et-primary-bg);color:var(--et-primary-ink);border-color:transparent}.ds-btn:disabled{opacity:.55;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--et-r-pill);background:#ffffff14;font-size:var(--et-fs-xs);font-weight:800}
+.card{padding:var(--et-s-4);border-radius:var(--et-r-lg);border:1px solid var(--et-line);background:linear-gradient(135deg,#173b53dd,#112540ee)}
+.modal{padding:var(--et-s-5);border-radius:var(--et-r-xl);border:1px solid var(--et-line-strong);background:linear-gradient(160deg,#3e1d57,#211037);box-shadow:var(--et-shadow-2);max-width:340px}
+table{width:100%;border-collapse:collapse;font-size:var(--et-fs-sm)}td,th{padding:6px 8px;border-bottom:1px solid var(--et-line);text-align:left}code{font-size:12px;color:var(--et-gold-2)}
+</style></head>
+<body><main>
+<h1>Design system</h1>
+<p class="lead">Référence des jetons et composants communs de l’application et du combat. Source : <code>meta/ds39.css</code>.</p>
+
+<h2>Couleurs</h2>
+<div class="grid" id="colors"></div>
+
+<h2>Formes, espacements, tailles</h2>
+<table><tbody id="sizes"></tbody></table>
+
+<h2>Typographie</h2>
+<p style="font-family:var(--et-font-display);font-size:28px;margin:0">Titre d’écran — ETDisplay</p>
+<p style="font-size:var(--et-fs-lg);font-weight:800;margin:6px 0">Titre de section — 18 px gras</p>
+<p style="font-size:var(--et-fs-md);margin:6px 0">Texte courant — 15 px</p>
+<p style="font-size:var(--et-fs-sm);color:var(--et-text-dim);margin:6px 0">Texte secondaire — 13 px</p>
+<p style="font-size:var(--et-fs-xs);color:var(--et-text-dim);margin:6px 0">Légende — 11 px</p>
+
+<h2>Boutons</h2>
+<div class="row"><button class="ds-btn primary">Lancer la partie</button><button class="ds-btn">Secondaire</button><button class="ds-btn" aria-pressed="true">✓ Sélectionné</button><button class="ds-btn ghost">Discret</button><button class="ds-btn danger">Supprimer</button><button class="ds-btn" disabled>Indisponible</button></div>
+<p class="lead" style="margin-top:8px">Principal : une seule fois par écran. Hauteur tactile 44 px (38 px pour les petits sélecteurs). État choisi = fond doré. Focus clavier : anneau doré.</p>
+
+<h2>Puces et raretés</h2>
+<div class="row"><span class="chip" style="color:var(--et-silver)">Argent</span><span class="chip" style="color:var(--et-or)">Or</span><span class="chip" style="color:var(--et-prism)">Prismatique</span><span class="chip">★ 650</span><span class="chip" style="color:var(--et-success)">En jeu</span></div>
+
+<h2>Carte et fenêtre</h2>
+<div class="row" style="align-items:flex-start"><div class="card" style="flex:1;min-width:220px"><strong>Carte</strong><p class="lead" style="margin:6px 0 0">Arrondi 18 px, bordure fine, dégradé de surface.</p></div>
+<div class="modal"><strong style="font-family:var(--et-font-display);font-size:22px">Fenêtre</strong><p class="lead">Arrondi 22 px, ombre portée. Actions destructives : confirmation dans la fenêtre, focus sur Annuler.</p><div class="row"><button class="ds-btn">Annuler</button><button class="ds-btn primary" style="font-size:var(--et-fs-sm)">Confirmer</button></div></div></div>
+</main>
+<script>
+const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim();
+document.getElementById('colors').innerHTML=[['--et-bg','Fond'],['--et-surface','Surface'],['--et-surface-2','Surface 2'],['--et-text','Texte'],['--et-text-dim','Texte secondaire'],['--et-gold','Or (accent)'],['--et-gold-2','Or clair'],['--et-danger','Danger'],['--et-success','Succès'],['--et-silver','Rareté Argent'],['--et-or','Rareté Or'],['--et-prism','Rareté Prismatique']].map(([n,l])=>`<div class="sw"><i style="background:var(${n})"></i><span><b>${l}</b><code>${n}</code> ${v(n)}</span></div>`).join('');
+document.getElementById('sizes').innerHTML=['--et-r-sm','--et-r-md','--et-r-lg','--et-r-xl','--et-r-pill','--et-s-1','--et-s-2','--et-s-3','--et-s-4','--et-s-5','--et-touch','--et-touch-sm','--et-fs-xs','--et-fs-sm','--et-fs-md','--et-fs-lg','--et-fs-xl'].map(n=>`<tr><td><code>${n}</code></td><td>${v(n)}</td></tr>`).join('');
+</script></body></html>

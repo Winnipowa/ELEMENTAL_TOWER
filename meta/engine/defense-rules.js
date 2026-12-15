@@ -7,7 +7,7 @@ function slots(seed,count=8){const a=Object.keys(SLOTS),r=ElementalChaos.rng(see
 const RANK_KINDS={pyra:'dot',flocon:'control',cristal:'control',cirrus:'control',helia:'dot',cendre:'dot',ronce:'dot',corail:'tank',givre:'control',alize:'control',bastion:'tank',aegis:'tank',mousse:'heal',nema:'heal',sylvar:'heal',fougri:'dot',solis:'dot',volt:'speed',raika:'speed',vigie:'speed',brume:'control',noctis:'control',zephyr:'control',mira:'gold',elya:'luck'};
 function rankBonus(u){const kind=RANK_KINDS[u.type]||'damage',active=u.rank===5;return {kind,hp:active?(kind==='tank'?1.65:1.35):1,damage:active?(kind==='damage'?1.6:1.35):1,speed:active?(kind==='speed'?1.5:1.25):1,dot:active&&kind==='dot'?1.6:1,heal:active&&kind==='heal'?1.45:1,shield:active&&kind==='tank'?1.4:1,control:active&&kind==='control'?1.35:1,gold:active&&kind==='gold'?4/3:1,goldFlat:active&&kind==='luck'?4:0};}
 function rankText(id){const kind=RANK_KINDS[id]||'damage',base='5★ : attaques et sorts +'+(kind==='damage'?60:35)+' %, cadence +'+(kind==='speed'?50:25)+' %, PV +'+(kind==='tank'?65:35)+' %.';return base+({tank:' Boucliers +40 %.',dot:' Poison et brûlure +60 %.',heal:' Soins +45 %.',control:' Contrôles +35 %.',gold:' Mira génère 20 or par vague.',luck:' Élya génère aussi 4 or par vague.'}[kind]||'');}
-function maxHp(unit,slot){return Math.round((unit.type==='bastion'?620:unit.type==='aegis'?700:unit.type==='corail'?660:unit.type==='givre'?420:unit.type==='ronce'?440:['solis','fougri','nyx','brume','cendre'].includes(unit.type)?280:200)*1.6**(unit.rank-1)*(slot==='vitality'?1.15:1)*rankBonus(unit).hp);}
+function maxHp(unit,slot){return Math.round((unit.type==='bastion'?620:unit.type==='aegis'?700:unit.type==='corail'?660:unit.type==='givre'?420:unit.type==='ronce'?440:unit.type==='pyra'?430:unit.type==='cirrus'||unit.type==='cristal'?420:['solis','fougri','nyx','brume','cendre'].includes(unit.type)?280:200)*1.6**(unit.rank-1)*(slot==='vitality'?1.15:1)*rankBonus(unit).hp);}
 function damage(unit,amount,slot){const cap=maxHp(unit,slot);unit.hp=Math.min(cap,unit.hp??cap);unit.shield=Math.min(cap*SHIELD_CAP,unit.shield||0);const absorbed=Math.min(unit.shield,amount);unit.shield-=absorbed;if(unit.spawnShield)unit.spawnShield.remaining=Math.max(0,unit.spawnShield.remaining-absorbed);unit.hp=Math.max(0,unit.hp-(amount-absorbed));return unit.hp<=0;}
 function heal(unit,fraction,slot){const cap=maxHp(unit,slot);unit.hp=Math.min(cap,(unit.hp??cap)+cap*fraction);}
 function shield(unit,fraction,slot){const cap=maxHp(unit,slot);unit.shield=Math.min(cap*SHIELD_CAP,(unit.shield||0)+cap*fraction);}
@@ -40,5 +40,14 @@ function augmentSummary(id,selected=[],choose=true){const C=ElementalChaos,n=(C.
  }[id]||(globalThis.ElementalFusions31?.BY_ID[id]?globalThis.ElementalFusions31.BY_ID[id].caps:'');}
 // Au maximum cinq assaillants occupent des positions distinctes autour d’une tour.
 const SIEGE=Object.freeze({attackers:5,stop:24,stopStep:5,waitStop:36,waitStep:7,waitMax:65});
-globalThis.ElementalDefense=Object.freeze({SIEGE,SHIELD_CAP,SLOTS,SUPPORT,RANK_KINDS,rankBonus,rankText,rejoin,SUPPORT_RADIUS,supportTargets,slots,maxHp,damage,heal,shield,economy,supportText,METRIC_KEYS,emptyMetrics,metrics,forgeCost,augmentSummary});
+// Taux de test aux vagues 1, 40, 50, 60, 70 et 80, puis pression V36.
+function siegeAttackers(wave){
+  return Math.min(SIEGE.attackers, 2 + Math.floor(Math.max(0, wave - 40) / 10));
+}
+function siegeMultiplier(wave){
+  if (wave <= 1) return 0.5;
+  if (wave < 40) return 0.5 + (wave - 1) / 390;
+  return Math.min(1, (wave + 20) / 100);
+}
+globalThis.ElementalDefense=Object.freeze({SIEGE,siegeAttackers,siegeMultiplier,SHIELD_CAP,SLOTS,SUPPORT,RANK_KINDS,rankBonus,rankText,rejoin,SUPPORT_RADIUS,supportTargets,slots,maxHp,damage,heal,shield,economy,supportText,METRIC_KEYS,emptyMetrics,metrics,forgeCost,augmentSummary});
 })();

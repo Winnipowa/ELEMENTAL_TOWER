@@ -56,7 +56,7 @@ const CONFIG=Object.freeze({
   tiers:[2,4],
   variant:'mixed',              // validé : variante mixte ; 'cadence' et 'skill' restent comparables
   variants:{
-   mixed:{2:{cadence:.10,skill:.15},4:{cadence:.15,skill:.25}},
+   mixed:{2:{cadence:.10,skill:.15},4:{cadence:.20,skill:.35}},
    cadence:{2:{cadence:.18,skill:0},4:{cadence:.28,skill:0}},
    skill:{2:{cadence:0,skill:.30},4:{cadence:0,skill:.45}}
   },
@@ -164,8 +164,8 @@ const CONFIG=Object.freeze({
  },
  maree:{
   tiers:[2,4],
-  memberShield:{2:.10,4:.16},   // bouclier aqueux au début de chaque vague (fraction des PV max)
-  resist:{2:.10,4:.15},         // part des dégâts de siège subis annulée
+  memberShield:{2:.10,4:.22},   // bouclier aqueux au début de chaque vague (fraction des PV max)
+  resist:{2:.10,4:.20},         // part des dégâts de siège subis annulée
   mana:{2:2,4:3},               // par cycle d'attaque réel, dans le plafond global de 18 par cycle
   allyShield:{4:.08},           // palier 4 : alliés à moins de 150 d'un membre
   allyRadius:150,
@@ -351,7 +351,7 @@ const TEXT={
   tier:t=>{const c=CONFIG.givre,s=c.shards[t];return 'Compétence d’un membre : '+s.count+' éclats sur les ennemis à moins de '+s.radius+' de la cible principale, '+pct(s.damage)+' des dégâts du sort.'+(t>=c.fracture.tier?' Ennemis gelés ou ralentis : fracture de +'+pct(c.fracture.damage)+', une fois par cible et par sort.':'')+' Clones Écho : éclats à '+pct(CONFIG.echo.scale.shard[0])+', jamais de fracture.';}},
  souffle:{name:'Répulsion et tornade',icon:'≈',summary:'Les attaques Souffle repoussent les ennemis sur le chemin ; au palier 4, une tornade part du nexus et remonte tout le chemin.',
   tier:t=>{const c=CONFIG.souffle,o=c.tornado;return 'Attaques des membres : recul de '+c.attackPush[t]+' sur le chemin (une fois toutes les '+c.attackPushCooldown+' s par ennemi ; boss et élites : insensibles).'+(t>=o.tier?' Toutes les '+o.interval+' s, une tornade part du Nexus et remonte tout le chemin : chaque ennemi touché subit '+pct(o.damage)+' des dégâts d’attaque moyens des membres, est ralenti de '+pct(o.slow)+' pendant '+fr(o.slowTime)+' s et repoussé de '+o.push+'. Plus les membres ont d’étoiles, plus elle est forte : par étoile moyenne au-delà de 1★, dégâts +'+pct(o.perRank.damage)+', ralentissement +'+pct(o.perRank.slow)+' (au plus '+pct(o.maxSlow)+'), durée +'+fr(o.perRank.slowTime)+' s, largeur +'+o.perRank.radius+'.':'')+' Recul cumulé plafonné à '+c.pushCapPerWave+' par ennemi et par vague.';}},
- sylve:{name:'Croissance',icon:'❀',summary:'En mode Infini, soins de compétence et poison amplifiés pour toute l’équipe.',tier:n=>n>=2?'+'+(n>=4?40:20)+' % soins de compétence et poison':'' }
+ sylve:{name:'Croissance',icon:'❀',summary:'En mode Infini, soins de compétence et poison amplifiés pour toute l’équipe.',tier:n=>n>=4?'+40 % soins de compétence et poison · Floraison : +2 charges par impact, +1 propagation':n>=2?'+20 % soins de compétence et poison':'' }
 };
 function TEXT_AMES(t){return TEXT.crepusculeAmes.tier(t);}
 function describe(family,t){const x=TEXT[family];return x?x.tier(t):'';}

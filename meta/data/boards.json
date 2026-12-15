@@ -472,6 +472,123 @@
     "soul": {
       "x": 230.37,
       "y": 422.82
+    },
+    "imageTop": -0.09181,
+    "imageSize": [
+      941,
+      1672
+    ],
+    "decor30": {
+      "falls": [
+        {
+          "id": "haut-gauche",
+          "box": [
+            96,
+            288,
+            124,
+            138
+          ],
+          "seed": 61,
+          "phase": 0,
+          "curtain": {
+            "base": "../art/engine/decor/fall-garden-haut-gauche-curtain.webp",
+            "mask": "../art/engine/decor/fall-garden-haut-gauche-curtain-mask.png",
+            "left": 128,
+            "right": 178,
+            "top": 302,
+            "bottom": 383,
+            "periodA": 36,
+            "periodB": 58
+          },
+          "pool": {
+            "base": "../art/engine/decor/fall-garden-haut-gauche-pool.webp",
+            "mask": "../art/engine/decor/fall-garden-haut-gauche-pool-mask.png",
+            "impact": [
+              158,
+              394
+            ],
+            "rx": 40,
+            "flat": 0.32
+          },
+          "tint": {
+            "water": "#e8fbff",
+            "ripple": "#cdf3ff",
+            "shade": "#0b1f4a"
+          }
+        },
+        {
+          "id": "arche",
+          "box": [
+            36,
+            592,
+            84,
+            116
+          ],
+          "seed": 67,
+          "phase": 1.7,
+          "curtain": {
+            "base": "../art/engine/decor/fall-garden-arche-curtain.webp",
+            "mask": "../art/engine/decor/fall-garden-arche-curtain-mask.png",
+            "left": 55,
+            "right": 86,
+            "top": 603,
+            "bottom": 676,
+            "periodA": 30,
+            "periodB": 46
+          },
+          "pool": {
+            "base": "../art/engine/decor/fall-garden-arche-pool.webp",
+            "mask": "../art/engine/decor/fall-garden-arche-pool-mask.png",
+            "impact": [
+              80,
+              688
+            ],
+            "rx": 26,
+            "flat": 0.38
+          },
+          "tint": {
+            "water": "#e8fbff",
+            "ripple": "#cdf3ff",
+            "shade": "#0b1f4a"
+          }
+        },
+        {
+          "id": "droite",
+          "box": [
+            724,
+            872,
+            128,
+            138
+          ],
+          "seed": 71,
+          "phase": 3.1,
+          "curtain": {
+            "base": "../art/engine/decor/fall-garden-droite-curtain.webp",
+            "mask": "../art/engine/decor/fall-garden-droite-curtain-mask.png",
+            "left": 783,
+            "right": 833,
+            "top": 888,
+            "bottom": 963,
+            "periodA": 36,
+            "periodB": 58
+          },
+          "pool": {
+            "base": "../art/engine/decor/fall-garden-droite-pool.webp",
+            "mask": "../art/engine/decor/fall-garden-droite-pool-mask.png",
+            "impact": [
+              798,
+              974
+            ],
+            "rx": 48,
+            "flat": 0.32
+          },
+          "tint": {
+            "water": "#e8fbff",
+            "ripple": "#cdf3ff",
+            "shade": "#0b1f4a"
+          }
+        }
+      ]
     }
   },
   {

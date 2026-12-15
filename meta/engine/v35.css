@@ -8,3 +8,37 @@ html body #battle #stage #board>.board-slot.locked351>.plus,html body #battle #s
 html body #battle #stage #board>.board-slot.locked351{cursor:pointer}
 .slot-price351{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:50px;min-height:23px;padding:3px 6px;border:1px solid #d5b67c;border-radius:8px;background:#1a263eea;color:#ffe0a2;font-size:11px;font-weight:800;line-height:1;pointer-events:none;z-index:20;box-shadow:0 2px 6px #09111b88}
 .locked351.unaffordable351 .slot-price351{color:#d8b7b7;border-color:#967e88;background:#273044ed}.locked351.busy351 .slot-price351{opacity:.65}.slot-price351 svg{flex:none}
+
+/* Le rang maximal reste identifiable sans agrandir la ligne de texte. */
+#battle .max-rank-star {
+  display:inline-block;
+  vertical-align:middle;
+  color:#ffdc55;
+  font:700 clamp(14px,calc(15 * var(--arena-unit,1px)),20px)/.7 system-ui,sans-serif;
+  text-shadow:0 1px 2px #543000,0 0 4px #ffb62099;
+  pointer-events:none;
+}
+#battle .reserve-unit .max-rank-star {font-size:15px;line-height:1}
+#battle #board .board-slot.max-rank>.rank-halo {
+  z-index:1;
+  position:absolute;
+  left:50%;
+  top:37%;
+  width:82%;
+  height:48%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(ellipse,#ffdb6026 35%,#ffd05999 64%,transparent 73%);
+  box-shadow:0 0 8px #ffc23880;
+  pointer-events:none;
+}
+
+#battle #board .board-slot>.max-rank-star {
+  position:absolute;
+  right:0;
+  bottom:100%;
+  font-size:clamp(17px,calc(19 * var(--arena-unit,1px)),23px);
+  line-height:1;
+  z-index:5;
+  -webkit-text-stroke:.6px #835019;
+}

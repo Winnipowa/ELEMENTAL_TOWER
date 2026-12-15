@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import '../meta/engine/rules40.js';import '../meta/engine/chaos-rules.js';
+const R=ElementalRules40,C=ElementalChaos;
+test('V40 : mini-boss aux vagues 5, 15, 25… et boss majeur aux vagues 10, 20, 30…',()=>{for(let w=1;w<=300;w++)assert.equal(R.tier(w),w%10===0?'major':w%5===0?'mini':null);for(const w of[0,-5,2.5])assert.equal(R.tier(w),null);});
+test('V40 : chaque échéance porte exactement un boss ou une élite',()=>{for(let w=1;w<=300;w++){const n=C.wave(7,w).spawns.filter(s=>s.kind==='boss'||C.ELITES[s.kind]).length;assert.equal(n,R.tier(w)?1:0,'vague '+w);}});
+test('V40 : rythme du boss majeur progressif et borné',()=>{assert.equal(R.pace(10),1);assert.equal(R.pace(20),1);assert.equal(R.pace(80),R.PACE.max);assert.equal(R.pace(500),R.PACE.max);for(let w=2;w<200;w++)assert.ok(R.pace(w)>=R.pace(w-1));});
+test('V40 : la protection s’éteint pendant un siège et ne devient jamais négative',()=>{assert.equal(R.siegeProtection(.94,0),.94);assert.ok(R.siegeProtection(.94,1)<.94);assert.equal(R.siegeProtection(.94,3),0);assert.equal(R.siegeProtection(.94,999),0);});
+test('V40 : PV du mini-boss inchangés au début, réduits ensuite',()=>{assert.equal(R.miniHpFactor(5),1);assert.equal(R.miniHpFactor(15),1);assert.ok(Math.abs(R.miniHpFactor(45)-.65)<1e-9);assert.ok(Math.abs(R.miniHpFactor(500)-.65)<1e-9);});
+test('V40 : annonces',()=>{assert.equal(R.announce(0,0),'Mini-boss dans 5 vagues');assert.equal(R.announce(4,0),'Mini-boss à la prochaine vague');assert.equal(R.announce(9,0),'Boss majeur à la prochaine vague');assert.equal(R.announce(9,10),'Boss majeur en approche');assert.equal(R.announce(6,7),'Boss majeur dans 3 vagues');});
+test('V40 : épuisement nul avant 45 s, croissant puis plafonné',()=>{assert.equal(R.fatigue(0),1);assert.equal(R.fatigue(45),1);assert.ok(R.fatigue(55)>1.4);assert.equal(R.fatigue(1e4),R.FATIGUE.max);});
+test('V40 : rage de siège nulle pendant 20 s puis croissante et plafonnée',()=>{assert.equal(R.siegeRage(undefined),1);assert.equal(R.siegeRage(20),1);assert.ok(R.siegeRage(60)>4);assert.equal(R.siegeRage(1e4),R.SIEGE_RAGE.max);});

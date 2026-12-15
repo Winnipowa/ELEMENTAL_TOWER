@@ -4,7 +4,7 @@
 function siegeHit29(u,e,slot,adjust){
  if(e.elite29&&e.engagedAt29===undefined)e.engagedAt29=game.clock;
  const engaged=e.elite29?Math.max(0,game.clock-e.engagedAt29):0;
- const raw=CHAOS.siegeDamage(e.archetype||e.kind,game.wave,engaged);
+ const raw=CHAOS.siegeDamage(e.archetype||e.kind,game.wave,engaged)*DEFENSE.siegeMultiplier(game.wave)*(globalThis.ElementalRules40?.siegeRage(e.siege40)??1);
  const amount=adjust?adjust(raw,engaged):raw;
  const direct=amount*(CHAOS.ELITES[e.archetype]?.pierce||0);
  DEFENSE.damage(u,amount-direct,slot);

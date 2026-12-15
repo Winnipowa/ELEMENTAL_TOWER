@@ -6,7 +6,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Elemental Tower - version 0.36.0
+echo Elemental Tower - version 0.40.0
 echo Fermez l ancienne version avant de lancer celle-ci.
 set PORT=4199
 echo Ouvrez http://127.0.0.1:4199/meta/index.html dans votre navigateur.

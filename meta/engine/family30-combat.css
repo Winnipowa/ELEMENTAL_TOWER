@@ -254,9 +254,7 @@
 /* Corrections d'interface 0.30 */
 /* Un clic sur le gardien (et pas seulement sur son socle) le sélectionne, aussi pendant une vague. */
 html body #battle .board-slot .item-unit{pointer-events:auto!important;cursor:pointer}
-/* Socle en haut à gauche : son étiquette est décalée à droite (pour ne pas chevaucher le voisin) ; la pastille d'emplacement
-   passe à droite de l'étiquette pour ne plus cacher les étoiles. */
-html body #battle .board-slot[data-drop="board:1"] .slot-bonus.slot-info{right:calc(-27 * var(--arena-unit,1px))!important}
+
 /* Mira : pas de texte de revenu en boutique (aucune autre carte n'en a). */
 .offer-card .guardian-income{display:none!important}
 /* Familles : seules celles présentes sur le terrain sont affichées (comme dans TFT). */

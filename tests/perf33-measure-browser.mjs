@@ -3,7 +3,7 @@
 // appliqués, DPS par gardien, issue) ; (2) temps réel (images/s, coût du rendu, vitesse effective du jeu, nœuds, mémoire).
 // Variables : PERF33_WAVES="40,60,…" ; PERF33_REAL_MS (durée de la passe temps réel, 12000 par défaut) ; PERF33_OUT.
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const WAVES=(process.env.PERF33_WAVES||'40,60,80,81,90,99,100,101,111,121,150,151,200,201').split(',').map(Number),REAL=+(process.env.PERF33_REAL_MS||12000);
 const BOARD=(process.env.PERF33_BOARD||'noctis,elya,sylvar,tempest,lyra,cendre,corail,nocturne').split(','),AUGS=(process.env.PERF33_AUGS||'power,overdrive,mana,prism,relay,reach,frost,shatter').split(',');

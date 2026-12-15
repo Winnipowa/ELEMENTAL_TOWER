@@ -1,0 +1,8 @@
+{
+  "appId": "com.elementaltower.game",
+  "appName": "Elemental Tower",
+  "webDir": "www",
+  "backgroundColor": "#07111F",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}

@@ -135,12 +135,12 @@ function bind(){
  main.querySelectorAll('[data-shop-jump346]').forEach(b=>b.onclick=e=>{e.preventDefault();document.getElementById(b.dataset.shopJump346)?.scrollIntoView({behavior:'smooth'});});
  const change=(fn)=>{const ok=fn();if(data)projectProgression();render();if(!ok)notice('Opération impossible',journey.message||'Vérifiez votre solde et vos récompenses.');};
  main.querySelector('[data-credit343]')?.addEventListener('click',()=>change(()=>journey.testCredit(tx())));
- main.querySelector('[data-buy-pass343]')?.addEventListener('click',()=>{if(journey.state.premium.balance<PREMIUM_PRICE)return topup('premium',PREMIUM_PRICE);if(confirm('Activer le pass premium pour 500 étoiles premium fictives ? La voie gratuite reste incluse.'))change(()=>journey.buyPremiumPass(tx()));});
+ main.querySelector('[data-buy-pass343]')?.addEventListener('click',()=>{if(journey.state.premium.balance<PREMIUM_PRICE)return topup('premium',PREMIUM_PRICE);if(confirm('Activer le pass premium pour 500 étoiles premium ? La voie gratuite reste incluse.'))change(()=>journey.buyPremiumPass(tx()));});
  main.querySelector('[data-claim-all346]')?.addEventListener('click',()=>change(()=>journey.claimPass346()));
  main.querySelectorAll('[data-claim-level346]').forEach(b=>b.onclick=()=>change(()=>journey.claimPass346(Number(b.dataset.claimLevel346))));
  main.querySelector('[data-premium-all343]')?.addEventListener('click',()=>change(()=>journey.claimAllPremium()));
  main.querySelectorAll('[data-premium-claim343]').forEach(b=>b.onclick=()=>change(()=>journey.claimPremium(Number(b.dataset.premiumClaim343))));
- main.querySelectorAll('[data-premium-good343]').forEach(b=>b.onclick=()=>{const g=PREMIUM_GOODS.find(x=>x.id===b.dataset.premiumGood343);if(g&&journey.state.premium.balance<g.price)return topup('premium',g.price);if(confirm('Confirmer cet achat fictif ?'))change(()=>journey.buyPremiumGood(tx(),b.dataset.premiumGood343));});
+ main.querySelectorAll('[data-premium-good343]').forEach(b=>b.onclick=()=>{const g=PREMIUM_GOODS.find(x=>x.id===b.dataset.premiumGood343);if(g&&journey.state.premium.balance<g.price)return topup('premium',g.price);if(confirm('Confirmer cet achat ?'))change(()=>journey.buyPremiumGood(tx(),b.dataset.premiumGood343));});
  main.querySelectorAll('[data-refund343]').forEach(b=>b.onclick=()=>{if(confirm('Simuler le remboursement de ce pack et retirer son crédit premium ?'))change(()=>journey.refundPack(tx(),b.dataset.refund343));});
  main.querySelector('[data-qa-unlock347]')?.addEventListener('click',()=>change(()=>journey.unlockAll347()));
  main.querySelector('[data-qa-run343]')?.addEventListener('click',()=>change(()=>journey.simulateQuestRun('qa-'+tx())));

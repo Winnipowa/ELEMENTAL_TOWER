@@ -1,7 +1,7 @@
 // V0.31 — équilibrage des fusions : même graine, même composition, mêmes rangs, avec/sans l'augment de fusion.
 // 30 graines × 3 fusions × vagues 16 (horde), 20 (boss spécial), 25 (horde) × 2 placements. Rang 3, augments de base fixes.
 import {createAppServer} from '../scripts/serve.mjs';import {writeFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const {chromium}=(process.env.PLAYWRIGHT_PATH?await import(pathToFileURL(process.env.PLAYWRIGHT_PATH).href):await import('playwright')),server=createAppServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const launch=()=>chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE,headless:true}:{channel:'msedge',headless:true});
 const BOARDS={'black-lightning':['volt','raika','tempest','nyx','ombre','nocturne','luma','aqua'],'thermal-shock':['noctis','helia','flocon','cendre','cristal','pyra','solis','brume'],'mirror-constellation':['luma','lyra','vigie','elya','nyx','rune','aqua','mousse']};
 const ONLY=process.env.F31_ONLY?.split(','),SEEDS=Array.from({length:Number(process.env.F31_SEEDS||30)},(_,k)=>3100+k*7919),WAVES=(process.env.F31_WAVES||'16,20,25').split(',').map(Number),BASE_AUG=['power','overdrive'];

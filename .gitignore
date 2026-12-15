@@ -24,3 +24,9 @@ dist/
 .dev.vars*
 *.pem
 *.key
+
+# V40 : paquet mobile généré
+mobile/www/
+mobile/node_modules/
+mobile/ios/
+mobile/android/

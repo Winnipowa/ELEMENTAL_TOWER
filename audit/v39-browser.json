@@ -1,0 +1,54 @@
+{
+ "checks": [
+  {
+   "name": "Cascades animées du Jardin stellaire, teintées selon l’apparence",
+   "jade": {
+    "falls": 3,
+    "same": true
+   },
+   "dawn": {
+    "falls": 3,
+    "same": true
+   },
+   "forest": {
+    "falls": 4,
+    "filter": "none"
+   }
+  },
+  {
+   "name": "ET-051 taux affichés dans la fenêtre d’Augments",
+   "first": "Chances · vague 0Argent 55 %Or 35 %Prismatique 10 %",
+   "at90": [
+    25,
+    45,
+    30
+   ]
+  },
+  {
+   "name": "ET-060 écran de chargement au lancement puis avant le combat",
+   "bootSteps": [
+    0,
+    25,
+    100
+   ],
+   "engineMax": 100
+  },
+  {
+   "name": "ET-048 design system : jetons chargés dans l’app et le combat, boutons secondaires alignés",
+   "token": "14px",
+   "radii": [
+    "14px"
+   ],
+   "sizes": [
+    "13px"
+   ],
+   "screenFocusRing": "none"
+  },
+  {
+   "name": "ET-059 compte : création, migration, synchronisation, connexion sur un 2e appareil, suppression",
+   "revA": 2,
+   "got": "{\"coins\":321}"
+  }
+ ],
+ "errors": []
+}
