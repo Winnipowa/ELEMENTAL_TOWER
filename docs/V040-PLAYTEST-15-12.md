@@ -21,7 +21,7 @@ Validés : accueil/navigation/Jouer ; Pass Premium (parcours visible) ; 3 emplac
 
 - ET-026 / ET-027 : Pass directement visible et accessible depuis l'accueil ; quêtes terminées en vert avec état de validation évident ; vérifier missions de fusion 4★/5★.
 - ET-048 : revoir la cohérence visuelle des menus et la collection. Un gardien dans son élément principal, en accord avec son identité ; filtres par rôles (tank, soigneur, dégâts, contrôle, soutien, etc.). Préserver les synergies secondaires de combat validées ; leur suppression éventuelle serait un arbitrage distinct. Revoir la finition UX avant publication ; migration technique exhaustive toujours reportée.
-- ET-025 / ET-047 : boutique interactive et compréhensible ; cartes avec aperçu réel du terrain, âmes avec démonstration de leur pouvoir, bannières prévisualisées dans profil et classement ; état équipé/possédé/prix/effet clair. Préserver les achats simulés validés.
+- ET-025 / ET-047 : boutique interactive et compréhensible ; cartes avec aperçu réel du terrain, bannières prévisualisées dans profil et classement ; état équipé/possédé/prix/effet clair. Préserver les achats simulés validés.
 
 ## Lot C — Classements et amis
 
@@ -34,6 +34,29 @@ Décision Robin du 15/12, inspiration The Crew : classer les tentatives enregist
 Progression permanente : débloquer de nouveaux gardiens en jouant (monnaie gagnée), via publicité facultative donnant de la monnaie, par achat direct en euros ou par packs de famille (Braise, Foudre, etc.). Déblocages persistants liés au compte, indépendants du placement et des achats de gardiens pendant une partie. Vérifier les mécanismes existants ; catalogue, prix, taux de monnaie et règle d'obtention gratuite de chaque gardien restent à valider. Simuler les parcours sans paiement réel. Une collection plus riche doit permettre de nouvelles compositions et une progression de potentiel, sans promettre un meilleur score à chaque partie. Évolution après lancement : nouveaux gardiens plus puissants ou spécialisés, avec contrôle du power creep, de la pertinence des anciens gardiens et de la difficulté. Pas de nouveau gardien à créer uniquement pour ce lot.
 
 Références : ET-019, ET-042 à ET-045, MON-001, MON-006, ET-028, ET-046. Les propositions antérieures incompatibles sont à réviser ; ne pas assimiler le déblocage permanent payant à une assistance ponctuelle en combat.
+
+## Appel Discord Robin / Warwi — 15/12/2026, 12h10–12h55
+
+Ces ajustements complètent et remplacent les points incompatibles du playtest précédent.
+
+### Robin — personnalisation et économie
+- Bannières de profil achetables, inspiration Call of Duty, affichées sur profil et classement ; aperçu en contexte avant achat.
+- Icônes de profil déblocables par défis cumulés : tuer X ennemis d'un type Y pour obtenir une icône Z (exemple de structure, quantités et catalogue à définir). Afficher progression, condition et état débloqué/équipé.
+- Supprimer les âmes du produit (sélection, boutique, récompenses de Pass, effets de combat et UI). Préparer une migration préservant les possessions historiques et la cohérence des sauvegardes ; compensation/remplacement des récompenses à arbitrer avant suppression effective.
+- Distinguer strictement trois monnaies : X = argent de combat, Y = monnaie gagnée à la fin d'une partie sans achat en euros, Z = monnaie premium issue d'euros. X/Y/Z sont des identifiants de travail, pas des noms définitifs. Clarifier sources, usages, persistance, affichage et conversions éventuelles ; aucune conversion ni valeur inventée. L'achat de gardiens, packs et bannières doit être rattaché à une monnaie explicitement définie.
+- Piste conditionnelle : sorts payants en monnaie violette si les résurrections payantes sont limitées. Le lien monnaie violette/Z, le plafond des résurrections, les prix et les règles de classement restent à confirmer.
+
+### Warwi — piste de mode versus IA, futur PvP
+- Mode contre une IA en préparation d'un futur PvP ; inspiration Legion TD 2 : achat et envoi de monstres sur le terrain adverse.
+- Les monstres utiliseraient la même ressource que les gardiens dans la partie (X, à confirmer) ; leur envoi générerait un gain dont la nature et le montant restent à arbitrer.
+- Types élémentaires des monstres et résistances différentes, pour permettre le contre-jeu.
+- Possibilité de consulter le terrain adverse ; brouillard de guerre révélé grâce aux monstres envoyés.
+- Vigilance particulière sur l'interface mobile : lisibilité du terrain propre, terrain adverse, commandes d'envoi et économie.
+- Périmètre proposé : chantier distinct du MVP actuel, calendrier à valider avec Robin et Warwi ; aucune implémentation ou nouvelle tâche de production engagée.
+
+### Audio et anomalie
+- Référence musicale fournie par Robin : https://www.youtube.com/watch?v=LzONfhz-1vo (musique événement Bilgewater de League of Legends, référence d'ambiance uniquement).
+- Bug signalé : des tourelles/manifestations Écho apparaissent alors qu'aucun augment n'est actif. Reproduire sur la V40, vérifier si l'effet provient d'un augment expiré, d'un bonus de famille Écho, d'une capacité de gardien ou d'un état persistant ; corriger uniquement le déclenchement non conforme. Tester avec/sans famille active, augment actif/inactif, transition de vague et reprise de sauvegarde. Capture Discord citée dans le call ; non inspectée ici.
 
 ## Exécution
 
