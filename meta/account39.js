@@ -1,3 +1,4 @@
+import {etFetch} from './net40.js';
 // V39 — ET-059 compte joueur (client). Carte « Compte » ajoutée en haut de Mon carnet (#/profile) et des Paramètres
 // (#/settings). Créer un compte envoie la progression locale (migration) ; se connecter sur un autre appareil la récupère ;
 // ensuite chaque sauvegarde du jeu est synchronisée (après 3 s de calme, et à la fermeture de la page).
@@ -19,7 +20,7 @@ export class AccountClient{
  readMeta(){try{return JSON.parse(localStorage.getItem(META_KEY)||'null')||{};}catch{return {};}}
  writeMeta(m){this.meta={...this.meta,...m};try{rawSet.call(localStorage,META_KEY,JSON.stringify(this.meta));}catch{}}
  clearMeta(){this.meta={};try{rawRemove.call(localStorage,META_KEY);}catch{}}
- async api(path,body){const r=await fetch('/api/account'+(path?'/'+path:''),{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,keepalive:!!body&&JSON.stringify(body).length<60000,signal:AbortSignal.timeout(8000)});
+ async api(path,body){const r=await etFetch('/api/account'+(path?'/'+path:''),{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,keepalive:!!body&&JSON.stringify(body).length<60000,signal:AbortSignal.timeout(8000)});
   const json=await r.json().catch(()=>({}));if(!r.ok){const e=Error(json.error||'Service de comptes indisponible');e.status=r.status;e.body=json;throw e;}return json;}
  async refresh(){try{this.info=await this.api('');if(!this.info.signedIn&&this.meta.email)this.clearMeta();this.error='';}catch{this.info=null;this.error='Service de comptes indisponible. Le jeu reste jouable hors ligne.';}this.onChange();return this.info;}
  get signedIn(){return !!this.info?.signedIn;}

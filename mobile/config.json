@@ -1,0 +1,8 @@
+{
+  "api": "",
+  "legal": { "editeur": "", "adresse": "", "contact": "" },
+  "admob": {
+    "app": { "ios": "", "android": "" },
+    "rewarded": { "ios": "", "android": "" }
+  }
+}

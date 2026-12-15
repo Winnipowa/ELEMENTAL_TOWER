@@ -1,6 +1,6 @@
 # V40 — Changements, mesures et reste à faire
 
-Branche locale `codex/v40-finalisation`. Rien n'est commité, poussé ni publié.
+Branche locale `codex/v40-finalisation`. Rien n'est poussé ni publié.
 
 ## Fait
 
@@ -15,12 +15,31 @@ Branche locale `codex/v40-finalisation`. Rien n'est commité, poussé ni publié
 - **Monétisation (MON-009)** : tunnel mesuré sur l'appareil, sans envoi.
 - **Version mobile** : voir [V040-PUBLICATION.md](V040-PUBLICATION.md).
 
-## Reste à faire
+## Ralentissements (ET-032)
 
-- **ET-032, ralentissements** : sur un processeur ralenti 4 fois, la vague 104 (58 ennemis) tombe à 7–8 images/s dans le navigateur de test. Par image : environ 47 ms de recalcul des styles, 31 ms de script, 8 ms de mise en page. Couper les animations ou les filtres ne change rien : chercher du côté des styles écrits à chaque image et des 1 800 éléments de la page. À confirmer sur téléphone.
-- **ET-006, augments** : la mesure du recul de « Vent porteur » vient d'être ajoutée à `tests/recette40-browser.mjs` mais n'a pas été exécutée, et ce contrôle affiche les effets sans encore échouer s'ils sont nuls.
-- **ET-062, anciens tests** : 25 anciennes suites navigateur échouent. 22 attendent un écran supprimé (`.play-ready`, `.home24-hero`), les 3 autres (`family30`, `meta32`, `ux32`) d'anciennes valeurs ou d'anciens textes. À réaligner ou retirer.
-- **ET-008, ET-031, ET-048** : écrans et combat regardés en 390 px seulement. Les barres de vie se chevauchent dans les hordes.
-- **MON-008, ET-018** : non commencés (secondaires).
-- **Google Sheet** : pas encore actualisé.
+Cause : des textes et attributs identiques étaient réécrits des centaines de fois par seconde, les jauges étaient replacées à chaque rafraîchissement, et des sélecteurs CSS `:has()` faisaient revérifier toute la page. Le jeu n'écrit plus que ce qui change. Aucun ennemi ni effet retiré.
+
+Processeur ralenti 4 fois, avant et après en alternance, deux mesures chacune :
+
+| Vague | Images/s | Calcul des styles par image |
+|---|---|---|
+| 104 (58 ennemis) | 12,4 et 10,6 → 13,8 et 17,4 | 31,6 et 37,0 → 23,4 et 18,4 ms |
+| 105 | 10,3 et 11,0 → 16,8 et 17,5 | 38,2 et 35,7 → 18,8 et 17,6 ms |
+| 100 | 31,3 et 27,9 → 37,4 et 50,8 | 10,5 et 12,0 → 6,4 et 4,7 ms |
+
+Sans ralentissement, vague 104 : 67 → 77 images/s. Ces valeurs viennent d'un navigateur sans carte graphique : seul un téléphone réel dira si le jeu est fluide.
+
+## Interface
+
+- Hordes : barre de vie seulement sur les ennemis blessés (58 → 26 barres à la vague 104), halos allégés au-delà de 20 ennemis.
+- Cartes de boutique entières sur 375, 390 et 430 px (5 px étaient coupés).
+- Capacités : phrase répétée retirée (ET-039).
+- Combat contrôlé en 360, 390 et 430 px : aucun débordement.
+- Encoche et barre du bas simulées (393 × 852) : le combat tient entre les deux, boutique entière.
+
+## Reste
+
+- Essais sur téléphones et première compilation native : voir [V040-PUBLICATION.md](V040-PUBLICATION.md).
+- Anciennes suites navigateur : 25 échouent car elles attendent des écrans ou valeurs d'avant la V35. Non réparées, remplacées par `recette40`, `release40` et les suites V35 à V39.
+- Reportés après la publication : MON-006, MON-008, ET-018, ET-061 et la migration visuelle complète (ET-048).
 - Décisions : [V040-DECISIONS.md](V040-DECISIONS.md).

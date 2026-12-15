@@ -80,6 +80,9 @@ export class Journey{
  isAssisted344(session){return this.state.premium.ledger.some(t=>t.ref===session&&t.kind.startsWith('Aide : ')&&t.status==='confirmed');}
  testCredit(id){return this.premiumTransaction(id,'Crédit de test',1000,(s,e)=>{s.coins+=1000;e.qa=true;});}
  purchasePack(id,pack,status='confirmed'){const p=PACKS.find(x=>x.id===pack);if(!p)return false;return this.premiumTransaction(id,'Pack '+p.amount,status==='confirmed'?p.amount:0,(s,e)=>{e.qa=true;},status);}
+ hasTransaction40(id){return this.state.premium.ledger.some(t=>t.id===id);}
+ /** Pack réellement payé et vérifié par le serveur : un seul crédit par transaction. */
+ storePack40(id,pack){const p=PACKS.find(x=>x.id===pack);return p?this.premiumTransaction(id,'Pack '+p.amount,p.amount):false;}
  refundPack(id,originalId){const e=this.state.premium,t=e.ledger.find(x=>x.id===originalId);if(!t||t.status!=='confirmed'||!t.kind.startsWith('Pack ')||t.delta<=0||e.ledger.some(x=>x.ref===originalId))return false;return this.premiumTransaction(id,'Remboursement '+t.kind,-t.delta,()=>{},'confirmed',originalId);}
  buyPremiumPass(id){return this.premiumTransaction(id,'Pass premium',-PREMIUM_PRICE,(s,e)=>{if(e.pass)return false;e.pass=true;});}
  buyPremiumGood(id,good){const g=PREMIUM_GOODS.find(x=>x.id===good);if(!g)return false;return this.premiumTransaction(id,g.label,-g.price,(s,e)=>{if(g.cosmetic&&s.cosmetics.includes(g.cosmetic))return false;this.award(s,g);});}

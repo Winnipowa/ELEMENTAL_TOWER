@@ -4,7 +4,7 @@
 .wave32-tag.hidden{display:none}
 #hudTrack.boss32 #healthFill{background:linear-gradient(90deg,#ff6b6b,#ffb36b)}
 /* C3 — fiche des Augments conditionnels */
-.cond32{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:#07041acc}
+.cond32{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;padding:max(14px,0px) 14px max(14px,0px);background:#07041acc}
 .cond32-card{width:min(100%,380px);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#1f2f55,#141c39);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:18px;color:#eef3ff;font:600 14.5px/1.45 Nunito,system-ui,sans-serif;box-shadow:0 14px 44px #000b;overflow:hidden}
 .cond32-card header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #ffffff14}
 .cond32-icon{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ink) 25%,#0d1530);color:var(--ink)}
@@ -48,7 +48,7 @@ html body #battle #battleZone>#defense-synergies.fam32[data-cols32="3"] button,h
 html body #battle #battleZone>#defense-synergies.fam32 button{min-height:20px!important;padding:1px 5px!important;font-size:9.5px!important;display:flex;justify-content:space-between;gap:3px;min-width:0}
 html body #battle #battleZone>#defense-synergies.fam32 button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* C4 : liste des gardiens en pause */
-#combat-roster section.roster32{display:flex!important;flex-direction:column;overflow:hidden!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0!important;margin-top:max(12px,env(safe-area-inset-top))!important}
+#combat-roster section.roster32{display:flex!important;flex-direction:column;overflow:hidden!important;max-height:calc(100dvh - 24px - 0px - 0px);padding:0!important;margin-top:max(12px,0px)!important}
 #combat-roster section.roster32>header{flex:none;position:relative!important;padding:14px 16px 8px!important;border-bottom:1px solid #ffffff1a;background:inherit}
 #combat-roster section.roster32>header h2{margin:0}
 #combat-roster .r32-sub{margin:2px 0 0;font-size:12px;color:#a9bdd6}
@@ -59,7 +59,7 @@ html body #battle #battleZone>#defense-synergies.fam32 button span{overflow:hidd
 #combat-roster .r32-tag{position:absolute;top:6px;left:6px;font:800 10px/1 Nunito,system-ui,sans-serif;font-style:normal;background:#ffe08a;color:#2a1a05;border-radius:999px;padding:3px 6px}
 #combat-roster .r32-g1 .r32-tag{background:#9fd8ff}
 #combat-roster .r32-g3{opacity:.6}
-#combat-roster .r32-foot{flex:none;padding:10px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid #ffffff1a;background:inherit}
+#combat-roster .r32-foot{flex:none;padding:10px 14px max(12px,0px);border-top:1px solid #ffffff1a;background:inherit}
 #combat-roster .r32-foot #roster-close{position:static!important;width:100%;min-height:44px;margin:0!important}
 html body #battle #battleZone>#defense-synergies.fam32.fam32-tight{gap:1px 2px!important}
 html body #battle #battleZone>#defense-synergies.fam32.fam32-tight button{min-height:15px!important;font-size:8px!important;padding:0 3px!important;line-height:1.1}

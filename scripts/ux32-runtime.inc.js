@@ -147,7 +147,7 @@ if(!L32off)document.documentElement.classList.add('vitals32-on');
 // Ordre stable : progression réelle sur la trajectoire (pathFraction), puis identifiant (le plus ancien devant).
 // Visuel seulement : ni le ciblage ni les déplacements ne sont modifiés.
 function e32Depth(){if(!game||L32off)return;const list=game.enemies.filter(e=>e.hp>0&&!e.reached).map(e=>({e,f:Math.round(pathFraction(e)*20000)})).sort((a,b)=>b.f-a.f||a.e.id-b.e.id),n=list.length;
- list.forEach(({e},k)=>{const node=enemyLayer.querySelector('[data-eid="'+e.id+'"]');if(!node)return;const z=String(10+n-k);if(node.style.zIndex!==z)node.style.zIndex=z;node.dataset.depth32=k;});}
+ list.forEach(({e},k)=>{const node=enemyLayer.querySelector('[data-eid="'+e.id+'"]');if(!node)return;const z=String(10+n-k);if(node.style.zIndex!==z)node.style.zIndex=z;attr40(node,'data-depth32',k);});}
 {const old=renderEnemies;renderEnemies=function(...a){const r=old(...a);try{e32Depth();}catch(err){console.warn(err);}return r;};}
 
 // ---- C1 + C2. Zone protégée du Nexus, âme toujours visible, panneaux du bas sans chevauchement.

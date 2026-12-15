@@ -1,11 +1,12 @@
 import {scoreAPI} from "./score-api";
+import type {StoreEnv} from "./billing";
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
-    if(new URL(request.url).pathname.startsWith("/api/"))return scoreAPI(request,(env as unknown as {DB:D1Database}).DB);
+    if(new URL(request.url).pathname.startsWith("/api/"))return scoreAPI(request,(env as unknown as {DB:D1Database}).DB,env as unknown as StoreEnv);
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.

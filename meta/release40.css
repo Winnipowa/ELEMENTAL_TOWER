@@ -1,2 +1,6 @@
 /* V40 — version « release » : aucun outil de test ni achat simulé visible. Sans effet sur le playtest. */
 html[data-et-release] :is([data-credit343],[data-test346],.qa343,.qa343-note,[data-refund343],a[href="#/demo"],a[href="#/shop-demo"],a[href="#/missions-demo"]){display:none!important}
+/* Encoche et barre du bas : marges posées une seule fois, autour du combat ; le moteur, à hauteurs fixes, n'en ajoute aucune. */
+.engine-overlay{box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.engine-overlay>header{padding-top:6px}
+.load39.load39-engine{inset:0;height:auto}

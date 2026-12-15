@@ -1,13 +1,16 @@
 import {scoreOf,openedInTime} from './server-rules.mjs';
 import {accountAPI} from './account-api.ts';
+import type {StoreEnv} from './billing.ts';
+import {nativeBridge} from './native.ts';
 import {friendsAPI} from './friends-api.ts';
 // Plateaux : même liste que meta/data/boards.json (vérifiée par tests/worker40.test.mjs). Copie volontaire : le Worker se construit seul.
 export const BOARDS=['starlit-v1', 'foret-v1', 'crepuscule-v1'];
 const nameOf=(s:unknown)=>String(s||'Voyageur').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,24)||'Voyageur';
 const limits=new Map<string,{at:number,n:number}>();
-export async function scoreAPI(req:Request,db:D1Database){
+export const scoreAPI=(req:Request,db:D1Database,env:StoreEnv={})=>nativeBridge(req,r=>routes(r,db,env));
+async function routes(req:Request,db:D1Database,env:StoreEnv){
  const url=new URL(req.url);let cookie='';
- if(url.pathname.startsWith('/api/account')||url.pathname.startsWith('/api/wallet')||url.pathname.startsWith('/api/purchases'))return accountAPI(req,db);
+ if(url.pathname.startsWith('/api/account')||url.pathname.startsWith('/api/wallet')||url.pathname.startsWith('/api/purchases'))return accountAPI(req,db,env);
  const send=(status:number,value:unknown)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(cookie?{'Set-Cookie':cookie}:{})}});
  try{
   if(req.headers.get('Origin')&&req.headers.get('Origin')!==url.origin)return send(403,{error:'Origine refusée'});

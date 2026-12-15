@@ -1,50 +1,63 @@
-# V40 — Préparer la publication iOS et Android
+# V40 — Publier sur iOS et Android
 
-Rien n'a été publié, acheté ni envoyé. Ce document liste ce qui est prêt et ce qui bloque.
+Rien n'a été déployé, publié ni acheté.
 
-## Prêt
+## Prêt et vérifié
 
-- `npm run build:mobile` produit `mobile/www`, une version « release » sans outils de test, sans crédit de test et sans achat ni publicité simulés.
-- `mobile/` contient la configuration Capacitor. `tests/release40-browser.mjs` contrôle 11 écrans de cette version : débordements, fichiers manquants, erreurs, textes de prototype.
-- `meta/commerce40.js` fournit les deux points de branchement : `useStore({products,purchase})` pour les achats Apple et Google, `useAds({rewarded})` pour la publicité récompensée.
-- Suppression de compte dans le jeu, avec effacement de la sauvegarde, des scores et des amis.
-- Comptes, amis, contrôle des scores et portefeuille premium écrits pour le Worker Cloudflare et D1, avec la migration `hosting/drizzle/0001_v40_accounts.sql`.
+| Élément | Preuve |
+|---|---|
+| Version sans outils de test ni achats simulés | `npm run build:mobile`, `tests/release40-browser.mjs` (11 écrans) |
+| Projets natifs iOS et Android (Capacitor 8.5.3, même version que Chamagumi) | `mobile/ios`, `mobile/android`, `npx cap sync` sans erreur. **Jamais compilés** |
+| API dans le vrai moteur Cloudflare | `wrangler dev` en local : 3 migrations, joueur, compte, boutique. **Jamais déployée** |
+| Application installée reliée à l'API sans cookie | `hosting/worker/native.ts`, `meta/net40.js`, `tests/store40.test.mjs` |
+| Achats vérifiés chez Apple et Google par le serveur | `hosting/worker/billing.ts`, magasins simulés dans les tests |
+| Publicité récompensée AdMob, non personnalisée, avec consentement | `meta/store40.js` ; blocs d'essai de Google |
+| Icônes et écrans de lancement | `scripts/mobile-icons.mjs` (Tempest, provisoire) |
+| Confidentialité, conditions, suppression de compte | `meta/legal.html` ; éditeur à renseigner, texte à relire |
 
-## Ce qui bloque
+## Repris de Chamagumi, sans mélange
 
-| Blocage | Qui | Détail |
-|---|---|---|
-| Comptes développeur Apple et Google | Robin, Warwi | Inscription payante, au nom d'une personne ou d'une société |
-| Identifiant de l'application | Robin, Warwi | `com.elementaltower.game` est provisoire et définitif après la première publication |
-| Mac avec Xcode | Robin, Warwi | Nécessaire pour construire et signer la version iOS |
-| JDK | Robin | Le SDK Android est installé sur ce PC, mais pas Java |
-| Serveur en ligne | Robin, Warwi | Migration D1 et déploiement à autoriser |
-| Liaison application–serveur | Technique | Le jeu appelle `/api/…` sur sa propre adresse avec un cookie `SameSite=Strict`. Dans l'application installée, l'adresse est locale : il faudra une adresse d'API et un jeton. Sans cela, l'application fonctionne hors ligne, sans compte ni classement |
-| Vérification des reçus d'achat | Technique | `/api/purchases/verify` répond 501 tant que les identifiants des magasins manquent. Le jeu utilise encore le solde premium local : il faudra lire `/api/wallet` quand les achats réels seront activés |
-| Connexion Apple et Google | Technique | Emplacement prévu, identifiants manquants |
-| E-mail de récupération | Robin, Warwi | Service d'envoi à choisir. Le code de récupération fonctionne déjà |
-| Politique de confidentialité et conditions | Robin, Warwi | Éditeur, contact, hébergeur et durée de conservation à fournir |
-| Tests sur téléphones | Robin, Warwi | Aucun appareil physique n'a été testé |
+| Ressource | Pour Elemental Tower |
+|---|---|
+| Compte Apple Developer et intégration Codemagic « Chamagumi App Store Connect » | Nouvelle fiche et nouvel identifiant `com.elementaltower.game` |
+| Codemagic (Mac dans le cloud) | Nouvelle application sur le dépôt `Winnipowa/ELEMENTAL_TOWER` ; aucun Mac ni Java à installer |
+| Compte Google Play | Nouvelle application et **nouvelle** clé d'envoi `elemental_tower_upload` |
+| Compte Cloudflare | Worker `elemental-tower-api` et base D1 `elemental-tower`, séparés |
+| Modules d'achat StoreKit et Play Billing | Code copié ; produits, clés et tables propres |
+| Resend | Pas nécessaire au lancement : un code de récupération existe déjà |
 
-## Obligations à respecter
+Aucun fichier de clés de Chamagumi n'a été ouvert.
 
-- **Android** : les nouvelles applications doivent viser Android 16 (API 36) depuis le 31 août 2026, avec une prolongation possible jusqu'au 1er novembre 2026. [Source Google](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en).
-- **Apple** : les règles de validation ont été modifiées le 16 octobre 2026. [Règles Apple](https://developer.apple.com/app-store/review/guidelines/).
+## Ordre des opérations
 
-À confirmer sur les pages officielles avant l'envoi (non vérifié ici) :
+1. **Codemagic** : ajouter le dépôt, lancer `essai-sans-signature`. Il compile l'app iOS pour simulateur et produit un APK à installer sur Android. Il faut d'abord envoyer la branche sur GitHub.
+2. **Cloudflare**, depuis `hosting/` :
+   - `npx wrangler d1 create elemental-tower -c wrangler.api.toml`, puis reporter l'identifiant dans ce fichier ;
+   - `npx wrangler d1 migrations apply elemental-tower --remote -c wrangler.api.toml` ;
+   - `npx wrangler deploy -c wrangler.api.toml`.
+   Le hachage des mots de passe demande plus de calcul que l'offre gratuite de Workers n'en autorise : vérifier que le compte a l'offre payante.
+3. **Configuration** : remplir `mobile/config.json` (adresse de l'API, éditeur, contact, AdMob). Une version magasin est refusée tant qu'il manque une valeur.
+4. **Produits** à créer, consommables, mêmes identifiants chez Apple et Google : `etoiles_300`, `etoiles_700`, `etoiles_1600`.
+5. **Clés du serveur** par `npx wrangler secret put NOM -c wrangler.api.toml` : `APPSTORE_ISSUER_ID`, `APPSTORE_KEY_ID`, `APPSTORE_PRIVATE_KEY`, `GOOGLE_PLAY_SERVICE_ACCOUNT`. Sans elles, rien n'est vendu.
+6. **TestFlight et test interne Google** : flux `ios-testflight` et `android-aab`. Aucun ne soumet à l'examen.
 
-- test fermé exigé par Google pour les comptes personnels récents (nombre de testeurs et durée) ;
-- lien web de suppression de compte demandé par Google ;
-- obligation de proposer une connexion équivalente à « Se connecter avec Apple » si la connexion Google est ajoutée ;
-- affichage des probabilités pour les tirages vendus contre de l'argent ;
-- version minimale de Xcode ;
-- règles Apple sur les jeux web enveloppés dans une application.
+## Essai sur téléphone (iPhone et Android)
 
-## Essai sur téléphone
+| Contrôle | Réussi si |
+|---|---|
+| Vague 10, fermer l'app, rouvrir | Reprise au même point |
+| Appel ou passage en arrière-plan en combat | Pas de saut ni de son bloqué |
+| 30 minutes au-delà de la vague 80 | 30 images/s ou plus, téléphone tiède |
+| Encoche et barre du bas | Rien de caché, cartes de boutique entières |
+| Mode avion, finir une partie, rétablir le réseau | Score envoyé |
+| Compte sur un second téléphone, puis suppression | Progression retrouvée, puis effacée |
+| Achat d'essai, annulation, coupure réseau pendant l'achat | Un seul crédit, jamais perdu |
+| Publicité vue en entier, puis fermée avant la fin | Seconde chance seulement dans le premier cas |
 
-1. Lancer une partie, aller à la vague 10, fermer l'application, rouvrir et reprendre.
-2. Passer en arrière-plan pendant un combat puis revenir.
-3. Jouer 30 minutes au-delà de la vague 80 : fluidité, chauffe, batterie.
-4. Vérifier l'encoche, la barre du bas et les écrans de 360 à 430 px de large.
-5. Couper le réseau, terminer une partie, rétablir le réseau, vérifier l'envoi du score.
-6. Créer un compte, se connecter sur un second téléphone, choisir une progression, supprimer le compte.
+## À confirmer sur les pages officielles
+
+- Test fermé exigé par Google pour les comptes personnels récents.
+- Lien web de suppression de compte demandé par Google : héberger `meta/legal.html#suppression`.
+- Les nouvelles applications Android doivent viser l'API 36 : c'est le réglage actuel du projet. [Source Google](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en).
+- Apple a modifié ses règles le 16 octobre 2026. [Règles Apple](https://developer.apple.com/app-store/review/guidelines/).
+- Après un remboursement, les étoiles déjà créditées ne sont pas reprises automatiquement.

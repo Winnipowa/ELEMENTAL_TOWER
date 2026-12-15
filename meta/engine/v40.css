@@ -1,3 +1,7 @@
 /* V40 — repère de rang des boss, dans les teintes or et nuit de la DA validée. */
 .tier40{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);padding:1px 6px;border-radius:999px;border:1px solid #e5c18c;background:#141026e6;color:#f5d28e;font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.35;white-space:nowrap;pointer-events:none}
 [data-tier40=major] .tier40{border-color:#ff998b;color:#ffd9d2}
+/* ET-031 — hordes lisibles : pas de barre sur un ennemi intact, barre courte et halo discret quand ils sont nombreux. */
+html body #battle .enemy.full40>.enemy-health{display:none}
+html body #battle #enemies.crowd40 .enemy:not([data-tier40])>.enemy-health{width:56%;left:22%;right:auto;transform:none}
+#enemies.crowd40 .enemy.enemy-shield344:not([data-tier40])::after{border-width:1px;box-shadow:none;opacity:calc(var(--shield344-opacity,.7)*.4)}

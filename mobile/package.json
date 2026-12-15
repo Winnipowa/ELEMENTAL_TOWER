@@ -4,11 +4,12 @@
   "private": true,
   "description": "Enveloppe Capacitor du jeu. www/ est produit par « npm run build:mobile » à la racine.",
   "dependencies": {
-    "@capacitor/android": "^9.2.0",
-    "@capacitor/core": "^9.2.0",
-    "@capacitor/ios": "^9.2.0"
+    "@capacitor-community/admob": "8.5.1",
+    "@capacitor/android": "8.5.3",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/ios": "8.5.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0"
+    "@capacitor/cli": "8.5.3"
   }
 }

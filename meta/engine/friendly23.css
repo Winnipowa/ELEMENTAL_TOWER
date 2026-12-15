@@ -1,7 +1,7 @@
 @font-face{font-family:ETFriendly;src:url('../fonts/Nunito.ttf') format('truetype');font-weight:200 900;font-display:swap}
 body,button,input,select,textarea,h1,h2,h3,h4,strong,small,span,p,a,dt,dd,li,label,summary{font-family:ETFriendly,ui-rounded,system-ui,sans-serif!important}
 html body h1,html body h2,html body h3,html body .pause-card>strong{letter-spacing:0!important}.pause-card>strong{font-size:23px!important;font-weight:800!important}.pause-card button{font-weight:800!important;letter-spacing:0!important}
-html body:has(.modal-shade:not(.hidden)) #battle #coach,html body:has(#pauseVeil:not(.hidden)) #battle #coach{display:none!important}
+html body:is(.modal40,#modal40-off) #battle #coach{display:none!important}
 html body #ficheClose,html body #familyClose,html body #sanctuaryClose{display:none!important}
 html body .dialog-bottom23{display:block;width:100%;min-height:38px;margin-top:14px;border:1px solid #91b8c488;border-radius:9px;background:#23445a;color:#f9dfac;padding:9px;font-size:12px;font-weight:800}
 html body #battle #forge-gifts{display:none!important}

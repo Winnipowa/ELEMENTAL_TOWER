@@ -25,8 +25,8 @@ dist/
 *.pem
 *.key
 
-# V40 : paquet mobile généré
+# V40 : paquet mobile généré (les projets natifs, eux, sont suivis)
 mobile/www/
 mobile/node_modules/
-mobile/ios/
-mobile/android/
+mobile/ios/App/App/public/
+mobile/android/app/src/main/assets/public/

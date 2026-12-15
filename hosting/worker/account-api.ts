@@ -1,13 +1,14 @@
 // V40 — ET-059 : comptes joueur sur Cloudflare Worker + D1. Même contrat HTTP que scripts/account-service.mjs (meta/account39.js
 // fonctionne sans changement), plus le portefeuille premium tenu par le serveur. Règles communes : server-rules.mjs.
 import {ACCOUNT_RULES,PROVIDERS,AccountError,DUMMY,PREMIUM,normalizeEmail,validEmail,validPassword,hashSecret,verifySecret,recoveryCode,cleanProfile} from './server-rules.mjs';
+import {providers,storeAccount,verifyPurchase,BillingError,type StoreEnv} from './billing.ts';
 type Account={id:string,email:string,pass:string,recovery:string,player:string,created:number,updated:number};
 type Player={id:string,name:string};
 const nameOf=(s:unknown)=>String(s||'Voyageur').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,24)||'Voyageur';
 const cookieFor=(id:string)=>'et_player='+id+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000';
-const purchaseProviders={apple:false,google:false}; // à activer avec les identifiants App Store Connect et Play Console
 
-export async function accountAPI(req:Request,db:D1Database){
+export async function accountAPI(req:Request,db:D1Database,env:StoreEnv={}){
+ const purchaseProviders=providers(env);
  const url=new URL(req.url),path=url.pathname.replace(/\/$/,'');let cookie='';
  const send=(status:number,value:unknown)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(cookie?{'Set-Cookie':cookie}:{})}});
  const one=<T>(sql:string,...v:unknown[])=>db.prepare(sql).bind(...v).first<T>(),run=(sql:string,...v:unknown[])=>db.prepare(sql).bind(...v).run();
@@ -27,6 +28,7 @@ export async function accountAPI(req:Request,db:D1Database){
   const me=await one<Account>('SELECT * FROM accounts WHERE player=?',p.id);
   if(req.method==='GET'){
    if(path==='/api/account')return send(200,await summary(me));
+   if(path==='/api/purchases')return send(200,{account:await storeAccount(p.id),providers:purchaseProviders});
    if(!me)return send(401,{error:'Non connecté'});
    if(path==='/api/account/profile')return send(200,await profile(me));
    if(path==='/api/wallet')return send(200,{balance:await balance(me),owned:(await db.prepare("SELECT DISTINCT item FROM wallet_ledger WHERE account=? AND kind='achat'").bind(me.id).all<{item:string}>()).results.map(r=>r.item),purchases:purchaseProviders});
@@ -63,6 +65,12 @@ export async function accountAPI(req:Request,db:D1Database){
    if(!r.meta.changes)throw new AccountError(401,'Code de récupération incorrect');
    cookie=cookieFor(a.player);return send(200,{...await summary(a),recoveryCode:fresh,profile:await profile(a)});
   }
+  // Sans compte aussi : Apple refuse une inscription obligatoire avant un achat. L'achat est lié au joueur de l'appareil.
+  if(path==='/api/purchases/verify'){
+   const v=await verifyPurchase(env,b,p.id);await run('INSERT OR IGNORE INTO store_purchases VALUES(?,?,?,?,?,?)',v.id,p.id,v.pack,v.amount,v.sandbox?1:0,Date.now());
+   const kept=await one<{player:string}>('SELECT player FROM store_purchases WHERE id=?',v.id);if(kept?.player!==p.id)throw new AccountError(409,'Achat déjà utilisé');
+   await v.done?.();return send(200,{id:v.id,pack:v.pack,amount:v.amount});
+  }
   if(!me)return send(401,{error:'Non connecté'});
   if(path==='/api/account/logout'){cookie=cookieFor(crypto.randomUUID());return send(200,{signedIn:false,providers:PROVIDERS});}
   if(path==='/api/account/profile'){
@@ -78,7 +86,7 @@ export async function accountAPI(req:Request,db:D1Database){
    if(!await verifySecret(b.password,me.pass))throw new AccountError(401,path.endsWith('delete')?'Mot de passe incorrect':'Mot de passe actuel incorrect');
    if(path.endsWith('password')){if(!validPassword(b.newPassword))throw new AccountError(400,'Nouveau mot de passe trop faible');await run('UPDATE accounts SET pass=?,updated=? WHERE id=?',await hashSecret(b.newPassword),Date.now(),me.id);return send(200,{ok:true});}
    const q=(sql:string,...v:unknown[])=>db.prepare(sql).bind(...v);
-   await db.batch([q('DELETE FROM score_checks WHERE session IN (SELECT id FROM sessions WHERE player=?)',p.id),q('DELETE FROM scores WHERE player=?',p.id),q('DELETE FROM sessions WHERE player=?',p.id),q('DELETE FROM follows WHERE player=? OR target=?',p.id,p.id),q('DELETE FROM wallet_ledger WHERE account=?',me.id),q('DELETE FROM account_profiles WHERE account=?',me.id),q('DELETE FROM accounts WHERE id=?',me.id),q('DELETE FROM players WHERE id=?',p.id)]);
+   await db.batch([q('DELETE FROM score_checks WHERE session IN (SELECT id FROM sessions WHERE player=?)',p.id),q('DELETE FROM scores WHERE player=?',p.id),q('DELETE FROM sessions WHERE player=?',p.id),q('DELETE FROM follows WHERE player=? OR target=?',p.id,p.id),q('DELETE FROM wallet_ledger WHERE account=?',me.id),q("UPDATE store_purchases SET player='' WHERE player=?",p.id),q('DELETE FROM account_profiles WHERE account=?',me.id),q('DELETE FROM accounts WHERE id=?',me.id),q('DELETE FROM players WHERE id=?',p.id)]);
    cookie=cookieFor(crypto.randomUUID());return send(200,{deleted:true,signedIn:false});
   }
   if(path==='/api/wallet/spend'){
@@ -89,8 +97,6 @@ export async function accountAPI(req:Request,db:D1Database){
    const r=await run("INSERT OR IGNORE INTO wallet_ledger SELECT ?,?,'achat',?,?,? WHERE (SELECT COALESCE(SUM(delta),0) FROM wallet_ledger WHERE account=?)>=? AND (?=0 OR NOT EXISTS(SELECT 1 FROM wallet_ledger WHERE account=? AND kind='achat' AND item=?))",key,me.id,item,-price,Date.now(),me.id,price,once,me.id,item);
    if(!r.meta.changes)throw new AccountError(409,'Solde insuffisant ou article déjà possédé',{balance:await balance(me)});return send(200,{ok:true,balance:await balance(me)});
   }
-  // Seul un reçu vérifié auprès d'Apple ou de Google pourra créditer des étoiles. Sans identifiants, rien n'est crédité.
-  if(path==='/api/purchases/verify')return send(501,{error:'Achats intégrés non configurés',providers:purchaseProviders});
   return send(404,{error:'Introuvable'});
- }catch(e){if(e instanceof AccountError)return send((e as any).status,{error:(e as Error).message,...(e as any).extra});console.error('account-api',e instanceof Error?e.message:'invalid request');return send(400,{error:'Requête invalide'});}
+ }catch(e){if(e instanceof BillingError)return send(e.status,{error:e.message});if(e instanceof AccountError)return send((e as any).status,{error:(e as Error).message,...(e as any).extra});console.error('account-api',e instanceof Error?e.message:'invalid request');return send(400,{error:'Requête invalide'});}
 }

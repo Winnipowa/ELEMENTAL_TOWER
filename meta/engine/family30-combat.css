@@ -314,7 +314,7 @@ html[data-decor30="off"] .ambient30,html[data-decor30="off"] .decor30{display:no
 /* Cartes 0.30, petits écrans : le gardien du socle de droite (milieu) garde une marge sous l'étiquette du socle en haut à droite. */
 html[data-board] body #battle .board-slot[data-drop="board:3"] .item-unit{width:calc(43 * var(--arena-unit,1px))!important;height:calc(43 * var(--arena-unit,1px))!important}
 
-body:has(#augmentModal:not(.hidden)) .alert30{display:none}
+body:is(.augment40,#augment40-off) .alert30{display:none}
 .enemy.summon30.appearing30{opacity:.65}
 @media (prefers-reduced-motion:no-preference){
  .enemy.summon30.appearing30 .summon30-art{animation:appear30 .35s ease-out both}

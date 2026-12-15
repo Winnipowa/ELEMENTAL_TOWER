@@ -20,6 +20,7 @@ import {DemoProgression,completedChapters,chapterAvailable} from './progression.
 import { bridge } from './bridge.js';
 import { ExpeditionSession } from './expedition.js';
 import {home341,play341,ranking341,quests341,pass341} from './experience341.js';
+import {startNative40} from './store40.js';
 import {openMapPreview} from './meta32.js';
 const main=document.querySelector('main'), nav=document.querySelector('nav'), dialog=document.querySelector('dialog');
 const sections=[['home','⌂','Accueil'],['collection','✦','Gardiens'],['play','▶','Jouer'],['shop','◇','Boutique'],['ranking','♜','Classement']];
@@ -34,7 +35,7 @@ function hasLegacyProgress(){try{return career.state.runs.some(r=>r.rulesetVersi
 const journey=new Journey(preferenceStorage(),{veteran:hasLegacyProgress()});journey.syncCareer(career.state.runs);
 window.etRosterQA347=()=>journey.state.qaRoster347===true;
 window.etUnlock347=wave=>{const ok=journey.unlockAtWave347(wave);if(ok&&data)projectProgression();return ok;};
-window.etPremiumBalance346=()=>journey.state.premium.balance;window.etShowCredit346=cost=>credit346(journey,{currency:'premium',cost,changed:()=>{if(data)projectProgression();render();}});window.etAssist344=(session,kind,id,wave)=>journey.assist344(session,kind,id,wave);window.etWasAssisted344=session=>journey.isAssisted344(session);
+if(globalThis.ETCommerce40)void startNative40(globalThis.ETCommerce40,journey,()=>{if(data)projectProgression();render();});window.etPremiumBalance346=()=>journey.state.premium.balance;window.etShowCredit346=cost=>credit346(journey,{currency:'premium',cost,changed:()=>{if(data)projectProgression();render();}});window.etAssist344=(session,kind,id,wave)=>journey.assist344(session,kind,id,wave);window.etWasAssisted344=session=>journey.isAssisted344(session);
 const scores=new ScoreClient(()=>{if(data&&['results','ranking','home',''].includes(location.hash.replace(/^#\//,'').split('/')[0]))render();});
 const chaosSettings=loadChaosPreferences(preferenceStorage());chaosSettings.mode='endless';
 if(journey.state.cosmetics.includes('map-'+chaosSettings.skin)&&journey.state.skin!==chaosSettings.skin)journey.equip('map-'+chaosSettings.skin);chaosSettings.skin=journey.state.skin;

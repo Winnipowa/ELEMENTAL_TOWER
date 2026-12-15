@@ -1,0 +1,17 @@
+# API d'Elemental Tower : Worker et base D1 À PART de ceux de Chamagumi (même compte Cloudflare possible, aucune donnée commune).
+# Étapes de déploiement : docs/V040-PUBLICATION.md. Rien n'est déployé tant que « wrangler deploy » n'est pas lancé.
+name = "elemental-tower-api"
+main = "worker/api.ts"
+compatibility_date = "2026-11-26"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APPSTORE_BUNDLE_ID = "com.elementaltower.game"
+GOOGLE_PLAY_PACKAGE = "com.elementaltower.game"
+# Secrets, posés par « wrangler secret put » et jamais écrits ici : APPSTORE_ISSUER_ID, APPSTORE_KEY_ID, APPSTORE_PRIVATE_KEY, GOOGLE_PLAY_SERVICE_ACCOUNT.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "elemental-tower"
+database_id = "00000000-0000-0000-0000-000000000000" # à remplacer par l'identifiant donné par « wrangler d1 create »
+migrations_dir = "drizzle"

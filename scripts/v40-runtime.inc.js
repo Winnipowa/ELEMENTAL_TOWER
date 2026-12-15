@@ -23,5 +23,16 @@ function commerce40(){try{return window.parent!==window?window.parent.ETCommerce
 {const old=revive344;revive344=function(...a){const r=old(...a),c=commerce40(),b=$('revive-ad344');if(!c||!b)return r;if(!c.canWatch)b.remove();else if(c.ads){b.textContent='Regarder une publicité · gratuit';b.onclick=async()=>{b.disabled=true;if(await c.rewarded('revive'))ask344('revive-ad');else revive344('Publicité indisponible. Réessayez plus tard.');};}else{const sim=b.onclick;b.onclick=(...x)=>{c.funnel.track('pub-proposee','revive');return sim(...x);};}return r;};}
 // ET-049 : un rempart pour les familles qui n'en avaient pas (Braise et Foudre, Souffle, Écho), avec des gardiens existants.
 PRODUCT_ROLES.pyra=['Tank · feu','430 PV de base ; conserve son sol brûlant.'];PRODUCT_ROLES.cirrus=['Tank · vent','420 PV de base ; conserve son recul.'];PRODUCT_ROLES.cristal=['Tank · gel','420 PV de base ; conserve son gel.'];
+// ET-031 : lisibilité des hordes. Barre de vie seulement sur les ennemis blessés (toujours sur les boss) ; halos allégés au-delà de 20 ennemis.
+{const old=renderEnemies;renderEnemies=function(...a){const r=old(...a);if(!game)return r;enemyLayer.classList.toggle('crowd40',game.enemies.length>20);for(const e of game.enemies)enemyLayer.querySelector('[data-eid="'+e.id+'"]')?.classList.toggle('full40',e.hp>=e.maxHp*.995&&!e.tier40);return r;};}
+// ET-032 : n'écrire dans la page que ce qui change. Réécrire une valeur identique suffit à relancer le calcul des styles.
+function put40(el,v){v=String(v);if(el.textContent!==v)el.textContent=v;}
+function attr40(el,name,v){v=String(v);if(el.getAttribute(name)!==v)el.setAttribute(name,v);}
+function style40(el,name,v){if(el.style.getPropertyValue(name)!==v)el.style.setProperty(name,v);}
+function pct40(f){return Math.round(f*1000)/10+'%';}
+// Fenêtres ouvertes : classes sur <body> au lieu de sélecteurs « body:has(…) », réévalués à chaque ennemi ou effet ajouté.
+function modal40(){const open=n=>!!n&&!n.classList.contains('hidden');document.body.classList.toggle('modal40',[...document.querySelectorAll('.modal-shade,#pauseVeil')].some(open));document.body.classList.toggle('augment40',open($('augmentModal')));
+ const wave=$('waveNowBtn');document.querySelectorAll('.battle-zone').forEach(z=>z.classList.toggle('wave-ready40',!!wave&&z.contains(wave)&&!wave.classList.contains('status')));}
+{const seen=new MutationObserver(modal40);for(const n of document.querySelectorAll('.modal-shade,#pauseVeil,#waveNowBtn'))seen.observe(n,{attributes:true,attributeFilter:['class']});modal40();}
 window.ElementalV40={rules:R40,bossInfo:()=>bossInfo(),protection:e=>enemyProtection344(e)};
 // V40_RUNTIME_END

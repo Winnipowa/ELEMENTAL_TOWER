@@ -3,7 +3,7 @@
 // scripts/build-mobile.mjs sur <html data-et-release>) retire toute simulation : sans fournisseur branché, rien n'est vendu.
 // Brancher un fournisseur : ETCommerce40.useStore({products,purchase}) et ETCommerce40.useAds({rewarded}).
 const KEY='et-funnel40.v1'; // hors préfixe « elemental-tower » : jamais synchronisé ni envoyé
-const STEPS=['boutique-vue','pass-vu','offre-choisie','achat-confirme','achat-refuse','achat-annule','pass-premium','article-premium','pub-proposee','pub-terminee','indisponible'];
+const STEPS=['boutique-vue','pass-vu','offre-choisie','achat-confirme','achat-refuse','achat-annule','achat-attente','pass-premium','article-premium','pub-proposee','pub-terminee','indisponible'];
 const day=()=>new Date().toISOString().slice(0,10);
 export class Funnel{
  constructor(storage){this.storage=storage;this.data=this.read();}
@@ -24,7 +24,7 @@ export class Commerce{
  /** Vrai si le fournisseur réel doit prendre la main à la place de la simulation. */
  get live(){return !!this.store;}
  async purchase(pack){this.funnel.track('offre-choisie',pack);if(!this.store){this.funnel.track('indisponible',pack);return {status:'unavailable'};}
-  let r;try{r=await this.store.purchase(pack);}catch{r={status:'declined'};}const status=['confirmed','cancelled','declined'].includes(r?.status)?r.status:'declined';this.funnel.track({confirmed:'achat-confirme',cancelled:'achat-annule',declined:'achat-refuse'}[status],pack);return {...r,status};}
+  let r;try{r=await this.store.purchase(pack);}catch{r={status:'declined'};}const status=['confirmed','cancelled','declined','pending'].includes(r?.status)?r.status:'declined';this.funnel.track({confirmed:'achat-confirme',cancelled:'achat-annule',declined:'achat-refuse',pending:'achat-attente'}[status],pack);return {...r,status};}
  async rewarded(placement){this.funnel.track('pub-proposee',placement);if(!this.ads)return false;let ok=false;try{ok=await this.ads.rewarded(placement)===true;}catch{}if(ok)this.funnel.track('pub-terminee',placement);return ok;}
 }
 if(typeof document!=='undefined'){
@@ -33,8 +33,8 @@ if(typeof document!=='undefined'){
  let last='';
  const say=t=>{const d=document.createElement('dialog');d.className='card';d.innerHTML='<h2>Boutique</h2><p></p><button class="primary wide">Fermer</button>';d.querySelector('p').textContent=t;d.querySelector('button').onclick=()=>{d.close();d.remove();};document.body.append(d);d.showModal();};
  // Écoute en phase de capture : compte les étapes et, si besoin, remplace la simulation par le vrai fournisseur.
- document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-pack343],[data-credit-pack346],[data-status343],[data-buy-pass343],[data-premium-good343],[data-credit343],[data-test346],[data-qa-run343],[data-qa-unlock347]');if(!b)return;const d=b.dataset,pack=d.pack343||d.creditPack346;
-  if(pack){last=pack;if(!commerce.release&&!commerce.live){funnel.track('offre-choisie',pack);return;}e.preventDefault();e.stopImmediatePropagation();const r=await commerce.purchase(pack);if(r.status==='unavailable')say('Les achats ne sont pas encore disponibles.');else if(r.status==='declined')say('L’achat n’a pas abouti. Aucun débit n’a été effectué par le jeu.');else if(r.status==='confirmed')document.dispatchEvent(new CustomEvent('et-purchase40',{detail:r}));return;}
+ document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-pack343],[data-credit-pack346],[data-status343],[data-buy-pass343],[data-premium-good343],[data-credit343],[data-test346],[data-qa-run343],[data-qa-unlock347],[data-ad-choices40]');if(!b)return;if('adChoices40'in b.dataset)return void commerce.ads?.choices?.()?.catch?.(()=>{});const d=b.dataset,pack=d.pack343||d.creditPack346;
+  if(pack){last=pack;if(!commerce.release&&!commerce.live){funnel.track('offre-choisie',pack);return;}e.preventDefault();e.stopImmediatePropagation();const r=await commerce.purchase(pack);if(r.status==='unavailable')say('Les achats ne sont pas encore disponibles.');else if(r.status==='declined')say('L’achat n’a pas abouti. Aucun débit n’a été effectué par le jeu.');else if(r.status==='pending')say('Paiement en cours de validation. Vos étoiles arriveront dès la confirmation.');else if(r.status==='confirmed')say('Achat confirmé. Vos étoiles premium sont disponibles.');return;}
   if(d.status343)return void funnel.track({confirmed:'achat-confirme',cancelled:'achat-annule',declined:'achat-refuse'}[d.status343],last);
   if('buyPass343'in d)return void funnel.track('pass-premium');if(d.premiumGood343)return void funnel.track('article-premium',d.premiumGood343);
   if(commerce.release){e.preventDefault();e.stopImmediatePropagation();}},true);

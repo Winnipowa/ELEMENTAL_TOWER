@@ -1,0 +1,10 @@
+// V40 — icônes et écrans de lancement des applications, composés depuis l'illustration de Tempest déjà validée. Usage : node scripts/mobile-icons.mjs
+import {readFile,writeFile,readdir} from 'node:fs/promises';import {chromium} from 'playwright';
+const root=new URL('../',import.meta.url),art='data:image/webp;base64,'+(await readFile(new URL('meta/art/galaxy/tempest-r3.webp',root))).toString('base64'),ios='mobile/ios/App/App/Assets.xcassets/',res='mobile/android/app/src/main/res/';
+const b=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE}:{channel:'msedge'}),p=await b.newPage();
+const bg='radial-gradient(circle at 50% 42%,#2b4a86 0,#16264f 48%,#07111f 100%)';
+async function draw(file,w,h,{scale=1.12,back=bg,round=false}={}){await p.setViewportSize({width:w,height:h});const s=Math.min(w,h);await p.setContent(`<style>*{margin:0}body{width:${w}px;height:${h}px;background:transparent;overflow:hidden}div{width:100%;height:100%;position:relative;background:${back};${round?'border-radius:50%':''}}img{width:${s*scale}px;height:${s*scale}px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}</style><div><img src="${art}"></div>`);await p.waitForFunction(()=>document.images[0].complete);await writeFile(new URL(file,root),await p.screenshot({omitBackground:back==='transparent'||round}));}
+await draw(ios+'AppIcon.appiconset/AppIcon-512@2x.png',1024,1024);for(const n of['','-1','-2'])await draw(ios+`Splash.imageset/splash-2732x2732${n}.png`,2732,2732,{scale:.2});
+for(const [d,k]of [['mdpi',1],['hdpi',1.5],['xhdpi',2],['xxhdpi',3],['xxxhdpi',4]]){const m=res+'mipmap-'+d+'/';await draw(m+'ic_launcher.png',48*k,48*k);await draw(m+'ic_launcher_round.png',48*k,48*k,{round:true});await draw(m+'ic_launcher_foreground.png',108*k,108*k,{scale:.72,back:'transparent'});}
+for(const d of await readdir(new URL(res,root)))if(d.startsWith('drawable'))for(const f of await readdir(new URL(res+d,root)))if(f==='splash.png'){const z=await readFile(new URL(res+d+'/'+f,root));await draw(res+d+'/'+f,z.readUInt32BE(16),z.readUInt32BE(20),{scale:.4});}
+await b.close();
