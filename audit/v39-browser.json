@@ -27,7 +27,7 @@
   {
    "name": "ET-060 écran de chargement au lancement puis avant le combat",
    "bootSteps": [
-    0,
+    10,
     25,
     100
    ],
