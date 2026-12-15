@@ -13,6 +13,18 @@ Mise à jour du 15/12/2026, après le playtest Web. Les décisions produit ci-de
 | Évolution du catalogue | Après lancement, enrichir les gardiens, notamment en puissance et spécialisation ; préserver l'intérêt des gardiens existants et surveiller l'équilibrage. |
 | MON-008 | Tirelire et pass quotidien après publication. |
 
+## Précisions du dernier appel
+
+| Sujet | Décision / statut |
+|---|---|
+| Musique | 4 états : accueil, première phase jusqu'à 50, deuxième jusqu'à 100, phase avancée après 100 ; style et frontières exactes à valider. |
+| Âmes | Suppression du produit décidée ; migration et remplacement des possessions/récompenses à définir. |
+| Profil | Bannières personnalisables, icônes de défis progressifs 1–5★ ; instantané du profil à chaque score enregistré. |
+| Classement | Une entrée par partie, anciens profils figés. Proposition de scores artificiels pour créer des repères : recommander des repères IA explicitement identifiés ou un classement de démonstration isolé, sans les confondre avec les vrais joueurs. À arbitrer. |
+| Monnaies | X = combat, Y = récompense gratuite de fin de partie, Z = premium issue d'euros (étoile violette actuelle). Noms et taux à définir. |
+| Sorts | Achat avec l'argent du jeu ; X est l'interprétation de travail pour les sorts en combat, à confirmer. Pas de paiement Z imposé par défaut. |
+| Versus / multijoueur | Report explicite après le MVP, sans échéance. |
+
 ## Arbitrages encore ouverts
 
 | Sujet | Point à décider |
