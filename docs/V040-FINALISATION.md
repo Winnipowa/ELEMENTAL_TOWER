@@ -1,6 +1,6 @@
 # V40 — Changements, mesures et reste à faire
 
-Branche locale `codex/v40-finalisation`. Rien n'est poussé ni publié.
+Branche `codex/v40-finalisation` poussée sur GitHub (commit de référence `ff31bd1`). Aucun déploiement ni compilation lancé à ce stade. Priorité : playtest Web local par le porteur du projet ; compilations iOS et Android reportées pour économiser les ressources.
 
 ## Fait
 
@@ -39,7 +39,7 @@ Sans ralentissement, vague 104 : 67 → 77 images/s. Ces valeurs viennent d'un n
 
 ## Reste
 
-- Essais sur téléphones et première compilation native : voir [V040-PUBLICATION.md](V040-PUBLICATION.md).
+- Playtest Web local en priorité ; essais sur téléphones et première compilation native reportés à une prochaine session : voir [V040-PUBLICATION.md](V040-PUBLICATION.md).
 - Anciennes suites navigateur : 25 échouent car elles attendent des écrans ou valeurs d'avant la V35. Non réparées, remplacées par `recette40`, `release40` et les suites V35 à V39.
 - Reportés après la publication : MON-006, MON-008, ET-018, ET-061 et la migration visuelle complète (ET-048).
 - Décisions : [V040-DECISIONS.md](V040-DECISIONS.md).
