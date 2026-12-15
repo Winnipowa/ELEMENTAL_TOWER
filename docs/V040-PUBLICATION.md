@@ -2,6 +2,8 @@
 
 Rien n'a été déployé, publié ni acheté.
 
+Décision du 15/12/2026 : la branche est sur GitHub (référence `ff31bd1`). Priorité immédiate au playtest Web local, hors ligne si nécessaire. Les compilations Android et iOS sont reportées pour économiser les ressources ; reprendre ensuite les étapes natives ci-dessous.
+
 ## Prêt et vérifié
 
 | Élément | Preuve |
@@ -30,7 +32,7 @@ Aucun fichier de clés de Chamagumi n'a été ouvert.
 
 ## Ordre des opérations
 
-1. **Codemagic** : ajouter le dépôt, lancer `essai-sans-signature`. Il compile l'app iOS pour simulateur et produit un APK à installer sur Android. Il faut d'abord envoyer la branche sur GitHub.
+1. **Codemagic** : ajouter le dépôt, lancer `essai-sans-signature`. Il compile l'app iOS pour simulateur et produit un APK à installer sur Android. La branche est déjà sur GitHub ; compilation reportée.
 2. **Cloudflare**, depuis `hosting/` :
    - `npx wrangler d1 create elemental-tower -c wrangler.api.toml`, puis reporter l'identifiant dans ce fichier ;
    - `npx wrangler d1 migrations apply elemental-tower --remote -c wrangler.api.toml` ;
