@@ -6,7 +6,7 @@ Merci de tester sans demander d'aide : ce qui n'est pas clair nous intéresse au
 
 ## Installer
 
-**Android** : ouvrir le fichier APK sur le téléphone et accepter l'installation depuis cette source. Si Google Play Protect affiche un avertissement, choisir « Installer quand même » : l'application ne vient pas du Play Store. L'application s'installe à part, sans toucher à une autre version. Pour installer un nouvel APK, désinstaller d'abord l'ancien : la progression d'essai est alors perdue.
+**Android** : ouvrir le fichier `Elemental-Tower-essai-54998b4.apk` sur le téléphone et accepter l'installation depuis cette source. Si Google Play Protect affiche un avertissement, choisir « Installer quand même » : l'application ne vient pas du Play Store. L'application s'installe à part, sans toucher à une autre version. Pour installer un nouvel APK, désinstaller d'abord l'ancien : la progression d'essai est alors perdue.
 
 **iPhone** : pas encore disponible.
 
