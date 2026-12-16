@@ -4,3 +4,6 @@ html[data-et-release] :is([data-credit343],[data-test346],.qa343,.qa343-note,[da
 .engine-overlay{box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .engine-overlay>header{padding-top:6px}
 .load39.load39-engine{inset:0;height:auto}
+/* Menus sous la barre d'état du téléphone : l'en-tête descend. */
+html body #app>header{padding-top:calc(12px + env(safe-area-inset-top))!important}
+dialog.ad40{margin:auto}
