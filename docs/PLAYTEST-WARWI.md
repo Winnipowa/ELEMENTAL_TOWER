@@ -6,15 +6,17 @@ Merci de tester sans demander d'aide : ce qui n'est pas clair nous intéresse au
 
 ## Installer
 
-**Android** : ouvrir le fichier `app-debug.apk` sur le téléphone et accepter l'installation depuis cette source. L'application s'installe à part, sans toucher à une autre version. Pour installer un nouvel APK, désinstaller d'abord l'ancien : la progression d'essai est alors perdue.
+**Android** : ouvrir le fichier APK sur le téléphone et accepter l'installation depuis cette source. Si Google Play Protect affiche un avertissement, choisir « Installer quand même » : l'application ne vient pas du Play Store. L'application s'installe à part, sans toucher à une autre version. Pour installer un nouvel APK, désinstaller d'abord l'ancien : la progression d'essai est alors perdue.
 
-**iPhone** : invitation TestFlight, quand elle sera disponible.
+**iPhone** : pas encore disponible.
 
 Le numéro de version est dans Paramètres, « À propos de cette version ». À joindre à chaque retour.
 
 ## Normal dans cette version
 
 L'application fonctionne sans serveur : pas de classement mondial, d'amis ni de compte. Vos parties restent visibles dans Classement, « Mes parties ».
+
+Après une fermeture en plein combat, la partie reprend au début de la vague en cours. Après un premier achat, la vague se lance seule au bout de 18 secondes. Le bouton Retour d'Android met l'application en arrière-plan, sans perdre la partie.
 
 ## Parcours (environ 1 h)
 
