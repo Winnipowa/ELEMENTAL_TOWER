@@ -6,6 +6,8 @@ Décision du 15/12/2026 : la branche est sur GitHub (référence `ff31bd1`). Pri
 
 > **Mise à jour du 16/12** : priorité à une version jouable pour Warwi. Trois flux d'essai, lancés à la main, avec achats simulés : `android-essai` (APK à installer), `ios-simulateur` (contrôle de compilation), `ios-essai` (TestFlight interne). Guide : [PLAYTEST-WARWI.md](PLAYTEST-WARWI.md).
 >
+> **Compilé le 16/12** (commit `9cd1f4e`) : `android-essai` réussi, APK de 84,7 Mo ; `ios-simulateur` réussi. Compteur Codemagic : 133 minutes gratuites utilisées sur 250, quota partagé avec Chamagumi.
+>
 > Pour l'iPhone, il manque la fiche `com.elementaltower.game` dans App Store Connect, son identifiant numérique dans `codemagic.yaml` (`APP_STORE_APPLE_ID`) et un profil de distribution dans Codemagic.
 
 ## Prêt et vérifié
@@ -13,7 +15,7 @@ Décision du 15/12/2026 : la branche est sur GitHub (référence `ff31bd1`). Pri
 | Élément | Preuve |
 |---|---|
 | Version sans outils de test ni achats simulés | `npm run build:mobile`, `tests/release40-browser.mjs` (11 écrans) |
-| Projets natifs iOS et Android (Capacitor 8.5.3, même version que Chamagumi) | `mobile/ios`, `mobile/android`, `npx cap sync` sans erreur. **Jamais compilés** |
+| Projets natifs iOS et Android (Capacitor 8.5.3, même version que Chamagumi) | `mobile/ios`, `mobile/android`, `npx cap sync` sans erreur. Compilés le 16/12 en version d'essai (APK Android, simulateur iOS) ; **jamais lancés sur un téléphone** |
 | API dans le vrai moteur Cloudflare | `wrangler dev` en local : 3 migrations, joueur, compte, boutique. **Jamais déployée** |
 | Application installée reliée à l'API sans cookie | `hosting/worker/native.ts`, `meta/net40.js`, `tests/store40.test.mjs` |
 | Achats vérifiés chez Apple et Google par le serveur | `hosting/worker/billing.ts`, magasins simulés dans les tests |
