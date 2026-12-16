@@ -1,11 +1,7 @@
 import './engine/rules347.js';
-import './engine/souls345.js';
-export const SOULS=[
- {id:'glint',name:'Étincelle',image:'./art/cosmetics/soul-glint.webp',text:ET345.get('glint').description},
- {id:'azure',name:'Azurine',image:'./art/cosmetics/soul-azure.webp',text:ET345.get('azure').description},
- {id:'bloom',name:'Pétaline',image:'./art/cosmetics/soul-bloom.webp',text:ET345.get('bloom').description},
- {id:'comet',name:'Comète',image:'./art/cosmetics/soul-comet.webp',text:ET345.get('comet').description}
-];
+
+// V40 : les âmes sont retirées du jeu. Noms conservés pour l'historique des joueurs qui en possédaient (aucun effet).
+export const LEGACY_SOULS={'soul-azure':'Azurine','soul-bloom':'Pétaline','soul-comet':'Comète'};
 export const MAPS=[
  {id:'night',board:'foret-v1',name:'Clairière des gardiens',image:'./art/galaxy/sanctuary-forest.png',text:'La carte de base. Une clairière sobre, huit socles le long d’un chemin de pierre.'},
  {id:'jade',board:'starlit-v1',name:'Lagune cosmique',image:'./art/galaxy/sanctuary-jade.png',text:'Une apparence turquoise de l’ancien terrain (Jardin stellaire), avec son propre parcours.'},
@@ -13,9 +9,6 @@ export const MAPS=[
  {id:'dusk',board:'crepuscule-v1',name:'Vallée du crépuscule',image:'./art/galaxy/sanctuary-dusk.png',text:'La seconde carte de base. Une vallée de pierre violette au crépuscule, offerte.'}
 ];
 export const COSMETIC_GOODS=[
- {id:'soul-azure',cosmetic:'soul-azure',kind:'soul',value:'azure',cost:250,label:'Azurine',text:SOULS[1].text,image:SOULS[1].image},
- {id:'soul-bloom',cosmetic:'soul-bloom',kind:'soul',value:'bloom',cost:350,label:'Pétaline',text:SOULS[2].text,image:SOULS[2].image},
- {id:'soul-comet',cosmetic:'soul-comet',kind:'soul',value:'comet',cost:450,label:'Comète',text:SOULS[3].text,image:SOULS[3].image},
  {id:'map-jade',cosmetic:'map-jade',kind:'map',value:'jade',cost:650,label:'Lagune cosmique',text:MAPS[1].text,image:MAPS[1].image},
  {id:'map-dawn',cosmetic:'map-dawn',kind:'map',value:'dawn',cost:800,label:'Ruines de comète',text:MAPS[2].text,image:MAPS[2].image},
  {id:'map-dusk',cosmetic:'map-dusk',kind:'map',value:'dusk',cost:0,label:'Vallée du crépuscule',text:MAPS[3].text,image:MAPS[3].image},
@@ -30,5 +23,4 @@ export const COSMETIC_GOODS=[
 ];
 export const UNLOCKS=globalThis.ET347.UNLOCKS;
 export function nextUnlock(j){return [...UNLOCKS].sort((a,b)=>a.wave-b.wave).find(g=>!j.state.guardians.includes(g.id))||null;}
-export const soulOf=j=>SOULS.find(s=>s.id===j.state.soul)||SOULS[0];
 export const mapOf=j=>MAPS.find(m=>m.id===j.state.skin)||MAPS[0];

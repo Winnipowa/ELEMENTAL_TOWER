@@ -40,7 +40,7 @@ export function mapEntries(j){const goods=Object.fromEntries(COSMETIC_GOODS.filt
   .sort((a,b)=>(a.cost?1:0)-(b.cost?1:0)||a.cost-b.cost);}
 const cover346=e=>e.id==='night'?'./art/galaxy/sanctuary-night.png':e.id==='dusk'?'./art/galaxy/sanctuary-dusk-cover.webp':e.image;
 export function mapCard(e){const price=e.state==='buy'?'★ '+num(e.cost):e.state==='equipped'?'En jeu':e.cost?'Possédée':'Gratuite';
- return '<button type="button" class="map32-card s-'+e.state+(e.cost?' paid':' base')+'" data-map-preview="'+e.id+'" style="--ink:'+e.style.ink+'" aria-label="'+esc(e.name+' · '+STATE_LABEL[e.state]+(e.state==='buy'?' · '+e.cost+' étoiles':'')+' · ouvrir l’aperçu')+'">'+
+ return '<button type="button" class="map32-card s-'+e.state+(e.cost?' paid':' base')+'" data-map-preview="'+e.id+'" style="--ink:'+e.style.ink+'" aria-label="'+esc(e.name+' · '+STATE_LABEL[e.state]+(e.state==='buy'?' · '+e.cost+' Fragments':'')+' · ouvrir l’aperçu')+'">'+
   '<img class="map32-art" src="'+esc(cover346(e))+'" alt="" loading="lazy" decoding="async">'+stateBadge(e.state)+
   '<span class="map32-foot"><strong>'+esc(e.name)+'</strong><small><b>'+esc(price)+'</b></small></span></button>';}
 export function mapsSection(j){return '<section class="shop23-category map32-section" id="maps32"><h2>Cartes du monde</h2><p>Des décors à collectionner. Aucun bonus de puissance.</p><div class="map32-grid">'+mapEntries(j).map(mapCard).join('')+'</div></section>';}
@@ -56,7 +56,7 @@ function terrainHTML(m,b){if(!b)return '';const top=typeof b.imageTop==='number'
 function mapActions(e,j,confirm){const coins=j.state.coins||0,writable=j.writable!==false;
  if(e.equipped)return '<p class="m32-status">'+stateBadge('equipped')+' Cette carte est utilisée pour vos prochaines parties.</p><button type="button" class="m32-primary" disabled>Équipée</button>';
  if(e.owned)return '<p class="m32-status">'+stateBadge(e.cost?'owned':'free')+' Déjà dans votre collection.</p><button type="button" class="m32-primary" data-m32-action="equip" data-m32-focus'+(writable?'':' disabled')+'>Équiper cette carte</button>';
- if(coins<e.cost)return '<p class="m32-status">'+stateBadge('buy')+' Il vous manque <b>★ '+num(e.cost-coins)+'</b> (solde ★ '+num(coins)+').</p><button type="button" class="m32-primary" data-m32-action="topup">Ajouter des crédits</button><a class="m32-link" href="#/missions">Gagner des étoiles avec les quêtes ›</a>';
+ if(coins<e.cost)return '<p class="m32-status">'+stateBadge('buy')+' Il vous manque <b>★ '+num(e.cost-coins)+'</b> (solde ★ '+num(coins)+').</p><button type="button" class="m32-primary" data-m32-action="topup">Ajouter des crédits</button><a class="m32-link" href="#/missions">Gagner des Fragments avec les quêtes ›</a>';
  if(confirm)return '<p class="m32-status warn">Confirmer l’achat ? <b>★ '+num(e.cost)+'</b> seront débitées (solde après achat : ★ '+num(coins-e.cost)+').</p><div class="m32-row"><button type="button" class="m32-secondary" data-m32-action="cancel">Annuler</button><button type="button" class="m32-primary" data-m32-action="confirm" data-m32-focus'+(writable?'':' disabled')+'>Confirmer · ★ '+num(e.cost)+'</button></div>';
  return '<p class="m32-status">'+stateBadge('buy')+' Solde : ★ '+num(coins)+'</p><button type="button" class="m32-primary" data-m32-action="buy" data-m32-focus'+(writable?'':' disabled')+'>Acheter · ★ '+num(e.cost)+'</button>';}
 /**

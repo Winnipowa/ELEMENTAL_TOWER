@@ -30,7 +30,7 @@ function economyPaint(){
 function openForge(){
  if(!chaosActive()||game.finished||game.paused||game.augmentPending||!game.board.some(Boolean))return false;
  const n=game.forgeBuys||0,price=ECONOMY.forgeCost(n);if(n>=1000||game.gold<price){toast('Il faut '+price+' or pour forger un augment.');return false;}
- if(!game.forgeOffer)game.forgeOffer={ids:CHAOS.offers(game.augmentRng,game.chaosAugments,boardIds(),CATALOG,journeyAugments(),game.wave),price};
+ if(!game.forgeOffer)game.forgeOffer={ids:CHAOS.offers(game.augmentRng,game.chaosAugments,boardIds(),CATALOG,journeyAugments(),game.wave),price,wave:game.wave};
  game.forgeReturnPrep=game.prep;game.augmentPending={afterWave:game.completedWaves,ids:game.forgeOffer.ids.slice(),kind:'forge',price};renderAugmentModal();$('augmentModal').classList.remove('hidden');$('augmentModal').querySelector('[data-aug]')?.focus();chaosSave();economyPaint();return true;
 }
 function cancelForge(){if(game?.augmentPending?.kind!=='forge')return;game.augmentPending=null;game.prep=game.forgeReturnPrep??18;$('augmentModal').classList.add('hidden');chaosSave();economyPaint();forgeButton.focus();}

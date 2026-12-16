@@ -3,7 +3,7 @@ html body #battle #stage{isolation:isolate}
 html body #battle #stage>#board,html body #battle #stage>#enemies,html body #battle #stage>#family30-fx{z-index:auto!important;isolation:auto!important;filter:none!important;opacity:1!important;transform:none!important}
 html body #battle #stage #board>.board-slot,html body #battle #stage #enemies>.enemy,html body #battle #stage #family30-fx>:is(.f30-sentinel,.f30-summon,.f30-ghost){z-index:var(--depth347,100)!important}
 html body #battle #stage #family30-fx>:not(.f30-sentinel,.f30-summon,.f30-ghost){z-index:1200!important}
-html body #battle #stage>:is(#fx,#combat-feedback,#gold-feedback342,#vitals32,#family30-marks,#family30-stars,#player-soul,#nexus-impact346,.sanct-life){z-index:1210!important}
+html body #battle #stage>:is(#fx,#combat-feedback,#gold-feedback342,#vitals32,#family30-marks,#family30-stars,#nexus-impact346,.sanct-life){z-index:1210!important}
 html body #battle #stage>#vitals32{z-index:1220!important}html body #battle #stage>#gold-feedback342{z-index:1230!important}
 html body #battle #stage #board>.range-ring{z-index:6!important}
 html body #battle.paused #stage #board>.board-slot{filter:grayscale(.85) brightness(.7)}

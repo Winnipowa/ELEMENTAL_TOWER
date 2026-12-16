@@ -1,5 +1,7 @@
 import "./engine/rules344.js";
-import {COSMETIC_GOODS,SOULS,MAPS,UNLOCKS} from './cosmetics.js';
+import {COSMETIC_GOODS,LEGACY_SOULS,MAPS,UNLOCKS} from './cosmetics.js';
+import {CUR,AD_REWARD,STAR_REWARDS,guardianOffer,elementPack,emptyMastery,validMastery,addTally,challengeById,starsOf} from './progress40.js';
+const Y=CUR.Y.name;
 export const JOURNEY_KEY='elemental-tower.journey.v1';
 export const GATED=UNLOCKS.map(g=>g.id);
 export const QUESTS=[
@@ -15,19 +17,19 @@ export const QUESTS=[
  ...[10,25,50,80,100].map((target,i)=>({id:'p-wave-'+target,period:'career',title:'Atteindre la vague '+target,metric:'bestWave',target,coins:[50,100,150,200,250][i]}))
 ];
 export const REWARDS=[
- {coins:100,label:'100 étoiles'}, {coins:150,label:'150 étoiles'},
- {coins:150,label:'150 étoiles'}, {augment:'gale-force',label:'Pouvoir · Vent porteur'},
- {cosmetic:'soul-bloom',label:'Âme · Pétaline'}, {coins:200,label:'200 étoiles'},
+ {coins:100,label:`100 ${Y}`}, {coins:150,label:`150 ${Y}`},
+ {coins:150,label:`150 ${Y}`}, {augment:'gale-force',label:'Pouvoir · Vent porteur'},
+ {cosmetic:'banner-grove',label:'Bannière · Jardin des astres'}, {coins:200,label:`200 ${Y}`},
  {cosmetic:'banner-tide',label:'Bannière · Marée astrale'}, {augment:'wildfire',label:'Pouvoir · Sève ardente'},
- {coins:250,label:'250 étoiles'}, {cosmetic:'soul-comet',label:'Âme · Comète'},
- {coins:300,label:'300 étoiles'}, {cosmetic:'banner-crown',label:'Bannière · Couronne stellaire'}
+ {coins:250,label:`250 ${Y}`}, {cosmetic:'banner-ember',label:'Bannière · Braise céleste'},
+ {coins:300,label:`300 ${Y}`}, {cosmetic:'banner-crown',label:'Bannière · Couronne stellaire'}
 ];
 export const GOODS=COSMETIC_GOODS;
 // Local playtest only. No payment provider, real currency or account billing.
 export const PREMIUM_PRICE=500;
-export const PREMIUM_REWARDS=[100,150,200,250,300,350,400,450,500,550,600,750].map((coins,i)=>({coins,label:`${coins} étoiles`,...(i===3?{cosmetic:'banner-moon'}:i===7?{cosmetic:'banner-nebula'}:i===11?{cosmetic:'banner-dawn'}:{})}));
+export const PREMIUM_REWARDS=[100,150,200,250,300,350,400,450,500,550,600,750].map((coins,i)=>({coins,label:`${coins} ${Y}`,...(i===3?{cosmetic:'banner-moon'}:i===7?{cosmetic:'banner-nebula'}:i===11?{cosmetic:'banner-dawn'}:{})}));
 export const PACKS=[{id:'small',amount:300,price:'2,99 €'},{id:'medium',amount:700,price:'4,99 €'},{id:'large',amount:1600,price:'9,99 €'}];
-export const PREMIUM_GOODS=[{id:'exchange-500',price:100,coins:500,label:'500 étoiles de jeu'},{id:'exchange-2500',price:400,coins:2500,label:'2 500 étoiles de jeu'},{id:'premium-comet',price:150,cosmetic:'soul-comet',label:'Âme · Comète'},{id:'premium-nebula',price:120,cosmetic:'banner-nebula',label:'Bannière · Nébuleuse'}];
+export const PREMIUM_GOODS=[{id:'exchange-500',price:100,coins:500,label:`500 ${Y}`},{id:'exchange-2500',price:400,coins:2500,label:`2 500 ${Y}`},{id:'premium-nebula',price:120,cosmetic:'banner-nebula',label:'Bannière · Nébuleuse'}];
 const economyDefault=()=>({balance:0,pass:false,claims:[],ledger:[],qa:false});
 
 const zero=()=>({played:0,waves:0,wins:0,deepRuns:0,fusions:0,kills:0,bosses:0,combatGold:0,bestGold:0});
@@ -36,19 +38,24 @@ export function periods(now=new Date()){
  const day=get('year')+'-'+get('month')+'-'+get('day'),date=new Date(day+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
  return {day,week:date.toISOString().slice(0,10)};
 }
-export function freshJourney(veteran=false,now=new Date()){return {schema:1,revision:0,premium:economyDefault(),coins:0,xp:0,bestWave:0,soul:'glint',skin:'night',cosmeticVersion:1,guardians:veteran?['helia','sylvar','lyra']:[],augments:[],cosmetics:veteran?['map-jade','map-dawn']:[],equipped:'',claims:[],careerClaims:[],quests:{...Object.fromEntries(Object.entries(periods(now)).map(([key,id])=>[key,{id,stats:zero(),claims:[]}]))},runs:{}};}
+export function freshJourney(veteran=false,now=new Date()){return {schema:1,revision:0,premium:economyDefault(),coins:0,xp:0,bestWave:0,skin:'night',mastery:emptyMastery(),icon:'',adDay:{id:'',n:0},cosmeticVersion:1,guardians:veteran?['helia','sylvar','lyra']:[],augments:[],cosmetics:veteran?['map-jade','map-dawn']:[],equipped:'',claims:[],careerClaims:[],quests:{...Object.fromEntries(Object.entries(periods(now)).map(([key,id])=>[key,{id,stats:zero(),claims:[]}]))},runs:{}};}
 export function validateJourney(s){
  if(!s||s.schema!==1||![s.revision,s.coins,s.xp,s.bestWave].every(n=>Number.isSafeInteger(n)&&n>=0)||!s.quests||!s.runs||Array.isArray(s.runs)||typeof s.runs!=='object'||Object.keys(s.runs).length>2000)throw Error('Progression incompatible');
  const e=s.premium;if(e!==undefined&&(!e||!Number.isSafeInteger(e.balance)||e.balance<0||typeof e.pass!=='boolean'||typeof e.qa!=='boolean'||!Array.isArray(e.claims)||new Set(e.claims).size!==e.claims.length||e.claims.some(n=>!Number.isInteger(n)||n<1||n>12)||(!e.pass&&e.claims.length)||!Array.isArray(e.ledger)||e.ledger.length>2000||new Set(e.ledger.map(t=>t.id)).size!==e.ledger.length||e.ledger.some(t=>typeof t.id!=='string'||!['confirmed','cancelled','declined'].includes(t.status)||!Number.isSafeInteger(t.delta))))throw Error('Économie test incompatible');
  for(const [key,allowed] of [['guardians',GATED],['augments',['gale-force','wildfire']],['cosmetics',GOODS.map(g=>g.cosmetic)],['claims',REWARDS.map((_,i)=>i+1)]])if(!Array.isArray(s[key])||new Set(s[key]).size!==s[key].length||s[key].some(v=>!allowed.includes(v)))throw Error('Récompenses invalides');
- if(!SOULS.some(x=>x.id===s.soul)||!MAPS.some(x=>x.id===s.skin)||s.soul!=='glint'&&!s.cosmetics.includes('soul-'+s.soul)||!['night','dusk'].includes(s.skin)&&!s.cosmetics.includes('map-'+s.skin))throw Error('Apparence invalide');
+ if(s.legacySouls!==undefined&&(!Array.isArray(s.legacySouls)||s.legacySouls.some(id=>!LEGACY_SOULS[id]))||!validMastery(s.mastery)||typeof s.icon!=='string'||s.icon.length>60||!s.adDay||!Number.isSafeInteger(s.adDay.n)||s.adDay.n<0)throw Error('Profil invalide');
+ if(!MAPS.some(x=>x.id===s.skin)||!['night','dusk'].includes(s.skin)&&!s.cosmetics.includes('map-'+s.skin))throw Error('Apparence invalide');
  if(s.careerClaims!==undefined&&(!Array.isArray(s.careerClaims)||new Set(s.careerClaims).size!==s.careerClaims.length||s.careerClaims.some(id=>!QUESTS.some(q=>q.period==='career'&&q.id===id))))throw Error('Quêtes de progression invalides');
  if(s.equipped!==''&&!s.cosmetics.includes(s.equipped))throw Error('Bannière invalide');
  for(const period of ['day','week']){const p=s.quests[period];if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p.id)||!p.stats||Object.keys(zero()).some(k=>!Number.isSafeInteger(p.stats[k])||p.stats[k]<0)||!Array.isArray(p.claims)||new Set(p.claims).size!==p.claims.length||p.claims.some(id=>!QUESTS.some(q=>q.id===id&&q.period===period)))throw Error('Quêtes invalides');}
  for(const r of Object.values(s.runs))if(!r||![r.waves,r.fusions].every(n=>Number.isSafeInteger(n)&&n>=0)||typeof r.final!=='boolean')throw Error('Partie invalide');return s;
 }
+// V40 : retrait des âmes sans perte silencieuse. Les âmes possédées quittent l'inventaire actif et restent listées dans
+// `legacySouls` (compensation à décider) ; `soulNotice` affiche une seule fois l'information au joueur.
+function migrate40(s){const had=(s.cosmetics||[]).filter(id=>LEGACY_SOULS[id]);if(had.length){s.legacySouls=[...new Set([...(s.legacySouls||[]),...had])];s.cosmetics=s.cosmetics.filter(id=>!LEGACY_SOULS[id]);s.soulNotice=true;}delete s.soul;if(LEGACY_SOULS[s.equipped])s.equipped='';
+ s.mastery??=emptyMastery();s.icon??='';s.adDay??={id:'',n:0};return s;}
 export class Journey{
- constructor(storage,{veteran=false,now=()=>new Date()}={}){this.storage=storage;this.now=now;this.raw=null;this.state=freshJourney(veteran,now());this.writable=false;this.message='';try{this.raw=storage.getItem(JOURNEY_KEY);if(this.raw!==null){const s=JSON.parse(this.raw);s.careerClaims??=[];for(const period of ['day','week'])if(s.quests?.[period]?.stats)for(const k of Object.keys(zero()))s.quests[period].stats[k]??=0;s.premium??=economyDefault();s.bestWave??=Math.max(0,...Object.values(s.runs||{}).map(r=>r.waves||0));s.soul??='glint';s.skin??='night';if(!s.cosmeticVersion){s.cosmetics=[...new Set([...(s.cosmetics||[]),'map-jade','map-dawn'])];s.cosmeticVersion=1;}for(const g of UNLOCKS)if(s.bestWave>=g.wave&&!s.guardians.includes(g.id))s.guardians.push(g.id);this.state=validateJourney(s);}this.writable=true;if(!this.state.rewardVersion){const next=structuredClone(this.state);next.rewardVersion=1;for(const run of Object.values(next.runs)){const paid=run.final&&run.waves>0?run.waves*2+10:0;run.stars=paid;next.coins+=paid;}this.save(next);}this.refresh();}catch{this.message='Progression inaccessible : vos données sont conservées.';}}
+ constructor(storage,{veteran=false,now=()=>new Date()}={}){this.storage=storage;this.now=now;this.raw=null;this.state=freshJourney(veteran,now());this.writable=false;this.message='';try{this.raw=storage.getItem(JOURNEY_KEY);if(this.raw!==null){const s=JSON.parse(this.raw);s.careerClaims??=[];for(const period of ['day','week'])if(s.quests?.[period]?.stats)for(const k of Object.keys(zero()))s.quests[period].stats[k]??=0;s.premium??=economyDefault();s.bestWave??=Math.max(0,...Object.values(s.runs||{}).map(r=>r.waves||0));migrate40(s);s.skin??='night';if(!s.cosmeticVersion){s.cosmetics=[...new Set([...(s.cosmetics||[]),'map-jade','map-dawn'])];s.cosmeticVersion=1;}for(const g of UNLOCKS)if(s.bestWave>=g.wave&&!s.guardians.includes(g.id))s.guardians.push(g.id);this.state=validateJourney(s);}this.writable=true;if(!this.state.rewardVersion){const next=structuredClone(this.state);next.rewardVersion=1;for(const run of Object.values(next.runs)){const paid=run.final&&run.waves>0?run.waves*2+10:0;run.stars=paid;next.coins+=paid;}this.save(next);}this.refresh();}catch{this.message='Progression inaccessible : vos données sont conservées.';}}
  save(next){if(!this.writable)return false;try{if(this.storage.getItem(JOURNEY_KEY)!==this.raw){this.writable=false;this.message='Progression modifiée dans un autre onglet. Rechargez.';return false;}next.revision=this.state.revision+1;validateJourney(next);const raw=JSON.stringify(next);this.storage.setItem(JOURNEY_KEY,raw);this.raw=raw;this.state=next;this.message='Progression enregistrée.';return true;}catch{this.message='Enregistrement impossible. Aucun achat ni récompense validé.';return false;}}
  refresh(){const s=structuredClone(this.state),p=periods(this.now());let changed=false;for(const key of ['day','week'])if(p[key]>s.quests[key].id){s.quests[key]={id:p[key],stats:zero(),claims:[]};changed=true;}return changed?this.save(s):true;}
  // Cumulative values per session prevent duplicate XP when a saved run is resumed.
@@ -59,7 +66,7 @@ export class Journey{
  const metric=k=>Math.min(1e12,Math.max(0,Math.floor(Number(r.runStats?.[k])||0))),bosses=metric('bossKills349'),combatGold=metric('combatGold349'),bestGold=metric('bestGold349');
  const gain={played,waves,wins,deepRuns:played&&r.mode==='endless'&&r.wavesCleared>=25?1:0,fusions:fusion,kills:0,bosses:Math.max(0,bosses-(old.bosses||0)),combatGold:Math.max(0,combatGold-(old.combatGold||0))};for(const p of Object.values(s.quests)){for(const key of Object.keys(gain))p.stats[key]+=gain[key];p.stats.bestGold=Math.max(p.stats.bestGold,bestGold);}
  s.bestWave=Math.max(s.bestWave,r.wavesCleared);for(const g of UNLOCKS)if(s.bestWave>=g.wave&&!s.guardians.includes(g.id))s.guardians.push(g.id);
- const earned=final?Math.max(0,r.wavesCleared*2+played*10+wins*20-(old.stars||0)):0;s.coins+=earned;s.lastReward={session,coins:earned};s.xp+=waves*3+fusion*2+played*20+wins*50;s.runs[session]={waves:Math.max(old.waves,r.wavesCleared),fusions:old.fusions+fusion,final,stars:(old.stars||0)+earned,bosses:Math.max(old.bosses||0,bosses),combatGold:Math.max(old.combatGold||0,combatGold)};
+ const earned=final?Math.max(0,r.wavesCleared*2+played*10+wins*20-(old.stars||0)):0;s.coins+=earned;s.lastReward={session,coins:earned};s.xp+=waves*3+fusion*2+played*20+wins*50;const tally=r.tally40?{kinds:r.tally40.kinds,guardians:r.tally40.guardians,spells:r.tally40.spells,skills:metric('skillsCast'),waves:r.wavesCleared}:null;if(tally)addTally(s.mastery,tally,old.tally);else s.mastery.waves+=waves;s.runs[session]={...(final||!tally?{}:{tally}),waves:Math.max(old.waves,r.wavesCleared),fusions:old.fusions+fusion,final,stars:(old.stars||0)+earned,bosses:Math.max(old.bosses||0,bosses),combatGold:Math.max(old.combatGold||0,combatGold)};
  if(Object.keys(s.runs).length>2000)delete s.runs[Object.keys(s.runs)[0]];
  return this.save(s);
  }
@@ -94,6 +101,17 @@ export class Journey{
  claimPass(level){if(!Number.isInteger(level)||level<1||level>REWARDS.length||this.state.xp<level*100||this.state.claims.includes(level))return false;const s=structuredClone(this.state);s.claims.push(level);this.award(s,REWARDS[level-1]);return this.save(s);}
  owns(g){return g.guardian?this.state.guardians.includes(g.guardian):this.state.cosmetics.includes(g.cosmetic);}
  buy(id){const g=GOODS.find(g=>g.id===id);if(!g||this.owns(g)||this.state.coins<g.cost)return false;const s=structuredClone(this.state);s.coins-=g.cost;this.award(s,g);return this.save(s);}
- equip(id){if(!['','soul-glint','map-night','map-dusk'].includes(id)&&!this.state.cosmetics.includes(id))return false;const s=structuredClone(this.state),g=GOODS.find(g=>g.id===id);if(id==='soul-glint'||g?.kind==='soul')s.soul=g?.value||'glint';else if(id==='map-night'||id==='map-dusk'||g?.kind==='map')s.skin=g?.value||(id==='map-dusk'?'dusk':'night');else s.equipped=id;return this.save(s);}
+ equip(id){if(!['','map-night','map-dusk'].includes(id)&&!this.state.cosmetics.includes(id))return false;const s=structuredClone(this.state),g=GOODS.find(g=>g.id===id);if(id==='map-night'||id==='map-dusk'||g?.kind==='map')s.skin=g?.value||(id==='map-dusk'?'dusk':'night');else s.equipped=id;return this.save(s);}
+ dismissSoulNotice(){if(!this.state.soulNotice)return true;const s=structuredClone(this.state);delete s.soulNotice;return this.save(s);}
+ // ---- Déblocages permanents. Fragments (gagnés) ou Cristaux (premium) : jamais l'un converti en silence dans l'autre.
+ buyGuardian40(id,currency,tx){const g=guardianOffer(id);if(!g||this.state.guardians.includes(id))return false;if(currency==='Y'){if(this.state.coins<g.Y)return false;const s=structuredClone(this.state);s.coins-=g.Y;s.guardians.push(id);return this.save(s);}return currency==='Z'&&this.premiumTransaction(tx,'Gardien · '+g.name,-g.Z,s=>{s.guardians.push(id);});}
+ buyElementPack40(family,guardians,tx){const p=elementPack(family,guardians,this.state.guardians);if(!p||!p.missing.length)return false;return this.premiumTransaction(tx,'Pack élémentaire · '+family,-p.price,s=>{for(const g of p.missing)s.guardians.push(g.id);});}
+ adLeft40(){this.refresh();const day=periods(this.now()).day;return this.state.adDay.id===day?Math.max(0,AD_REWARD.perDay-this.state.adDay.n):AD_REWARD.perDay;}
+ rewardAd40(){if(this.adLeft40()<1)return false;const s=structuredClone(this.state),day=periods(this.now()).day;s.adDay={id:day,n:(s.adDay.id===day?s.adDay.n:0)+1};s.coins+=AD_REWARD.amount;return this.save(s);}
+ // ---- Maîtrises et identité de profil (cosmétique).
+ claimMastery40(id,guardians){const c=challengeById(id,guardians);if(!c)return false;const s=structuredClone(this.state),from=s.mastery.claims[id]||0,to=starsOf(c,s.mastery);if(to<=from)return false;for(let i=from;i<to;i++)s.coins+=STAR_REWARDS[i];s.mastery.claims[id]=to;return this.save(s);}
+ equipIcon40(id,guardians){if(id!==''){const c=challengeById(id,guardians);if(!c||starsOf(c,this.state.mastery)<1)return false;}const s=structuredClone(this.state);s.icon=id;return this.save(s);}
+ /** Instantané joint à chaque score : ce que le joueur portait au moment où la partie se termine. */
+ snapshot40(guardians){const c=challengeById(this.state.icon,guardians);return {banner:this.state.equipped,icon:c?this.state.icon:'',iconLevel:c?starsOf(c,this.state.mastery):0};}
  syncCareer(runs=[]){const best=Math.max(this.state.bestWave,0,...runs.map(r=>r.wavesCleared||0)),missing=UNLOCKS.filter(g=>best>=g.wave&&!this.state.guardians.includes(g.id));if(best===this.state.bestWave&&!missing.length)return false;const s=structuredClone(this.state);s.bestWave=best;for(const g of missing)s.guardians.push(g.id);return this.save(s);}
 }

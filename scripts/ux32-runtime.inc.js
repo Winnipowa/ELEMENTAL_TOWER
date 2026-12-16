@@ -157,8 +157,7 @@ const N32={guard:0,nexus:null};
 function n32Px(el,prop,val){el.style.setProperty(prop,val,'important');}
 function n32Layout(){const z=$('battleZone'),st=$('stage');if(!z||!st||!game||L32off)return;const Z=z.getBoundingClientRect(),S=st.getBoundingClientRect();if(!S.width||!Z.width)return;
  const M=MAP15.sanctuary,nx=S.left-Z.left+S.width*M.x/W,ny=S.top-Z.top+S.height*M.y/H,G=Math.max(32,S.width*.105),life=$('sanctLife'),L=life&&life.parentElement===z?life.getBoundingClientRect().height:0;N32.guard=G;N32.nexus={x:nx,y:ny};
- const soul=document.getElementById('player-soul');let soulLeft=nx-G;
- if(soul){const sw=soul.offsetWidth||34,sh=soul.offsetHeight||40,cx=nx-G-sw/2;soulLeft=cx-sw/2;n32Px(soul,'left',(cx-(S.left-Z.left))+'px');n32Px(soul,'top',(Z.height-L-2-(S.top-Z.top))+'px');soul.classList.add('soul32');}
+ const soulLeft=nx-G;
  const powers=document.getElementById('run-powers');const side=z.querySelector('.side344');if(side){for(const [id,hide,width,left,right] of [['run-powers','hide-augments344','41%','5px','auto'],['defense-synergies','hide-families344','53%','auto','5px']]){const el=document.getElementById(id);if(!el)continue;for(const [prop,val] of Object.entries({display:z.classList.contains(hide)?'none':'grid',width,'max-width':width,left,right,bottom:(L+33)+'px',top:'auto','max-height':'38%','overflow-y':'auto','grid-template-columns':id==='defense-synergies'?'repeat(2,minmax(0,1fr))':'repeat(5,minmax(0,1fr))'}))n32Px(el,prop,val);if(id==='defense-synergies')el.classList.add('fam32');}}else if(powers){n32Px(powers,'left','6px');n32Px(powers,'right','auto');n32Px(powers,'width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'max-width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'bottom',(L+3)+'px');n32Px(powers,'top','auto');}
  const fam=document.getElementById('defense-synergies');if(!side&&fam&&fam.parentElement===z){n32Px(fam,'display','grid');n32Px(fam,'right','6px');n32Px(fam,'width','auto');n32Px(fam,'bottom',(L+3)+'px');n32Px(fam,'overflow-y','hidden');fam.classList.add('fam32');
   // Plusieurs dispositions possibles, toutes à droite de la zone protégée ; on garde la première où toutes les familles
@@ -174,7 +173,7 @@ function n32Layout(){const z=$('battleZone'),st=$('stage');if(!z||!st||!game||L3
  // Atténuation des effets au-dessus du Nexus (masque radial, ~30 % d'opacité dans la zone protégée).
  const R=G*.95;for(const el of [document.querySelector('.vfx31-front'),document.querySelector('.vfx31-back'),$('fx'),$('family30-fx')]){if(!el)continue;const B=el.getBoundingClientRect();if(!B.width)continue;const x=nx+Z.left-B.left,y=ny+Z.top-B.top,mask='radial-gradient(circle at '+x.toFixed(1)+'px '+y.toFixed(1)+'px, rgba(0,0,0,.3) 0, rgba(0,0,0,.3) '+R.toFixed(1)+'px, #000 '+(R+16).toFixed(1)+'px)';if(el.style.maskImage!==mask){el.style.maskImage=mask;el.style.webkitMaskImage=mask;}}}
 {const old=layoutStage;layoutStage=function(...a){const r=old(...a);try{n32Layout();v32Dirty=true;}catch(e){console.warn(e);}return r;};}
-{const old=soulPaint;soulPaint=function(...a){const r=old(...a);try{n32Layout();}catch(e){}return r;};}
+
 {const old=redraw;redraw=function(...a){const r=old(...a);try{n32Layout();v32Dirty=true;v32Sync();}catch(e){console.warn(e);}return r;};}
 {const ro=new ResizeObserver(()=>{try{n32Layout();}catch(e){}});const z=$('battleZone');if(z)ro.observe(z);const f=document.getElementById('defense-synergies');if(f)ro.observe(f);}
 // Synchronisation à chaque image (léger : 8 emplacements au plus).

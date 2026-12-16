@@ -5,6 +5,7 @@ import './engine/fusion-augments.js';
 import './engine/chaos-rules.js';
 import './engine/defense-rules.js';
 import './engine/galaxy-rules.js';
+import './engine/combat40.js';
 export const Chaos=globalThis.ElementalChaos;
 export const CHAOS_PREF_KEY='elemental-tower.chaos.settings.v1';
 export function checkpointInfo(storage,known){try{const raw=storage.getItem(Chaos.CHECKPOINT_KEY);if(raw===null)return null;return Chaos.checkpoint(JSON.parse(raw),known);}catch{return null;}}

@@ -29,15 +29,41 @@ const whole=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 export function scoreOf(r){const kills=r?.runStats?.kills??0,fusions=r?.runStats?.fusions??0;
  if(!whole(r?.wavesCleared,1e6)||!whole(r.durationSeconds,1e8)||!['victory','defeat','abandoned'].includes(r.outcome))throw Error('Résultat invalide');
  if(!whole(kills,1e9)||!whole(fusions,1e6))throw Error('Mesures invalides');
- if(r.assisted)throw Error('Partie assistée : hors classement');
  const S=SCORE_RULES,w=r.wavesCleared;
  if(r.durationSeconds<w*S.minSecondsPerWave||kills>w*S.killsPerWave+S.killsBase||fusions>w*S.fusionsPerWave+S.fusionsBase)throw Error('Résultat impossible');
  return w*10000+Math.min(9999,kills*10+fusions*20);}
+// V40 : le classement contient UNE entrée par partie valide. Chaque entrée garde l'identité du joueur au moment du score.
+// Une partie assistée (seconde chance, renfort, publicité) est enregistrée dans l'historique personnel mais pas classée :
+// arbitrage en attente (MON-001 / MON-003). Passer `assistedRanked` à true suffit à les classer.
+export const RANKING_RULES=Object.freeze({assistedRanked:false,top:100,history:50,rivals:1000});
+const ASSISTS=['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','test-roster'];
+const slug=(v,re)=>typeof v==='string'&&re.test(v)?v:'';
+export function entryMeta(r){const listed=Array.isArray(r.assistance)?ASSISTS.filter(a=>r.assistance.includes(a)):[],assistance=r.assisted&&!listed.length?['autre']:listed,p=r.profile||{},icon=slug(p.icon,/^[a-z]-[a-z0-9-]{1,40}$/);
+ return {banner:slug(p.banner,/^banner-[a-z0-9-]{1,30}$/),icon,iconLevel:icon&&Number.isInteger(p.iconLevel)?Math.max(0,Math.min(5,p.iconLevel)):0,assistance:assistance.join(','),ranked:!assistance.length||RANKING_RULES.assistedRanked?1:0};}
+const COLS='s.session,s.player,s.name,s.banner,s.icon,s.icon_level,s.score,s.waves,s.created,s.mode,s.board,s.assistance,s.ranked';
+// Paramètres de chaque requête : mode, plateau, plateau (« all » = toutes les cartes), puis les suivants.
+const RANKED=`WITH r AS (SELECT ${COLS},RANK() OVER (ORDER BY s.score DESC) AS rank FROM scores s WHERE s.mode=? AND s.ranked=1 AND (?='all' OR s.board=?))`;
+export const RANK_SQL=Object.freeze({
+ top:RANKED+` SELECT * FROM r ORDER BY score DESC,created,session LIMIT ${RANKING_RULES.top}`,
+ mine:RANKED+' SELECT * FROM r WHERE player=? ORDER BY score DESC,created LIMIT 1',
+ near:RANKED+' SELECT * FROM r WHERE rank BETWEEN ? AND ? ORDER BY score DESC,created,session LIMIT 25',
+ friends:RANKED+" SELECT * FROM r WHERE player=? OR player IN (SELECT f.target FROM follows f JOIN follows b ON b.player=f.target AND b.target=f.player WHERE f.player=?) ORDER BY score DESC,created,session LIMIT 100",
+ rivals:RANKED+` SELECT score,name,waves,player FROM r ORDER BY score DESC LIMIT ${RANKING_RULES.rivals}`,
+ recent:`SELECT ${COLS} FROM scores s WHERE s.mode=? AND s.ranked=1 AND (?='all' OR s.board=?) ORDER BY s.created DESC,s.rowid DESC LIMIT 20`,
+ history:`SELECT ${COLS} FROM scores s WHERE s.mode=? AND (?='all' OR s.board=?) AND s.player=? ORDER BY s.created DESC,s.rowid DESC LIMIT ${RANKING_RULES.history}`,
+ counts:"SELECT COUNT(DISTINCT player) AS players,COUNT(*) AS runs FROM scores WHERE mode=? AND ranked=1 AND (?='all' OR board=?)",
+ above:'SELECT COUNT(*) AS n FROM scores WHERE mode=? AND ranked=1 AND score>?',
+ best:'SELECT MAX(score) AS score FROM scores WHERE player=? AND mode=? AND ranked=1'});
+export const tagOf=id=>id.replaceAll('-','').slice(0,12).toUpperCase();
+export const entryOf=(r,player)=>({...(r.rank?{rank:Number(r.rank)}:{}),name:r.name||'Voyageur',tag:tagOf(r.player),banner:r.banner||'',icon:r.icon||'',iconLevel:r.icon_level||0,score:r.score,waves:r.waves,created:r.created,mode:r.mode,board:r.board,assistance:r.assistance?r.assistance.split(','):[],ranked:!!r.ranked,mine:r.player===player});
+/** Reçu d'une partie : rang du joueur (sa meilleure partie), rang de cette partie, places gagnées par rapport à son ancien record. */
+export function receiptOf({sessionId,score,board,mode,ranked,previousBest,previousRank,rank,entryRank,assistance}){const newRecord=!!ranked&&(previousBest===null||score>previousBest),best=ranked?Math.max(score,previousBest??0):previousBest;
+ return {sessionId,score,best,rank,entryRank:ranked?entryRank:null,previousBest,previousRank,newRecord,placesGained:newRecord&&previousRank!==null?Math.max(0,previousRank-rank):0,board,mode,ranked:!!ranked,assistance};}
 /** Vrai si la partie a été ouverte en ligne assez tôt pour avoir réellement duré ce temps ; faux pour un envoi différé. */
 export function openedInTime(result,startedAt,now){return (now-startedAt)/1000+SCORE_RULES.graceSeconds>=result.durationSeconds/SCORE_RULES.maxSpeed;}
 
 // ---- Étoiles premium : le prix et le montant viennent toujours du serveur, jamais de la requête.
 export const PREMIUM=Object.freeze({
  packs:Object.freeze({small:300,medium:700,large:1600}),
- goods:Object.freeze({'premium-pass':500,'exchange-500':100,'exchange-2500':400,'premium-comet':150,'premium-nebula':120}),
- once:Object.freeze(['premium-pass','premium-comet','premium-nebula'])});
+ goods:Object.freeze({'premium-pass':500,'exchange-500':100,'exchange-2500':400,'premium-nebula':120}),
+ once:Object.freeze(['premium-pass','premium-nebula'])});

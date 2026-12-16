@@ -10,7 +10,7 @@ function v38Families(){const key=game?(game.clock+'|'+game.board.map(u=>u?u.type
 // propage à un voisin de plus. Appliqué juste après la pose normale du poison (element-runtime).
 {const old=chaosAfterHit;chaosAfterHit=function(hit){const r=old(hit);
  if(game&&chaosActive()&&elementContext&&hit?.enemy?.hp>0&&ELEMENTS.type(elementContext.type)==='poison'&&R38.floraison(v38Families().sylve||0,R38.FLORAISON)){const p=hit.enemy.poison,F=R38.FLORAISON;
-  if(p){p.stacks=Math.min(ELEMENTS.POISON.maxStacks,(p.stacks||1)+F.extraStacks);if(!p.bloom38){p.bloom38=true;p.spreadTargets=(p.spreadTargets||2)+F.extraSpread;}v38Stats().bloomImpacts++;}}
+  if(p){p.stacks=Math.min(p.cap||ELEMENTS.POISON.maxStacks,(p.stacks||1)+F.extraStacks);if(!p.bloom38){p.bloom38=true;p.spreadTargets=(p.spreadTargets||2)+F.extraSpread;}v38Stats().bloomImpacts++;}}
  return r;};}
 {const old=v34Family;v34Family=function(f,t){const s=old(f,t);return f.id==='sylve'&&R38.floraison(t.required_distinct,R38.FLORAISON)?s+' Floraison : chaque impact de poison pose deux charges de plus et se propage à un ennemi de plus.':s;};}
 

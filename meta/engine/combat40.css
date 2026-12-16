@@ -1,0 +1,24 @@
+/* V40 consolidation — commandes de rythme, sorts, boutique de combat, dépassements. DA validée : nuit, or, violet. */
+#battleZone>#ctl40{position:absolute;top:6px;right:6px;z-index:1240;display:flex;gap:5px}
+#ctl40 button{min-width:40px;min-height:30px;padding:4px 8px;border-radius:9px;border:1px solid #e5c18caa;background:#141026d9;color:#f5d28e;font:800 11px/1 inherit;font-size:11px;letter-spacing:.03em;box-shadow:0 2px 8px #0006}
+#ctl40 button.on{background:linear-gradient(180deg,#ffe3a3,#e2ab5a);color:#2a1840;border-color:#fff0c8}
+#ctl40 button.locked{border-style:dashed;color:#e8c98f;opacity:.92}
+#battleZone>#spells40{position:absolute;top:42px;left:6px;z-index:1240;display:flex;flex-direction:column;gap:6px}
+#spells40 button{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1.5px solid #ffb45e;background:radial-gradient(circle at 50% 30%,#7a2a12,#2a0f1d);color:#ffe7c2;font-size:20px;line-height:1;box-shadow:0 0 12px #ff7a2e66}
+#spells40 button[hidden]{display:none}#spells40 button b{font-size:10px;line-height:1}#spells40 button:disabled{filter:saturate(.45) brightness(.75);box-shadow:none}#spells40 button.active{filter:none;box-shadow:0 0 18px #ff8a3c}
+#battleZone>#rank40{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1235;max-width:46%;padding:4px 9px;border-radius:999px;border:1px solid #8ecfee66;background:#0b1a2ed9;color:#dff1ff;font-size:10px;font-weight:700;line-height:1.3;text-align:center;pointer-events:none}
+#rank40[hidden]{display:none}#rank40.up{animation:up40 1.1s ease-out}
+@keyframes up40{0%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.18);background:#f5d28e;color:#2a1840}100%{transform:translateX(-50%) scale(1)}}
+html body:is(.modal40,#modal40-off) #battle #battleZone>:is(#ctl40,#spells40,#rank40){visibility:hidden!important;pointer-events:none!important}
+#lava40{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .25s}
+#lava40.on{opacity:1}#lava40 path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lava40 .l40-edge{stroke:#2b0a08;stroke-width:34;opacity:.75}#lava40 .l40-base{stroke:#c4350f;stroke-width:28}
+#lava40 .l40-flow{stroke:#ff8a2b;stroke-width:19;stroke-dasharray:26 14;animation:flow40 1.5s linear infinite}#lava40 .l40-hot{stroke:#ffe08a;stroke-width:6;stroke-dasharray:5 23;animation:flow40 1s linear infinite;opacity:.9}
+@keyframes flow40{to{stroke-dashoffset:-120}}
+.paused #lava40 *{animation-play-state:paused}.reduce-motion #lava40 *{animation:none}@media (prefers-reduced-motion:reduce){#lava40 *,#rank40.up{animation:none}}
+#assist344 h3{margin:14px 0 2px;font-size:13px;color:#f5d28e;letter-spacing:.04em;text-transform:uppercase}#assist344 .purse40{display:flex;gap:8px;flex-wrap:wrap}#assist344 .purse40 span{padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px;background:#0b1a2e}
+#assist344 .purse40 .x{color:#f5d28e}#assist344 .purse40 .z{color:#d7bbff}#assist344 .say40{padding:8px 10px;border-radius:10px;background:#4b2a4a;color:#ffe1ee}.sim40{display:inline-block;padding:3px 8px;border-radius:6px;background:#f5d28e;color:#2a1840!important;font-weight:800;font-size:11px!important}
+.aug-odds39 .odds39-fusion{color:#9ff0d8}
+/* Silhouettes Écho : franchement spectrales et plus petites que les vrais gardiens, pour ne plus passer pour des tourelles. */
+html body #battle .f30-ghost{width:34px;height:34px;filter:grayscale(1) sepia(1) hue-rotate(215deg) saturate(3.2) brightness(1.25) opacity(.72) drop-shadow(0 0 5px #c890ff)}
+html body #battle .f30-ghost .f30-ghost-badge{font-size:9.5px;filter:none;opacity:1}

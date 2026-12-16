@@ -40,8 +40,6 @@
 #vitals32 .v32-p0,#vitals32 .v32-p3{overflow:hidden}
 html.vitals32-on #battle #board .board-slot .tower-vitals{visibility:hidden!important}
 /* C1 : âme lisible (halo sombre pour se détacher des effets) */
-#battle #player-soul.soul32{z-index:11}
-#battle #player-soul.soul32>span{background:#0b1a2ecc;border-radius:6px;padding:0 4px}
 /* C2 : familles en deux colonnes compactes à droite de la zone protégée du Nexus */
 html body #battle #battleZone>#defense-synergies.fam32{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 3px!important;padding:0!important;align-content:start}
 html body #battle #battleZone>#defense-synergies.fam32[data-cols32="3"] button,html body #battle #battleZone>#defense-synergies.fam32[data-cols32="4"] button{font-size:8.5px!important;padding:1px 3px!important}
