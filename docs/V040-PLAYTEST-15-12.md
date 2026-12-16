@@ -1,5 +1,7 @@
 # V40 — Retours du playtest Web du 15 décembre 2026
 
+> Réponses apportées le 16/12 : [V040-CONSOLIDATION.md](V040-CONSOLIDATION.md).
+
 Ce document complète le bilan technique V40. Les preuves automatisées précédentes restent acquises ; les écarts constatés en jeu priment pour la clôture produit. Aucun déploiement, achat réel ni compilation native demandé à ce stade.
 
 ## Résultats du questionnaire (8 validés sur 22)

@@ -11,7 +11,7 @@ export function medal40(id,level,guardians){const c=challengeById(id,guardians),
  const art=g?.rankImages?.[level]||g?.portrait;return `<span class="medal40 l${level}" style="--c:${esc(c.color)}" title="${esc(c.name)} · ${level} étoile${level>1?'s':''}">${art?`<img src="${esc(art)}" alt="">`:`<i>${c.glyph}</i>`}<b>${level}★</b></span>`;}
 const bannerStyle=id=>{const b=bannerOf(id);return b?` style="--banner:url('${new URL(b.image,globalThis.location?.href||'http://x/').href}')"`:'';};
 export const avatar40=(j,guardians)=>{const s=j.snapshot40(guardians);return medal40(s.icon,s.iconLevel,guardians);};
-const when=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'2-digit'});
+const when=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',...(new Date(t).getFullYear()===new Date().getFullYear()?{}:{year:'2-digit'})});
 const mapName=b=>b==='foret-v1'?'Clairière':b==='crepuscule-v1'?'Crépuscule':'Jardin stellaire';
 /** Une ligne de classement = une partie, avec l'identité portée à ce moment-là. */
 export function entryRow40(r,guardians,{date=true}={}){return `<li class="entry40${r.mine?' mine':''}${r.banner?' has-banner':''}${r.rank<=3?' top'+r.rank:''}"${bannerStyle(r.banner)}><span class="rk">${r.rank?'#'+num(r.rank):'—'}</span>${medal40(r.icon,r.iconLevel,guardians)}<span class="who"><strong>${esc(r.name)}${r.mine?' <em>vous</em>':''}</strong><small>Vague ${num(r.waves)} · ${mapName(r.board)}${date?' · '+when(r.created):''}${r.assistance?.length?' · <u>assistée</u>':''}</small></span><b class="pts">${num(r.score)}</b></li>`;}

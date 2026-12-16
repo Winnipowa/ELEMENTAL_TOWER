@@ -39,6 +39,8 @@ Sans ralentissement, vague 104 : 67 → 77 images/s. Ces valeurs viennent d'un n
 
 ## Reste
 
+> Mis à jour le 16/12 : MON-006 et MON-008 sont traités en simulation dans [V040-CONSOLIDATION.md](V040-CONSOLIDATION.md).
+
 - Playtest Web local en priorité ; essais sur téléphones et première compilation native reportés à une prochaine session : voir [V040-PUBLICATION.md](V040-PUBLICATION.md).
 - Anciennes suites navigateur : 25 échouent car elles attendent des écrans ou valeurs d'avant la V35. Non réparées, remplacées par `recette40`, `release40` et les suites V35 à V39.
 - Reportés après la publication : MON-006, MON-008, ET-018, ET-061 et la migration visuelle complète (ET-048).

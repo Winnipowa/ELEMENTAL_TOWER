@@ -13,7 +13,7 @@ const AUTO_DELAY=3;                 // secondes entre deux vagues en lancement a
 const REVIVE_PREP=30;               // préparation offerte après une seconde chance
 function allowedSpeed(speed,premium){const list=premium?SPEEDS.premium:SPEEDS.free;return list.includes(speed)?speed:1;}
 // ---- MON-005 : sorts du joueur, payés avec l'or de combat (X). Catalogue ouvert : une entrée par sort.
-const SPELLS=Object.freeze({lava:Object.freeze({id:'lava',name:'The Floor is Lava',icon:'🌋',basePrice:150,perWave:4,perBought:75,maxCharges:3,duration:6,cooldown:20,tick:.25,
+const SPELLS=Object.freeze({lava:Object.freeze({id:'lava',name:'The Floor is Lava',basePrice:150,perWave:4,perBought:75,maxCharges:3,duration:6,cooldown:20,tick:.25,
   hpPerSecond:.05,bossPerSecond:.01,
   description:'Le chemin entier se change en lave pendant 6 s. Chaque ennemi au sol perd 5 % de ses PV max par seconde (1 % pour les boss et élites).'})});
 function spellPrice(id,wave=0,bought=0){const s=SPELLS[id];return s?s.basePrice+s.perWave*Math.max(0,wave)+s.perBought*Math.max(0,bought):null;}

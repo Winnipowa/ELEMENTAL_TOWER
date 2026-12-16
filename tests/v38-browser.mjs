@@ -15,7 +15,7 @@ async function run(name,{board,augs=[],wave=14,steps=22*20,seed=3800}){const pag
 
 // ET-050 Floraison
 const bloom=await run('ET-050 Sylve ×4 (Fougri, Ronce, Mousse, Sylvar)',{board:[['fougri',3],['ronce',3],['mousse',2],['sylvar',2],null,null,null,null]});
-assert.ok(bloom.sylve>=4);assert.ok(bloom.stats.bloomImpacts>0,'Floraison déclenchée');assert.ok(bloom.maxSpread>=3,'propagation +1');assert.ok(bloom.maxStacks<=6);
+assert.ok(bloom.sylve>=4);assert.ok(bloom.stats.bloomImpacts>0,'Floraison déclenchée');assert.ok(bloom.maxSpread>=3,'propagation +1');assert.ok(bloom.maxStacks<=18);
 const two=await run('ET-050 témoin Sylve ×2 (Fougri, Ronce + Noctis, Volt)',{board:[['fougri',3],['ronce',3],['noctis',2],['volt',2],null,null,null,null]});
 assert.equal(two.stats?.bloomImpacts||0,0,'pas de Floraison au palier 2');
 

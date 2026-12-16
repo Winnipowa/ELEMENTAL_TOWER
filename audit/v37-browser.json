@@ -37,7 +37,7 @@
   {
    "name": "ET-056 Orage toxique (Volt, Raika, Orage + Mousse, Sylvar)",
    "maxAuraSlow": 0.4,
-   "maxStacks": 6,
+   "maxStacks": 8,
    "badge": 5,
    "auras": 0,
    "auraNodes": 0,
@@ -46,7 +46,7 @@
     "auraBoss": 0,
     "chainsClamped": 0,
     "toxicCharges": 127,
-    "maxPoisonStacks": 6
+    "maxPoisonStacks": 8
    },
    "f31": {
     "triggers": 127,

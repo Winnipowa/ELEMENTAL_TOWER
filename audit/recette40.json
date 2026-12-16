@@ -51,7 +51,7 @@
    },
    "sylve 2": {
     "avec": {
-     "damage": 94809,
+     "damage": 95129,
      "slow": 6642,
      "frozen": 0,
      "tower": 43604,
@@ -60,7 +60,7 @@
      "stats": {}
     },
     "sans": {
-     "damage": 81624,
+     "damage": 81820,
      "slow": 6642,
      "frozen": 0,
      "tower": 43577,
@@ -73,7 +73,7 @@
    },
    "sylve 4": {
     "avec": {
-     "damage": 77538,
+     "damage": 78125,
      "slow": 3978,
      "frozen": 0,
      "tower": 14679,
@@ -82,7 +82,7 @@
      "stats": {}
     },
     "sans": {
-     "damage": 63790,
+     "damage": 63841,
      "slow": 3978,
      "frozen": 0,
      "tower": 14661,
@@ -95,7 +95,7 @@
    },
    "crepuscule 2": {
     "avec": {
-     "damage": 417865,
+     "damage": 418249,
      "slow": 24681,
      "frozen": 340,
      "tower": 77275,
@@ -104,7 +104,7 @@
      "stats": {}
     },
     "sans": {
-     "damage": 212710,
+     "damage": 213032,
      "slow": 24441,
      "frozen": 340,
      "tower": 77275,
@@ -117,7 +117,7 @@
    },
    "crepuscule 4": {
     "avec": {
-     "damage": 129076,
+     "damage": 129166,
      "slow": 10005,
      "frozen": 510,
      "tower": 11884,
@@ -126,7 +126,7 @@
      "stats": {}
     },
     "sans": {
-     "damage": 75891,
+     "damage": 75980,
      "slow": 9619,
      "frozen": 510,
      "tower": 11884,

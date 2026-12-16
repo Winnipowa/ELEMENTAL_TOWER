@@ -3,13 +3,13 @@
   {
    "name": "ET-050 Sylve ×4 (Fougri, Ronce, Mousse, Sylvar)",
    "stats": {
-    "bloomImpacts": 40,
+    "bloomImpacts": 48,
     "combos": {},
     "comboDamage": 0,
     "maxComboDepth": 0
    },
    "sylve": 4,
-   "maxStacks": 6,
+   "maxStacks": 11,
    "maxSpread": 4,
    "finished": false
   },

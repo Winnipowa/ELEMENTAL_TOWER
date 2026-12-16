@@ -15,7 +15,7 @@ await check('Cascades animées du Jardin stellaire, teintées selon l’apparenc
  assert.equal(r.forest.falls,4);assert.equal(r.forest.filter,'none');return r;});
 
 await check('ET-051 taux affichés dans la fenêtre d’Augments',async()=>{const p=await page();await p.goto(engine);await p.waitForFunction(()=>window.ElementalV39);
- const r=await p.evaluate(()=>{const d=ElementalTowerDebug;d.newGame('endless',{seed:2,sessionId:'v39-odds'});const first=document.querySelector('.aug-odds39')?.textContent;d.state.wave=90;return {first,at90:ElementalV39.odds().map(o=>o.pct)};});
+ const r=await p.evaluate(()=>{const d=ElementalTowerDebug;d.newGame('endless',{seed:2,sessionId:'v39-odds'});const first=document.querySelector('.aug-odds39')?.textContent;d.state.wave=90;return {first,at90:ElementalV39.odds().tiers.map(o=>o.pct)};});
  await p.close();assert.match(r.first,/Argent 55 %.*Or 35 %.*Prismatique 10 %/);assert.deepEqual(r.at90,[25,45,30]);return r;});
 
 await check('ET-060 écran de chargement au lancement puis avant le combat',async()=>{const p=await page();await p.addInitScript(()=>{window.__l=[];const t=setInterval(()=>{const r=document.querySelector('#load39,.load39-engine');window.__l.push(r?+r.getAttribute('aria-valuenow'):-1);if(window.__l.length>400)clearInterval(t);},40);});

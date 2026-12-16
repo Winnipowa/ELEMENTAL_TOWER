@@ -25,6 +25,8 @@ Mise à jour du 15/12/2026, après le playtest Web. Les décisions produit ci-de
 | Sorts | Achat avec l'argent du jeu ; X est l'interprétation de travail pour les sorts en combat, à confirmer. Pas de paiement Z imposé par défaut. |
 | Versus / multijoueur | Report explicite après le MVP, sans échéance. |
 
+> Décisions du 15/12 appliquées le 16/12 : voir [V040-CONSOLIDATION.md](V040-CONSOLIDATION.md), qui tient la liste à jour des arbitrages.
+
 ## Arbitrages encore ouverts
 
 | Sujet | Point à décider |

@@ -19,7 +19,7 @@ const ice=await run('ET-053 aura de Givre (Noctis rang 3 + Flocon rang 1)',{boar
 assert.equal(ice.auras,2);assert.equal(ice.auraNodes,2,'deux cercles affichés');assert.ok(ice.stats.auraSlowed>0,'des ennemis traversent l’aura');assert.ok(ice.maxAuraSlow>0&&ice.maxAuraSlow<1,'ralentissement sans immobilisation');
 
 const poison=await run('ET-054 charges de poison (Fougri rang 3 + Ronce rang 2)',{board:[null,null,['fougri',3],['ronce',2],null,null,null,null]});
-assert.ok(poison.maxStacks>=2,'les impacts cumulent des charges');assert.ok(poison.maxStacks<=6,'plafond');assert.ok(poison.badge>0,'badge ×N affiché');
+assert.ok(poison.maxStacks>=2,'les impacts cumulent des charges');assert.ok(poison.maxStacks<=18,'plafond V40');assert.ok(poison.badge>0,'badge ×N affiché');
 
 const toxic=await run('ET-056 Orage toxique (Volt, Raika, Orage + Mousse, Sylvar)',{board:[['volt',3],['raika',3],['orage',3],['mousse',2],['sylvar',2],null,null,null],augs:['toxic-storm']});
 assert.ok(toxic.stats.toxicCharges>0,'les éclairs posent des charges');assert.ok(toxic.f31&&toxic.f31.triggers>0);

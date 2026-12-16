@@ -17,7 +17,7 @@
   },
   {
    "name": "ET-051 taux affichés dans la fenêtre d’Augments",
-   "first": "Chances · vague 0Argent 55 %Or 35 %Prismatique 10 %",
+   "first": "Chances par choix · début de partieArgent 55 %Or 35 %Prismatique 10 %",
    "at90": [
     25,
     45,
@@ -27,7 +27,7 @@
   {
    "name": "ET-060 écran de chargement au lancement puis avant le combat",
    "bootSteps": [
-    10,
+    0,
     25,
     100
    ],

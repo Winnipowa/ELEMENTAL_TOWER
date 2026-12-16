@@ -16,11 +16,11 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   const base = `http://127.0.0.1:${server.address().port}/meta`;
   await page.goto(`${base}/index.html`);
-  await page.locator('.home341-hero').getByText(/Un nouveau départ/).waitFor();
-  await page.locator('.home341-record a[href="#/ranking"]').click();
+  await page.locator('main').getByText('Elemental Tower').first().waitFor();
+  await page.locator('main a[href="#/ranking"]').first().click();
   await page.waitForURL(/#\/ranking$/);
   await page.locator('main[data-view="ranking"]').waitFor();
-  console.log('PASS accueil narratif et accès au classement');
+  console.log('PASS accueil et accès au classement');
 
   await page.goto(`${base}/engine/elemental-tower.html`);
   await page.waitForFunction(() => window.ElementalV35);
@@ -56,7 +56,7 @@ try {
     };
   });
   assert.deepEqual(board.initial, { gold: 110, slots: [2, 3, 4] });
-  assert.equal(board.glintGold, 130);
+  assert.equal(board.glintGold, 110, 'V40 : plus aucun bonus d’âme');
   assert.equal(board.blockedByAugment, false);
   assert.equal(board.insufficient, false);
   assert.equal(board.duplicate, false);
