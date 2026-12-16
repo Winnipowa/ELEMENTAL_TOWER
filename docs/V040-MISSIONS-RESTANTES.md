@@ -1,6 +1,6 @@
 # V40 — Missions restantes avant le MVP
 
-État au 16 décembre 2026 : 51 missions sur 71 faites, 20 ouvertes. S'y ajoute la mission de stabilité **ET-063**, isolée ci-dessous.
+État au 16 décembre 2026 : 51 missions faites, 20 ouvertes, plus la mission de stabilité **ET-063** isolée ci-dessous, soit 51 sur 72 (71 %).
 
 **Aucune nouvelle fonctionnalité avant les retours de playtest.** Les valeurs économiques restent provisoires. Une mission se ferme quand son critère est vérifié, pas quand le code existe.
 
