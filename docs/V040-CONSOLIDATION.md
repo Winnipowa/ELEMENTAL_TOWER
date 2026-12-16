@@ -69,6 +69,8 @@ Retirées du jeu, de la boutique et du Pass. Les sauvegardes sont conservées : 
 - La migration `hosting/drizzle/0003_v40_entries.sql` est écrite et testée sur SQLite, pas appliquée en ligne.
 - Les versions mobiles dans `mobile/` datent d'avant cette consolidation.
 
+Les missions ouvertes et leurs critères sont dans [V040-MISSIONS-RESTANTES.md](V040-MISSIONS-RESTANTES.md).
+
 ## Arbitrages attendus
 
 1. Parties avec résurrection ou consommables : classées ou non ?

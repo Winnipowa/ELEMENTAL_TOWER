@@ -1,10 +1,11 @@
 # Compilation des applications dans le cloud : aucun Mac ni Java nécessaires. Lancement à la main, jamais automatique.
 # Même compte Codemagic que Chamagumi, application séparée (dépôt Winnipowa/ELEMENTAL_TOWER). Aucune publication ici.
 workflows:
-  essai-sans-signature:
-    name: iOS simulateur + APK Android (sans compte ni signature)
+  # 1. Le plus court : un APK à installer directement sur un téléphone Android. Simulations actives, aucun vrai achat.
+  android-essai:
+    name: Essai Android (APK pour le playtest)
     instance_type: mac_mini_m2
-    max_build_duration: 45
+    max_build_duration: 25
     environment: &env
       node: 24
       xcode: latest
@@ -16,33 +17,74 @@ workflows:
       - &tests
         name: Règles et API
         script: npm test
-      - name: Fichiers web et projets natifs (publicités d'essai)
-        script: ET_ADS=test npm run build:mobile && cd mobile && npx cap sync
+      - &webessai
+        name: Fichiers web (version d'essai)
+        script: ET_PLAYTEST=1 npm run build:mobile && cd mobile && npx cap sync
+      - name: APK d'essai
+        script: cd mobile/android && chmod +x gradlew && ET_VERSION_CODE=$PROJECT_BUILD_NUMBER ./gradlew assembleDebug
+    artifacts:
+      - mobile/android/app/build/outputs/apk/debug/*.apk
+
+  # 2. Vérifie que le projet iOS compile, sans compte ni signature. Ne s'installe pas sur un iPhone.
+  ios-simulateur:
+    name: Essai iOS (compilation pour simulateur)
+    instance_type: mac_mini_m2
+    max_build_duration: 25
+    environment: *env
+    scripts:
+      - *install
+      - *webessai
       - name: iOS, simulateur
         script: |
           set -o pipefail
           cd mobile/ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$CM_BUILD_DIR/ios-build" CODE_SIGNING_ALLOWED=NO build | tee "$CM_BUILD_DIR/xcodebuild.log" | tail -5
-      - name: Android, APK d'essai à installer sur un téléphone
-        script: cd mobile/android && chmod +x gradlew && ./gradlew assembleDebug
     artifacts:
-      - mobile/android/app/build/outputs/apk/debug/*.apk
       - xcodebuild.log
 
+  # 3. Essai sur iPhone : envoyé dans TestFlight pour les testeurs internes seulement. Ni examen, ni publication.
+  ios-essai:
+    name: Essai iPhone (TestFlight interne)
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: Chamagumi App Store Connect
+    environment:
+      <<: *env
+      ios_signing: &iossign
+        distribution_type: app_store
+        bundle_identifier: com.elementaltower.game
+      vars: &iosvars
+        # Identifiant numérique de l'app, créé avec la fiche App Store Connect.
+        APP_STORE_APPLE_ID: "A_RENSEIGNER"
+    scripts:
+      - *install
+      - *tests
+      - *webessai
+      - &iosbuild
+        name: Signature et compilation
+        script: |
+          xcode-project use-profiles
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App --archive-xcargs "CURRENT_PROJECT_VERSION=$((LATEST + 1))"
+    artifacts: &iosart
+      - build/ios/ipa/*.ipa
+    publishing: &iospub
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
+
   ios-testflight:
-    name: iOS signé, envoyé dans App Store Connect (sans examen ni publication)
+    name: Version magasin iOS, envoyée dans App Store Connect (sans examen ni publication)
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
       app_store_connect: Chamagumi App Store Connect
     environment:
       <<: *env
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.elementaltower.game
-      vars:
-        # Identifiant numérique de l'app, créé avec la fiche App Store Connect.
-        APP_STORE_APPLE_ID: "A_RENSEIGNER"
+      ios_signing: *iossign
+      vars: *iosvars
     scripts:
       - *install
       - *tests
@@ -50,21 +92,12 @@ workflows:
         name: Fichiers web et projets natifs (configuration réelle exigée)
         script: |
           ET_STORE=1 npm run build:mobile && cd mobile && npx cap sync
-      - name: Signature et compilation
-        script: |
-          xcode-project use-profiles
-          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
-          xcode-project build-ipa --project mobile/ios/App/App.xcodeproj --scheme App --archive-xcargs "CURRENT_PROJECT_VERSION=$((LATEST + 1))"
-    artifacts:
-      - build/ios/ipa/*.ipa
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: false
-        submit_to_app_store: false
+      - *iosbuild
+    artifacts: *iosart
+    publishing: *iospub
 
   android-aab:
-    name: Android signé (fichier .aab à déposer à la main en test interne)
+    name: Version magasin Android (fichier .aab à déposer à la main en test interne)
     instance_type: mac_mini_m2
     max_build_duration: 45
     environment:

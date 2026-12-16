@@ -28,6 +28,11 @@ android {
         }
     }
     buildTypes {
+        // Version d'essai : identifiant à part, pour ne jamais se mélanger à la future version du magasin.
+        debug {
+            applicationIdSuffix ".essai"
+            versionNameSuffix "-essai"
+        }
         release {
             if (System.getenv("CM_KEYSTORE_PATH")) signingConfig signingConfigs.release
             minifyEnabled false

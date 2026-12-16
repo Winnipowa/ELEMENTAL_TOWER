@@ -25,7 +25,8 @@ export async function connectAds(cap,adId,testing=false){
   on('onRewardedVideoAdReward',()=>{won=true;});on('onRewardedVideoAdDismissed',()=>setTimeout(end,150));on('onRewardedVideoAdFailedToShow',end);on('onRewardedVideoAdFailedToLoad',end);
   call('prepareRewardVideoAd',{adId,isTesting:testing,npa:true}).then(()=>call('showRewardVideoAd')).catch(end);})};}
 export async function startNative40(commerce,journey,changed){
- if(!native())return;const cap=globalThis.Capacitor,d=document.documentElement.dataset;
+ if(!native())return;await null; // laisse app.js finir son initialisation avant le premier rendu
+ const cap=globalThis.Capacitor,d=document.documentElement.dataset;
  const grant=async v=>{if(journey.hasTransaction40(v.id))return true;const ok=journey.storePack40(v.id,v.pack);if(ok)changed();return ok;};
  if(apiBase())try{const s=await connectStore(cap,grant);if(s){commerce.useStore(s);await s.resume();}}catch(e){console.warn('Boutique indisponible',e?.message||e);}
  const ad=cap.getPlatform()==='ios'?d.etAdIos:d.etAdAndroid;if(ad)try{const a=await connectAds(cap,ad,'etAdTest'in d);if(a)commerce.useAds(a);}catch(e){console.warn('Publicité indisponible',e?.message||e);}

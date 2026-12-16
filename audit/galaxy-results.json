@@ -3,7 +3,7 @@
     {
       "name": "failure",
       "status": "fail",
-      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.home24-hero') to be visible\u001b[22m\n\n    at C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\galaxy-browser.mjs:6:126\n    at async check (C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\galaxy-browser.mjs:3:31)\n    at async file:///C:/Users/dourf/OneDrive/Documents/ChatGPT/Elemental_tower/tests/galaxy-browser.mjs:6:2"
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.home24-hero') to be visible\u001b[22m\n\n    at ~\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\galaxy-browser.mjs:6:126\n    at async check (~\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\galaxy-browser.mjs:3:31)\n    at async file:///~/OneDrive/Documents/ChatGPT/Elemental_tower/tests/galaxy-browser.mjs:6:2"
     }
   ],
   "errors": [],

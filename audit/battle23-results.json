@@ -3,7 +3,7 @@
     {
       "name": "failure",
       "status": "fail",
-      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.play-ready') to be visible\u001b[22m\n\n    at C:\\Users\\dourf\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\battle23-browser.mjs:3:146"
+      "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.play-ready') to be visible\u001b[22m\n\n    at ~\\OneDrive\\Documents\\ChatGPT\\Elemental_tower\\tests\\battle23-browser.mjs:3:146"
     }
   ],
   "errors": []
