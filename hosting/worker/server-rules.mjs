@@ -33,13 +33,13 @@ export function scoreOf(r){const kills=r?.runStats?.kills??0,fusions=r?.runStats
  if(r.durationSeconds<w*S.minSecondsPerWave||kills>w*S.killsPerWave+S.killsBase||fusions>w*S.fusionsPerWave+S.fusionsBase)throw Error('Résultat impossible');
  return w*10000+Math.min(9999,kills*10+fusions*20);}
 // V40 : le classement contient UNE entrée par partie valide. Chaque entrée garde l'identité du joueur au moment du score.
-// Une partie assistée (seconde chance, renfort, publicité) est enregistrée dans l'historique personnel mais pas classée :
-// arbitrage en attente (MON-001 / MON-003). Passer `assistedRanked` à true suffit à les classer.
-export const RANKING_RULES=Object.freeze({assistedRanked:false,top:100,history:50,rivals:1000});
+// Décision du 25/12 (MON-001 / MON-003) : une partie avec résurrection, renfort, publicité ou sort payé est classée comme les autres.
+// Seul l'outil de test qui débloque tous les gardiens reste hors classement.
+export const RANKING_RULES=Object.freeze({unranked:Object.freeze(['test-roster']),top:100,history:50,rivals:1000});
 const ASSISTS=['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','spell-ad','spell-premium','spell-pass','spell-euro','test-roster'];
 const slug=(v,re)=>typeof v==='string'&&re.test(v)?v:'';
 export function entryMeta(r){const listed=Array.isArray(r.assistance)?ASSISTS.filter(a=>r.assistance.includes(a)):[],assistance=r.assisted&&!listed.length?['autre']:listed,p=r.profile||{},icon=slug(p.icon,/^[a-z]-[a-z0-9-]{1,40}$/);
- return {banner:slug(p.banner,/^banner-[a-z0-9-]{1,30}$/),icon,iconLevel:icon&&Number.isInteger(p.iconLevel)?Math.max(0,Math.min(5,p.iconLevel)):0,assistance:assistance.join(','),ranked:!assistance.length||RANKING_RULES.assistedRanked?1:0};}
+ return {banner:slug(p.banner,/^banner-[a-z0-9-]{1,30}$/),icon,iconLevel:icon&&Number.isInteger(p.iconLevel)?Math.max(0,Math.min(5,p.iconLevel)):0,assistance:assistance.join(','),ranked:assistance.some(a=>RANKING_RULES.unranked.includes(a))?0:1};}
 const COLS='s.session,s.player,s.name,s.banner,s.icon,s.icon_level,s.score,s.waves,s.created,s.mode,s.board,s.assistance,s.ranked';
 // Paramètres de chaque requête : mode, plateau, plateau (« all » = toutes les cartes), puis les suivants.
 const RANKED=`WITH r AS (SELECT ${COLS},RANK() OVER (ORDER BY s.score DESC) AS rank FROM scores s WHERE s.mode=? AND s.ranked=1 AND (?='all' OR s.board=?))`;

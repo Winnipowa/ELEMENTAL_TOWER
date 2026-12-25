@@ -3,4 +3,4 @@
 (()=>{globalThis.ET40Currencies=Object.freeze({provisional:true,
  X:Object.freeze({id:'X',icon:'✦',name:'Or',scope:'partie en cours'}),
  Y:Object.freeze({id:'Y',icon:'★',name:'Fragments',scope:'progression gratuite'}),
- Z:Object.freeze({id:'Z',icon:'❖',name:'Cristaux astraux',scope:'premium'})});})();
+ Z:Object.freeze({id:'Z',icon:'❖',name:'Cristaux',scope:'premium'})});})();

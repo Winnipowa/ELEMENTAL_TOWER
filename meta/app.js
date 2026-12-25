@@ -5,7 +5,7 @@ import {GOODS,PREMIUM_GOODS,PREMIUM_PRICE} from './journey.js';
 import {play345} from './experience345.js';
 import {wallet343,economy343,questQA343,packDialog343} from './economy343.js';
 import {collection23,guardian23,taxonomy23} from './roster23.js';
-import {ScoreClient} from './score-client.js';
+import {ScoreClient,unranked} from './score-client.js';
 import {scoreCard21} from './product-views.js';
 import {MAPS} from './cosmetics.js';
 import {shop40,quests40,ranking40,profileExtra40,avatar40,openBanner40,openPack40} from './views40.js';
@@ -68,7 +68,7 @@ const expedition=new ExpeditionSession(bridge,()=>{
 });
 // V41 : un duel contre l'IA n'entre pas au classement (partie à envois, non comparable) ; il reste dans l'historique local.
 function versusRun41(r){try{const v=JSON.parse(localStorage.getItem('elemental-tower.versus41.result')||'null');return !!v&&!!r&&v.session===(r.sessionId||r.runId);}catch{return false;}}
-window.addEventListener('elemental-run-finished',async e=>{const r=e.detail;try{journey.record(r);career.record(r);projectProgression();}catch{}const receipt=versusRun41(r)?null:await scores.submit(withProfile40(r),career.state.name);document.querySelector('.engine-overlay iframe')?.contentWindow?.postMessage({type:'elemental-tower:rank',sessionId:r.sessionId,receipt:receipt?{...receipt,stars:journey.state.runs[r.sessionId||r.runId]?.stars||0}:null,assisted:!!r.assisted||r.chapter>1},location.origin);});
+window.addEventListener('elemental-run-finished',async e=>{const r=e.detail;try{journey.record(r);career.record(r);projectProgression();}catch{}const receipt=versusRun41(r)?null:await scores.submit(withProfile40(r),career.state.name);document.querySelector('.engine-overlay iframe')?.contentWindow?.postMessage({type:'elemental-tower:rank',sessionId:r.sessionId,receipt:receipt?{...receipt,stars:journey.state.runs[r.sessionId||r.runId]?.stars||0}:null,unranked:unranked(r)},location.origin);});
 const outcomes={victory:'Victoire',defeat:'Défaite',abandoned:'Abandon'};
 function preparation(){return play345(ui());}
 function soundPanel40(){return `<section class="card simple-settings sound40"><h2>Musique</h2><label class="setting"><span>Activer la musique</span><input type="checkbox" id="music-on40" ${music.muted?'':'checked'}></label><label class="setting"><span>Volume</span><input type="range" id="music-vol40" min="0" max="100" value="${Math.round(music.volume*100)}"></label><small></small></section>`;}

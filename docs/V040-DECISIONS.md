@@ -29,10 +29,11 @@ Mise à jour du 15/12/2026, après le playtest Web. Les décisions produit ci-de
 
 ## Arbitrages encore ouverts
 
+MON-001 est tranché depuis le 25/12 : parties aidées classées comme les autres, 3 résurrections au plus.
+
 | Sujet | Point à décider |
 |---|---|
-| MON-001 | Éligibilité au classement compétitif des parties utilisant une résurrection ou des consommables ponctuels ; historique personnel conservé dans tous les cas. |
-| MON-001 / MON-006 | Modalités d'obtention gratuite de chaque gardien, contenu des packs, prix, taux de monnaie et équilibre. |
+| MON-001 / MON-006 | Durée d'obtention gratuite de chaque gardien (principe acquis le 25/12), contenu des packs, prix, taux de monnaie et équilibre. |
 | Prix des étoiles | 2,99 €, 4,99 € et 9,99 € pour 300, 700 et 1 600 étoiles : exemples à valider. |
 | Publicités | Montants des récompenses, plafonds et fréquence ; aucun nouveau tarif ou quota fixé. |
 | MON-009 | Envoi des mesures au serveur : ancienne proposition de conservation locale sans consentement, à confirmer. |

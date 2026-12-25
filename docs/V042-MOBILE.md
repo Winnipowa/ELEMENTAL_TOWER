@@ -36,10 +36,10 @@ Sans charge, toucher un sort arrête le combat et ouvre l'offre. Après l'achat,
 | Moyen | Contenu | Limite | Classement |
 |---|---|---|---|
 | Or de combat | 1 charge | prix croissant | conservé |
-| Publicité | 1 charge | 3 par partie | hors classement |
-| Pass Premium | 1 charge offerte | 1 par partie | hors classement |
-| Cristaux, ❖ 40 | 1 charge | 1 par sort et par vague | hors classement |
-| Euros, 0,99 € | 1 charge de chaque | 3 charges par sort | hors classement |
+| Publicité | 1 charge | 3 par partie | conservé |
+| Pass Premium | 1 charge offerte | 1 par partie | conservé |
+| Cristaux, ❖ 40 | 1 charge | 1 par sort et par vague | conservé |
+| Euros, 0,99 € | 1 charge de chaque | 3 charges par sort | conservé |
 
 Prix provisoires (`SPELL_OFFER` et `ADS` dans `meta/engine/combat40.js`). **Publicités et paiements simulés.** En version magasin, l'offre en euros reste cachée tant que le magasin ne fournit pas de prix `spells`.
 

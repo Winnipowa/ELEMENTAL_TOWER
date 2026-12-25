@@ -1,7 +1,7 @@
 // V42SPELLS_RUNTIME_BEGIN
 // V42 — trois sorts toujours visibles, utilisables et ACHETABLES pendant la vague. Sans charge, le combat s'arrête et propose :
 // or de combat, publicité, Cristaux, Pass ou euros. Il reprend après un décompte. Un sort obtenu autrement qu'avec l'or rend la
-// partie « assistée » (hors classement). Acheter et déclencher restent deux gestes. Paiements et publicités : simulés par défaut.
+// partie « assistée » (classée comme les autres). Acheter et déclencher restent deux gestes. Paiements et publicités : simulés par défaut.
 const SPELL_ART42=Object.fromEntries(['lava','frost','aegis'].map(k=>[k,'<img src="../art/engine/spells/sort-'+k+'.webp" alt="" decoding="async" draggable="false">']));
 const count42=document.createElement('div');count42.id='count42';count42.setAttribute('role','status');count42.hidden=true;$('battleZone').append(count42);
 let resume42=0,sheet42=null;
@@ -26,8 +26,8 @@ function openSpell42(id,message=''){if(!game||game.finished||game.paused||game.a
  const s=C40.SPELLS[id],st=game.spells40[id],full=st.charges>=s.maxCharges,price=C40.spellPrice(id,game.wave,st.bought),c=commerce40(),z=hostCall40('etPremiumBalance346'),cost=C40.SPELL_OFFER.premium,adLeft=C40.ADS.spell.perRun-(game.ads40.spell||0),passLeft=C40.ADS['spell-pass'].perRun-(game.ads40['spell-pass']||0),pass=premium40(),anyFull=Object.values(C40.SPELLS).some(x=>game.spells40[x.id].charges>=x.maxCharges);
  const row=(k,icon,name,sub,cta,kind,off)=>row43({attr:'data-get42="'+k+'"',icon:ico43(icon),name,sub,price:cta,kind,off:off||full});spellPreload43(id);
  show344(s.name,'<div class="hero43"><i>'+SPELL_ART42[id]+'</i><p>'+s.description+'</p><ul>'+(s.stats||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+(message?'<p role="status" class="say40">'+message+'</p>':'')+(full?'<p class="say40">Réserve pleine</p>':'')+
-  row('gold','gold','Or',game.gold<price?'Il manque '+Math.ceil(price-game.gold):'Partie classée','✦ '+price,'x',game.gold<price)+
-  '<h3>Hors classement</h3>'+
+  row('gold','gold','Or',game.gold<price?'Il manque '+Math.ceil(price-game.gold):'Or de la partie','✦ '+price,'x',game.gold<price)+
+  '<h3>Autres moyens</h3>'+
   (!c||c.canWatch?row('ad','play','Publicité',adLeft<1?'Plus disponible':'Encore '+adLeft,'Gratuit','ad',adLeft<1):'')+
   (GB?row('pass','crown','Pass Premium',!pass?'1 sort offert par partie':passLeft<1?'Déjà utilisé':'Votre sort offert',pass?'Offert':'Voir','z',pass&&passLeft<1)+row('premium','diamond','Cristaux','Solde : '+(Number.isFinite(z)?z.toLocaleString('fr-FR'):0),'❖ '+cost,'z'):'')+
   (!c?.release||c.store?.prices?.spells?row('euro','bag','Les 3 sorts',anyFull?'Un sort est déjà au maximum':'Un de chaque','' +(c?.store?.prices?.spells||C40.SPELL_OFFER.euro),'euro',anyFull):'')+

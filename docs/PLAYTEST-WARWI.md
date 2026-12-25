@@ -45,7 +45,5 @@ Modèle du téléphone, version du jeu, vague atteinte, puis une réponse par qu
 
 Décisions à donner aussi :
 
-1. Les parties avec résurrection ou bonus comptent-elles au classement ?
-2. Combien de résurrections par partie ?
-3. Les noms Or, Fragments et Cristaux astraux conviennent-ils ?
-4. Quel univers musical ?
+1. Quels morceaux de musique garder ?
+2. Les gardiens se débloquent-ils trop vite ou trop lentement en jouant ?

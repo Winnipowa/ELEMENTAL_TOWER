@@ -24,14 +24,14 @@ Deux causes : l'écran ne montrait que la carte sélectionnée, et un score refu
 - Une ligne par partie valide, toutes cartes réunies par défaut, filtre par carte.
 - Nom, bannière et icône figés au moment de la partie.
 - Dépassements affichés pendant le combat, places gagnées à la fin.
-- Parties assistées conservées dans l'historique, hors classement pour l'instant (`RANKING_RULES.assistedRanked`).
+- Depuis le 25/12, les parties aidées sont classées comme les autres. Seul l'outil de test « tous les gardiens » reste hors classement (`RANKING_RULES.unranked`).
 - Repères d'entraînement dans un onglet séparé, jamais mêlés aux joueurs.
 
 ## Ajouts
 
 - **Sorts** : The Floor is Lava, acheté en or, lancé à la main. 6 s, 5 % des PV max par seconde (1 % pour boss et élites), recharge 20 s, 3 charges au plus. Prix : 150 + 4 par vague + 75 par charge déjà achetée.
 - **Boutique de combat** : sorts, forge d'augments, bonus par publicité simulée (1 augment et 3 fois 2 relances par partie).
-- **Monnaies** : Or ✦ (partie en cours), Fragments ★ (gratuits, permanents), Cristaux astraux ❖ (premium).
+- **Monnaies** : Or ✦ (partie en cours), Fragments ★ (gratuits, permanents), Cristaux ❖ (premium).
 - **Gardiens** : gratuits à la vague indiquée, ou plus tôt contre 200 + 25 × vague Fragments, ou 40 + 5 × vague Cristaux. Neuf packs élémentaires à −25 % sur les gardiens manquants.
 - **Publicité hors combat** : 40 Fragments, 5 fois par jour, simulée.
 - **Bannières** : aperçu sur le profil et dans le classement avant achat.
@@ -43,7 +43,7 @@ Les simulations portent la mention « simulée » et disparaissent quand `ETComm
 
 ## Âmes
 
-Retirées du jeu, de la boutique et du Pass. Les sauvegardes sont conservées : les âmes possédées restent inscrites dans `legacySouls` et un message l'annonce. Aucune compensation versée tant qu'elle n'est pas décidée. Le Pass donne deux bannières à la place, aux paliers 5 et 10.
+Retirées du jeu, de la boutique et du Pass. Les sauvegardes sont conservées : les âmes possédées restent inscrites dans `legacySouls` et un message l'annonce. Aucune compensation (décision du 25/12). Le Pass donne deux bannières à la place, aux paliers 5 et 10.
 
 ## Vérifications
 
@@ -73,14 +73,49 @@ Les missions ouvertes et leurs critères sont dans [V040-MISSIONS-RESTANTES.md](
 
 ## Arbitrages attendus
 
-1. Parties avec résurrection ou consommables : classées ou non ?
-2. Nombre de résurrections par partie (1 aujourd'hui, 100 Cristaux ou publicité).
-3. Noms et taux des trois monnaies ; prix des gardiens, packs et du Premium (500 Cristaux).
+### Tranchés par Robin le 25 décembre 2026
+
+| Sujet | Décision | État |
+|---|---|---|
+| MON-001 Parties avec résurrection, publicité ou sort payé | Classées comme une partie normale | Appliqué |
+| MON-003 Résurrections | 3 au plus par partie, publicité et Cristaux confondus | Appliqué |
+| ET-028 Noms des monnaies | Or, Fragments, Cristaux | Appliqué |
+| ET-028 Taux | À fixer après quelques vraies parties | En attente de mesures |
+| MON-006 / ET-019 Gardiens payants | Tous aussi obtenables en jouant, mais beaucoup plus lentement | Principe déjà en place : chacun se débloque à une vague donnée. Durées à régler avec les taux |
+| ET-023 Âmes | Aucune compensation | Appliqué |
+| ET-038 Musique | Chercher de vrais morceaux | Pistes proposées, choix à faire |
+| ET-059 Serveur | Dépend du prix | Chiffré ci-dessous, accord à donner |
+
+### Coût du serveur (tarifs relevés le 25 décembre 2026)
+
+| Poste | Prix |
+|---|---|
+| Cloudflare gratuit | 0 $ : 100 000 requêtes, 5 millions de lignes lues et 100 000 écrites par jour, 5 Go. Au-delà, le service s'arrête jusqu'au lendemain |
+| Cloudflare payant | 5 $ par mois : 10 millions de requêtes, puis 0,30 $ par million |
+| Google Play | 25 $ une seule fois |
+| Apple | 99 $ par an |
+
+Sources : [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/), [Google Play](https://support.google.com/googleplay/android-developer/answer/6112435), [Apple](https://developer.apple.com/programs/).
+
+### Pistes musicales (rien n'est téléchargé)
+
+Licences lues dans les résultats de recherche : à confirmer sur chaque page avant usage.
+
+| Moment | Morceau | Licence annoncée |
+|---|---|---|
+| Accueil | [Beautiful Forest](https://opengameart.org/content/beautiful-forest-orchestra), nene | CC0 |
+| Vagues 1 à 50 | [Heartfelt Battle](https://opengameart.org/content/heartfelt-battle-loopable-fantasy-stringspianohorn) | CC0, boucle fournie |
+| Vagues 51 à 100 | [Determined Pursuit](https://opengameart.org/content/determined-pursuit-epic-orchestra-loop), Emma_MA | CC0, boucle |
+| Vagues 101 et plus | [Boss Battle Music](https://opengameart.org/content/boss-battle-music), SubspaceAudio | CC0, boucle |
+
+### Encore ouverts
+
+3. Taux des monnaies ; prix des gardiens, packs et du Premium (500 Cristaux).
 4. Plafond du poison en fin de partie.
 5. Prix et limites du sort ; plafonds des publicités.
 6. Seuils et récompenses des maîtrises et des missions 4★ et 5★ (150 et 300 Fragments).
-7. Compensation des âmes et remplacement dans le Pass.
-8. Univers musical et morceaux définitifs.
+7. Remplacement des âmes dans le Pass.
+8. Choix des morceaux définitifs.
 
 ## Après le MVP
 

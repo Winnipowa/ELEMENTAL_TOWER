@@ -77,7 +77,7 @@ async function adReward40(kind){const cfg=C40.ADS[kind],g=game;if(!cfg||adBusy40
  g.ads40[kind]=(g.ads40[kind]||0)+1;closeShop40();if(kind==='reroll'){g.freeRerolls=(g.freeRerolls||0)+cfg.amount;assist40('ad-reroll');redraw();toast('+'+cfg.amount+' relances');}else{assist40('ad-augment');openAugmentWindow(g.completedWaves);chaosSave();}}
 
 // ---- Boutique de combat : tout ce qui s'achète pendant une partie, avec la monnaie de chaque achat.
-const CUR40=globalThis.ET40Currencies||{X:{icon:'✦',name:'Or'},Z:{icon:'❖',name:'Cristaux astraux'}};
+const CUR40=globalThis.ET40Currencies||{X:{icon:'✦',name:'Or'},Z:{icon:'❖',name:'Cristaux'}};
 function closeShop40(){if(game&&shopOpen40){game.prep=game.prep344||0;shopOpen40=false;}close344();}
 let shopOpen40=false;
 function shop40(message=''){if(!game||game.finished||game.augmentPending||game.paused||defeat344||!chaosActive())return;if(!shopOpen40){game.prep344=game.prep;game.prep=0;shopOpen40=true;}
@@ -89,7 +89,7 @@ function shop40(message=''){if(!game||game.finished||game.augmentPending||game.p
  const boosts=GB?Object.entries(V344.boosts).map(([id,b])=>{const on=is344(id,game.wave+1);return row43({attr:'data-boost344="'+id+'"',icon:bonus44(id),art:true,name:b.label,sub:on?'Actif jusqu’à la vague '+game.boost344[id]:b.description,price:on?'Actif':CUR40.Z.icon+' '+b.price,kind:'z',off:on||!prep});}).join(''):'';
  show344('Bonus','<div class="purse40"><span class="x">'+CUR40.X.icon+' '+Math.floor(game.gold).toLocaleString('fr-FR')+'</span>'+(Number.isFinite(z)?'<span class="z">'+CUR40.Z.icon+' '+z.toLocaleString('fr-FR')+'</span>':'')+'</div>'+(message?'<p role="status" class="say40">'+message+'</p>':'')+
  '<h3>Sorts</h3>'+spells+'<h3>Renforts'+(prep?'':'<small>'+ico43('lock')+'Entre deux vagues</small>')+'</h3><div class="'+(prep?'':'locked43')+'">'+row43({attr:'id="forge40"',icon:bonus44('forge'),art:true,name:'Forge d’augments',sub:'Gardez 1 augment sur les 3 proposés',price:CUR40.X.icon+' '+forge,kind:'x',off:!canForge})+boosts+(!c||c.canWatch?ad('augment')+ad('reroll'):'')+'</div>'+
- '<p class="quiet-note">Publicités et Cristaux : partie hors classement'+(sim?' · version de test, aucun débit':'')+'</p><button id="cancel-boost344" data-foot>Fermer</button>');
+ (sim?'<p class="quiet-note">Version de test · aucun débit</p>':'')+'<button id="cancel-boost344" data-foot>Fermer</button>');
  const body=$('body344');body.querySelectorAll('[data-buy-spell40]').forEach(b=>b.onclick=()=>{b.disabled=true;buySpell40(b.dataset.buySpell40);shop40();});
  body.querySelectorAll('[data-boost344]').forEach(b=>b.onclick=()=>ask344(b.dataset.boost344));body.querySelectorAll('[data-ad40]').forEach(b=>b.onclick=()=>adReward40(b.dataset.ad40));
  $('forge40').onclick=()=>{closeShop40();openForge();};$('cancel-boost344').onclick=closeShop40;}

@@ -1,6 +1,8 @@
 import {etFetch} from './net40.js';
 const PENDING='elemental-tower.pending-scores.v1',REFUSED='et-refused-scores40.v1';
 // Une entrée par partie terminée. Le profil (bannière, icône) est figé ici, à la fin de la partie, puis par le serveur.
+/** Hors classement : chapitres avancés et outil de test « tous les gardiens ». Les aides (résurrection, publicité, achat) ne changent rien (décision du 25/12). */
+export const unranked=r=>r.chapter>1||!!r.unranked||!!r.assistance?.includes('test-roster');
 const payload=r=>({sessionId:r.sessionId||r.runId,wavesCleared:r.wavesCleared,durationSeconds:r.durationSeconds,outcome:r.outcome,assisted:!!r.assisted,assistance:r.assistance||[],profile:r.profile||{},runStats:{kills:Math.floor(r.runStats?.kills||0),fusions:Math.floor(r.runStats?.fusions||0)}});
 export class ScoreClient{
  constructor(onChange=()=>{}){this.onChange=onChange;this.data=null;this.last=null;this.error='';this.busy=false;this.identity=null;this.mode='endless';this.board='all';this.requestId=0;this.friendMode='endless';this.friendData=null;this.friendError='';this.friendRequest=0;}

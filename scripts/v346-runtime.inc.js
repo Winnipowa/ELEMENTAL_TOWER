@@ -10,7 +10,7 @@ const impact346=document.createElement('div');impact346.id='nexus-impact346';imp
 // If the premium balance is insufficient, open the simulated wallet without abandoning the combat modal.
 {const old=ask344;ask344=function(kind){const cost=V344.assistPrice(kind);try{if(cost>0&&window.parent!==window&&typeof window.parent.etPremiumBalance346==='function'&&window.parent.etPremiumBalance346()<cost&&typeof window.parent.etShowCredit346==='function'){window.parent.etShowCredit346(cost);return;}}catch{}return old(kind);};}
 // Keep the premium wallet visible also in the battle header, without widening the row.
-const premium346=document.createElement('span');premium346.id='premium-battle346';premium346.setAttribute('aria-label','Cristaux astraux');premium346.hidden=true;$('goldText').parentElement.append(premium346);
+const premium346=document.createElement('span');premium346.id='premium-battle346';premium346.setAttribute('aria-label','Cristaux');premium346.hidden=true;$('goldText').parentElement.append(premium346);
 {const old=updateHUD;updateHUD=function(...args){const r=old(...args);let value=null;try{value=window.parent!==window&&typeof window.parent.etPremiumBalance346==='function'?window.parent.etPremiumBalance346():null;}catch{}premium346.hidden=value===null;premium346.textContent=value===null?'':'❖ '+Number(value).toLocaleString('fr-FR');premium346.parentElement.classList.toggle('coin346',value!==null);return r;};}
 // Do not rebuild all fire DOM nodes per frame; only when the area list changes.
 let zoneSignature346='';const fireLayer346=document.createElement('div');fireLayer346.id='fire-zones346';elementZoneLayer.after(fireLayer346);

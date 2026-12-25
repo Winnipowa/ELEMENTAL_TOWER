@@ -9,7 +9,7 @@ export function normalizeResult(r){
  if(r.chaosAugments&&(!Array.isArray(r.chaosAugments)||r.chaosAugments.length>5000||r.chaosAugments.some(id=>!Chaos.AUGMENT[id])))throw Error('Augments invalides');
  if(r.runStats!==undefined)globalThis.ElementalDefense.metrics(r.runStats);
  if(r.error)throw Error('Le moteur n’a pas terminé son chargement');
- return {chapter:r.mode==='endless'?0:ET344.chapter(r.chapter).id,assisted:!!r.assisted,...(r.runStats?{runStats:globalThis.ElementalDefense.metrics(r.runStats)}:{}),metricsPartial:!!r.metricsPartial,mode:r.mode||'story',seed:r.seed||0,chaosAugments:r.chaosAugments||[],runId:r.runId,outcome:r.outcome,wavesCleared:r.wavesCleared,durationSeconds:r.durationSeconds,rulesetVersion:r.rulesetVersion,regionId:r.regionId,finishedAt:new Date().toISOString()};
+ return {chapter:r.mode==='endless'?0:ET344.chapter(r.chapter).id,assisted:!!r.assisted,...(r.unranked||r.assistance?.includes('test-roster')?{unranked:true}:{}),...(r.runStats?{runStats:globalThis.ElementalDefense.metrics(r.runStats)}:{}),metricsPartial:!!r.metricsPartial,mode:r.mode||'story',seed:r.seed||0,chaosAugments:r.chaosAugments||[],runId:r.runId,outcome:r.outcome,wavesCleared:r.wavesCleared,durationSeconds:r.durationSeconds,rulesetVersion:r.rulesetVersion,regionId:r.regionId,finishedAt:new Date().toISOString()};
 }
 export class LocalCareer{
  constructor(storage){this.storage=storage;this.state=initialCareer();this.raw=null;this.writable=false;this.status='';this.read();}

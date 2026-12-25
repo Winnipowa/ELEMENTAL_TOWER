@@ -28,12 +28,12 @@
 
 | Mission | Décision attendue |
 |---|---|
-| MON-001 Classement et assistance | Classer ou non les parties avec résurrection ou bonus ; nombre maximal de résurrections |
 | MON-006 Gardiens et packs | Contenu et prix |
-| ET-019 Déblocage des gardiens | Catalogue de départ et taux de monnaie. Reste aussi à suivre les achats en Cristaux côté serveur |
-| ET-028 Monnaies | Noms, prix et taux |
-| ET-023 Retrait des âmes | Compensation, ou absence de compensation |
-| ET-038 Musique | Univers sonore et morceaux définitifs |
+| ET-019 Déblocage des gardiens | Durée de déblocage en jouant et taux de monnaie, après de vraies parties. Reste aussi à suivre les achats en Cristaux côté serveur |
+| ET-028 Monnaies | Prix et taux, après de vraies parties |
+| ET-038 Musique | Choix des morceaux |
+
+Tranchés le 25/12 : MON-001, noms des monnaies, ET-023. Voir [V040-CONSOLIDATION.md](V040-CONSOLIDATION.md).
 
 ## Dépend du serveur en ligne
 
