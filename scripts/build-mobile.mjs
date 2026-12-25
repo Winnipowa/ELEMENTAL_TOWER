@@ -1,7 +1,7 @@
 // V40 — prépare mobile/www pour Capacitor (iOS et Android) : copie de meta/ en version « release » (sans outils de test).
 // Le lecteur ouvre www/index.html ; aucune publication ni signature ici. Voir mobile/README.md.
 import {cp,rm,readFile,writeFile,readdir,stat,mkdir} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {join} from 'node:path';
-const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'mobile','www'),SKIP=/(^|[\\/])(balance(28)?\.(html|js|css)|difficulty29\.(html|js|css)|design-system\.html|engine-source\.json|taxonomy-[^\\/]*\.json|balance-[^\\/]*\.json)$/;
+const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'mobile','www'),SKIP=/(^|[\\/])(fantasy[\\/](mira|orage|volt)-(atlas|r[1-5])\.png|balance(28)?\.(html|js|css)|difficulty29\.(html|js|css)|design-system\.html|engine-source\.json|taxonomy-[^\\/]*\.json|balance-[^\\/]*\.json)$/;
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 await cp(join(root,'meta'),join(out,'meta'),{recursive:true,filter:p=>!SKIP.test(p)});
 const page=join(out,'meta','index.html');let html=await readFile(page,'utf8');if(!html.includes('<html lang="fr"'))throw Error('index.html inattendu');// Valeurs publiques seulement (adresse de l'API, blocs AdMob) : mobile/config.json. ET_ADS=test utilise les blocs d'essai de Google.

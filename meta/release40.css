@@ -7,3 +7,5 @@ html[data-et-release] :is([data-credit343],[data-test346],.qa343,.qa343-note,[da
 /* Menus sous la barre d'état du téléphone : l'en-tête descend. */
 html body #app>header{padding-top:calc(12px + env(safe-area-inset-top))!important}
 dialog.ad40{margin:auto}
+/* V42 : sur tablette et téléphone pliant, le combat utilise la largeur utile au lieu d'une colonne de 520 px. */
+@media(min-width:521px){.engine-overlay{max-width:min(760px,68dvh)}}

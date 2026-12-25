@@ -19,7 +19,11 @@
     "measure:families": "node tests/family30-measure-browser.mjs",
     "test:v37": "node tests/v37-browser.mjs",
     "test:v38": "node tests/v38-browser.mjs",
-    "test:v39": "node tests/v39-browser.mjs"
+    "test:v39": "node tests/v39-browser.mjs",
+    "test:v44": "node tests/v44-browser.mjs",
+    "test:v43": "node tests/v43-browser.mjs",
+    "test:v42": "node tests/v42-browser.mjs",
+    "test:v41": "node tests/v41-browser.mjs && SKIP_BUILD=1 node tests/perf41-probe.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.0"

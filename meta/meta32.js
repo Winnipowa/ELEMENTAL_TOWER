@@ -43,7 +43,7 @@ export function mapCard(e){const price=e.state==='buy'?'★ '+num(e.cost):e.stat
  return '<button type="button" class="map32-card s-'+e.state+(e.cost?' paid':' base')+'" data-map-preview="'+e.id+'" style="--ink:'+e.style.ink+'" aria-label="'+esc(e.name+' · '+STATE_LABEL[e.state]+(e.state==='buy'?' · '+e.cost+' Fragments':'')+' · ouvrir l’aperçu')+'">'+
   '<img class="map32-art" src="'+esc(cover346(e))+'" alt="" loading="lazy" decoding="async">'+stateBadge(e.state)+
   '<span class="map32-foot"><strong>'+esc(e.name)+'</strong><small><b>'+esc(price)+'</b></small></span></button>';}
-export function mapsSection(j){return '<section class="shop23-category map32-section" id="maps32"><h2>Cartes du monde</h2><p>Des décors à collectionner. Aucun bonus de puissance.</p><div class="map32-grid">'+mapEntries(j).map(mapCard).join('')+'</div></section>';}
+export function mapsSection(j){return '<section class="shop23-category map32-section" id="maps32"><h2>Cartes du monde</h2><div class="map32-grid">'+mapEntries(j).map(mapCard).join('')+'</div></section>';}
 
 let boardsCache=null;
 async function boards(){if(boardsCache)return boardsCache;try{boardsCache=await (await fetch('./data/boards.json')).json();}catch{boardsCache=[];}return boardsCache;}
@@ -54,10 +54,10 @@ function terrainHTML(m,b){if(!b)return '';const top=typeof b.imageTop==='number'
   '<polyline class="m32-path" points="'+pts+'"/><polyline class="m32-path-dash" points="'+pts+'"/><g class="m32-slots">'+slots+'</g>'+(n?'<circle class="m32-nexus" cx="'+n.x+'" cy="'+n.y+'" r="12"/>':'')+'</svg></div>'+
   '<figcaption><b>Terrain en jeu</b>Tracé du chemin, '+(b.slots||[]).length+' socles et Nexus.</figcaption></figure>';}
 function mapActions(e,j,confirm){const coins=j.state.coins||0,writable=j.writable!==false;
- if(e.equipped)return '<p class="m32-status">'+stateBadge('equipped')+' Cette carte est utilisée pour vos prochaines parties.</p><button type="button" class="m32-primary" disabled>Équipée</button>';
- if(e.owned)return '<p class="m32-status">'+stateBadge(e.cost?'owned':'free')+' Déjà dans votre collection.</p><button type="button" class="m32-primary" data-m32-action="equip" data-m32-focus'+(writable?'':' disabled')+'>Équiper cette carte</button>';
- if(coins<e.cost)return '<p class="m32-status">'+stateBadge('buy')+' Il vous manque <b>★ '+num(e.cost-coins)+'</b> (solde ★ '+num(coins)+').</p><button type="button" class="m32-primary" data-m32-action="topup">Ajouter des crédits</button><a class="m32-link" href="#/missions">Gagner des Fragments avec les quêtes ›</a>';
- if(confirm)return '<p class="m32-status warn">Confirmer l’achat ? <b>★ '+num(e.cost)+'</b> seront débitées (solde après achat : ★ '+num(coins-e.cost)+').</p><div class="m32-row"><button type="button" class="m32-secondary" data-m32-action="cancel">Annuler</button><button type="button" class="m32-primary" data-m32-action="confirm" data-m32-focus'+(writable?'':' disabled')+'>Confirmer · ★ '+num(e.cost)+'</button></div>';
+ if(e.equipped)return '<button type="button" class="m32-primary" disabled>Équipée</button>';
+ if(e.owned)return '<p class="m32-status">'+stateBadge(e.cost?'owned':'free')+'</p><button type="button" class="m32-primary" data-m32-action="equip" data-m32-focus'+(writable?'':' disabled')+'>Équiper</button>';
+ if(coins<e.cost)return '<p class="m32-status">'+stateBadge('buy')+' Il manque <b>★ '+num(e.cost-coins)+'</b> (solde ★ '+num(coins)+').</p><button type="button" class="m32-primary" data-m32-action="topup">Ajouter des crédits</button><a class="m32-link" href="#/missions">Voir les quêtes</a>';
+ if(confirm)return '<p class="m32-status warn">Il vous restera <b>★ '+num(coins-e.cost)+'</b></p><div class="m32-row"><button type="button" class="m32-secondary" data-m32-action="cancel">Annuler</button><button type="button" class="m32-primary" data-m32-action="confirm" data-m32-focus'+(writable?'':' disabled')+'>Confirmer · ★ '+num(e.cost)+'</button></div>';
  return '<p class="m32-status">'+stateBadge('buy')+' Solde : ★ '+num(coins)+'</p><button type="button" class="m32-primary" data-m32-action="buy" data-m32-focus'+(writable?'':' disabled')+'>Acheter · ★ '+num(e.cost)+'</button>';}
 /**
  * Fiche illustrée d'une carte. ctx : {journey, onChange(kind,id)} ; achat en deux temps (Acheter → Confirmer),
@@ -65,11 +65,11 @@ function mapActions(e,j,confirm){const coins=j.state.coins||0,writable=j.writabl
  */
 export async function openMapPreview(mapId,ctx){const j=ctx.journey,list=await boards();let confirm=false,busy=false;
  const draw=()=>{const e=mapEntries(j).find(x=>x.id===mapId);if(!e)return closeSheet();const b=list.find(x=>x.id===e.board);
-  return '<header class="m32-head"><span class="m32-kicker">'+esc(e.style.kicker)+'</span><h2 id="m32-title">'+esc(e.name)+'</h2><button type="button" class="m32-x" data-m32-close aria-label="Fermer l’aperçu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header>'+
+  return '<header class="m32-head"><span class="m32-kicker">'+esc(e.style.kicker)+'</span><h2 id="m32-title">'+esc(e.name)+'</h2></header>'+
   '<div class="m32-scroll"><div class="m32-hero'+(e.cost?'':' base')+'"><img src="'+esc(e.image)+'" alt="Illustration de '+esc(e.name)+'"></div>'+
-  '<p class="m32-mood">'+esc(e.style.mood)+'</p><p class="m32-text">'+esc(e.text)+'</p>'+terrainHTML(e,b)+
-  '<p class="m32-note">Apparence uniquement : aucun bonus de puissance. Les positions des gardiens et des ennemis suivent le terrain affiché.</p></div>'+
-  '<footer class="m32-actions">'+mapActions(e,j,confirm)+'</footer>';};
+  '<p class="m32-mood">'+esc(e.style.mood)+'</p>'+terrainHTML(e,b)+
+  '</div>'+
+  '<footer class="m32-actions">'+mapActions(e,j,confirm)+(confirm?'':'<button type="button" class="m32-close43" data-m32-close>Fermer</button>')+'</footer>';};
  const el=openSheetHTML({id:'map32-preview',ink:(MAP32[mapId]||{}).ink,label:'Aperçu de la carte',html:draw(),onAction:(action,btn,root)=>{if(busy)return;const e=mapEntries(j).find(x=>x.id===mapId);
   if(action==='topup'){ctx.topup?.(e.cost);return;}
   if(action==='buy'){confirm=true;}

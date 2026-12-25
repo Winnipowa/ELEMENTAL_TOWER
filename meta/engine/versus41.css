@@ -1,0 +1,62 @@
+/* V41 — Duel contre l'IA. Pensé pour un téléphone en portrait (390 px) : une bande de 40 px sous l'en-tête, un panneau
+   d'envoi en bas d'écran (au-dessus de la boutique, le plateau reste visible), le terrain adverse à la place du plateau.
+   Aucun flou ni ombre portée (coûteux sur mobile, cf. perf41.css). */
+#vs41-bar{display:none}
+html.vs41-on #vs41-bar:not([hidden]){display:flex;align-items:center;gap:6px;height:40px;padding:0 8px;flex:none;background:linear-gradient(90deg,#132a45,#0f1f36 55%,#2a1630);border-bottom:1px solid rgba(233,207,152,.22);color:#f3e6c4;font-family:var(--et-font,inherit);position:relative;z-index:40}
+#vs41-bar .vs41-lives{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:12px}
+#vs41-bar .vs41-lives>span:not(.vs41-x){display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+#vs41-bar .vs41-lives b{font-size:15px;font-weight:900}#vs41-bar .vs41-me b{color:#9ff0c4}#vs41-bar .vs41-ai b{color:#ff9eb5}
+#vs41-bar .vs41-lives small{font-size:10px;opacity:.75;font-weight:700}#vs41-bar .vs41-x{opacity:.6;font-size:12px}
+#vs41-bar.vs41-hit .vs41-ai b{color:#fff;text-shadow:0 0 6px #ff6a8a}
+.vs41-btn{display:flex;align-items:center;gap:4px;height:32px;padding:0 9px;border-radius:10px;border:1px solid rgba(233,207,152,.35);background:#1b3555;color:#f3e6c4;font:inherit;font-size:12px;font-weight:800;cursor:pointer;position:relative;touch-action:manipulation}
+.vs41-btn span{font-size:11px}
+.vs41-send-btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.05;background:linear-gradient(180deg,#f2cf83,#d79a43);color:#2a1606;border-color:#f6dc9f}
+.vs41-send-btn b{font-size:12px}.vs41-send-btn small{font-size:9.5px;font-weight:800;opacity:.8}
+.vs41-send-btn em{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#e8456b;color:#fff;font-style:normal;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+@media (max-width:360px){.vs41-btn span{display:none}#vs41-bar .vs41-lives small{display:none}}
+
+/* Panneau bas (envoi, aide) : plateau visible au-dessus ; la boutique est recouverte pendant le choix. */
+.vs41-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1310;max-height:62vh;overflow:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#0e1c31;border-top:2px solid #e9cf98;border-radius:18px 18px 0 0;color:#f3e6c4;font-size:13px;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+.vs41-sheet[hidden],#vs41-scout[hidden]{display:none!important}
+.vs41-sheet header,#vs41-scout header{display:flex;align-items:center;gap:8px;margin-bottom:6px}.vs41-sheet header strong,#vs41-scout header strong{font-size:16px;flex:1}
+.vs41-close{width:36px;height:36px;border-radius:10px;border:1px solid rgba(233,207,152,.35);background:#1b3555;color:#f3e6c4;font-size:16px;cursor:pointer}
+.vs41-gold{font-weight:900;color:#ffe19a;font-size:15px}
+.vs41-note{margin:4px 0 8px;font-size:12px;line-height:1.35;opacity:.9}.vs41-warn{color:#ffc2cf}
+.vs41-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vs41-types button{display:flex;align-items:center;gap:5px;min-height:38px;padding:4px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--vs41) 50%,transparent);background:#142844;color:#f3e6c4;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.vs41-types button span{font-size:16px}.vs41-types button[aria-checked="true"]{background:color-mix(in srgb,var(--vs41) 28%,#142844);border:2px solid var(--vs41);padding:3px 7px}
+.vs41-typeinfo{margin:7px 0;font-size:12px}.vs41-res{color:#ffb3a1}.vs41-weak{color:#a8f0bd}
+.vs41-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vs41-sizes button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;padding:8px;border-radius:12px;border:1px solid rgba(233,207,152,.35);background:#16304f;color:#f3e6c4;font:inherit;text-align:left;cursor:pointer}
+.vs41-sizes button strong{font-size:13.5px}.vs41-cost{font-weight:900;color:#ffe19a;font-size:14px}.vs41-inc{font-size:11.5px;font-weight:800;color:#a8f0bd}
+.vs41-sizes small{font-size:10.5px;line-height:1.3;opacity:.8}
+.vs41-sizes button[aria-disabled="true"]{opacity:.45}.vs41-sizes button.vs41-locked{border-style:dashed}
+.vs41-queue{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(233,207,152,.18)}
+.vs41-queue>span{width:100%;font-size:11.5px;font-weight:800;opacity:.85}.vs41-queue em{font-size:12px;opacity:.7}
+.vs41-queue button{min-height:32px;padding:3px 9px;border-radius:16px;border:1px solid var(--vs41);background:color-mix(in srgb,var(--vs41) 18%,#142844);color:#f3e6c4;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.vs41-rules{margin:4px 0 12px;padding-left:18px;line-height:1.45;font-size:13px}.vs41-rules li{margin:6px 0}
+.vs41-intro .primary{min-height:46px;width:100%;border-radius:14px;border:0;background:linear-gradient(180deg,#f2cf83,#d79a43);color:#2a1606;font:inherit;font-weight:900;font-size:15px;cursor:pointer}
+
+/* Terrain adverse : à la place du plateau (mêmes dimensions), carte assombrie et brouillard. */
+#vs41-scout{position:fixed;z-index:1300;display:flex;flex-direction:column;background:#07101e;border:2px solid #ff9eb5;border-radius:12px;overflow:hidden;color:#f3e6c4}
+#vs41-scout header{padding:6px 8px;margin:0;background:#2a1630;font-size:12px}#vs41-scout header span{font-size:11.5px;font-weight:700;opacity:.9}
+#vs41-scout canvas{flex:1;min-height:0;width:100%;object-fit:contain;display:block}
+#vs41-scout .vs41-legend{margin:0;padding:6px 10px 8px;font-size:11px;line-height:1.3;background:#0e1c31}
+
+/* Monstres envoyés : anneau et icône du type (lisible, sans filtre). */
+/* V41.1 : démons envoyés = démons du jeu teintés de rouge (plus le démon est cher, plus il est rouge). Gardé en mode Fluide. */
+html body #battle .enemy.vs41-sent>svg,.vs41-art.vs41-tint-1>svg{filter:sepia(1) saturate(5) hue-rotate(-46deg) brightness(.95)!important}
+html body #battle .enemy.vs41-sent.vs41-tint-2>svg,.vs41-art.vs41-tint-2>svg{filter:sepia(1) saturate(7.5) hue-rotate(-48deg) brightness(.8) contrast(1.15)!important}
+html body #battle .enemy.vs41-sent.vs41-tint-3>svg,.vs41-art.vs41-tint-3>svg{filter:sepia(1) saturate(10) hue-rotate(-50deg) brightness(.64) contrast(1.35)!important}
+/* Démon résistant envoyé en vie : les démons de base de la vague sont protégés (anneau rouge en pointillés). */
+#battleZone.vs41-guard-on .enemy:not(.vs41-sent):not(.boss)::before{content:'';position:absolute;inset:-2px;border:2px dashed rgba(255,96,96,.75);border-radius:50%;pointer-events:none}
+#battle .enemy .vs41-badge{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:11px;font-style:normal;line-height:1;pointer-events:none}
+#vs41-bar [hidden],#vs41-send[hidden],#vs41-scout[hidden],#vs41-intro[hidden]{display:none!important}
+.vs41-tip{position:absolute;transform:translate(-50%,-100%);font-size:10px;font-weight:900;padding:1px 5px;border-radius:6px;pointer-events:none;white-space:nowrap;animation:vs41tip .9s ease-out forwards;z-index:6}
+.vs41-tip-res{background:#3a2330;color:#ffb3c4;border:1px solid #ff9eb5}.vs41-tip-weak{background:#1f3b2a;color:#b8ffcf;border:1px solid #6fe39a}
+@keyframes vs41tip{0%{opacity:0;margin-top:4px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-8px}}
+html[data-quality41="fluide"] .vs41-tip{animation:none}
+
+.vs41-art{position:absolute;right:4px;top:4px;width:34px;height:34px;pointer-events:none}.vs41-art>svg{width:100%;height:100%}
+.vs41-sizes button strong{padding-right:30px;line-height:1.15}
+.vs41-pitch{margin:2px 0 8px;font-style:italic;color:#ffb3c4;font-weight:700}

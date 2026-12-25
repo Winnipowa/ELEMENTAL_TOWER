@@ -1,0 +1,23 @@
+{
+ "fps": 37.1,
+ "p50": 22.1,
+ "p95": 54.8,
+ "enemies": 26,
+ "nodes": 1185,
+ "anims": 1,
+ "q": "fluide",
+ "perFrameMs": {
+  "FireAnimationFrame": 7.73,
+  "FunctionCall": 7.76,
+  "UpdateLayoutTree": 5.03,
+  "Layout": 1.69,
+  "PrePaint": 1.05,
+  "Paint": 1.85,
+  "Layerize": 2.53,
+  "Commit": 0.84,
+  "UpdateLayer": 0.14,
+  "TimerFire": 0.36,
+  "RasterTask": 0.11
+ },
+ "errors": []
+}

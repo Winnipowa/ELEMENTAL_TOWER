@@ -46,7 +46,10 @@ const CONFIG=Object.freeze({
    // Par invocation : size + 1 toutes les perCastEvery vagues après la 20e (plafond perCastMax).
    // Vivantes en même temps : maxAlive + alivePer10 par palier de 10 vagues après la 10e (plafond aliveMax).
    // Cadence : interval − 1 s toutes les intervalEvery vagues après la 10e (plancher intervalMin).
-   scale:{enabled:true,perCastEvery:10,perCastMax:16,alivePer10:2,aliveMax:40,intervalEvery:30,intervalMin:5}},
+   // V41.1 : dès la vague 50, chaque palier de boss invoque nettement plus que le précédent (lateFrom/latePerTier : +1 de plus
+   // par invocation à chaque palier, en plus du +1 habituel ; +4 vivantes au lieu de +2). Plafonds relevés : 26 par invocation
+   // (atteint à la vague 130), 60 vivantes.
+   scale:{enabled:true,perCastEvery:10,perCastMax:26,alivePer10:2,aliveMax:60,intervalEvery:30,intervalMin:5,lateFrom:50,latePerTier:1,lateAlivePer10:2}},
   // Trois stades (illustrations de l'ancienne Moisson des âmes) : Naissante rapide, Exaltée lente et résistante.
   stages:{naissante:{base:'fast',hp:1.2,speed:1.3,leak:1,award:1},eveillee:{base:'normal',hp:2.2,speed:1,leak:2,award:2},exaltee:{base:'tank',hp:3.5,speed:.7,leak:3,award:3}}
  },
@@ -256,7 +259,8 @@ function isBossWave(n){const c=CONFIG.bossWaves;return !!c.enabled&&Number.isInt
 /** Invocation selon les PV restants du boss : Naissantes au début, puis Éveillées, puis Exaltées ; +1 créature toutes les 40 vagues. */
 /** Quantité d'invocations du boss de palier pour la vague n : {perCast, maxAlive, interval}. */
 function summonPlan(n){const c=CONFIG.bossWaves.summon,k=c.scale;if(!k?.enabled)return {perCast:c.size+Math.min(2,Math.floor(Math.max(0,n-10)/c.extraEvery)),maxAlive:c.maxAlive,interval:c.interval};
- return {perCast:Math.min(k.perCastMax,c.size+Math.floor(Math.max(0,n-20)/k.perCastEvery)),maxAlive:Math.min(k.aliveMax,c.maxAlive+k.alivePer10*Math.floor(Math.max(0,n-10)/10)),interval:Math.max(k.intervalMin,c.interval-Math.floor(Math.max(0,n-10)/k.intervalEvery))};}
+ const late=k.lateFrom&&n>=k.lateFrom?Math.floor((n-k.lateFrom)/10)+1:0;
+ return {perCast:Math.min(k.perCastMax,c.size+Math.floor(Math.max(0,n-20)/k.perCastEvery)+late*(k.latePerTier||0)),maxAlive:Math.min(k.aliveMax,c.maxAlive+k.alivePer10*Math.floor(Math.max(0,n-10)/10)+late*(k.lateAlivePer10||0)),interval:Math.max(k.intervalMin,c.interval-Math.floor(Math.max(0,n-10)/k.intervalEvery))};}
 function bossSummons(hpFraction,n){const extra=Math.floor(Math.max(0,n-10)/CONFIG.bossWaves.summon.extraEvery);const base=hpFraction>2/3?['naissante','naissante','naissante','naissante','naissante']:hpFraction>1/3?['eveillee','eveillee','eveillee','naissante','naissante']:['exaltee','exaltee','eveillee','eveillee','naissante'];
  const out=base.slice();const want=CONFIG.bossWaves.summon.scale?.enabled?summonPlan(n).perCast:base.length+Math.min(2,extra);for(let i=base.length;i<want;i++)out.push(base[i%base.length]);return out.slice(0,Math.max(want,0));}
 /** Statistiques d'une créature invoquée à partir des statistiques de l'ennemi de base de la vague. */

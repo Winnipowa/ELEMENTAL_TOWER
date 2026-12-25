@@ -1,3 +1,11 @@
+# Elemental Tower V43 — direction artistique « Nuit et or »
+
+Fenêtres unifiées fermées par un bouton en bas, textes raccourcis, sorts repeints : [détails](docs/V043-DIRECTION-ARTISTIQUE.md). Recette : `npm test`, puis `npm run test:v43` et `npm run test:v44` (accueil et combat recomposés).
+
+## V42 — version mobile
+
+Fluidité, tous formats d'écran, combat plus lisible et trois sorts achetables pendant la vague : [détails et mesures](docs/V042-MOBILE.md). Recette : `npm test`, puis `npm run test:v42`.
+
 # Elemental Tower V40 — playtest
 
 La V40 réunit le travail de Robin (V36.1) et de Warwi (V37 à V39). Elle raccourcit les vagues avancées, installe un mini-boss aux vagues 5, 15, 25… et un boss majeur aux vagues 10, 20, 30…, corrige les remparts indestructibles et prépare le serveur en ligne et les applications mobiles.

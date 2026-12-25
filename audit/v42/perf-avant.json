@@ -1,0 +1,532 @@
+{
+ "rate": 4,
+ "bootMs": 830,
+ "bootBytes": 3231416,
+ "engineMs": 1899,
+ "engineBytes": 16034818,
+ "diag33": {
+  "fps": 39,
+  "simMsPerFrame": 1.73,
+  "renderMsPerFrame": 1.52,
+  "hudMsPerFrame": 0.68,
+  "worstFrameMs": 50,
+  "gameSpeed": 1,
+  "enemies": 26,
+  "enemyNodes": 26,
+  "fxNodes": 11,
+  "domNodes": 1498,
+  "heapMb": 14.3,
+  "timers": 14
+ },
+ "metrics": {
+  "TaskDuration": 12.04,
+  "ScriptDuration": 3.05,
+  "LayoutDuration": 0.77,
+  "RecalcStyleDuration": 3.58,
+  "LayoutCount": 810,
+  "RecalcStyleCount": 828
+ },
+ "frames": {
+  "count": 543,
+  "fps": 45.4,
+  "p50": 16.7,
+  "p95": 41.6,
+  "over50": 11,
+  "longTasks": 17,
+  "longTaskMs": 2808
+ },
+ "state": {
+  "enemies": 29,
+  "wave": 25,
+  "active": true
+ },
+ "images": [
+  {
+   "src": "art/engine/arena-forest.webp",
+   "w": 941,
+   "h": 1672,
+   "shown": "348x619"
+  },
+  {
+   "src": "art/galaxy/luma-r1.webp",
+   "w": 512,
+   "h": 512,
+   "shown": "36x36"
+  },
+  {
+   "src": "art/crepuscule/sentinelle-alliee.svg",
+   "w": 144,
+   "h": 150,
+   "shown": "27x29"
+  },
+  {
+   "src": "art/crepuscule/sentinelle-alliee-tir.svg",
+   "w": 144,
+   "h": 150,
+   "shown": "38x42"
+  },
+  {
+   "src": "data:image/webp;base64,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",
+   "w": 140,
+   "h": 110,
+   "shown": "0x0"
+  },
+  {
+   "src": "art/galaxy/sanctuary-night.png",
+   "bg": true
+  },
+  {
+   "src": "data:image/webp;base64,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",
+   "bg": true
+  }
+ ],
+ "decodedMpx": 1.9,
+ "heapMB": 14.7,
+ "missing": [],
+ "biggestFiles": [
+  [
+   "engine/elemental-tower.html",
+   2.27
+  ],
+  [
+   "art/galaxy/sanctuary-night.png",
+   1.37
+  ],
+  [
+   "art/galaxy/sanctuary-dawn.png",
+   1.32
+  ],
+  [
+   "art/galaxy/sanctuary-jade.png",
+   1.31
+  ],
+  [
+   "fonts/CormorantGaramond.ttf",
+   1.14
+  ],
+  [
+   "art/fantasy/elya.png",
+   1.03
+  ],
+  [
+   "art/vfx/painted-spells/03_VerdantMend/full.webp",
+   0.79
+  ],
+  [
+   "art/vfx/painted-spells/01_FrostBurst/full.webp",
+   0.76
+  ],
+  [
+   "art/galaxy/sanctuary-forest.png",
+   0.67
+  ],
+  [
+   "art/galaxy/sanctuary-dusk.png",
+   0.65
+  ],
+  [
+   "art/vfx/painted-spells/04_GildedDeflection/full.webp",
+   0.6
+  ],
+  [
+   "art/vfx/painted-spells/02_EmberCrescent/full.webp",
+   0.54
+  ],
+  [
+   "fonts/Nunito.ttf",
+   0.26
+  ],
+  [
+   "data/catalog.integrated.json",
+   0.23
+  ],
+  [
+   "art/engine/arena-forest.webp",
+   0.2
+  ],
+  [
+   "art/galaxy/mira-r3.webp",
+   0.11
+  ],
+  [
+   "art/galaxy/orage-r3.webp",
+   0.11
+  ],
+  [
+   "art/galaxy/volt-r3.webp",
+   0.08
+  ],
+  [
+   "art/galaxy/zephyr-r3.webp",
+   0.08
+  ],
+  [
+   "art/galaxy/luma-r3.webp",
+   0.07
+  ]
+ ],
+ "incl": [
+  [
+   "(root):-1",
+   100
+  ],
+  [
+   "(program):-1",
+   74.2
+  ],
+  [
+   "frame:6344",
+   19.1
+  ],
+  [
+   "updateBattle:6817",
+   8.4
+  ],
+  [
+   "updateBattle:6897",
+   8.4
+  ],
+  [
+   "updateBattle:6695",
+   8.3
+  ],
+  [
+   "updateBattle:6646",
+   8.3
+  ],
+  [
+   "updateBattle:6528",
+   8.2
+  ],
+  [
+   "updateBattle:6436",
+   8
+  ],
+  [
+   "updateBattle:6278",
+   8
+  ],
+  [
+   "updateBattle:6057",
+   7.7
+  ],
+  [
+   "updateBattle:5850",
+   7.7
+  ],
+  [
+   "updateBattle:5594",
+   7.7
+  ],
+  [
+   "renderEnemies:6917",
+   7.5
+  ],
+  [
+   "renderEnemies:6658",
+   7.5
+  ],
+  [
+   "renderEnemies:6651",
+   6.5
+  ],
+  [
+   "renderEnemies:6480",
+   6.5
+  ],
+  [
+   "updateBattle:5197",
+   6.4
+  ],
+  [
+   "updateBattle:2811",
+   6.3
+  ],
+  [
+   "updateBattle:2794",
+   6.2
+  ],
+  [
+   "updateBattle:2748",
+   6.2
+  ],
+  [
+   "updateBattle:2713",
+   5.9
+  ],
+  [
+   "updateBattle:2697",
+   5.9
+  ],
+  [
+   "updateBattle:2647",
+   5.9
+  ],
+  [
+   "updateBattle:2583",
+   5.8
+  ],
+  [
+   "updateBattle:2474",
+   5.6
+  ],
+  [
+   "updateBattle:2096",
+   5.5
+  ],
+  [
+   "renderEnemies:6440",
+   5.2
+  ],
+  [
+   "renderEnemies:6343",
+   4.3
+  ],
+  [
+   "renderEnemies:6281",
+   4.3
+  ],
+  [
+   "renderEnemies:6212",
+   4.2
+  ],
+  [
+   "renderEnemies:5854",
+   3.8
+  ],
+  [
+   "renderEnemies:5256",
+   3.8
+  ],
+  [
+   "updateHUD:6818",
+   3.8
+  ],
+  [
+   "updateHUD:6692",
+   3.8
+  ],
+  [
+   "updateHUD:6785",
+   3.8
+  ],
+  [
+   "renderEnemies:4041",
+   3.7
+  ],
+  [
+   "updateHUD:6505",
+   3.7
+  ],
+  [
+   "updateHUD:6489",
+   3.6
+  ],
+  [
+   "updateHUD:6463",
+   3.6
+  ],
+  [
+   "renderEnemies:3974",
+   3.6
+  ],
+  [
+   "updateHUD:6282",
+   3.5
+  ],
+  [
+   "updateHUD:6443",
+   3.5
+  ],
+  [
+   "updateHUD:6087",
+   3.5
+  ],
+  [
+   "updateHUD:5218",
+   3.5
+  ],
+  [
+   "updateHUD:5204",
+   3.4
+  ],
+  [
+   "updateHUD:5180",
+   3.4
+  ],
+  [
+   "renderEnemies:3960",
+   3.3
+  ],
+  [
+   "updateHUD:3997",
+   3.2
+  ],
+  [
+   "renderEnemies:3948",
+   3
+  ],
+  [
+   "updateHUD:2821",
+   2.9
+  ],
+  [
+   "renderEnemies:2752",
+   2.9
+  ],
+  [
+   "tick:5797",
+   2.9
+  ],
+  [
+   "enemyLayer.querySelector:6826",
+   2.5
+  ],
+  [
+   "updateHUD:2791",
+   2.5
+  ],
+  [
+   "updateHUD:2775",
+   2.4
+  ],
+  [
+   "updateHUD:2671",
+   2.3
+  ],
+  [
+   "updateHUD:2706",
+   2.3
+  ],
+  [
+   "updateHUD:2618",
+   2.3
+  ],
+  [
+   "shoot:6284",
+   2.1
+  ]
+ ],
+ "hot": [
+  [
+   "(program):-1",
+   74.2
+  ],
+  [
+   "enemyLayer.querySelector:6826",
+   2.5
+  ],
+  [
+   "drawImage:-1",
+   1.3
+  ],
+  [
+   "renderEnemies:2103",
+   1
+  ],
+  [
+   "v32Sync:6198",
+   1
+  ],
+  [
+   "querySelector:-1",
+   0.9
+  ],
+  [
+   "(idle):-1",
+   0.8
+  ],
+  [
+   "setProperty:-1",
+   0.7
+  ],
+  [
+   "nexusPaint:3994",
+   0.7
+  ],
+  [
+   "getBoundingClientRect:-1",
+   0.6
+  ],
+  [
+   "(garbage collector):-1",
+   0.6
+  ],
+  [
+   "getPropertyValue:-1",
+   0.4
+  ],
+  [
+   "renderEnemies:6480",
+   0.4
+  ],
+  [
+   "set innerHTML:-1",
+   0.4
+  ],
+  [
+   "toggle:-1",
+   0.4
+  ],
+  [
+   "draw:5744",
+   0.3
+  ],
+  [
+   "remove:-1",
+   0.3
+  ],
+  [
+   "tick:5797",
+   0.3
+  ],
+  [
+   "f30Tick:5591",
+   0.2
+  ],
+  [
+   "animate:-1",
+   0.2
+  ],
+  [
+   "calculateSynergies:1061",
+   0.2
+  ],
+  [
+   "updateBattle:6278",
+   0.2
+  ],
+  [
+   "draw:5696",
+   0.2
+  ],
+  [
+   "setAttribute:-1",
+   0.2
+  ],
+  [
+   "requestAnimationFrame:-1",
+   0.2
+  ],
+  [
+   "querySelectorAll:-1",
+   0.2
+  ],
+  [
+   "getAttribute:-1",
+   0.2
+  ],
+  [
+   "matchMedia:-1",
+   0.2
+  ],
+  [
+   "renderEnemies:6658",
+   0.2
+  ],
+  [
+   "renderEnemies:6440",
+   0.2
+  ]
+ ]
+}

@@ -45,3 +45,19 @@ html body dialog{border-radius:var(--et-r-xl)!important;border:1px solid var(--e
 html body #battle :is(.family-modal,.pause-card,.modal){border-radius:var(--et-r-xl)!important}
 html body #battle .pause-card .pause38-tile,html body #battle .pause38-confirm{border-radius:var(--et-r-md)!important}
 html body #battle .pause-card #resumeBtn{border-radius:var(--et-r-lg)!important;min-height:var(--et-touch)}
+/* V41 — Paramètres › Graphismes */
+.gfx41-choices{display:grid;gap:8px}.gfx41-choice{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(233,207,152,.25);border-radius:var(--et-radius-md,14px);cursor:pointer;min-height:var(--et-touch,44px)}
+.gfx41-choice:has(input:checked){border-color:#e9cf98;background:rgba(233,207,152,.08)}.gfx41-choice input{margin-top:3px;accent-color:#e9cf98}.gfx41-choice b{display:block;font-size:14px}.gfx41-choice small{display:block;font-size:12px;opacity:.78;margin-top:2px}
+/* V41 — Jouer › Duel contre l'IA */
+.versus41{margin-top:14px;border:1px solid rgba(255,158,181,.45)!important;background:linear-gradient(160deg,#2a1630,#132a45)!important}
+.versus41-head{display:flex;align-items:center;gap:8px}.versus41-head h2{margin:4px 0}.versus41-badge{font-size:10px;font-weight:900;letter-spacing:.06em;padding:3px 7px;border-radius:999px;background:#ff9eb5;color:#2a1630}
+.versus41-pitch{font-size:13px;line-height:1.4;margin:6px 0 10px}
+.versus41-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.versus41-levels label{display:flex;cursor:pointer}.versus41-levels input{position:absolute;opacity:0;pointer-events:none}
+.versus41-levels span{flex:1;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:12px;border:1px solid rgba(233,207,152,.3);background:rgba(10,20,36,.6);min-height:64px}
+.versus41-levels b{font-size:13px}.versus41-levels small{font-size:10.5px;line-height:1.3;opacity:.8}
+.versus41-levels input:checked+span{border:2px solid #ff9eb5;background:rgba(255,158,181,.12);padding:7px}
+.versus41-levels input:focus-visible+span{outline:3px solid var(--et-focus,#ffd36b);outline-offset:2px}
+.versus41-go{background:linear-gradient(180deg,#ffb3c4,#e2728f)!important;color:#2a0f18!important}
+.versus41-record{margin:8px 0 0;font-size:12px;opacity:.85;text-align:center}
+.versus41-pitch b{font-size:15px;color:#ffd0dc}.versus41-sub{font-size:12.5px;line-height:1.4;margin:0 0 10px;opacity:.88}

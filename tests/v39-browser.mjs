@@ -20,11 +20,11 @@ await check('ET-051 taux affichés dans la fenêtre d’Augments',async()=>{cons
 
 await check('ET-060 écran de chargement au lancement puis avant le combat',async()=>{const p=await page();await p.addInitScript(()=>{window.__l=[];const t=setInterval(()=>{const r=document.querySelector('#load39,.load39-engine');window.__l.push(r?+r.getAttribute('aria-valuenow'):-1);if(window.__l.length>400)clearInterval(t);},40);});
  await p.goto(app);const first=await p.evaluate(()=>!!document.getElementById('load39'));await p.waitForSelector('#load39',{state:'detached'});const boot=await p.evaluate(()=>window.__l.filter(v=>v>=0));
- await p.click('[data-quick-play]');await p.locator('[data-start]').first().click();await p.waitForSelector('.load39-engine');await p.locator('.play-ready').waitFor({timeout:30000});await p.waitForSelector('.load39-engine',{state:'detached'});
+ await p.locator('[data-start]').first().click();await p.waitForSelector('.load39-engine');await p.locator('.play-ready').waitFor({timeout:30000});await p.waitForSelector('.load39-engine',{state:'detached'});
  const eng=await p.evaluate(()=>window.__l.filter(v=>v>=0));await p.close();
  const mono=a=>a.every((v,i)=>!i||v>=a[i-1]);assert.ok(first,'affiché dès le HTML');assert.ok(mono(boot)&&boot.at(-1)===100);assert.ok(eng.includes(100),'100 % au signal prêt');return {bootSteps:[...new Set(boot)],engineMax:Math.max(...eng)};});
 
-await check('ET-048 design system : jetons chargés dans l’app et le combat, boutons secondaires alignés',async()=>{const p=await page();await p.goto(app+'#/play');await p.waitForSelector('#load39',{state:'detached'});
+await check('ET-048 design system : jetons chargés dans l’app et le combat, boutons secondaires alignés',async()=>{const p=await page();await p.goto(app+'#/settings');await p.waitForSelector('#load39',{state:'detached'});
  const r=await p.evaluate(()=>{const cs=getComputedStyle(document.documentElement);const btn=[...document.querySelectorAll('#screen button:not(.primary)')].filter(b=>b.offsetHeight&&!/card|tile|tab/.test(b.className));
   return {token:cs.getPropertyValue('--et-r-md').trim(),radii:[...new Set(btn.map(b=>getComputedStyle(b).borderRadius))],sizes:[...new Set(btn.map(b=>getComputedStyle(b).fontSize))],screenFocusRing:(document.getElementById('screen').focus(),getComputedStyle(document.getElementById('screen')).boxShadow)};});
  const e=await page();await e.goto(engine);const tok=await e.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--et-r-xl').trim());await e.close();await p.close();

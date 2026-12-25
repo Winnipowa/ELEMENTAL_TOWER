@@ -13,12 +13,12 @@ const ctlBar40=document.createElement('div');ctlBar40.id='ctl40';ctlBar40.setAtt
 ctlBar40.innerHTML='<button type="button" id="speed40"></button><button type="button" id="auto40"></button>';$('battleZone').append(ctlBar40);
 let premiumCache40={at:-1,value:false};
 function premiumNow40(){const t=performance.now();if(t-premiumCache40.at>400)premiumCache40={at:t,value:premium40()};return premiumCache40.value;}
-function locked40(){setPaused(true);if(hostCall40('etShowPremium40')===undefined)toast('Vitesse ×2, ×4 et vagues automatiques : Premium',2200);}
+function locked40(){setPaused(true);if(hostCall40('etShowPremium40')===undefined)toast('Réservé au Premium',2200);}
 function ctl40Paint(){if(!game)return;const p=premiumNow40(),s=$('speed40'),a=$('auto40');if(!p&&(game.speed||1)>1)game.speed=1;
- put40(s,p?'×'+(game.speed||1):'×1 🔒');attr40(s,'class',p?(game.speed>1?'on':''):'locked');attr40(s,'aria-label',p?'Vitesse du combat : fois '+(game.speed||1)+'. Toucher pour changer.':'Vitesse fois 1. Fois 2 et fois 4 avec Premium.');
- put40(a,p?'AUTO':'AUTO 🔒');attr40(a,'class',p?(ctl40.auto?'on':''):'locked');attr40(a,'aria-pressed',String(p&&ctl40.auto));attr40(a,'aria-label',p?'Vagues automatiques '+(ctl40.auto?'activées':'désactivées'):'Vagues automatiques avec Premium');}
+ put40(s,p?'×'+(game.speed||1):'×1');attr40(s,'class',p?(game.speed>1?'on':''):'locked');attr40(s,'aria-label',p?'Vitesse du combat : fois '+(game.speed||1)+'. Toucher pour changer.':'Vitesse fois 1. Fois 2 et fois 4 avec Premium.');
+ put40(a,p?'AUTO':'AUTO');attr40(a,'class',p?(ctl40.auto?'on':''):'locked');attr40(a,'aria-pressed',String(p&&ctl40.auto));attr40(a,'aria-label',p?'Vagues automatiques '+(ctl40.auto?'activées':'désactivées'):'Vagues automatiques avec Premium');}
 cycleSpeed=function(){if(!game||game.finished)return;premiumCache40.at=-1;if(!premiumNow40())return locked40();const i=SPEEDS.indexOf(game.speed||1);ctl40.speed=game.speed=SPEEDS[(i+1)%SPEEDS.length];ctl40Save();ctl40Paint();toast('Vitesse ×'+game.speed,900);};
-function toggleAuto40(){if(!game||game.finished)return;premiumCache40.at=-1;if(!premiumNow40())return locked40();ctl40.auto=!ctl40.auto;ctl40Save();ctl40Paint();toast(ctl40.auto?'Vagues automatiques activées':'Vagues automatiques désactivées',1200);}
+function toggleAuto40(){if(!game||game.finished)return;premiumCache40.at=-1;if(!premiumNow40())return locked40();ctl40.auto=!ctl40.auto;ctl40Save();ctl40Paint();toast(ctl40.auto?'Vagues automatiques':'Vagues manuelles',1200);}
 $('speed40').onclick=()=>cycleSpeed();$('auto40').onclick=toggleAuto40;
 {const old=updateHUD;updateHUD=function(...a){const r=old(...a);ctl40Paint();spellPaint40();rankPaint40();return r;};}
 // Lancement automatique : après chaque vague, la préparation est ramenée à quelques secondes. Jamais pendant un choix, une
@@ -40,21 +40,21 @@ ELEMENTS.setPoisonCap(()=>game&&chaosActive()?C40.poisonCap({rank:elementContext
 
 // ---- Écho : les silhouettes viennent de la FAMILLE Écho (2 gardiens Écho posés, ou Emblème), jamais d'un augment. Le dire au
 // premier clone de la partie, et laisser le badge lisible (combat40.css).
-{const old=f30RollEcho;f30RollEcho=function(...a){const n=old(...a);if(n&&game&&!game.echoTold40){game.echoTold40=true;toast('Famille Écho active : les silhouettes violettes sont des copies de compétences',3200);}return n;};}
+{const old=f30RollEcho;f30RollEcho=function(...a){const n=old(...a);if(n&&game&&!game.echoTold40){game.echoTold40=true;toast('Écho : une compétence est copiée',3200);}return n;};}
 
 // ---- Sorts. Achat (or de combat) et déclenchement sont deux gestes distincts ; une charge ne part jamais deux fois.
-const lavaLayer40=document.createElementNS('http://www.w3.org/2000/svg','svg');lavaLayer40.id='lava40';lavaLayer40.setAttribute('viewBox','0 0 '+W+' '+H);lavaLayer40.setAttribute('preserveAspectRatio','none');lavaLayer40.setAttribute('aria-hidden','true');f30Ground.before(lavaLayer40);
+const lavaLayer40=document.createElement('div');lavaLayer40.id='lava40';lavaLayer40.setAttribute('aria-hidden','true');f30Ground.before(lavaLayer40);
 const SPELL_ART40='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 1.500-4 .6 1.300 1.200 1.800 2 2C10.500 7 10.500 4.500 12 2z" fill="#ffb04a"/><path d="M12 10c.5 1.800 2.200 2.400 2.200 4.300a2.200 2.200 0 0 1-4.400 0c0-1.600 1.600-2.300 2.200-4.300z" fill="#fff0b8"/><path d="M2 19c2-1.600 3.500-1.600 5 0s3 1.600 5 0 3.500-1.600 5 0 3 1.600 5 0v3H2z" fill="#ff5a24"/></svg>';
 const spellBar40=document.createElement('div');spellBar40.id='spells40';$('battleZone').append(spellBar40);
 for(const s of Object.values(C40.SPELLS)){const b=document.createElement('button');b.type='button';b.dataset.spell40=s.id;b.innerHTML='<span aria-hidden="true">'+SPELL_ART40+'</span><b></b>';b.hidden=true;b.onclick=()=>castSpell40(s.id);spellBar40.append(b);}
 function buySpell40(id){const s=C40.SPELLS[id],st=game?.spells40?.[id];if(!s||!st||!chaosActive()||game.finished)return false;const price=C40.spellPrice(id,game.wave,st.bought);
- if(st.charges>=s.maxCharges){toast('Maximum '+s.maxCharges+' charges en réserve.');return false;}if(game.gold<price){toast('Il faut '+price+' or.');return false;}
- game.gold-=price;addMetric('goldSpent',price);st.charges++;st.bought++;updateHUD();if(!game.waveActive)chaosSave();toast(s.name+' prêt · touchez la flamme pendant une vague',2200);return true;}
+ if(st.charges>=s.maxCharges){toast('Réserve pleine');return false;}if(game.gold<price){toast('Il manque '+Math.ceil(price-game.gold)+' or');return false;}
+ game.gold-=price;addMetric('goldSpent',price);st.charges++;st.bought++;updateHUD();if(!game.waveActive)chaosSave();toast(s.name+' prêt',2200);return true;}
 function castSpell40(id){const s=C40.SPELLS[id],st=game?.spells40?.[id];if(!s||!st||!chaosActive()||game.finished||game.paused||game.augmentPending||defeat344)return false;
- if(!game.waveActive){toast('Déclenchez '+s.name+' pendant une vague.');return false;}if(game.lava40||st.charges<1||game.clock<st.readyAt)return false;
- st.charges--;st.used++;st.readyAt=game.clock+s.cooldown;(game.tally40??=C40.emptyTally()).spells++;game.lava40={until:game.clock+s.duration,acc:0};
- const d='M'+PATH.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L');lavaLayer40.innerHTML='<path class="l40-edge" d="'+d+'"/><path class="l40-base" d="'+d+'"/><path class="l40-flow" d="'+d+'"/><path class="l40-hot" d="'+d+'"/>';lavaLayer40.setAttribute('class','on');
- createSound(150,.5,'sawtooth',.05);toast(s.name.toUpperCase(),1400);spellPaint40();return true;}
+ if(!game.waveActive){toast('Utilisable pendant une vague');return false;}if(id==='lava'&&game.lava40||st.charges<1||game.clock<st.readyAt)return false;
+ st.charges--;st.used++;st.readyAt=game.clock+s.cooldown;(game.tally40??=C40.emptyTally()).spells++;if(id!=='lava')return castOther42(id,s);game.lava40={until:game.clock+s.duration,acc:0};
+ lavaShow43();lavaLayer40.setAttribute('class','on');
+ createSound(150,.5,'sawtooth',.05);cast43(s);spellPaint40();return true;}
 function lavaTick40(dt){const l=game?.lava40;if(!l)return;const s=C40.SPELLS.lava;if(!game.waveActive||game.finished){game.lava40=null;lavaLayer40.setAttribute('class','');lavaLayer40.replaceChildren();return;}
  if(game.paused||game.augmentPending||defeat344||!modal344.classList.contains('hidden'))return;
  l.acc+=dt;while(l.acc>=s.tick){l.acc-=s.tick;for(const e of game.enemies.slice())if(e.hp>0&&!e.reached){const boss=e.kind==='boss'||e.elite29||e.boss30;e.lava40=game.clock;dealDamage(e,e.maxHp*(boss?s.bossPerSecond:s.hpPerSecond)*s.tick);}}
@@ -68,13 +68,13 @@ let adRun40=0;
 function rewardedAd40(placement,label){return new Promise(resolve=>{const c=commerce40(),run=++adRun40;let done=false;const end=v=>{if(done)return;done=true;resolve(v);};
  if(c&&!c.canWatch)return end({status:'unavailable'});
  if(c?.ads){c.rewarded(placement).then(ok=>end({status:ok?'completed':'cancelled'}),()=>end({status:'error'}));return;}
- c?.funnel.track('pub-proposee',placement);let timer=setTimeout(()=>{if(run!==adRun40)return;show344('Publicité simulée terminée','<p>Récompense : '+label+'.</p><button id="ad40-ok" class="primary wide">Recevoir</button>');$('ad40-ok').onclick=()=>{c?.funnel.track('pub-terminee',placement);end({status:'completed'});};},3000);
- show344('Publicité simulée','<p class="sim40">SIMULATION · aucun annonceur, aucun paiement</p><p>Récompense après 3 s : '+label+'.</p><button id="ad40-cancel">Annuler</button><button id="ad40-error">Simuler une erreur</button>');
+ c?.funnel.track('pub-proposee',placement);let timer=setTimeout(()=>{if(run!==adRun40)return;show344('Publicité terminée','<p class="lead43">'+label+'</p><button id="ad40-ok" class="primary" data-foot>Recevoir</button>');$('ad40-ok').onclick=()=>{c?.funnel.track('pub-terminee',placement);end({status:'completed'});};},3000);
+ show344('Publicité simulée','<p class="sim40">SIMULATION</p><p class="lead43">'+label+' dans 3 s</p><button id="ad40-error" class="ghost43">Simuler une erreur</button><button id="ad40-cancel" data-foot>Annuler</button>');
  $('ad40-cancel').onclick=()=>{clearTimeout(timer);end({status:'cancelled'});};$('ad40-error').onclick=()=>{clearTimeout(timer);end({status:'error'});};});}
 let adBusy40=false;
 async function adReward40(kind){const cfg=C40.ADS[kind],g=game;if(!cfg||adBusy40||!g||g.waveActive||g.augmentPending||(g.ads40[kind]||0)>=cfg.perRun)return;adBusy40=true;let r;try{r=await rewardedAd40('combat-'+kind,cfg.label);}finally{adBusy40=false;}
- if(game!==g||g.finished)return;if(r.status!=='completed')return shop40(r.status==='cancelled'?'Publicité annulée : aucune récompense.':r.status==='error'?'La publicité n’a pas fonctionné. Réessayez plus tard.':'Aucune publicité disponible.');
- g.ads40[kind]=(g.ads40[kind]||0)+1;closeShop40();if(kind==='reroll'){g.freeRerolls=(g.freeRerolls||0)+cfg.amount;assist40('ad-reroll');redraw();toast('+'+cfg.amount+' relances gratuites');}else{assist40('ad-augment');openAugmentWindow(g.completedWaves);chaosSave();}}
+ if(game!==g||g.finished)return;if(r.status!=='completed')return shop40(r.status==='cancelled'?'Publicité annulée':r.status==='error'?'Publicité indisponible':'Publicité indisponible');
+ g.ads40[kind]=(g.ads40[kind]||0)+1;closeShop40();if(kind==='reroll'){g.freeRerolls=(g.freeRerolls||0)+cfg.amount;assist40('ad-reroll');redraw();toast('+'+cfg.amount+' relances');}else{assist40('ad-augment');openAugmentWindow(g.completedWaves);chaosSave();}}
 
 // ---- Boutique de combat : tout ce qui s'achète pendant une partie, avec la monnaie de chaque achat.
 const CUR40=globalThis.ET40Currencies||{X:{icon:'✦',name:'Or'},Z:{icon:'❖',name:'Cristaux astraux'}};
@@ -82,17 +82,18 @@ function closeShop40(){if(game&&shopOpen40){game.prep=game.prep344||0;shopOpen40
 let shopOpen40=false;
 function shop40(message=''){if(!game||game.finished||game.augmentPending||game.paused||defeat344||!chaosActive())return;if(!shopOpen40){game.prep344=game.prep;game.prep=0;shopOpen40=true;}
  const prep=!game.waveActive,c=commerce40(),z=hostCall40('etPremiumBalance346'),sim=!c?.release;
- const spells=Object.values(C40.SPELLS).map(s=>{const st=game.spells40[s.id],price=C40.spellPrice(s.id,game.wave,st.bought),full=st.charges>=s.maxCharges;return '<section class="boost344 spell40"><b><i class="sico40">'+SPELL_ART40+'</i>'+s.name+' <small>'+st.charges+'/'+s.maxCharges+'</small></b><p>'+s.description+' Recharge : '+s.cooldown+' s.</p><button data-buy-spell40="'+s.id+'" '+(full||game.gold<price?'disabled':'')+'>'+(full?'Réserve pleine':'Acheter · '+CUR40.X.icon+' '+price+' or')+'</button></section>';}).join('');
+ // V43 : une ligne par achat (illustration, nom, effet, prix). Ce qui n'est vendu qu'entre deux vagues est annoncé une seule fois.
+ const spells=Object.values(C40.SPELLS).map(s=>{const st=game.spells40[s.id],price=C40.spellPrice(s.id,game.wave,st.bought),full=st.charges>=s.maxCharges;return row43({attr:'data-buy-spell40="'+s.id+'"',icon:SPELL_ART42[s.id]||'',art:true,name:s.name,sub:s.description,tag:st.charges?'×'+st.charges:'',price:full?'Plein':CUR40.X.icon+' '+price,kind:'x',off:full||game.gold<price});}).join('');
  const forge=ECONOMY.forgeCost(game.forgeBuys||0),canForge=prep&&game.gold>=forge&&game.board.some(Boolean);
- const ad=k=>{const a=C40.ADS[k],left=a.perRun-(game.ads40[k]||0);return '<button data-ad40="'+k+'" '+(!prep||left<1?'disabled':'')+'>'+a.label+' · '+(left<1?'déjà utilisé':'publicité'+(c?.ads?'':' simulée')+' ('+left+' restante'+(left>1?'s':'')+')')+'</button>';};
- show344('Boutique de combat','<div class="purse40"><span class="x">'+CUR40.X.icon+' '+Math.floor(game.gold).toLocaleString('fr-FR')+' '+CUR40.X.name+'</span>'+(Number.isFinite(z)?'<span class="z">'+CUR40.Z.icon+' '+z.toLocaleString('fr-FR')+' '+CUR40.Z.name+'</span>':'')+'</div>'+(message?'<p role="status" class="say40">'+message+'</p>':'')+
- '<h3>Sorts</h3>'+spells+'<h3>Augments</h3><section class="boost344"><b>Forge d’augments</b><p>Trois choix, avec leurs chances de rareté affichées. L’or n’est débité qu’au moment du choix.</p><button id="forge40" '+(canForge?'':'disabled')+'>'+(prep?'Ouvrir · '+CUR40.X.icon+' '+forge+' or':'Disponible entre deux vagues')+'</button></section>'+
- (!c||c.canWatch?'<section class="boost344"><b>Bonus par publicité</b><p>Facultatif. La partie est alors marquée « assistée ».</p>'+ad('augment')+ad('reroll')+'</section>':'')+
- (GB?'<h3>Renforts premium</h3>'+Object.entries(V344.boosts).map(([id,b])=>{const on=is344(id,game.wave+1);return '<section class="boost344"><b>'+b.label+'</b><p>'+b.description+'</p><button data-boost344="'+id+'" '+(on||!prep?'disabled':'')+'>'+(on?'Actif jusqu’à la vague '+game.boost344[id]:!prep?'Disponible entre deux vagues':'Acheter · '+CUR40.Z.icon+' '+b.price)+'</button></section>';}).join('')+'<p class="quiet-note">'+(sim?'Achats simulés, aucun débit réel. ':'')+'Un renfort premium marque la partie « assistée ».</p>':'')+'<button id="cancel-boost344" class="primary wide">Fermer</button>');
+ const ad=k=>{const a=C40.ADS[k],left=a.perRun-(game.ads40[k]||0);return row43({attr:'data-ad40="'+k+'"',icon:ico43(k==='reroll'?'reroll':'augment'),name:a.label,sub:left<1?'Déjà utilisé':'Encore '+left,price:ico43('play')+'Pub',kind:'ad',off:!prep||left<1});};
+ const boosts=GB?Object.entries(V344.boosts).map(([id,b])=>{const on=is344(id,game.wave+1);return row43({attr:'data-boost344="'+id+'"',icon:ico43({damage:'damage',gold:'gold',shield:'shield'}[id]||'augment'),name:b.label,sub:on?'Actif jusqu’à la vague '+game.boost344[id]:b.description,price:on?'Actif':CUR40.Z.icon+' '+b.price,kind:'z',off:on||!prep});}).join(''):'';
+ show344('Bonus','<div class="purse40"><span class="x">'+CUR40.X.icon+' '+Math.floor(game.gold).toLocaleString('fr-FR')+'</span>'+(Number.isFinite(z)?'<span class="z">'+CUR40.Z.icon+' '+z.toLocaleString('fr-FR')+'</span>':'')+'</div>'+(message?'<p role="status" class="say40">'+message+'</p>':'')+
+ '<h3>Sorts</h3>'+spells+'<h3>Renforts'+(prep?'':'<small>'+ico43('lock')+'Entre deux vagues</small>')+'</h3><div class="'+(prep?'':'locked43')+'">'+row43({attr:'id="forge40"',icon:ico43('fusion'),name:'Forge d’augments',sub:'3 augments au choix',price:CUR40.X.icon+' '+forge,kind:'x',off:!canForge})+boosts+(!c||c.canWatch?ad('augment')+ad('reroll'):'')+'</div>'+
+ '<p class="quiet-note">Publicités et Cristaux : partie hors classement'+(sim?' · version de test, aucun débit':'')+'</p><button id="cancel-boost344" data-foot>Fermer</button>');
  const body=$('body344');body.querySelectorAll('[data-buy-spell40]').forEach(b=>b.onclick=()=>{b.disabled=true;buySpell40(b.dataset.buySpell40);shop40();});
  body.querySelectorAll('[data-boost344]').forEach(b=>b.onclick=()=>ask344(b.dataset.boost344));body.querySelectorAll('[data-ad40]').forEach(b=>b.onclick=()=>adReward40(b.dataset.ad40));
  $('forge40').onclick=()=>{closeShop40();openForge();};$('cancel-boost344').onclick=closeShop40;}
-boosts344=()=>shop40();aid344.onclick=()=>shop40();aid344.textContent='Boutique';aid344.setAttribute('aria-label','Boutique de combat : sorts, augments, renforts');
+boosts344=()=>shop40();aid344.onclick=()=>shop40();aid344.textContent='Boutique';aid344.setAttribute('aria-label','Bonus de la partie');
 {const old=sync344;sync344=function(){old();if(!game)return;const hide=game.finished||game.paused||!!game.augmentPending||defeat344||!chaosActive();if(aid344.hidden!==hide)aid344.hidden=hide;};}
 // Un achat premium confirmé ou refusé referme la boutique (couche V34.4) : remettre l'état local à zéro.
 window.addEventListener('message',e=>{if(e.data?.type==='elemental-tower:assist-result')shopOpen40=false;});

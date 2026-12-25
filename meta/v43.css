@@ -1,0 +1,16 @@
+/* V43 — direction artistique « Nuit et or », commune à l'application et au combat. Dernière feuille partagée.
+   Une seule matière (encre bleu nuit), un seul métal (or), une seule couleur précieuse (violet des Cristaux).
+   Une seule forme de fenêtre : une feuille ancrée en bas, coiffée du cristal du Nexus, fermée par un bouton sous le pouce. */
+@font-face{font-family:Titre44;src:url('./fonts/CormorantGaramond.ttf') format('truetype');font-weight:300 700;font-display:swap}
+:root{
+ --n0:#070d20;--n1:#0f1936;--n2:#172449;--n3:#20305d;--n4:#2b3e74;
+ --hair:#f0c27a38;--hair2:#f0c27a80;--ivory:#fbf4e4;--mist:#b4c0df;--gold1:#ffeebd;--gold2:#f0c27a;--gold3:#b97f35;--goldInk:#36200c;--violet:#c4a8ff;
+ --sheet:radial-gradient(120% 150px at 50% 0,#2f427d 0,#1d2c58 45%,#0000 100%),linear-gradient(180deg,#17244b,#0d1631 62%,#0a1228);
+ --well:linear-gradient(180deg,#1b2a55,#142044);
+ --edgeGold:linear-gradient(180deg,#ffe7b0,#b97f35);--edgeInk:linear-gradient(180deg,#8c9cd0,#3c4c86);--inkFill:linear-gradient(180deg,#25366b,#111c3f);--goldFill:linear-gradient(180deg,#fff0c0,#f7cf80 48%,#dd9f49);--title44:Titre44,'Cormorant Garamond',Georgia,serif;
+ --goldBtn:linear-gradient(180deg,#ffedb9 0,#f6cf83 46%,#e2a853 100%);
+ --goldEdge:inset 0 1px 0 #fffbe8,inset 0 -2px 0 #a86d2866,0 3px 0 #7c4c1d,0 8px 18px #0006;
+ --gem43:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23f0c27a' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23ffe9b0'/%3E%3Cstop offset='1' stop-color='%23f0c27a' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 12.200h50l4 .8-4 .8H0zM120 12.200H70l-4 .8 4 .8h50z' fill='url(%23g)'/%3E%3Cpath d='M60 1l8 9v6l-8 9-8-9v-6z' fill='%23182548' stroke='%23f3cd8a' stroke-width='1.500'/%3E%3Cpath d='M60 4.500l5 6-5 1.500z' fill='%239fdcff'/%3E%3Cpath d='M60 4.500l-5 6 5 1.500z' fill='%23e4f6ff'/%3E%3Cpath d='M55 10.500l5 1.500v9.500l-5-6z' fill='%2374b8f2'/%3E%3Cpath d='M65 10.500L60 12v9.500l5-6z' fill='%233f7fd0'/%3E%3C/svg%3E");
+}
+@keyframes sheet43{from{transform:translateY(40px);opacity:0}}
+@keyframes veil43{from{opacity:0}}

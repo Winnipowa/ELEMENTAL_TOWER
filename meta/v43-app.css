@@ -1,0 +1,67 @@
+/* V43 — application hors combat. Mêmes matières que le combat (voir v43.css) : encre, or, violet réservé aux Cristaux. */
+.pic43{width:18px;height:18px;flex:none;vertical-align:-3px}
+:is(#screen,.m32-sheet,dialog) :is(p,small,span.eyebrow):empty{display:none!important}
+/* Titres. */
+html body #app main>h1{margin:4px 0 16px!important;font-size:26px!important;font-weight:900!important;color:var(--ivory)!important;text-align:center!important;text-shadow:0 2px 10px #0007}
+html body #app main>h1::after{content:""!important;display:block!important;width:120px!important;height:20px!important;margin:4px auto 0!important;background:var(--gem43) center/contain no-repeat!important}
+html body #app main h2{font-size:19px!important;font-weight:900!important;color:var(--ivory)!important}
+html body #app main h3{font-size:15px!important;font-weight:800!important}
+html body #app main :is(.eyebrow,.quiet-note){color:var(--mist)!important}
+/* Cartes : une seule matière. */
+html body #app #screen :is(.card,section.card,article.card,details.card,.pass40,.identity40:not(.has-banner),.home341-record>a,.daily345,.choice345,.journey-wallet,.filter349,.wallet343){border:1px solid #ffffff17!important;background:linear-gradient(180deg,#1b2a55f2,#121d40f2)!important;box-shadow:inset 0 1px 0 #ffffff14,0 6px 16px #0004!important}
+html body #app #screen :is(.pass40,.identity40,.home341-record>a,.daily345,.choice345,.filter349){border-radius:18px!important}
+html body #app #screen .daily345 .card{background:none!important;border:0!important;border-bottom:1px solid #ffffff12!important;border-radius:0!important;box-shadow:none!important}html body #app #screen .daily345 .card:last-child{border-bottom:0!important}
+html body #app #screen .pass40{border-color:#c4a8ff4d!important;background:linear-gradient(100deg,#35246a,#1a2652)!important}
+html body #app #screen progress{height:6px!important;border:0!important;border-radius:9px!important;overflow:hidden;background:#070d20!important}html body #app #screen progress::-webkit-progress-bar{background:#070d20}html body #app #screen progress::-webkit-progress-value{background:linear-gradient(90deg,var(--gold3),var(--gold1))!important;border-radius:9px}
+/* Boutons : or = agir ; encre à liseré = le reste. */
+html body #app #screen :is(button.primary,a.primary),html body dialog button.primary,html body .m32-sheet .m32-primary{border:0!important;background:var(--goldBtn)!important;color:var(--goldInk)!important;font-weight:900!important;text-shadow:none!important;box-shadow:var(--goldEdge)!important}
+html body #app #screen :is(button.primary,a.primary):disabled,html body .m32-sheet .m32-primary:disabled{background:#243359!important;color:#8f9fc6!important;box-shadow:none!important;opacity:1!important}
+html body #app #screen :is(button.primary.wide,a.primary.wide){min-height:52px!important;border-radius:16px!important;font-size:17px!important}
+html body #app #screen :is(button,a.button,.choice345 a,.text-action):not(.primary):not([aria-pressed=true]):not([aria-selected=true]):not([class*=card]):not([class*=tile]):not(.pack40):not(.banner40):not(.unit40):not(.z):not([class*=hero]){border:1px solid var(--hair2)!important;background:linear-gradient(180deg,#22335f,#17244a)!important;color:var(--ivory)!important;box-shadow:inset 0 1px 0 #ffffff1c!important}
+html body #app #screen .z{border:0!important;background:linear-gradient(180deg,#e6d8ff,#b797f5)!important;color:#26124f!important}
+html body #app #screen .shop346-links :is(a,button):is(a,button):not(.x){border:0!important;background:none!important;box-shadow:none!important;color:var(--ivory)!important}
+html body #app #screen .shop346-links{border:1px solid #ffffff17;background:#0d1631eb;position:sticky;top:-16px;z-index:6}
+html body #app #screen .choice345.selected345{border:2px solid var(--gold2)!important}
+html body #app #screen .play40 .text-action{border:0!important;background:none!important;box-shadow:none!important;min-height:44px}
+html body #app #screen .rarity23{box-shadow:none}
+/* Retour : pastille fixe, à portée du pouce, au-dessus de la barre de navigation. */
+html body #app #screen>.back{position:fixed!important;z-index:5;left:50%;transform:translateX(-50%);width:100%;max-width:520px;box-sizing:border-box;bottom:calc(74px + env(safe-area-inset-bottom));display:block!important;min-height:0!important;margin:0!important;padding:26px 18px 12px!important;border:0!important;background:linear-gradient(180deg,#0a152c00,#0a152cf0 42%,#0a152c)!important;text-decoration:none!important;pointer-events:none}
+html body #app #screen>.back>span{display:grid;place-items:center;min-height:48px;border:1px solid var(--hair2);border-radius:15px;background:linear-gradient(180deg,#2a3d72,#18264f);color:var(--ivory);font-size:15px;font-weight:800;box-shadow:inset 0 1px 0 #ffffff24;pointer-events:auto}
+html body #app #screen:has(>.back){padding-bottom:100px!important}
+/* En-tête et barre de navigation. */
+html body #app>header .settings-link,html body #app>header .header-actions>a{border-color:var(--hair)!important}
+html body #app>nav{background:linear-gradient(180deg,#14204af7,#0a1128)!important;border-top:1px solid var(--hair2)!important;box-shadow:0 -10px 26px #0007!important}
+html body #app>nav>a:not([href="#/play"]){border-color:transparent!important;background:none!important;box-shadow:none!important;color:var(--mist)!important}
+html body #app>nav>a[aria-current=page]:not([href="#/play"]){background:linear-gradient(180deg,#2a3d7299,#1a274f99)!important;color:var(--gold1)!important}
+/* Fenêtres : même feuille que dans le combat. */
+html body .m32-modal{padding:max(28px,env(safe-area-inset-top)) 0 0!important;background:linear-gradient(180deg,#050a1ab0,#050a1ae0)!important}
+html body .m32-sheet,html body dialog[open]{position:relative;border:0!important;border-radius:26px 26px 0 0!important;background:var(--sheet)!important;color:var(--ivory)!important;box-shadow:inset 0 1px 0 #ffe9b0a0,inset 0 0 0 1px var(--hair),0 -18px 50px #000a!important;overflow:visible!important;animation:sheet43 .24s cubic-bezier(.2,.9,.3,1)}
+html body .m32-sheet{width:100%!important;max-width:480px!important}
+html body dialog[open]{position:fixed!important;inset:auto 0 0!important;margin:0 auto!important;display:flex;flex-direction:column;gap:12px;width:100%!important;max-width:480px!important;max-height:86dvh!important;padding:28px 16px max(16px,env(safe-area-inset-bottom))!important;box-sizing:border-box}
+html body dialog::backdrop{background:linear-gradient(180deg,#050a1ab0,#050a1ae0)!important}
+html body :is(.m32-sheet,dialog[open])::before{content:"";position:absolute;left:50%;top:-13px;width:120px;height:26px;margin-left:-60px;background:var(--gem43) center/contain no-repeat;pointer-events:none;z-index:2}
+html body .m32-sheet .m32-head{padding:24px 20px 10px!important;border:0!important;text-align:center}
+html body :is(.m32-head h2,dialog h2){margin:0!important;font-size:22px!important;font-weight:900!important;line-height:1.2!important;color:var(--ivory)!important;text-align:center!important}
+html body dialog p{margin:0!important;color:var(--mist);text-align:center;font-size:14px}
+html body .m32-kicker{color:var(--gold2)!important}
+html body .m32-scroll{scrollbar-width:none}
+html body .m32-sheet .m32-actions{display:flex!important;flex-wrap:wrap;gap:8px!important;background:#0a1228f2!important;border-top:1px solid #ffffff14!important}
+.m32-actions>p{flex:1 0 100%;justify-content:center;text-align:center}.m32-actions>:is(button,.m32-row,a){flex:1 1 40%;margin:0!important}.m32-actions>.m32-secondary{flex-basis:100%;order:1}.m32-actions>.m32-row{display:flex!important;gap:8px}.m32-row>*{flex:1}
+.m32-actions>.m32-close43{order:-1}.m32-actions>p{order:-2}
+html body :is(.m32-sheet :is(.m32-close43,.m32-secondary),dialog button:not(.primary):not([data-credit-pack346]):not([data-exchange346])){min-height:50px!important;border:1px solid var(--hair2)!important;border-radius:15px!important;background:linear-gradient(180deg,#22335f,#17244a)!important;color:var(--ivory)!important;font-size:15px!important;font-weight:800!important;box-shadow:inset 0 1px 0 #ffffff1c!important;margin:0!important}
+html body :is(.m32-sheet .m32-primary,dialog button.primary){min-height:50px!important;border-radius:15px!important;font-size:16px!important;margin:0!important}
+.foot43{display:flex;gap:8px;width:100%}.foot43>button{flex:1}
+dialog.credit346 header{display:block!important}dialog.credit346 .body43{display:grid;gap:10px;overflow:auto;min-height:0;scrollbar-width:none}
+html body dialog.credit346 .credit346-packs button,html body dialog.credit346 .credit346-exchange{border:1px solid #ffffff17!important;border-radius:16px!important;background:var(--well)!important;color:var(--ivory)!important}
+dialog.credit346 .credit346-packs b{color:var(--violet)!important}
+html body dialog #dialog-preview:empty,html body dialog #dialog-copy:empty{display:none}
+/* Dernières surfaces encore teintées de vert ou de prune. */
+html body #app #screen :is(.reward346,.pass346-level,.chal40,.pack40,.unit40,.rank-mode){background:var(--well)!important;border-color:#ffffff17!important}
+html body #app #screen .reward346.paid346{background:linear-gradient(180deg,#32265f,#231c4b)!important;border-color:#c4a8ff40!important}
+html body #app #screen .roster23-grid .guardian{background:linear-gradient(180deg,#203061,#131e42)!important}
+html body #app #screen .roster24-tabs{border:0!important;background:none!important;padding:0!important}
+.filter-grid349 button:not([aria-pressed=true]) .pic43{color:var(--family349)}
+html body #app input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--gold2)}
+main[data-view=ranking]>p{text-align:center}main[data-view=ranking]>button{display:block;margin:12px auto}
+html body dialog.credit346 .credit346-bal{background:#0a1228!important;border-radius:14px}
+html body dialog button.primary:disabled{background:#243359!important;color:#8f9fc6!important;box-shadow:none!important;opacity:1!important}

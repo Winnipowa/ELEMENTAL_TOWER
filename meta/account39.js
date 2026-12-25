@@ -22,7 +22,7 @@ export class AccountClient{
  clearMeta(){this.meta={};try{rawRemove.call(localStorage,META_KEY);}catch{}}
  async api(path,body){const r=await etFetch('/api/account'+(path?'/'+path:''),{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,keepalive:!!body&&JSON.stringify(body).length<60000,signal:AbortSignal.timeout(8000)});
   const json=await r.json().catch(()=>({}));if(!r.ok){const e=Error(json.error||'Service de comptes indisponible');e.status=r.status;e.body=json;throw e;}return json;}
- async refresh(){try{this.info=await this.api('');if(!this.info.signedIn&&this.meta.email)this.clearMeta();this.error='';}catch{this.info=null;this.error='Service de comptes indisponible. Le jeu reste jouable hors ligne.';}this.onChange();return this.info;}
+ async refresh(){try{this.info=await this.api('');if(!this.info.signedIn&&this.meta.email)this.clearMeta();this.error='';}catch{this.info=null;this.error='Hors ligne. Vous pouvez jouer.';}this.onChange();return this.info;}
  get signedIn(){return !!this.info?.signedIn;}
  async register(email,password,name){this.state='busy';this.onChange();try{const r=await this.api('register',{email,password,name,profile:snapshot()});this.info=r;this.recovery=r.recoveryCode;this.writeMeta({email:r.email,revision:r.revision,syncedAt:Date.now()});this.form=null;this.notice='Compte créé. Votre progression est sauvegardée.';this.error='';}
   catch(e){this.error=e.message;}finally{this.state='idle';this.onChange();}}

@@ -32,9 +32,9 @@ function chaosSnapshot(){
  return{schemaVersion:1,rulesetVersion:CHAOS.VERSION,mode:'endless',wave:game.completedWaves,completedWaves:game.completedWaves,gold:game.gold,life:game.life,board:game.board.map(clean),bench:game.bench.map(clean),offers:game.offers.slice(),unlocked:game.unlocked.slice(),shopSeed:game.shopSeed,shopState:game.shopRng.getState(),augmentState:game.augmentRng.getState(),chaosAugments:game.chaosAugments.slice(),pending:game.augmentPending?structuredClone(game.augmentPending):null,skin:game.skin||'night',sessionId:game.expeditionId,clock:game.clock,highest:game.highest,fusions:game.fusions,kills:game.kills,freeRerolls:game.freeRerolls||0,forgeCount:game.chaosForgeCount||0,stats:structuredClone(game.chaosStats),savedAt:new Date().toISOString()};
 }
 function chaosSave(){const snapshot=chaosSnapshot();if(!snapshot||!checkpointWritable)return false;try{
- const current=localStorage.getItem(CHAOS.CHECKPOINT_KEY);if(current!==checkpointRaw){checkpointWritable=false;toast('Reprise modifiée dans un autre onglet : sauvegarde bloquée.');return false;}
+ const current=localStorage.getItem(CHAOS.CHECKPOINT_KEY);if(current!==checkpointRaw){checkpointWritable=false;toast('Partie ouverte dans un autre onglet');return false;}
  CHAOS.checkpoint(snapshot,CATALOG.guardians.map(g=>g.id));checkpointRaw=JSON.stringify(snapshot);localStorage.setItem(CHAOS.CHECKPOINT_KEY,checkpointRaw);return true;
- }catch{checkpointWritable=false;toast('Reprise indisponible : stockage inaccessible ou saturé.');return false;}}
+ }catch{checkpointWritable=false;toast('Sauvegarde impossible');return false;}}
 function chaosClear(){if(!chaosActive()||!checkpointWritable)return;try{if(localStorage.getItem(CHAOS.CHECKPOINT_KEY)===checkpointRaw){localStorage.removeItem(CHAOS.CHECKPOINT_KEY);checkpointRaw=null;}}catch{}}
 function chaosRestore(saved){
  const s=CHAOS.checkpoint(saved,CATALOG.guardians.map(g=>g.id));if(s.unlocked.some(id=>!game.unlocked.includes(id)))throw Error('Collection de reprise incompatible');
@@ -52,7 +52,7 @@ function chaosRestore(saved){
  if(mode!=='endless'){document.documentElement.dataset.mapSkin=opts.skin||'night';return;}
  game.expeditionId=opts.sessionId||game.expeditionId;game.chaosAugments=[];game.chaosStats={explosions:0,bounces:0,echoes:0};game.chaosForgeCount=0;game.skin=opts.skin||'night';game.prep=0;game.freeRerolls=1;chaosLastLabel=-10;game.chaosReady=true;
  if(resume)chaosRestore(resume);else{document.documentElement.dataset.mapSkin=game.skin;openAugmentWindow(0);}
- redraw();if(resume)toast('REPRISE · prépare la vague '+(game.wave+1));
+ redraw();if(resume)toast('Reprise · vague '+(game.wave+1));
 };}
 {const original=R.isBossWave;R.isBossWave=function(n,config){return game?.mode==='endless'?CHAOS.boss(n):original(n,config);};}
 {const original=waveSpecs;waveSpecs=function(n){if(!chaosActive())return original(n);const w=CHAOS.wave(game.shopSeed,n);game.waveStyle=w.style;return w.spawns;};}
@@ -68,17 +68,17 @@ function chaosRestore(saved){
  let ok;try{ok=original(tower,slot);}finally{fields.forEach((e,i)=>e.base=values[i]);}
  if(ok&&m.echo){for(const e of targets)if(e.hp>0){dealDamage(e,primaryDamage*m.damage*m.echo);shot(slot,e,'#f0b0ff');}game.chaosStats.echoes++;chaosBurst(slot,'ÉCHO ULTIME','#ecb9ff');}return ok;
 };}
-{const original=onFusion;onFusion=function(type,rank){if(!chaosActive())return original(type,rank);const every=chaosMods().forge;if(every){game.chaosForgeCount++;if(game.chaosForgeCount%every===0&&!grantCopy22(type,1,0))toast('Copie offerte perdue · réserve pleine et aucune fusion compatible.',1900);}track('unit_fused',{guardian_id:type,rank,fusions:game.fusions});};}
+{const original=onFusion;onFusion=function(type,rank){if(!chaosActive())return original(type,rank);const every=chaosMods().forge;if(every){game.chaosForgeCount++;if(game.chaosForgeCount%every===0&&!grantCopy22(type,1,0))toast('Réserve pleine · copie perdue',1900);}track('unit_fused',{guardian_id:type,rank,fusions:game.fusions});};}
 {const original=openAugmentWindow;openAugmentWindow=function(afterWave){if(!chaosActive())return original(afterWave);const ids=CHAOS.offers(game.augmentRng,game.chaosAugments,boardIds(),CATALOG,journeyAugments(),game.wave);game.augmentPending={afterWave,ids};renderAugmentModal();$('augmentModal').classList.remove('hidden');$('augmentModal').querySelector('[data-aug]')?.focus();return true;};}
 function chaosCard(id,choose){const a=CHAOS.AUGMENT[id],level=(CHAOS.counts(game.chaosAugments)[id]||0)+(choose?1:0);return `<${choose?'button type="button"':'article'} class="aug-card chaos-card tier-${a.tier}" ${choose?'data-aug="'+id+'"':''} style="--chaos-color:${a.color}"><span class="chaos-emblem">${a.icon}</span><span class="chaos-tag">${level>1?'NIVEAU '+level:'NOUVEL AUGMENT'}</span><strong>${a.title}</strong><span class="aug-desc">${a.description}</span><small>${a.theme==='universal'?'Toutes compositions':({echo:'Écho',foudre:'Foudre',aurore:'Aurore',crepuscule:'Contrôle',arcaniste:'Compétences',chasseur:'Cadence',sylve:'Placement'})[a.theme]} · se combine avec vos autres augments</small></${choose?'button':'article'}>`;}
-{const original=renderAugmentModal;renderAugmentModal=function(){if(!chaosActive())return original();const p=game.augmentPending;if(!p)return;$('augmentSub').textContent=p.afterWave===0?'Choisis ton premier pouvoir. Aucun compte à rebours.':'Vague '+p.afterWave+' franchie · un nouveau tournant pour ta composition';$('augmentBody').innerHTML=p.ids.map(id=>chaosCard(id,true)).join('');};}
+{const original=renderAugmentModal;renderAugmentModal=function(){if(!chaosActive())return original();const p=game.augmentPending;if(!p)return;$('augmentSub').textContent=p.afterWave===0?'':'Vague '+p.afterWave+' franchie';$('augmentBody').innerHTML=p.ids.map(id=>chaosCard(id,true)).join('');};}
 {const original=chooseAugment;chooseAugment=function(id){if(!chaosActive())return original(id);if(!game.augmentPending?.ids.includes(id))return;game.chaosAugments.push(id);game.augmentPending=null;$('augmentModal').classList.add('hidden');chaosBurst({x:180,y:280},CHAOS.AUGMENT[id].title.toUpperCase(),CHAOS.AUGMENT[id].color);createSound(990,.28,'triangle',.06);redraw();$('waveNowBtn').focus();};}
 {const original=augmentSectionHTML;augmentSectionHTML=function(){return chaosActive()?'<h3>Votre combinaison du Chaos</h3>'+[...new Set(game.chaosAugments)].map(id=>chaosCard(id,false)).join(''):original();};}
 {const original=completeWave;completeWave=function(){
  if(!chaosActive())return original();game.waveActive=false;game.completedWaves=game.wave;game.enemies=[];game.spawn=[];for(const u of [...game.board,...game.bench])if(u)u.mana=0;updateSanctuaryLevel();
  const m=chaosMods(),reward=ElementalBalance.waveReward(game.wave)+m.gold;game.gold+=reward;game.life=Math.min(100,game.life+m.heal);game.freeRerolls=game.freeRerolls+1+m.rerolls;game.prep=0;
  track('wave_end',{wave:game.wave,life:game.life,gold:game.gold,mode:'endless'});if(game.wave%4===0)openAugmentWindow(game.wave);
- chaosBurst({x:180,y:350},'VAGUE '+game.wave+' · +'+reward+' OR','#b7f2c8');toast('VAGUE '+game.wave+' REPOUSSÉE · +'+reward+' OR · relance gratuite');redraw();
+ chaosBurst({x:180,y:350},'VAGUE '+game.wave+' · +'+reward+' OR','#b7f2c8');toast('Vague '+game.wave+' repoussée · +'+reward+' or · relance offerte');redraw();
 };}
 {const original=updateHUD;updateHUD=function(){original();if(!chaosActive())return;
  $('waveText').textContent='Vague '+(game.waveActive?game.wave:game.wave+1)+' · ∞';
@@ -90,7 +90,7 @@ function chaosCard(id,choose){const a=CHAOS.AUGMENT[id],level=(CHAOS.counts(game
 };}
 {const original=redraw;redraw=function(){original();if(chaosActive()&&!game.waveActive)chaosSave();};}
 {const original=reroll;reroll=function(){original();if(chaosActive())chaosSave();};}
-{const original=finish;finish=function(win){original(win);if(!chaosActive())return;chaosClear();$('endTitle').textContent='LE SANCTUAIRE SE SOUVIENT';$('endDescription').textContent='Vague '+game.completedWaves+' atteinte · '+game.chaosAugments.length+' pouvoirs combinés. Une autre graine, une autre histoire.';};}
+{const original=finish;finish=function(win){original(win);if(!chaosActive())return;chaosClear();$('endTitle').textContent='Partie terminée';$('endDescription').textContent='Vague '+game.completedWaves+' atteinte · '+game.chaosAugments.length+' pouvoirs';};}
 // A checkpoint is taken before every wave and after every preparation action.
 {const original=startWave;startWave=function(auto=false){if(chaosActive()&&!game.waveActive&&!game.augmentPending)chaosSave();return original(auto);};}
 document.addEventListener('visibilitychange',()=>{if(chaosActive()&&document.hidden&&!game.finished){if(!game.waveActive)chaosSave();setPaused(true);}});

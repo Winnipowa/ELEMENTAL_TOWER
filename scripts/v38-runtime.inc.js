@@ -51,11 +51,11 @@ const v38Pause=(()=>{const card=document.querySelector('#pauseVeil .pause-card')
  const help=document.createElement('p');help.className='pause38-help';help.hidden=true;help.id='pause38-help';help.textContent=actions.querySelector('details p')?.textContent||'';
  const confirm=document.createElement('div');confirm.className='pause38-confirm';confirm.hidden=true;confirm.setAttribute('role','alertdialog');confirm.setAttribute('aria-live','assertive');
  const tiles=[{k:'sound',target:'simple-sound',label:'Son'},{k:'help',label:'Aide'},{k:'collection',target:'galaxy-sanctuary',label:'Collection'},
-  {k:'restart',target:'restart24',label:'Rejouer',confirm:'Recommencer',ask:'Recommencer la partie ? La progression de cette partie sera perdue.'},{k:'home',target:'simple-leave',label:'Accueil',ask:'Revenir à l’accueil ? La partie est sauvegardée.'}];
+  {k:'restart',target:'restart24',label:'Rejouer',confirm:'Rejouer',ask:'Tout recommencer ?'},{k:'home',target:'simple-leave',label:'Accueil',ask:'Quitter la partie ?',confirm:'Quitter'}];
  let pending=null;
- const closeConfirm=()=>{pending=null;confirm.hidden=true;grid.hidden=false;};
+ const closeConfirm=()=>{pending=null;confirm.hidden=true;grid.hidden=false;card.classList.remove('asking43');};
  const openConfirm=t=>{pending=t;confirm.innerHTML='<p>'+t.ask+'</p><div><button type="button" class="pause38-no">Annuler</button><button type="button" class="pause38-yes">'+(t.confirm||t.label)+'</button></div>';
-  grid.hidden=true;help.hidden=true;confirm.hidden=false;confirm.querySelector('.pause38-no').onclick=()=>{closeConfirm();grid.querySelector('[data-k="'+t.k+'"]')?.focus();};
+  grid.hidden=true;help.hidden=true;confirm.hidden=false;card.classList.add('asking43');confirm.querySelector('.pause38-no').onclick=()=>{closeConfirm();grid.querySelector('[data-k="'+t.k+'"]')?.focus();};
   confirm.querySelector('.pause38-yes').onclick=()=>{const t2=pending;closeConfirm();$(t2.target)?.click();};confirm.querySelector('.pause38-no').focus();};
  for(const t of tiles){const b=document.createElement('button');b.type='button';b.className='pause38-tile';b.dataset.k=t.k;b.innerHTML='<span class="pause38-ico" aria-hidden="true">'+V38_ICONS[t.k]+'</span><span class="pause38-lbl">'+t.label+'</span>';
   if(t.k==='help'){b.setAttribute('aria-controls','pause38-help');b.setAttribute('aria-expanded','false');b.onclick=()=>{help.hidden=!help.hidden;b.setAttribute('aria-expanded',String(!help.hidden));};}

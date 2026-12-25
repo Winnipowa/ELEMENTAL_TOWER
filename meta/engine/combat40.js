@@ -13,13 +13,20 @@ const AUTO_DELAY=3;                 // secondes entre deux vagues en lancement a
 const REVIVE_PREP=30;               // préparation offerte après une seconde chance
 function allowedSpeed(speed,premium){const list=premium?SPEEDS.premium:SPEEDS.free;return list.includes(speed)?speed:1;}
 // ---- MON-005 : sorts du joueur, payés avec l'or de combat (X). Catalogue ouvert : une entrée par sort.
-const SPELLS=Object.freeze({lava:Object.freeze({id:'lava',name:'The Floor is Lava',basePrice:150,perWave:4,perBought:75,maxCharges:3,duration:6,cooldown:20,tick:.25,
+const SPELLS=Object.freeze({lava:Object.freeze({id:'lava',name:'Coulée de lave',basePrice:150,perWave:4,perBought:75,maxCharges:3,duration:6,cooldown:20,tick:.25,
   hpPerSecond:.05,bossPerSecond:.01,
-  description:'Le chemin entier se change en lave pendant 6 s. Chaque ennemi au sol perd 5 % de ses PV max par seconde (1 % pour les boss et élites).'})});
+  description:'Brûle tous les ennemis sur le chemin.',stats:['6 s','−5 % PV/s','Boss −1 %']}),
+ // V42 : deux sorts de plus. Ils ne font pas de dégâts : ils font gagner du temps ou sauvent les gardiens.
+ frost:Object.freeze({id:'frost',name:'Grand gel',basePrice:120,perWave:3,perBought:60,maxCharges:3,duration:3,cooldown:25,freeze:3,slow:3,
+  description:'Gèle tous les ennemis, puis les ralentit.',stats:['Gel 3 s','Lenteur 3 s','Boss : bref']}),
+ aegis:Object.freeze({id:'aegis',name:'Souffle du Nexus',basePrice:140,perWave:3,perBought:70,maxCharges:3,duration:0,cooldown:25,heal:.5,shield:.25,
+  description:'Soigne et protège tous vos gardiens.',stats:['+50 % PV','Bouclier 25 %']})});
+// Obtenir un sort en pleine vague autrement qu’avec l’or. Prix et plafonds provisoires ; ces parties sortent du classement.
+const SPELL_OFFER=Object.freeze({premium:40,euro:'0,99 €'});
 function spellPrice(id,wave=0,bought=0){const s=SPELLS[id];return s?s.basePrice+s.perWave*Math.max(0,wave)+s.perBought*Math.max(0,bought):null;}
 function cleanSpells(v){const out={};for(const id of Object.keys(SPELLS)){const x=v?.[id],n=k=>Number.isSafeInteger(x?.[k])&&x[k]>=0?x[k]:0;out[id]={charges:Math.min(SPELLS[id].maxCharges,n('charges')),bought:Math.min(1000,n('bought')),used:Math.min(1e6,n('used')),readyAt:Number.isFinite(x?.readyAt)&&x.readyAt>=0?x.readyAt:0};}return out;}
 // ---- ET-046 : publicités récompensées en combat. Plafonds par partie provisoires.
-const ADS=Object.freeze({augment:Object.freeze({label:'Un choix d’augment en plus',perRun:1}),reroll:Object.freeze({label:'+2 relances de boutique',perRun:3,amount:2})});
+const ADS=Object.freeze({augment:Object.freeze({label:'Un augment en plus',perRun:1}),reroll:Object.freeze({label:'+2 relances',perRun:3,amount:2}),spell:Object.freeze({label:'1 sort',perRun:3}),'spell-pass':Object.freeze({label:'1 sort offert avec le Pass',perRun:1})});
 // ---- Classement : même formule que le serveur (server-rules.scoreOf), calculée en direct pour les dépassements.
 function liveScore(wave,kills,fusions){return Math.max(0,wave|0)*10000+Math.min(9999,Math.max(0,kills|0)*10+Math.max(0,fusions|0)*20);}
 /** Entrées strictement dépassées quand le score passe de `from` à `to`. Jamais un dépassement inventé ni compté deux fois. */
@@ -32,7 +39,7 @@ const kindOf=e=>e.elite29||e.kind==='colossus'||e.kind==='breaker'?'elite':KINDS
 const emptyTally=()=>({kinds:{},guardians:{},spells:0});
 function cleanTally(v){const out=emptyTally(),n=x=>Number.isSafeInteger(x)&&x>0&&x<=1e9?x:0;for(const k of KINDS)if(n(v?.kinds?.[k]))out.kinds[k]=v.kinds[k];for(const [k,x] of Object.entries(v?.guardians||{}))if(/^[a-z0-9-]{1,40}$/.test(k)&&n(x)&&Object.keys(out.guardians).length<80)out.guardians[k]=x;out.spells=n(v?.spells);return out;}
 // Aides utilisées pendant la partie : conservées avec le score. Leur effet sur le classement reste à arbitrer (MON-001).
-const ASSISTS=Object.freeze(['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','test-roster']);
+const ASSISTS=Object.freeze(['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','spell-ad','spell-premium','spell-pass','spell-euro','test-roster']);
 const cleanAssists=a=>Array.isArray(a)?ASSISTS.filter(k=>a.includes(k)):[];
-globalThis.ElementalCombat40=Object.freeze({POISON_CAP,poisonCap,SPEEDS,AUTO_DELAY,REVIVE_PREP,allowedSpeed,SPELLS,spellPrice,cleanSpells,ADS,liveScore,overtaken,musicState,KINDS,kindOf,emptyTally,cleanTally,ASSISTS,cleanAssists});
+globalThis.ElementalCombat40=Object.freeze({POISON_CAP,poisonCap,SPEEDS,AUTO_DELAY,REVIVE_PREP,allowedSpeed,SPELLS,SPELL_OFFER,spellPrice,cleanSpells,ADS,liveScore,overtaken,musicState,KINDS,kindOf,emptyTally,cleanTally,ASSISTS,cleanAssists});
 })();

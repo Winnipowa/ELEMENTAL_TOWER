@@ -36,7 +36,7 @@ export function scoreOf(r){const kills=r?.runStats?.kills??0,fusions=r?.runStats
 // Une partie assistée (seconde chance, renfort, publicité) est enregistrée dans l'historique personnel mais pas classée :
 // arbitrage en attente (MON-001 / MON-003). Passer `assistedRanked` à true suffit à les classer.
 export const RANKING_RULES=Object.freeze({assistedRanked:false,top:100,history:50,rivals:1000});
-const ASSISTS=['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','test-roster'];
+const ASSISTS=['revive-premium','revive-ad','boost-damage','boost-gold','boost-shield','ad-augment','ad-reroll','spell-ad','spell-premium','spell-pass','spell-euro','test-roster'];
 const slug=(v,re)=>typeof v==='string'&&re.test(v)?v:'';
 export function entryMeta(r){const listed=Array.isArray(r.assistance)?ASSISTS.filter(a=>r.assistance.includes(a)):[],assistance=r.assisted&&!listed.length?['autre']:listed,p=r.profile||{},icon=slug(p.icon,/^[a-z]-[a-z0-9-]{1,40}$/);
  return {banner:slug(p.banner,/^banner-[a-z0-9-]{1,30}$/),icon,iconLevel:icon&&Number.isInteger(p.iconLevel)?Math.max(0,Math.min(5,p.iconLevel)):0,assistance:assistance.join(','),ranked:!assistance.length||RANKING_RULES.assistedRanked?1:0};}

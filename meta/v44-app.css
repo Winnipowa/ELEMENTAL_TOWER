@@ -1,0 +1,54 @@
+/* V44 — accueil plein écran. Forme signature : coins taillés comme le cristal du Nexus (polygon + --c = taille de la coupe). */
+html body #app:has(>main[data-view=home]){position:relative;background:#0a1228!important}
+html body #app:has(>main[data-view=home])>header{position:relative;z-index:3}
+html body #app>main[data-view=home]{position:absolute!important;inset:0;z-index:1;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;height:auto!important;overflow:hidden!important;container-type:size;background:#0a1228}
+html body #app:has(>main[data-view=home])>nav{position:relative;z-index:3;margin-top:auto}
+/* Barre du haut et barre de navigation. */
+html body #app #wallet346,html body #app>header .header-actions>a{--c:10px;position:relative;isolation:isolate;height:46px!important;min-height:46px!important;border:0!important;border-radius:0!important;background:var(--edgeInk)!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));box-shadow:none!important}
+html body #app #wallet346::before,html body #app>header .header-actions>a::before{content:"";position:absolute;z-index:-1;inset:1.5px;--c:9.500px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:#101b3c}
+html body #app #wallet346{display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;padding:0 11px!important;grid-template:none!important}
+html body #app #wallet346>*{position:static!important;margin:0!important;font-size:15px!important;line-height:1!important;font-weight:800!important;white-space:nowrap}
+html body #app #wallet346>.plus346{font-size:22px!important;color:var(--gold1)!important}
+html body #app>nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+/* Scène : le socle peint reste sous le gardien, quel que soit l'écran. --ped = hauteur du centre du socle depuis le bas. */
+.home44{--deck:292px;--ped:calc(var(--deck) + 30px + env(safe-area-inset-bottom));--hero:clamp(120px,min(68cqw,calc(100cqh - var(--ped) - 158px - env(safe-area-inset-top))),380px);position:absolute;inset:0;overflow:hidden;color:var(--ivory)}
+.scene44{position:absolute;left:50%;max-width:none;height:auto;aspect-ratio:1/2;--w:max(108cqw,calc((100cqh - var(--ped))/1.59));width:var(--w);bottom:calc(var(--ped) - .41*var(--w));transform:translateX(-52.5%);user-select:none;pointer-events:none;animation:scene44 .35s ease-out}
+[data-scene=jade] .scene44{transform:translateX(-50.5%)}
+[data-scene=dusk] .scene44{aspect-ratio:2/3;--w:max(120cqw,calc((100cqh - var(--ped))/1.0575));bottom:calc(var(--ped) - .4425*var(--w));transform:translateX(-50.5%)}
+@keyframes scene44{from{opacity:0}}
+.home44::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#071030c0,#07103000 150px),linear-gradient(0deg,#0a1228 calc(var(--deck) - 128px),#0a1228e0 calc(var(--deck) - 58px),#0a122800 calc(var(--deck) + 56px))}
+html body #app #screen#screen#screen .home44 h1{position:absolute;z-index:2;left:0;right:0;top:calc(76px + env(safe-area-inset-top));margin:0!important;font:700 clamp(34px,12.500cqw,64px)/1.1 var(--title44)!important;letter-spacing:-.5px!important;text-align:center!important;color:#fff3d3!important;text-shadow:0 2px 0 #7a4f22,0 4px 18px #020617,0 0 30px #020617!important}
+html body #app #screen#screen#screen .home44 h1::after{content:"";display:block;width:150px;height:26px;margin:0 auto;background:var(--gem43) center/contain no-repeat}
+.hero44{position:absolute;z-index:1;left:50%;bottom:calc(var(--ped) - 16px);width:var(--hero);height:var(--hero);margin-left:calc(var(--hero)/-2)}
+.hero44::before{content:"";position:absolute;left:12%;right:12%;bottom:-6%;height:20%;border-radius:50%;background:radial-gradient(closest-side,#ffe9a8b0,#ffd98a00)}
+.hero44 img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 14px #0208);animation:hero44 4.500s ease-in-out infinite}
+@keyframes hero44{50%{transform:translateY(-7px)}}
+.medal44{position:absolute;z-index:2;bottom:calc(var(--ped) + 58px);width:76px;display:grid;justify-items:center;gap:3px;color:var(--ivory)!important;text-decoration:none!important}
+.medal44.m-quests{left:8px}.medal44.m-pass{right:8px}
+.medal44>span{position:relative;width:60px;height:60px;filter:drop-shadow(0 4px 8px #0009)}.medal44 svg{position:absolute;inset:0;width:60px;height:60px;fill:none}
+.medal44 .b{fill:#142044f0;stroke:#56659b;stroke-width:3}.medal44 .p{stroke:#ffd98a;stroke-width:3.500;transition:stroke-dasharray .3s}
+.medal44 .i{inset:16px;width:28px;height:28px;stroke:#ffe3a6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.medal44 b{position:absolute;right:-3px;top:-3px;min-width:22px;height:22px;box-sizing:border-box;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#7bebc4;color:#06281c;font-size:13px;font-weight:900}
+.medal44 small{font-size:13px;font-weight:800;line-height:16px;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 8px #000}
+/* Commandes : carte, puis lancement, dans la zone du pouce. */
+.deck44{position:absolute;z-index:2;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:0 14px;display:grid;gap:10px}
+.map44{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}.map44>div{min-width:0;text-align:center}
+html body #app #screen#screen#screen .map44 h2{margin:0!important;font:700 28px/32px var(--title44)!important;color:#fff3d3!important;text-shadow:0 2px 8px #000}
+.map44 p{margin:2px 0 0;font-size:14px;line-height:19px;font-weight:700;color:#cbd5f0;text-shadow:0 1px 4px #000}
+html body #app #screen#screen#screen .home44 .map44>button:is(button){--c:10px;position:relative;isolation:isolate;flex:none;display:grid;place-items:center;width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--edgeInk)!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));box-shadow:none!important;color:#ffe3a6!important}
+.map44>button::before{content:"";position:absolute;z-index:-1;inset:1.5px;--c:9.500px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:#142044}
+.map44 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+html body #app #screen#screen#screen .home44 .go44:is(button){all:unset;box-sizing:border-box;cursor:pointer;display:block!important;height:72px;filter:drop-shadow(0 4px 0 #7c4c1d) drop-shadow(0 10px 14px #0009);border:0!important;background:none!important;box-shadow:none!important}
+.go44>span{--c:16px;display:grid;place-items:center;height:68px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:var(--goldFill);color:var(--goldInk);font-size:26px;font-weight:900;box-shadow:inset 0 2px #fffbe6}
+html body #app #screen#screen#screen .home44 .go44:active{transform:translateY(2px)}html body #app #screen#screen#screen .home44 .go44:disabled>span{background:#33446f;color:#cbd5f0;box-shadow:none}
+.home44 .go44:focus-visible>span{outline:3px solid #fff;outline-offset:-5px}
+.home44:has(.again44){--deck:326px}
+html body #app #screen#screen#screen .home44 .again44:is(button){justify-self:center;min-height:44px!important;margin:-6px 0 -4px;padding:0 18px!important;border:0!important;background:none!important;box-shadow:none!important;color:#d5ddf4!important;font-size:15px!important;font-weight:800!important}
+.home44 [role=alert]{margin:0;text-align:center;color:#ffd0d0;font-weight:700}
+html body #app #screen#screen#screen .home44 .notice40{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));margin:0!important;background:#142044!important}
+/* Écrans courts : le gardien rétrécit avant les commandes. */
+@media(max-height:700px){.home44{--deck:256px}.home44:has(.again44){--deck:292px}.go44>span{height:56px;font-size:23px}html body #app #screen#screen#screen .home44 .go44:is(button){height:60px}.deck44{gap:6px;bottom:calc(84px + env(safe-area-inset-bottom))}html body #app #screen#screen#screen .home44 h1{top:calc(66px + env(safe-area-inset-top));font-size:clamp(30px,10cqw,44px)!important}.medal44{bottom:calc(var(--ped) + 14px)}.home44{--hero:clamp(96px,min(60cqw,calc(100cqh - var(--ped) - 116px - env(safe-area-inset-top))),300px)}}
+@media(max-height:600px){html body #app #screen#screen#screen .home44 h1::after{display:none}}
+@media(max-width:350px){html body #app #screen#screen#screen .map44 h2{font-size:19px!important;line-height:26px!important}.medal44{transform:scale(.88)}.medal44.m-quests{left:0}.medal44.m-pass{right:0}#header-player-name{max-width:86px;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){.hero44 img,.scene44{animation:none}}.reduce-motion :is(.hero44 img,.scene44){animation:none}
+@layer et-typography{html body #app #screen .home44 h1,html body #app #screen .map44 h2{font-family:Titre44,'Cormorant Garamond',Georgia,serif!important}}

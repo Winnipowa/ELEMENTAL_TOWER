@@ -1,0 +1,104 @@
+/* V42 — fluidité, terrain plein écran et interface de combat. Dernière feuille chargée. */
+/* 1. Fluidité : profondeur non héritée (un changement ne recalcule plus les enfants), ennemis sur leur propre calque. */
+@property --depth347{syntax:"*";inherits:false}
+#enemies>.enemy{left:0;top:0;contain:layout style;will-change:translate}
+html[data-quality41="fluide"] body #battle :is(#fx,#family30-fx,.vfx31){-webkit-mask-image:none!important;mask-image:none!important}
+html[data-quality41="fluide"] body #battle .f30-mark b{animation:none!important}
+
+/* 2. Terrain plein écran : le décor prolongé remplit les côtés, l'ancien fond flou disparaît. */
+.map-side42{position:absolute!important;top:0;height:100%!important;max-width:none;object-fit:fill;pointer-events:none}
+.map-side42[style*="left"]{right:auto}
+html body #battle #battleZone{background:#0b1a22!important}
+#battleZone::before{display:none!important}
+html[data-board="foret-v1"] body #battle #battleZone{background:linear-gradient(#0d2a33,#14301f 45%,#0b1c14)!important}
+html[data-board="crepuscule-v1"] body #battle #battleZone{background:linear-gradient(#1d1830,#17151f 40%,#12111a)!important}
+/* Tablette et téléphone pliant : la fenêtre de jeu s'élargit avec la hauteur, sans ressembler à un téléphone posé au centre. */
+@media(min-width:480px){body{background:#07111f!important}#app{height:100dvh!important;width:min(100vw,68dvh)!important;max-width:760px!important;border-radius:0!important;border:0!important}}
+
+/* 3. Haut du terrain : position au classement à gauche, rythme à droite, boutique dessous. Plus aucun chevauchement. */
+html body #battle #battleZone>#rank40{left:6px;right:auto;transform:none;top:6px;max-width:calc(100% - 158px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:6px 10px}
+#rank40.up{animation:up42 1.1s ease-out!important}@keyframes up42{30%{background:#f5d28e;color:#2a1840}}
+#ctl40 button{min-height:36px;min-width:46px;font-size:12px}
+#ctl40 button.locked{border-style:solid;border-color:#ffffff2e;background:#0b1a2ecc;color:#c9d6e6}
+html body #battle #battleZone>#aid344{top:40px!important;left:6px!important;right:auto!important;min-height:36px!important;font-size:12px!important;padding:6px 12px!important}
+html body #battle #battleZone>.side344 button,html body #battle #battleZone .side344 button{min-height:36px!important;font-size:12px!important}
+/* Emplacements à acheter : discrets, et presque effacés pendant une vague pour laisser voir le combat. */
+.slot-price351{min-width:0;min-height:22px;padding:3px 8px;border-radius:99px;font-size:11px;background:#13202fd9}
+.locked351.unaffordable351 .slot-price351{opacity:.72}
+html body #battle.wave42 .slot-price351{opacity:.45}
+
+/* 4. Panneau du bas : 270 px au lieu de 308, avec des boutons plus grands. */
+html body #battle .battle-bottom{height:276px!important;min-height:276px!important;max-height:276px!important;flex-basis:276px!important;padding:6px 8px 8px!important;gap:5px!important}
+html body #battle .battle-bottom>:is(.trait-row,.deck-label){display:none!important}
+html body #battle .simple-tools.tools42{position:relative;display:grid!important;grid-template-columns:1.15fr 1fr 1fr 104px!important;gap:5px!important;height:42px!important;min-height:42px!important;margin:0!important;flex:none}
+.tools42>#simple-reserve{display:none!important}
+html body #battle .tools42>.rank42{display:contents!important}
+html body #battle .tools42 :is(#nexus-xp,#forge-buy,#shop-upgrade,#waveNowBtn){width:auto!important;min-width:0!important;max-width:none!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:0!important;padding:3px 6px!important;border-radius:11px!important;font-size:12px!important;line-height:1.2!important;white-space:normal!important;text-wrap:balance;visibility:visible!important}
+html body #battle .tools42 #nexus-xp .nexus-xp-caption{height:auto!important;font-size:12px!important;line-height:14px!important;white-space:normal!important;text-wrap:balance}
+html body #battle .tools42 #nexus-xp .nexus-xp-track{height:4px!important;min-height:4px!important}
+html body #battle .tools42 #waveNowBtn{grid-column:4;font-size:15px!important}
+html body #battle .tools42 .rank42>#coach{position:absolute!important;inset:0 109px 0 0!important;height:42px!important;width:auto!important;max-width:none!important;z-index:6;padding:0 6px!important;border-radius:11px!important}
+html body #battle .tools42 .rank42>#coach button{min-height:34px!important;height:34px!important;min-width:34px!important;font-size:12px!important}
+html body #battle .battle-bottom #bench.bench{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-template-rows:50px!important;gap:4px!important;height:50px!important;min-height:50px!important;flex:none;margin:0!important}
+html body #battle #bench .bench-cell{height:50px!important;min-height:50px!important;border-radius:11px!important}
+html body #battle #bench .bench-cell .reserve-copy,html body #battle #bench .bench-cell .reserve-family,html body #battle #bench .bench-cell .reserve-rarity{display:none!important}
+html body #battle #bench .bench-cell .item-unit.reserve-unit{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html body #battle #bench .bench-cell .reserve-unit .reserve-portrait{left:0!important;right:0!important;top:2px!important;margin:auto!important;width:34px!important;height:34px!important}
+html body #battle #bench .bench-cell .reserve-unit>.reserve-stars{position:absolute!important;inset:auto 0 2px 0!important;text-align:center;font-size:9px!important;line-height:11px!important;letter-spacing:-1px;white-space:nowrap}
+html body #battle #combat-store .shop-header{height:34px!important;min-height:34px!important;gap:6px!important}
+html body #battle #combat-store .shop-header button{height:34px!important;min-height:34px!important;border-radius:10px!important;font-size:12px!important}
+html body #battle #sanctuaryLabel{font-size:12px!important}html body #battle #income-info{width:34px!important;min-width:34px!important}
+html body #battle #probability-line{height:14px!important;min-height:14px!important}
+html body #battle #probability-line :is(#drop-rates,#rank-rates),html body #battle #probability-line :is(#drop-rates,#rank-rates) :is(b,small,span){font-size:10px!important;line-height:14px!important}
+#probability-line [hidden]{display:none!important}
+html body #battle #shop{height:104px!important;min-height:104px!important;gap:5px!important}
+html body #battle .offer-card.card-portrait-layout{height:104px!important;grid-template-rows:11px 38px 14px 22px 11px!important;padding:3px 2px!important}
+html body #battle .offer-card.card-portrait-layout .offer-art{height:38px!important;min-height:38px!important}
+html body #battle .offer-card.card-portrait-layout>strong{height:14px!important;line-height:14px!important;font-size:12px!important}
+html body #battle .offer-card.card-portrait-layout .offer-fams{height:22px!important;min-height:22px!important;max-height:22px!important;font-size:9.5px!important;line-height:11px!important}
+html body #battle .offer-card.card-portrait-layout .offer-fams span{font-size:9.5px!important;line-height:11px!important;white-space:normal!important;text-wrap:balance}
+html body #battle .offer-card .clarity-rarity{font-size:9.5px!important;line-height:11px!important}
+html body #battle .offer-card .offer-price{font-size:12px!important}
+@media(max-height:680px){html body #battle .battle-bottom{height:232px!important;min-height:232px!important;max-height:232px!important;flex-basis:232px!important;padding:4px 6px 5px!important;gap:3px!important}
+ html body #battle .simple-tools.tools42,html body #battle .tools42 :is(#nexus-xp,#forge-buy,#shop-upgrade,#waveNowBtn),html body #battle .tools42 .rank42>#coach{height:38px!important;min-height:38px!important;max-height:38px!important}
+ html body #battle .battle-bottom #bench.bench{height:42px!important;min-height:42px!important;grid-template-rows:42px!important}html body #battle #bench .bench-cell{height:42px!important;min-height:42px!important}
+ html body #battle #bench .bench-cell .reserve-unit .reserve-portrait{width:28px!important;height:28px!important}
+ html body #battle #combat-store .shop-header,html body #battle #combat-store .shop-header button{height:30px!important;min-height:30px!important}
+ html body #battle #shop{height:84px!important;min-height:84px!important}
+ html body #battle .offer-card.card-portrait-layout{height:84px!important;grid-template-rows:10px 32px 13px 22px!important}html body #battle .offer-card .clarity-rarity{display:none!important}
+ html body #battle .offer-card.card-portrait-layout .offer-art{height:32px!important;min-height:32px!important}
+ html body #battle .battle-top{padding-top:4px!important;padding-bottom:4px!important}}
+@media(max-width:350px){html body #battle .simple-tools.tools42{grid-template-columns:1.1fr .95fr .95fr 84px!important}html body #battle .tools42 .rank42>#coach{right:88px!important}html body #battle .tools42 :is(#forge-buy,#shop-upgrade),html body #battle .tools42 #nexus-xp .nexus-xp-caption{font-size:11px!important}html body #battle .offer-card.card-portrait-layout .offer-fams span{font-size:8.5px!important}}
+@media(min-width:600px){html body #battle .battle-bottom>:is(.simple-tools.tools42,#bench.bench,#combat-store){width:100%!important;max-width:640px!important;margin-left:auto!important;margin-right:auto!important;align-self:center!important}}
+
+/* 5. Sorts : colonne à droite, sous le pouce, dans la marge du terrain. */
+html body #battle #battleZone>#spells40{top:auto;left:auto;right:6px;bottom:72px;gap:8px}
+#spells40 button{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid #ffb45e;padding:0}
+#spells40 button.s42-frost{border-color:#8fd9ff;background:radial-gradient(circle at 50% 30%,#2a6fa8,#0c2242);box-shadow:0 0 12px #58b8ff66}
+#spells40 button.s42-aegis{border-color:#8ff0c8;background:radial-gradient(circle at 50% 30%,#1f7d63,#0a2a2a);box-shadow:0 0 12px #4fe0a866}
+#spells40 button b{position:absolute;right:-5px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;display:grid;place-items:center;border-radius:99px;background:#0b1a2e;border:1.5px solid currentColor;color:#fff;font-size:11px;font-weight:900}
+#spells40 button.empty{box-shadow:none;background:#0d1c30e6;border-color:#ffffff59}#spells40 button.empty>span{opacity:.75}#spells40 button.empty b{background:#f5d28e;color:#2a1840;border-color:#fff0c8;font-size:14px}
+#spells40 button.ready::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff3c8;opacity:.6;animation:ready42 1.6s ease-out infinite}
+@keyframes ready42{from{transform:scale(.9);opacity:.7}to{transform:scale(1.2);opacity:0}}
+#spells40 button:active{transform:scale(.93)}
+@media(max-height:680px){html body #battle #battleZone>#spells40{bottom:68px;gap:6px}#spells40 button{width:42px;height:42px}}
+#count42{position:absolute;inset:0;z-index:1300;display:grid;place-items:center;font-size:96px;font-weight:900;color:#fff3c8;text-shadow:0 4px 18px #000c;background:#07111f66;pointer-events:none}#count42[hidden]{display:none}
+#count42.tick{animation:tick42 .55s ease-out}@keyframes tick42{from{font-size:120px}to{font-size:84px}}
+#assist344 .head42{display:flex;gap:12px;align-items:center;text-align:left;margin:4px 0 10px}#assist344 .head42 p{margin:0;font-size:14px;line-height:1.4}.head42 i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0b1a2e;border:2px solid #ffb45e}.head42.s42-frost i{border-color:#8fd9ff}.head42.s42-aegis i{border-color:#8ff0c8}
+#assist344 .get42{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;margin:6px 0!important;padding:8px 10px 8px 14px!important;border-radius:14px;border:1px solid #7cbcd066;background:#12304b;color:#f4f8ff;text-align:left}
+#assist344 .get42 b{display:block;font-size:15px}#assist344 .get42 small{display:block;font-size:12px;color:#b9cfe2}#assist344 .get42 em{flex:none;font-style:normal;font-weight:900;font-size:14px;padding:8px 12px;border-radius:10px;background:#f5d28e;color:#2a1840}
+#assist344 .g42-premium em,#assist344 .g42-pass em{background:#cdb0ff}#assist344 .g42-euro em{background:#9ff0d0}#assist344 .get42:disabled{opacity:.5}
+#assist344 .or42{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:12px;color:#b9cfe2}.or42::before,.or42::after{content:"";flex:1;height:1px;background:#ffffff26}
+/* Messages : sous les commandes du haut, jamais dessus. */
+#app>.toast{top:158px!important;z-index:1250}
+@media(prefers-reduced-motion:reduce){#spells40 button.ready::before,#flash42.on,#count42.tick{animation:none}}
+.reduce-motion :is(#spells40 button.ready::before,#flash42.on,#count42.tick){animation:none}
+/* 6. Lisibilité. */
+html body #battle #probability-line #drop-rates>span[hidden],html body #battle #probability-line #rank-rates>span[hidden]{display:none!important}
+html body #battle #income-info::after{display:none!important}html body #battle #combat-store .shop-header #income-info{font-size:0!important}html body #battle #income-info::before{content:"+✦";font-size:13px;font-weight:900;color:#f5d28e}
+@media(max-width:350px){html body #battle #income-info{display:none!important}html body #battle #sanctuaryLabel{font-size:11px!important;letter-spacing:0!important}}
+/* Libellé sur la première ligne, prix sur la seconde. */
+html body #battle .tools42 :is(#forge-buy,#shop-upgrade),html body #battle .tools42 #nexus-xp .nexus-xp-caption{white-space:pre-line!important}
+/* Écran très étroit : rythme empilé à droite, le portail reste visible. */
+@media(max-width:350px){html body #battle #battleZone>#ctl40{flex-direction:column;align-items:stretch;gap:4px}#ctl40 button{min-height:34px}html body #battle #battleZone>#spells40{bottom:76px;gap:5px}#spells40 button{width:40px;height:40px}html body #battle #battleZone>#rank40{max-width:calc(100% - 100px)}}
+#battle .wave-banner{top:104px!important}

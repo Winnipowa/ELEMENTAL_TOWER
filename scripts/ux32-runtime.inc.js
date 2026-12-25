@@ -64,7 +64,7 @@ function p32Apply(plan){const g=game;if(!g||g.finished||(typeof pauseBlock==='fu
  const plan=p32Plan(index);if(!plan)return old(index,...a);// refus habituel du moteur (message existant)
  if(typeof pauseBlock==='function'&&pauseBlock())return;
  // Pas de fenêtre : un appui sur l'une des 2 copies achète les deux et fusionne. Refus = court message temporaire.
- if(plan.error){toast(plan.error);return;}if(!plan.enough){toast('Pas assez d’or · il faut '+plan.cost+' or pour les 2 copies.');return;}p32Apply(plan);};}
+ if(plan.error){toast(plan.error);return;}if(!plan.enough){toast('Il faut '+plan.cost+' or');return;}p32Apply(plan);};}
 // ---- C3. Fiche générique des Augments conditionnels : statut, action immédiate, effet en une phrase, conditions, détails.
 // Un fournisseur par Augment renvoie ses conditions calculées par le moteur. Types de condition gérés :
 //  family {label, have, need}   palier/tier {label, family, have, need}   rank {label, star, have, need}
@@ -102,11 +102,11 @@ function c32Open(id){const st=c32State(id);if(!st)return false;const f=F31?.BY_I
  const el=document.createElement('div');el.id='cond32';el.className='cond32 '+st.status;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','cond32-title');
  el.innerHTML='<div class="cond32-card" style="--ink:'+(f?.color||'#ffe08a')+'"><header><span class="cond32-icon" aria-hidden="true">'+c32Esc(icon)+'</span><div><h3 id="cond32-title">'+c32Esc(title)+'</h3>'+(kindLabel?'<small>'+c32Esc(kindLabel)+'</small>':'')+'</div><b class="cond32-pill">'+pill+'</b></header>'+
   '<div class="cond32-body">'+
-  (st.status==='active'?'<p class="cond32-action ok">Effet actif : toutes les conditions sont remplies.</p>':'<p class="cond32-action">'+c32Esc(st.action)+'</p>')+
+  (st.status==='active'?'<p class="cond32-action ok">Effet actif</p>':'<p class="cond32-action">'+c32Esc(st.action)+'</p>')+
   '<p class="cond32-effect"><small>Effet</small>'+c32Esc(short)+'</p>'+
   '<ul class="cond32-conds" aria-label="Conditions">'+st.rows.map(r=>'<li class="'+(r.ok?'ok':'no')+'"><i aria-hidden="true">'+(r.ok?'✓':'✗')+'</i><span><b'+(r.color?' style="color:'+r.color+'"':'')+'>'+c32Esc(r.label)+'</b> : '+c32Esc(r.value)+' — '+c32Esc(r.text)+'</span></li>').join('')+'</ul>'+
   (details.length||f?.description?'<details class="cond32-details"><summary>Détails</summary><dl>'+(f?.description?'<dt>Fonctionnement</dt><dd>'+c32Esc(f.description)+'</dd>':'')+details.map(d=>'<dt>'+c32Esc(d.label)+'</dt><dd>'+c32Esc(d.text)+'</dd>').join('')+'</dl></details>':'')+
-  '</div><button type="button" class="cond32-close">Retour</button></div>';
+  '</div><button type="button" class="cond32-close">Fermer</button></div>';
  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.cond32-close'))c32Close();});
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();c32Close();}});
  document.body.appendChild(el);el.querySelector('.cond32-close').focus();return true;}
@@ -158,7 +158,7 @@ function n32Px(el,prop,val){el.style.setProperty(prop,val,'important');}
 function n32Layout(){const z=$('battleZone'),st=$('stage');if(!z||!st||!game||L32off)return;const Z=z.getBoundingClientRect(),S=st.getBoundingClientRect();if(!S.width||!Z.width)return;
  const M=MAP15.sanctuary,nx=S.left-Z.left+S.width*M.x/W,ny=S.top-Z.top+S.height*M.y/H,G=Math.max(32,S.width*.105),life=$('sanctLife'),L=life&&life.parentElement===z?life.getBoundingClientRect().height:0;N32.guard=G;N32.nexus={x:nx,y:ny};
  const soulLeft=nx-G;
- const powers=document.getElementById('run-powers');const side=z.querySelector('.side344');if(side){for(const [id,hide,width,left,right] of [['run-powers','hide-augments344','41%','5px','auto'],['defense-synergies','hide-families344','53%','auto','5px']]){const el=document.getElementById(id);if(!el)continue;for(const [prop,val] of Object.entries({display:z.classList.contains(hide)?'none':'grid',width,'max-width':width,left,right,bottom:(L+33)+'px',top:'auto','max-height':'38%','overflow-y':'auto','grid-template-columns':id==='defense-synergies'?'repeat(2,minmax(0,1fr))':'repeat(5,minmax(0,1fr))'}))n32Px(el,prop,val);if(id==='defense-synergies')el.classList.add('fam32');}}else if(powers){n32Px(powers,'left','6px');n32Px(powers,'right','auto');n32Px(powers,'width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'max-width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'bottom',(L+3)+'px');n32Px(powers,'top','auto');}
+ const powers=document.getElementById('run-powers');const side=z.querySelector('.side344');if(side){for(const [id,hide,width,left,right] of [['run-powers','hide-augments344','36%','5px','auto'],['defense-synergies','hide-families344','45%','auto','62px']]){const el=document.getElementById(id);if(!el)continue;for(const [prop,val] of Object.entries({display:z.classList.contains(hide)?'none':'grid',width,'max-width':width,left,right,bottom:(L+46)+'px',top:'auto','max-height':'38%','overflow-y':'auto','grid-template-columns':id==='defense-synergies'?'repeat(2,minmax(0,1fr))':'repeat(5,minmax(0,1fr))'}))n32Px(el,prop,val);if(id==='defense-synergies')el.classList.add('fam32');}}else if(powers){n32Px(powers,'left','6px');n32Px(powers,'right','auto');n32Px(powers,'width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'max-width',Math.max(50,soulLeft-10)+'px');n32Px(powers,'bottom',(L+3)+'px');n32Px(powers,'top','auto');}
  const fam=document.getElementById('defense-synergies');if(!side&&fam&&fam.parentElement===z){n32Px(fam,'display','grid');n32Px(fam,'right','6px');n32Px(fam,'width','auto');n32Px(fam,'bottom',(L+3)+'px');n32Px(fam,'overflow-y','hidden');fam.classList.add('fam32');
   // Plusieurs dispositions possibles, toutes à droite de la zone protégée ; on garde la première où toutes les familles
   // tiennent SANS défilement et sous les gardiens situés au-dessus (jamais de gardien masqué).
@@ -188,7 +188,7 @@ function r32Rows(){const owned=new Map();const note=(u,where)=>{if(!u)return;con
   .sort((a,b)=>a.group-b.group||b.rank-a.rank||b.rarity-a.rarity||a.g.name.localeCompare(b.g.name,'fr'));}
 const R32_GROUPS=['Déployés','En réserve','Collection','À découvrir'];
 function r32Shell(){const sec=roster22.querySelector('section');if(sec.dataset.r32)return;sec.dataset.r32='1';sec.classList.add('roster32');const head=sec.querySelector('header');
- head.innerHTML='<h2>Gardiens</h2><p class="r32-sub">Déployés d’abord · rang · rareté · nom</p>';const foot=document.createElement('footer');foot.className='r32-foot';foot.appendChild($('roster-close'));sec.appendChild(foot);}
+ head.innerHTML='<h2>Gardiens</h2><p class="r32-sub"></p>';const foot=document.createElement('footer');foot.className='r32-foot';foot.appendChild($('roster-close'));sec.appendChild(foot);}
 const r32Old=rosterList22;rosterList22=function(){if(L32off)return r32Old();r32Shell();const body=$('roster-body'),rows=r32Rows();let html='',last=-1;
  for(const r of rows){if(r.group!==last){if(last>=0)html+='</div>';html+='<h3 class="r32-group">'+R32_GROUPS[r.group]+' <small>'+rows.filter(x=>x.group===r.group).length+'</small></h3><div class="roster-grid">';last=r.group;}
   const tag=r.o?(r.o.where==='board'?'Déployé':'Réserve')+' · '+r.o.rank+'★':'';

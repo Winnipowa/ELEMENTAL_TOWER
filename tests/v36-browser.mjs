@@ -17,7 +17,7 @@ try {
   const base = `http://127.0.0.1:${server.address().port}/meta`;
   await page.goto(`${base}/index.html`);
   await page.locator('main').getByText('Elemental Tower').first().waitFor();
-  await page.locator('main a[href="#/ranking"]').first().click();
+  await page.locator('#app>nav a[href="#/ranking"]').first().click();
   await page.waitForURL(/#\/ranking$/);
   await page.locator('main[data-view="ranking"]').waitFor();
   console.log('PASS accueil et accès au classement');
@@ -179,11 +179,11 @@ try {
   });
   for (const result of summons) {
     assert.deepEqual(result, {
-      atBoss: true, remainedAtBoss: true, count: 40, noImmediateDamage: true, movedOrReached: true
+      atBoss: true, remainedAtBoss: true, count: 60 /* V41.1 : plafond de 60 vivantes (40 avant) */, noImmediateDamage: true, movedOrReached: true
     });
   }
   assert.deepEqual(errors, []);
-  console.log('PASS 40 invocations à la position du boss, y compris au contact du Nexus');
+  console.log('PASS 60 invocations à la position du boss, y compris au contact du Nexus');
 } finally {
   await browser?.close();
   await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));

@@ -9,7 +9,7 @@ $('simple-reserve').onclick=()=>{simpleReserveExpanded=!simpleReserveExpanded;si
 $('simple-bonuses').onclick=()=>openSynergies();
 const simplePause=document.querySelector('#pauseVeil .pause-card');
 const simpleAugmentExit=document.createElement('button');simpleAugmentExit.id='simple-augment-exit';simpleAugmentExit.type='button';simpleAugmentExit.textContent='Quitter';simpleAugmentExit.onclick=()=>gbPost('elemental-tower:leave-request',{runId:GB?.runId});document.querySelector('#augmentModal header').appendChild(simpleAugmentExit);
-simplePause.querySelector('strong').textContent='Une petite pause ?';simplePause.querySelector('span').textContent='Votre sanctuaire vous attend.';$('resumeBtn').textContent='Continuer';
+simplePause.querySelector('strong').textContent='Pause';simplePause.querySelector('span').textContent='';$('resumeBtn').textContent='Continuer';
 const simplePauseActions=document.createElement('div');simplePauseActions.className='simple-pause-actions';simplePauseActions.innerHTML='<button id="simple-sound" type="button">Couper le son</button><details><summary>Comment jouer ?</summary><p>Achetez en bas. Touchez un gardien en réserve, puis un cercle libre pour le placer. Touchez une copie identique de même rang pour fusionner.</p></details><button id="simple-leave" type="button">Sauver et quitter</button>';
 simplePause.appendChild(simplePauseActions);
 try{setAudio(localStorage.getItem('elemental-tower.audio.enabled')!=='false');}catch{}
@@ -45,10 +45,10 @@ function simplePaint(){
  if(!game)return original(index);const owned=[...game.board,...game.bench].filter(Boolean),ids=new Set(owned.map(u=>u.id)),first=owned.length===0;original(index);
  if(game.finished||game.paused||game.waveActive)return;
  const i=game.bench.findIndex(u=>u&&!ids.has(u.id));if(i<0)return;
- if(first){attemptMove('bench',i,'board',0);toast('Votre premier gardien est en place.');}
+ if(first){attemptMove('bench',i,'board',0);toast('Gardien placé');}
  else select('bench',i);
 };}
 const simplePowerText={prism:'Un projectile en plus, avec 20 % de dégâts en moins.',relay:'Vos attaques rebondissent sur plusieurs ennemis.',frost:'Vos attaques ralentissent les ennemis.',shatter:'Frappez plus fort les ennemis ralentis.',detonate:'Les ennemis vaincus explosent sur leurs voisins.',mana:'Lancez vos compétences plus souvent.','echo-skill':'Vos compétences frappent une seconde fois.',overdrive:'Vos gardiens attaquent plus vite.',reach:'Vos gardiens attaquent de plus loin.',forge:'Vos fusions offrent des gardiens supplémentaires.',fortune:'Gagnez de l’or et des relances chaque vague.',power:'Vos attaques et compétences frappent plus fort.',bounty:'Récupérez de la vie après chaque vague.'};
 {const original=chaosCard;chaosCard=function(id,choose){const a=CHAOS.AUGMENT[id],level=(CHAOS.counts(game.chaosAugments)[id]||0)+(choose?1:0);if(!choose)return `<details class="simple-owned-power"><summary>${a.icon} ${a.title}${level>1?' ×'+level:''}</summary><p>${a.description}</p></details>`;return `<article class="chaos-choice" style="--chaos-color:${a.color}"><button type="button" data-aug="${id}"><span class="simple-power-icon" aria-hidden="true">${a.icon}</span><strong>${a.title}${level>1?' · niv. '+level:''}</strong><span class="simple-power-benefit">${simplePowerText[id]}</span></button><details><summary>Détails</summary><p>${a.description}</p></details></article>`;};}
-{const original=renderAugmentModal;renderAugmentModal=function(){original();if(chaosActive()){$('augmentTitle').textContent='Votre pouvoir';$('augmentSub').textContent=game.augmentPending?.afterWave===0?'Choisissez votre premier atout.':'Ajoutez un pouvoir à votre équipe.';}};}
+{const original=renderAugmentModal;renderAugmentModal=function(){original();if(chaosActive()){$('augmentTitle').textContent='Choisissez un pouvoir';$('augmentSub').textContent=game.augmentPending?.afterWave===0?'':'';}};}
 // SIMPLE_UI_END

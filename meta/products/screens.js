@@ -53,7 +53,7 @@ export class ProductScreens{
   root.querySelectorAll('[data-pass-track]').forEach(b=>b.onclick=()=>{this.track=b.dataset.passTrack;render();});
   root.querySelectorAll('[data-product-preview]').forEach(b=>b.onclick=()=>{const p=this.data?.cosmetics.products.find(p=>p.id===b.dataset.productPreview);if(p?.availability==='preview')preview(p.title,'Référence visuelle uniquement. Aucun achat ou produit attribué.',productIllustration(p));});
   root.querySelectorAll('[data-preference]').forEach(input=>input.onchange=()=>{this.preferences.update(input.dataset.preference,input.checked);applyPreferences(this.preferences.values);render();});
-  root.querySelector('[data-preferences-reset]')?.addEventListener('click',()=>{if(confirmReset()){this.preferences.reset();applyPreferences(this.preferences.values);render();}});
+  root.querySelector('[data-preferences-reset]')?.addEventListener('click',async()=>{if(await confirmReset()){this.preferences.reset();applyPreferences(this.preferences.values);render();}});
   if(root.dataset.view!=='demo'||this.status!=='ready')return;
   const qaAction=fn=>{try{fn();this.message='Simulation QA mise à jour. Aucun gain ou produit attribué.';}catch(e){this.message=e.message;}render();};
   root.querySelectorAll('[data-qa-mission]').forEach(b=>b.onclick=()=>qaAction(()=>this.qa.qaSetMission(b.dataset.qaMission,Number(root.querySelector('#qa-'+b.dataset.qaMission).value),'qa')));

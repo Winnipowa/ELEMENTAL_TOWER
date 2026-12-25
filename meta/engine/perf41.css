@@ -1,0 +1,22 @@
+/* V41 — qualité graphique « Fluide » (html[data-quality41="fluide"]), choisie automatiquement sur téléphone (voir perf41).
+   Mesuré sur un téléphone moyen émulé : les ombres portées (drop-shadow), les flous d'arrière-plan et les animations
+   décoratives coûtent chacun un tiers des images par seconde. Ici : mêmes informations de jeu, sans ces effets.
+   Gardés : teintes des cartes (apparences), teinte des variantes de gardiens, éclair blanc d'un ennemi touché, grisé de la pause. */
+
+/* 1. Ombres portées des gardiens, ennemis, gemmes, tirs et étoiles : supprimées. */
+html[data-quality41="fluide"] body #battle :is(.hero-character,.drag-ghost,.medal,.offer-art,.boss-ico,.g-art,.shot,.f31-star,
+ .f30-star,.f30-star *,.f30-summon,.f30-ghost-art,.state-marks,.v32-p,.gem,.unit-gem,.item-unit,.enemy){filter:none!important}
+/* Teinte des variantes de gardiens (information visuelle) et du pillard : conservées, sans ombre. */
+html[data-quality41="fluide"] body #battle :is(.offer-art,.bench-cell .item-unit){filter:hue-rotate(var(--unit-hue,0deg))!important}
+html[data-quality41="fluide"] body #battle .enemy.raider{filter:hue-rotate(315deg) saturate(1.7)!important}
+
+/* 2. Flous d'arrière-plan : remplacés par un fond plus opaque (même lisibilité). */
+html[data-quality41="fluide"] body *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-quality41="fluide"] body :is(.modal-shade,.pause-veil,#battle .pause-veil){background-color:rgba(4,10,22,.86)!important}
+html[data-quality41="fluide"] body :is(.sigil-pill,.deploy-pill,.coach){background-color:rgba(10,22,40,.92)!important}
+
+/* 3. Animations décoratives (scintillements, lucioles, lanternes, respiration du décor, flottement des gardiens) : figées.
+   Les effets de jeu (tirs, impacts, auras, morts, gains, pertes de PV) restent animés. */
+html[data-quality41="fluide"] body #battle :is(.f30-sparkle,.f30-twinkle,.f30-dust,.f30-star,.f30-bubble,.m38,.l38,.n38,.env38 *,
+ .g-anim,.aura,[class*="sparkle"]){animation:none!important}
+html[data-quality41="fluide"] body #battle .env38 .m38{display:none!important}
