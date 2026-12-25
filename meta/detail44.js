@@ -1,0 +1,14 @@
+// V44 — Affichage complet (tout est écrit) ou simplifié (pictogrammes). Réglage permanent dans Paramètres › Affichage ;
+// proposé une seule fois, avec les deux boutiques côte à côte, à la fin de la première partie terminée.
+const D=globalThis.ET43Detail,MODES=[['simple','Simplifié','Pictogrammes et chiffres'],['complet','Complet','Noms, rôles et explications']];
+const pic=v=>'./art/engine/bonus/mode-'+v+'.webp',apply=()=>{document.documentElement.dataset.detail44=D.value;try{document.querySelector('.engine-overlay iframe')?.contentWindow?.ElementalUi44?.detail(D.value);}catch{}};
+export function setDetail(v){try{localStorage.setItem(D.KEY,v);}catch{}apply();}
+const choices=(cls,cur)=>'<div class="detail44 '+cls+'">'+MODES.map(([v,n,t])=>'<button type="button" data-detail44="'+v+'" aria-pressed="'+(v===cur)+'"><img src="'+pic(v)+'" alt=""><b>'+n+'</b><small>'+t+'</small></button>').join('')+'</div>';
+function settings(screen){if(screen.querySelector('.set-detail44'))return;const s=document.createElement('section');s.className='card simple-settings set-detail44';s.innerHTML='<h2>Affichage</h2>'+choices('',D.value);
+ s.onclick=e=>{const b=e.target.closest('button[data-detail44]');if(!b)return;setDetail(b.dataset.detail44);for(const x of s.querySelectorAll('[data-detail44]'))x.setAttribute('aria-pressed',String(x===b));};const a=screen.querySelector('.gfx41')||screen.querySelector('.sound40');if(a)a.before(s);else screen.append(s);}
+function propose(screen){if(D.chosen||document.getElementById('ask-detail44'))return;const label=screen.querySelector('.simple-result .eyebrow')?.textContent||'';if(!label||/SAUVEGARD/i.test(label))return;
+ const d=document.createElement('dialog');d.id='ask-detail44';d.setAttribute('aria-labelledby','ask-title44');d.innerHTML='<h2 id="ask-title44">Quel affichage préférez-vous ?</h2>'+choices('ask','simple')+'<p>Modifiable dans les Paramètres.</p><button type="button" class="primary wide" data-ok44>Garder le mode simplifié</button>';let v='simple';
+ d.onclick=e=>{const b=e.target.closest('button[data-detail44]');if(b){v=b.dataset.detail44;for(const x of d.querySelectorAll('[data-detail44]'))x.setAttribute('aria-pressed',String(x===b));d.querySelector('[data-ok44]').textContent=v==='complet'?'Passer en mode complet':'Garder le mode simplifié';}if(e.target.closest('[data-ok44]')){setDetail(v);d.close();}};
+ d.addEventListener('close',()=>{if(!D.chosen)setDetail('simple');d.remove();});document.body.append(d);d.showModal();}
+function paint(){const screen=document.getElementById('screen');if(!screen)return;if(location.hash==='#/settings')settings(screen);if(location.hash==='#/results')propose(screen);}
+new MutationObserver(paint).observe(document.getElementById('screen')||document.body,{childList:true});addEventListener('hashchange',()=>setTimeout(paint,0));apply();paint();

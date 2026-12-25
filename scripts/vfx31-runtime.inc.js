@@ -49,7 +49,7 @@ const V31_VIEW={k:1,ox:0,oy:0};
 function v31Resize(){const st=$('stage'),z=$('battleZone');if(!st||!z)return;const s=st.getBoundingClientRect(),zr=z.getBoundingClientRect();if(!s.width)return;const dpr=Math.min(1.5,window.devicePixelRatio||1);
  for(const c of [v31Back,v31Front]){Object.assign(c.style,{inset:'auto',left:(zr.left-s.left)+'px',top:(zr.top-s.top)+'px',width:zr.width+'px',height:zr.height+'px'});c.width=Math.max(1,Math.round(zr.width*dpr));c.height=Math.max(1,Math.round(zr.height*dpr));}
  V31_VIEW.k=s.width/W*dpr;V31_VIEW.ox=(s.left-zr.left)*dpr;V31_VIEW.oy=(s.top-zr.top)*dpr;}
-{const st=$('stage'),z=$('battleZone');if(st){st.insertBefore(v31Back,$('board'));st.appendChild(v31Front);const ro=new ResizeObserver(v31Resize);ro.observe(st);if(z)ro.observe(z);}}
+{const st=$('stage'),z=$('battleZone');if(st){st.insertBefore(v31Back,$('board'));st.appendChild(v31Front);const ro=new ResizeObserver(()=>v31Resize());ro.observe(st);if(z)ro.observe(z);}}
 {const old=layoutStage;layoutStage=function(...a){const r=old(...a);v31Resize();return r;};}
 function v31Allowed(){return VFX31.mode!=='ancien'&&f30FxLevel!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
 /** Corps d'un gardien posé sur l'emplacement (le socle est au point de l'emplacement, le gardien au-dessus). */

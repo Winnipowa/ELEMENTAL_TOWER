@@ -69,7 +69,7 @@ function f30Pos(el,p){el.style.left=p.x/W*100+'%';el.style.top=p.y/H*100+'%';}
 // Durée de vie mesurée en temps de jeu : la pause fige aussi les effets.
 function f30Node(cls,p,life=600,prio=1){if(!game||!f30FxAllowed(prio)||f30Layer.childElementCount>=F30_FX_CAP)return null;const el=document.createElement('i');el.className='f30-fx '+cls;f30Pos(el,p);el.dataset.until=String((game.clock||0)+life/1000);f30Layer.appendChild(el);return el;}
 // Taille du terrain mise en cache (ResizeObserver) : lire clientWidth à chaque trait forçait un recalcul de mise en page.
-let f30ZoneW=zone.clientWidth,f30ZoneH=zone.clientHeight;try{new ResizeObserver(()=>{f30ZoneW=zone.clientWidth;f30ZoneH=zone.clientHeight;}).observe(zone);}catch{}
+let f30ZoneW=zone.clientWidth,f30ZoneH=zone.clientHeight;try{new ResizeObserver(e=>{const r=e.at(-1).contentRect;if(r.width){f30ZoneW=r.width;f30ZoneH=r.height;}}).observe(zone);}catch{}
 function f30Beam(cls,a,b,life=320,prio=1){const el=f30Node(cls,a,life,prio);if(!el)return null;const dx=(b.x-a.x)/W*f30ZoneW,dy=(b.y-a.y)/H*f30ZoneH;el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');el.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');el.style.setProperty('--distance',Math.hypot(dx,dy)+'px');return el;}
 function f30Sweep(){const now=game?.clock||0;for(const el of [...f30Layer.children]){const until=Number(el.dataset.until);if(Number.isFinite(until)&&until<=now)el.remove();}}
 function f30Radius(el,r){el.style.width=2*r/W*100+'%';el.style.height=2*r/H*100+'%';}
@@ -404,7 +404,7 @@ function f30StartDemo(spec,opts={}){const [family,tierText]=String(spec||'').spl
 // Comparaison : ?decor=off|ancien|nouveau (bouton de développement avec ?dev=1). Purement visuel.
 const D30={mode:'nouveau',t:0,frames:0,drawMs:0,renderers:[],fps:20};
 // Lueur ronde pré-rendue une fois (évite de recréer un dégradé par particule à chaque image).
-const D30_GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return c;})();
+const D30_GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d',{willReadFrequently:true}),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return c;})();
 function d30Glow(c,x,y,rad,alpha){if(alpha<=.005)return;const a=c.globalAlpha;c.globalAlpha=a*alpha;c.drawImage(D30_GLOW,x-rad,y-rad,rad*2,rad*2);c.globalAlpha=a;}
 try{const q=new URLSearchParams(location.search).get('decor');if(['off','ancien','nouveau'].includes(q))D30.mode=q;}catch{}
 document.documentElement.dataset.decor30=D30.mode;
@@ -417,7 +417,7 @@ try{if(new URLSearchParams(location.search).get('dev')==='1'){const b=document.c
  const cv=document.createElement('canvas');cv.className='d30-portal';
  cv.style.cssText='left:'+(x0/IW*100)+'%;top:'+((T+y0/IH*K)*100)+'%;width:'+(w/IW*100)+'%;height:'+(h/IH*K*100)+'%';
  wrap.appendChild(cv);const anchor=$('ambient30')||$('ambient');if(anchor&&anchor.parentNode===stage)anchor.after(wrap);else stage.prepend(wrap);
- const ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');let scale=1;
+ const ctx=cv.getContext('2d',{willReadFrequently:true}),off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});let scale=1;
  const img=src=>{const i=new Image();i.decoding='async';i.onload=()=>{D30.dirty=true;};i.src=src;return i;},base=img(P.base),mask=img(P.mask);
  const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;cv.width=off.width=Math.max(1,Math.round(r.width*dpr));cv.height=off.height=Math.max(1,Math.round(r.height*dpr));scale=cv.width/w;D30.dirty=true;};
  new ResizeObserver(fit).observe(cv);
@@ -426,7 +426,7 @@ try{if(new URLSearchParams(location.search).get('dev')==='1'){const b=document.c
  // Texture de volutes auto-similaire : sa valeur ne dépend que de θ et de u = ln(r/R)/Pz, et elle est périodique en u.
  // Réduire l'échelle d'un facteur e^(−Pz) la laisse identique : un zoom continu vers le centre boucle donc sans raccord.
  const Pz=Math.log(1.7),RT=R*1.4*1.7,TS=320;
- function volutes(fn,color){const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d'),d=g.createImageData(TS,TS),n=parseInt(color.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
+ function volutes(fn,color){const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d',{willReadFrequently:true}),d=g.createImageData(TS,TS),n=parseInt(color.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
   for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const dx=(x+.5)/TS*2-1,dy=(y+.5)/TS*2-1,rr=Math.hypot(dx,dy)*RT;if(rr>RT||rr<1)continue;const th=Math.atan2(dy,dx),u=Math.log(rr/R)/Pz,v=fn(th,u),k=(y*TS+x)*4;d.data[k]=cr;d.data[k+1]=cg;d.data[k+2]=cb;d.data[k+3]=Math.round(255*Math.max(0,Math.min(1,v)));}
   g.putImageData(d,0,0);return c;}
  // Couche lointaine : trois larges volutes douces qui ondulent.
@@ -468,15 +468,15 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
  if(!wrap){wrap=document.createElement('div');wrap.className='decor30';wrap.setAttribute('aria-hidden','true');const anchor=$('ambient30')||$('ambient');if(anchor&&anchor.parentNode===stage)anchor.after(wrap);else stage.prepend(wrap);}
  const cv=document.createElement('canvas');cv.className=cls;cv.style.cssText='left:'+(box[0]/IW*100)+'%;top:'+((T+box[1]/IH*K)*100)+'%;width:'+(box[2]/IW*100)+'%;height:'+(box[3]/IH*K*100)+'%';wrap.appendChild(cv);return cv;}
 {const B=boardDefinition,stage=$('stage');for(const F of (B.decor30?.falls||[])){if(!stage||!Array.isArray(B.imageSize))break;
- const tint=Object.assign({water:'#ebfcff',ripple:'#d7f8ff',shade:'#082a3a'},F.tint||{}),C3=hex=>{const n=parseInt(hex.slice(1),16);return [n>>16,n>>8&255,n&255].join(',');},cW=C3(tint.water),cR=C3(tint.ripple),cS=C3(tint.shade),[x0,y0,w,h]=F.box,TAU=Math.PI*2,frac=x=>x-Math.floor(x),cv=d30Layer(B,F.box,'d30-fall'),ctx=cv.getContext('2d');
- const mk=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d')];},[oc,o]=mk(),[pc,q]=mk();let scale=1;
+ const tint=Object.assign({water:'#ebfcff',ripple:'#d7f8ff',shade:'#082a3a'},F.tint||{}),C3=hex=>{const n=parseInt(hex.slice(1),16);return [n>>16,n>>8&255,n&255].join(',');},cW=C3(tint.water),cR=C3(tint.ripple),cS=C3(tint.shade),[x0,y0,w,h]=F.box,TAU=Math.PI*2,frac=x=>x-Math.floor(x),cv=d30Layer(B,F.box,'d30-fall'),ctx=cv.getContext('2d',{willReadFrequently:true});
+ const mk=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d',{willReadFrequently:true})];},[oc,o]=mk(),[pc,q]=mk();let scale=1;
  const img=src=>{const i=new Image();i.decoding='async';i.onload=()=>{D30.dirty=true;};i.src=src;return i;};
  const hasC=!!F.curtain,cBase=hasC&&img(F.curtain.base),cMask=hasC&&img(F.curtain.mask),pBase=img(F.pool.base),pMask=img(F.pool.mask);
  new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;for(const c of [cv,oc,pc]){c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));}scale=cv.width/w;D30.dirty=true;}).observe(cv);
  // Graine déterministe pour les textures (même rendu à chaque chargement).
  let sd=F.seed||7;const rnd=()=>{sd^=sd<<13;sd^=sd>>>17;sd^=sd<<5;return (sd>>>0)/4294967296;};
  // Texture de filets, périodique verticalement (fréquences entières sur la hauteur) : défilement sans raccord.
- function streaks(Wt,Ht,n,wmin,wmax,alpha,sharp){const c=document.createElement('canvas');c.width=Wt*4;c.height=Ht*4;const g=c.getContext('2d');g.scale(4,4);
+ function streaks(Wt,Ht,n,wmin,wmax,alpha,sharp){const c=document.createElement('canvas');c.width=Wt*4;c.height=Ht*4;const g=c.getContext('2d',{willReadFrequently:true});g.scale(4,4);
   for(let k=0;k<n;k++){const x=rnd()*Wt,sw=wmin+rnd()*(wmax-wmin),f1=1+Math.floor(rnd()*2),f2=2+Math.floor(rnd()*3),p1=rnd()*TAU,p2=rnd()*TAU,a0=alpha*(.5+rnd()*.5);
    for(let y=0;y<Ht;y+=.5){const v=.38+.62*Math.pow(.5+.5*(.6*Math.sin(TAU*f1*y/Ht+p1)+.4*Math.sin(TAU*f2*y/Ht+p2)),sharp);g.fillStyle='rgba('+cW+','+(a0*v).toFixed(3)+')';for(const dx of [-Wt,0,Wt])g.fillRect(x+dx-sw/2,y,sw,.6);}}
   return c;}
@@ -511,7 +511,7 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
 // bassin source. Masque en ruban le long de l'eau peinte : rochers, herbe et chemin ne sont jamais redessinés.
 // Boucle de 6 s ; tous les décalages sont des multiples entiers du motif sur la boucle (aucun raccord).
 {const B=boardDefinition,stage=$('stage');for(const R0 of (B.decor30?.streams||[])){if(!stage||!Array.isArray(B.imageSize))break;
- const [x0,y0,w,h]=R0.box,TAU=Math.PI*2,L=R0.loop||6,frac=x=>x-Math.floor(x),cv=d30Layer(B,R0.box,'d30-stream'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),o=off.getContext('2d');let scale=1;
+ const [x0,y0,w,h]=R0.box,TAU=Math.PI*2,L=R0.loop||6,frac=x=>x-Math.floor(x),cv=d30Layer(B,R0.box,'d30-stream'),ctx=cv.getContext('2d',{willReadFrequently:true}),off=document.createElement('canvas'),o=off.getContext('2d',{willReadFrequently:true});let scale=1;
  const mask=new Image();mask.decoding='async';mask.onload=()=>{D30.dirty=true;};mask.src=R0.mask;
  new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;cv.width=off.width=Math.max(1,Math.round(r.width*dpr));cv.height=off.height=Math.max(1,Math.round(r.height*dpr));scale=cv.width/w;D30.dirty=true;}).observe(cv);
  // Géométrie : abscisse curviligne et normales, couloirs décalés latéralement.
@@ -537,7 +537,7 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
 // Boucle unique du décor : temps du jeu (pause, vitesse), mouvement réduit et effets coupés = image fixe, 30 i/s au plus.
 {let last=null,lastDraw=-1,lastWall=0;function tick(now){requestAnimationFrame(tick);const on=D30.mode==='nouveau';for(const r of D30.renderers)r.cv.style.display=on?'':'none';if(!on||D30.manual||!D30.renderers.length)return;
   const clk=game?.clock;if(typeof clk==='number'){if(last!==null){const dt=clk-last;if(dt>0&&dt<.5)D30.t+=dt;}last=clk;}
-  const still=f30FxLevel==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches,tt=still?0:D30.t;
+  /* Fluide : une seule image. Ces canevas étaient relus depuis la carte graphique à chaque passe (≈ 7 ms chacun sur téléphone). */const still=PERF41.level==='fluide'||f30FxLevel==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches,tt=still?0:D30.t;
   if(!D30.dirty&&(tt===lastDraw||now-lastWall<1000/D30.fps-2))return;D30.dirty=false;lastDraw=tt;lastWall=now;const c0=performance.now();for(const r of D30.renderers)r.draw(tt);
   // Moyenne glissante du coût : au-delà de 4 ms par passe, cadence 12 i/s ; au-delà de 8 ms, 8 i/s (mobile modeste).
   D30.cost=(D30.cost??0)*.9+(performance.now()-c0)*.1;D30.fps=D30.cost>8?8:D30.cost>4?12:20;}

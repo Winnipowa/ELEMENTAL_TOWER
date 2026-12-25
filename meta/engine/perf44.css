@@ -1,0 +1,9 @@
+/* V44 — qualité « Fluide » : ce qui obligeait le téléphone à composer des surfaces entières. */
+html[data-quality41="fluide"] body #battle .n38{mix-blend-mode:normal!important;opacity:.35}
+html[data-quality41="fluide"] body #battle :is(.board-slot,.bench-cell,.offer-card,.coach-avatar) image{filter:none!important}
+html[data-quality41="fluide"] body #battle#battle#battle :is(#spells40 button,#lava40 b){filter:none!important;box-shadow:none!important}
+html[data-quality41="fluide"] body #battle :is(.combat-arc .arc-glow,.combat-arc .arc-branch){display:none}
+html:not(.x) body #battle :is(#lava40,#glace43,#givre43):not(.on):not(.melt){visibility:hidden}
+html[data-quality41="fluide"] body #battle #combat-feedback>*{will-change:transform,opacity}
+html[data-quality41="fluide"] body #battle :is(#family30-sky .f30-link,#family30-stars *){animation:none!important}
+html[data-quality41="fluide"] #portal44{animation:none!important;will-change:auto!important}

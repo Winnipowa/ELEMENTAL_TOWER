@@ -15,3 +15,24 @@ globalThis.ET43Icons=Object.freeze({
  tank:'<path d="M12 3l7.500 2.800V11c0 5-3.200 8.300-7.500 10-4.300-1.700-7.500-5-7.500-10V5.800z" fill="currentColor" fill-opacity=".3"/>',
  soutien:'<path d="M12 3.500l2.600 5.600 6 .7-4.400 4.200 1.200 6-5.400-3-5.400 3 1.200-6L3.400 9.800l6-.7z" fill="currentColor" fill-opacity=".3"/>',
  lock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'});
+
+// Rôles des gardiens (absent de la liste : dégâts), utilisés par la Collection et par la boutique de combat.
+globalThis.ET43Roles=Object.freeze({bastion:['tank'],aegis:['tank','soutien'],corail:['tank','soin'],sylvar:['soin','tank'],mousse:['soin'],nema:['soin','soutien'],elya:['soutien'],mira:['soutien'],luma:['soutien','degats'],lyra:['soutien','degats'],
+ brume:['controle'],noctis:['controle'],zephyr:['controle'],givre:['controle'],alize:['controle'],flocon:['controle'],cirrus:['controle'],cristal:['controle','degats'],ondine:['controle','degats'],cendre:['degats','controle'],rune:['soutien','degats'],vigie:['degats','soutien'],aqua:['degats','soutien']});
+
+// Synergies en une ligne : [nombre de gardiens, effet]. Les chiffres sont ceux du catalogue (vérifiés par tests/v44.test.mjs).
+globalThis.ET43Syn=Object.freeze({
+ aurore:[[2,'Dans la constellation : +10 % cadence, +15 % sorts'],[4,'+20 % cadence, +35 % sorts, attaque bénie toutes les 6 s']],
+ sylve:[[2,'Soins et poison : +20 %'],[4,'Soins et poison : +40 %, le poison se propage']],
+ crepuscule:[[2,'2 sentinelles d’ombre tirent avec vous'],[4,'4 sentinelles d’ombre']],
+ foudre:[[2,'Tous les 24 rebonds : 2 cibles de plus'],[4,'Éclairs : 1 cible de plus. Tous les 30 rebonds : décharge']],
+ echo:[[2,'30 % de lancer un sort en double'],[4,'60 % de lancer un sort en double']],
+ braise:[[2,'Brûle les ennemis proches : 10 % des dégâts par seconde'],[3,'18 % par seconde, explosion à 4 charges']],
+ maree:[[2,'Bouclier de 10 % des PV, +2 mana par attaque'],[4,'Bouclier de 22 % régénéré toutes les 8 s, +3 mana']],
+ givre:[[2,'Chaque sort projette 5 éclats de glace'],[4,'8 éclats, dégâts en plus sur les ennemis ralentis']],
+ souffle:[[2,'Les attaques repoussent les ennemis'],[4,'Une tornade toutes les 12 s']]});
+globalThis.ET43SynLead=Object.freeze({aurore:'Relie les gardiens en constellation.',sylve:'Renforce les soins et le poison de l’équipe.',crepuscule:'Invoque des sentinelles alliées.',foudre:'Les éclairs rebondissent et chargent une décharge.',echo:'Des clones répètent les sorts.',braise:'Enflamme les ennemis proches.',maree:'Protège les gardiens et accélère leur mana.',givre:'Projette des éclats de glace.',souffle:'Repousse les ennemis sur le chemin.'});
+// Filtres cumulables : un gardien doit posséder tous les éléments et tous les rôles choisis.
+globalThis.ET43Match=(families,roles,sel)=>sel.families.every(x=>families.includes(x))&&sel.roles.every(x=>roles.includes(x));
+// Niveau de détail choisi par le joueur : « simple » (pictogrammes, par défaut) ou « complet » (tout est écrit).
+globalThis.ET43Detail={KEY:'elemental-tower.detail44.v1',get chosen(){try{return localStorage.getItem(this.KEY);}catch{return null;}},get value(){return this.chosen==='complet'?'complet':'simple';}};

@@ -65,7 +65,7 @@ if(!P33off){frame=function(t){const real=Math.min(.15,(t-lastFrame)/1000||0);las
 // ---------------------------------------------------------------- PERF33 — projectiles élémentaires sans recalcul forcé
 // Cause mesurée : elementProjectile lisait zone.clientWidth/clientHeight juste après avoir écrit des styles, à chaque tir
 // (recalcul complet de la mise en page). La taille de la zone est désormais mise en cache (mise à jour au redimensionnement).
-if(!P33off){let zW=zone.clientWidth,zH=zone.clientHeight;new ResizeObserver(()=>{zW=zone.clientWidth;zH=zone.clientHeight;}).observe(zone);
+if(!P33off){let zW=zone.clientWidth,zH=zone.clientHeight;new ResizeObserver(e=>{const r=e.at(-1).contentRect;if(r.width){zW=r.width;zH=r.height;}}).observe(zone);
  elementProjectile=function(id,a,b,hop=0,spreading=false){if(!cleanFxAllowed())return;const info=ELEMENTS.element(id),el=cleanFxNode('element-projectile element-'+info.shape+(spreading?' spreading':''),a,info.color,450+Math.min(5,hop)*35);if(!el)return;
   const dx=(b.x-a.x)/W*zW,dy=(b.y-a.y)/H*zH;el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');el.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');el.style.setProperty('--flight-delay',Math.min(5,hop)*.035+'s');el.dataset.element=ELEMENTS.type(id);
   const active=game;setTimeout(()=>{if(game===active)cleanImpact(b,info.color,hop>0);},180+Math.min(5,hop)*35);};}

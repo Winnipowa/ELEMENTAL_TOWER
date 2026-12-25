@@ -6,7 +6,7 @@ html body #battle#battle#battle #battleZone::after{content:"";position:absolute;
 html body #battle#battle#battle .toprow{display:flex!important;align-items:flex-start!important;gap:10px!important;height:auto!important}
 html body #battle#battle#battle #waveHud{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;height:52px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
 #waveHud>:is(#waveText,#countdown){display:none!important}
-html body #battle#battle#battle #wave44{display:block;font:700 29px/34px var(--title44)!important;font-variant-numeric:lining-nums!important;color:#fff3d3;white-space:nowrap;text-shadow:0 2px 6px #000,0 0 14px #000}
+html body #battle#battle#battle #wave44{display:block;font-size:23px!important;line-height:32px!important;font-weight:900!important;letter-spacing:-.2px;font-variant-numeric:lining-nums!important;color:#fff3d3;white-space:nowrap;text-shadow:0 2px 6px #000,0 0 14px #000}
 html body #battle#battle#battle #waveHud .wave-track{position:relative;display:flex!important;align-items:center;gap:8px;width:min(136px,100%)!important;height:14px!important;margin:3px 0 0!important}
 html body #battle#battle#battle #hudTrack{position:relative!important;inset:auto!important;flex:1!important;width:auto!important;height:7px!important;border:0!important;border-radius:0!important;background:#060c1eb8!important;--c:3px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px))}
 html body #battle#battle#battle #healthFill{border-radius:0!important;background:linear-gradient(90deg,#7ccaff,#e59bff)!important}
@@ -16,13 +16,13 @@ html body #battle#battle#battle .coin346>.ico{font-size:18px!important;line-heig
 html body #battle#battle#battle #goldText{font-size:24px!important;line-height:28px!important;font-weight:900!important;color:#ffeebd!important;font-variant-numeric:tabular-nums}
 html body #battle#battle#battle #premium-battle346{grid-column:1/-1;text-align:right!important;font-size:14px!important;line-height:18px!important;font-weight:800!important;color:#dcc6ff!important}
 /* Forme signature : liseré métallique taillé, intérieur encre. --edge change la matière. */
-html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#speed40,#auto40,#fam44){--c:9px;--edge:var(--edgeInk);position:relative;isolation:isolate;border:0!important;border-radius:0!important;background:var(--edge)!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));box-shadow:none!important;color:var(--gold1)!important;font-weight:800!important;text-shadow:none!important}
-html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#speed40,#auto40,#fam44)::before{content:"";position:absolute;z-index:-1;inset:1.5px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:linear-gradient(180deg,#25366b,#14204a);border:0;margin:0;width:auto;height:auto;transform:none;animation:none;opacity:1}
+html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#go44,#speed40,#auto40,#fam44){--c:9px;--edge:var(--edgeInk);position:relative;isolation:isolate;border:0!important;border-radius:0!important;background:var(--edge)!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));box-shadow:none!important;color:var(--gold1)!important;font-weight:800!important;text-shadow:none!important}
+html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#go44,#speed40,#auto40,#fam44)::before{content:"";position:absolute;z-index:-1;inset:1.5px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:linear-gradient(180deg,#25366b,#14204a);border:0;margin:0;width:auto;height:auto;transform:none;animation:none;opacity:1}
 html body #battle#battle#battle .slot-price351{--c:9px;--edge:var(--edgeInk);position:relative;isolation:isolate;border:0!important;border-radius:0!important;background:var(--edge)!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));box-shadow:none!important;color:var(--gold1)!important;font-weight:800!important;text-shadow:none!important}
 html body #battle#battle#battle .slot-price351::before{content:"";position:absolute;z-index:-1;inset:1.5px;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px));background:linear-gradient(180deg,#25366b,#14204a);border:0;margin:0;width:auto;height:auto;transform:none;animation:none;opacity:1}
 html body #battle#battle#battle :is(#aid344,#open44){--edge:var(--edgeGold)}
-html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#speed40,#auto40,#fam44):focus-visible::before{background:#3d5599}
-html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#speed40,#auto40):active{transform:translateY(1px)}
+html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#go44,#speed40,#auto40,#fam44):focus-visible::before{background:#3d5599}
+html body #battle#battle#battle :is(#pauseBtn,#rerollBtn,#shop-lock,#aid344,#fold44,#open44,#go44,#speed40,#auto40):active{transform:translateY(1px)}
 html body #battle#battle#battle #pauseBtn{flex:none!important;width:46px!important;height:48px!important;min-width:46px!important;min-height:48px!important;margin:0!important;padding:0!important;font-size:0!important}
 html body #battle#battle#battle #pauseBtn::after{content:"";position:absolute;inset:0;margin:auto;width:11px;height:17px;border:solid var(--gold1);border-width:0 4px;box-sizing:border-box;background:none;border-radius:1px}
 /* 2. Terrain : le Nexus porte sa vie, les gardiens leurs étoiles. */
@@ -127,10 +127,9 @@ html body #battle#battle#battle .pause-card #rank40{position:static!important;tr
  html body #battle#battle#battle #ctl40 button{height:36px!important;min-height:36px!important}html body #battle#battle#battle #open44{height:42px;min-height:42px}#fam44 span{height:24px}}
 @media(max-width:350px){html body #battle#battle#battle .simple-tools.tools42{grid-template-columns:56px 42px 62px minmax(0,1fr)!important;gap:5px!important}html body #battle#battle#battle .tools42>#waveNowBtn[data-l44]::after{font-size:15px;line-height:42px}html body #battle#battle#battle .tools42>#aid344{font-size:14px!important}
  html body #battle#battle#battle #spells40 button{width:54px!important;height:54px!important}html body #battle#battle#battle .tools42 .rank42>#coach{width:172px!important;left:8px!important;right:auto!important}html body #battle#battle#battle.fold44 .tools42 .rank42>#coach{width:auto!important;right:8px!important}
- html body #battle#battle#battle .offer-card.card-portrait-layout>strong{font-size:12px!important}html body #battle#battle#battle #wave44{font-size:25px!important}html body #battle#battle#battle #goldText{font-size:20px!important}html body #battle#battle#battle #fam44{left:4px;width:48px}}
+ html body #battle#battle#battle .offer-card.card-portrait-layout>strong{font-size:12px!important}html body #battle#battle#battle #wave44{font-size:20px!important}html body #battle#battle#battle #goldText{font-size:20px!important}html body #battle#battle#battle #fam44{left:4px;width:48px}}
 @media(min-width:600px){html body #battle#battle#battle .battle-bottom>:is(.tools42,#bench.bench,#combat-store,#dock44){width:100%!important;max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
  html body #battle#battle#battle .battle-bottom{align-items:center}.fold44 #dock44{justify-content:center;gap:40px}#side44{width:150px}}
-@layer et-typography{html body #battle #waveHud #wave44{font-family:Titre44,'Cormorant Garamond',Georgia,serif!important}}
 /* 7. Ajustements. */
 html body #battle#battle#battle .slot-price351{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:0!important;transform:translate(-50%,-50%)!important}
 html body #battle#battle#battle .offer-card.card-portrait-layout .offer-fams>i{display:block!important;flex:none!important;width:16px!important;height:16px!important;min-height:0!important;margin:0!important;padding:0!important;font-size:0!important;line-height:0!important;overflow:visible!important}
@@ -144,3 +143,135 @@ html body #battle#battle#battle#battle .tools42 .rank42>#coach button{--c:7px;mi
 html body #battle#battle#battle #ctl40 button.locked{font-size:13px!important}html body #battle#battle#battle #ctl40 button.locked::after{margin-left:2px}
 html body #battle#battle#battle#battle #coach .coach-copy{flex:1 1 auto!important;min-width:0}html body #battle#battle#battle#battle #coach .coach-copy strong{font-size:17px!important;font-weight:800!important}
 @media(max-width:385px) and (min-height:701px){html body #battle#battle#battle #spells40{gap:9px!important}html body #battle#battle#battle #spells40 button{width:66px!important;height:66px!important}}
+
+/* 8. Retours du premier essai sur téléphone. */
+html body #battle#battle#battle.coach44 #fam44{bottom:66px}
+/* Élément ou rôle : pictogramme et nom. */
+.fam1{display:inline-flex;align-items:center;gap:4px;color:var(--f,#c3cdec);font-weight:800;white-space:nowrap}.fam1 .pic44{width:1.25em;height:1.25em;stroke-width:2.2}.role1{--f:#dfe6fb}
+.fams1{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
+html body #battle#battle#battle #fam44{width:auto;padding:6px 11px 6px 9px}
+#fam44 span{justify-content:flex-start;gap:6px;height:24px;font-size:14px}#fam44 em{font-style:normal;font-weight:700;font-size:13px;flex:1;margin-right:4px;text-align:left}
+/* Cartes : éléments et rôle en clair, gardien déjà possédé bien visible. */
+html body #battle#battle#battle #shop{height:140px!important;min-height:140px!important}
+html body #battle#battle#battle .offer-card.card-portrait-layout{height:140px!important;grid-template-rows:49px 17px 44px 25px!important}
+html body #battle#battle#battle .offer-card.card-portrait-layout>.offer-art{height:49px!important}html body #battle#battle#battle .offer-card .offer-art>svg{width:48px!important;height:48px!important}
+html body #battle#battle#battle .offer-card.card-portrait-layout>strong{height:17px!important;line-height:17px!important}
+html body #battle#battle#battle .offer-card.card-portrait-layout>.offer-fams{display:none!important}
+.offer-card>.el44{grid-row:3;grid-column:1;display:grid;align-content:center;justify-items:center;width:100%;height:44px}
+html body #battle#battle#battle .el44 .fam1{height:14px;gap:2px;font-size:10.5px;line-height:14px;font-weight:800;letter-spacing:-.25px;color:color-mix(in srgb,var(--f) 72%,#fff)}html body #battle#battle#battle .el44 .pic44{position:static;width:12px;height:12px;margin:0}
+.own44{display:none}
+html body #battle#battle#battle .offer-card.mine44:not(.sold){background:linear-gradient(180deg,#fff0ae,#ffc53f 45%,#d98a1e)!important}
+html body #battle#battle#battle .offer-card.mine44:not(.sold)::before{inset:3px!important}
+.offer-card.mine44:not(.sold)>.own44{display:block;position:absolute;z-index:3;left:3px;right:3px;top:3px;height:14px;font-size:0;text-align:center;text-decoration:none;background:linear-gradient(90deg,#ffc53f00,#ffd25e 16%,#ffd25e 84%,#ffc53f00)}
+html body #battle#battle#battle .offer-card.mine44:not(.sold) .offer-art{place-items:end center}html body #battle#battle#battle .offer-card.mine44:not(.sold) .offer-art>svg{width:39px!important;height:39px!important}html body #battle#battle#battle .offer-card.mine44:not(.sold) .shop-stars{top:18px!important}
+.own44::before{content:attr(data-t44);font-size:10.5px;line-height:14px;font-weight:900;color:#2b1503}
+.offer-card.autofuse:not(.sold)>.own44{display:block;position:absolute;z-index:3;left:3px;right:3px;top:3px;height:14px;font-size:0;text-align:center;text-decoration:none;background:linear-gradient(90deg,#5ff0b400,#7df5c4 16%,#7df5c4 84%,#5ff0b400)!important}.offer-card.autofuse>.own44::before{color:#04301f}
+html body #battle#battle#battle .offer-card.sold{--c:9px;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(var(--c,10px) 0,calc(100% - var(--c,10px)) 0,100% var(--c,10px),100% calc(100% - var(--c,10px)),calc(100% - var(--c,10px)) 100%,var(--c,10px) 100%,0 calc(100% - var(--c,10px)),0 var(--c,10px))}
+/* Boutique ou sorts. */
+html body #battle#battle#battle .tools42>#fold44{--edge:var(--edgeGold);display:flex!important;align-items:center;justify-content:center;gap:7px}
+#fold44::after{content:attr(data-n44);min-width:20px;padding:0 5px;border-radius:9px;background:var(--goldFill);color:var(--goldInk);font-size:13px;line-height:19px;font-weight:900}#fold44[data-n44="0"]::after{display:none}
+html body #battle#battle#battle#battle :is(#go44[hidden],#ctl40.gone44){display:none!important}
+html body #battle#battle#battle #go44{--edge:#7c4c1d;height:46px;min-height:46px;padding:0;font-size:16px;color:var(--goldInk)!important}html body #battle#battle#battle #go44::before{background:var(--goldFill)}
+/* Bonus : grandes illustrations. */
+html body #battle #assist344 .row43.art43{min-height:78px!important}.row43.art43>i{width:66px;height:66px;margin:-4px 0 -4px -3px}.row43.art43:not(:disabled)>i img{filter:drop-shadow(0 3px 5px #0008)}
+.row43.art43 b{font-size:16px}
+/* Augments : grande gemme à la couleur de la rareté. */
+html body #augmentModal#augmentModal#augmentModal .chaos-choice>button{grid-template-columns:64px 1fr!important;column-gap:12px!important}
+html body #augmentModal#augmentModal#augmentModal .chaos-choice .simple-power-icon{display:grid!important;place-items:center;align-self:center;width:60px!important;height:68px!important;margin:0!important;font-size:30px!important;line-height:1!important;color:#fff!important;text-shadow:0 0 10px var(--chaos-color),0 2px 3px #0008!important;border:0!important;border-radius:0!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--chaos-color) 78%,#fff),color-mix(in srgb,var(--chaos-color) 62%,#1a2350) 48%,#141d47)!important}
+/* Éléments : fenêtre et collection dans le même langage que le reste. */
+html body #familyModal#familyModal #familyBody .fam-card{border:1px solid #ffffff17!important;border-left:3px solid var(--fc)!important;border-radius:16px!important;background:var(--well)!important;box-shadow:none!important}
+#familyBody .fam-head .ico{display:grid;place-items:center;color:var(--fc)}#familyBody .fam-head .pic44{width:26px;height:26px}
+#roster-body .roles44{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+@media(max-height:700px){html body #battle#battle#battle #shop{height:112px!important;min-height:112px!important}html body #battle#battle#battle .offer-card.card-portrait-layout{height:112px!important;grid-template-rows:34px 15px 38px 21px!important}
+ html body #battle#battle#battle .offer-card.card-portrait-layout>.offer-art{height:34px!important}html body #battle#battle#battle .offer-card .offer-art>svg{width:34px!important;height:34px!important}html body #battle#battle#battle .offer-card.card-portrait-layout>strong{height:15px!important;line-height:15px!important}
+ .offer-card>.el44{height:38px}html body #battle#battle#battle .el44 .fam1{height:12.5px;line-height:12.5px;font-size:10px}.offer-card.mine44:not(.sold)>.own44{top:3px;height:12px}.own44::before{line-height:12px;font-size:10px}
+ html body #battle#battle#battle .offer-card.mine44:not(.sold) .offer-art>svg{width:27px!important;height:27px!important}html body #battle#battle#battle .offer-card.mine44:not(.sold) .shop-stars{top:15px!important}
+ #fam44 span{height:21px}html body #battle#battle#battle #go44{height:42px;min-height:42px}}
+@media(max-width:350px){html body #battle#battle#battle .el44 .fam1{font-size:9.5px;letter-spacing:-.4px;gap:1px}html body #battle#battle#battle .el44 .pic44{width:10px;height:10px}html body #battle#battle#battle #fam44{width:auto;padding:4px 8px 4px 6px}}
+html body #battle#battle#battle #bench .bench-cell :is(.field-role,.guardian-family,.field-rarity){display:none!important}
+.row43>i u{font-style:normal}
+html body #combat-roster#combat-roster .fam1 .pic44{position:static;width:15px!important;height:15px!important;min-height:0!important;margin:0!important;display:block}
+html body #combat-roster#combat-roster .fam1{font-size:12px;line-height:18px}
+html body #battle#battle#battle#battle #coach .coach-copy{margin-right:auto!important}
+/* Écran trop bas pour les noms sans couvrir un socle : pictogramme et nombre, la fenêtre détaillée garde les noms. */
+@media(max-height:680px){#fam44 em{display:none}}
+html body #battle#battle#battle .offer-card::after{display:none!important}
+html body #battle#battle#battle .offer-card>.gold-short28,html body #battle#battle#battle .offer-card .offer-art::after,html body #battle#battle#battle .offer-card>strong::before{display:none!important}
+/* Écrans de 360 px de large ou de hauteur moyenne : « Crépuscule » entier sur les cartes, socle du bas à gauche dégagé. */
+@media(max-width:385px){html body #battle#battle#battle .el44 .fam1{font-size:9.5px;letter-spacing:-.35px;gap:1px}html body #battle#battle#battle .el44 .pic44{width:10px;height:10px}}
+@media(max-width:385px),(max-height:925px){html body #battle#battle#battle #fam44{bottom:38px;padding:4px 8px 4px 7px}#fam44 span{height:19px;gap:4px;font-size:12.5px}#fam44 em{font-size:11.5px}#fam44 .pic44{width:15px;height:15px}}
+@media(max-width:350px){html body #battle#battle#battle .el44 .fam1{font-size:8.6px;letter-spacing:-.45px;gap:0}html body #battle#battle#battle .el44 .pic44{width:9px;height:9px}}
+@media(max-height:760px) and (min-height:681px){html body #battle#battle#battle #fam44{bottom:35px;padding:3px 7px}#fam44 span{height:16px}}
+
+/* ---- Retours téléphone, seconde série ---- */
+/* Rôle du gardien : pictogramme en haut à gauche de la carte. */
+.offer-card>.type44{position:absolute;z-index:2;left:5px;top:5px;display:grid;gap:2px}
+html body #battle#battle#battle .offer-card .type44 .pic44{position:static;box-sizing:border-box;width:18px;height:18px;margin:0;padding:2px;border-radius:50%;background:#0a1130d9;color:#fff1c4;stroke-width:2.4}
+.offer-card.sold>.type44{visibility:hidden}
+/* Déjà possédé : le cadre suffit. L’étiquette n’annonce que la fusion. */
+.offer-card.mine44:not(.sold)>.own44[data-t44=""],.offer-card>.own44[data-t44=""]{display:none!important}
+html body #battle#battle#battle .offer-card.mine44:not(.sold):not(.autofuse):not(.pair342) .offer-art{place-items:center}html body #battle#battle#battle .offer-card.mine44:not(.sold):not(.autofuse):not(.pair342) .offer-art>svg{width:46px!important;height:46px!important}html body #battle#battle#battle .offer-card.mine44:not(.sold):not(.autofuse):not(.pair342) .shop-stars{top:7px!important}
+html body #battle#battle#battle .offer-card.mine44:not(.sold)::before{inset:4px!important}
+.offer-card:is(.autofuse,.pair342):not(.sold)>.type44{top:18px}
+@media(max-height:700px){html body #battle#battle#battle .offer-card.mine44:not(.sold):not(.autofuse):not(.pair342) .offer-art>svg{width:32px!important;height:32px!important}html body #battle#battle#battle .offer-card .type44 .pic44{width:15px;height:15px}}
+/* Portail. */
+#portal44{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-sizing:border-box;border:2px solid #dff1ff;background:radial-gradient(circle,#ffffffd9 0,#a9dcff99 20%,#6a8dff55 52%,#8a6bff00 74%);box-shadow:0 0 10px 3px #9fd4ff,0 0 26px 9px #5b86ffb0,inset 0 0 12px #bfe4ff;animation:portal44 1.7s ease-in-out infinite alternate;will-change:opacity}
+@keyframes portal44{from{opacity:.62}to{opacity:1}}
+/* Augments : illustration, sélection, puis validation en bas. */
+html body #augmentModal#augmentModal#augmentModal .chaos-choice .simple-power-icon{width:66px!important;height:66px!important;clip-path:none!important;background:none!important;box-shadow:none!important}.simple-power-icon img{display:block;width:66px;height:66px;filter:none}
+html body #augmentModal#augmentModal#augmentModal .chaos-choice>button{grid-template-columns:70px 1fr!important}
+html body #augmentModal#augmentModal#augmentModal .chaos-choice.pick44{outline:3px solid #ffd56a!important;outline-offset:-1px;background-color:#ffffff1f!important}
+html body #augmentModal#augmentModal#augmentModal .chaos-choice>button:focus{outline:none!important;box-shadow:none!important}html body #augmentModal#augmentModal#augmentModal .chaos-choice>button:focus-visible{outline:2px solid #fff!important}
+#augfoot44{display:flex;gap:10px;flex:none;padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+html body #augmentModal#augmentModal #augfoot44>button{position:static!important;flex:1 1 0;width:auto!important;margin:0!important;min-height:52px;border-radius:16px;font:800 17px/1 Nunito,sans-serif}
+html body #augmentModal#augmentModal #take44{flex-grow:2;border:0;background:linear-gradient(180deg,#ffe7a6,#f3b544);color:#2b1503}html body #augmentModal#augmentModal #take44:disabled{background:#26345f;color:#8f9cc4;opacity:1}#take44[hidden]{display:none!important}
+.aug44 i img{width:52px;height:52px}#assist344 .aug44 i{width:52px;height:52px}
+/* Synergies. */
+.syn44{margin:0 0 9px;padding:11px 13px;border:1px solid #ffffff17;border-radius:16px;background:var(--well)}.syn44.on{border-color:color-mix(in srgb,var(--f) 60%,#0000);background:color-mix(in srgb,var(--f) 13%,#141f4a)}
+html body #familyModal#familyModal#familyModal .syn44 header{display:flex!important;align-items:center;gap:8px;margin:0;padding:0!important;border:0!important;background:none!important;color:color-mix(in srgb,var(--f) 75%,#fff)}.syn44 header b{flex:1;font-size:17px}.syn44 header .pic44{width:24px;height:24px}.syn44 header span{margin-left:auto!important;font-size:15px;font-weight:800;color:#fff}
+.syn44 p{margin:4px 0 0;font-size:13px;line-height:1.35;color:var(--mist)}.syn44 ul{display:grid;gap:6px;margin:9px 0 0;padding:0;list-style:none}
+.syn44 li{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.3;color:#a9b5de}.syn44 li em{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #ffffff3d;font-style:normal;font-weight:800;font-size:13px}
+.syn44 li.on{color:#fff;font-weight:700}.syn44 li.on em{border-color:var(--f);background:var(--f);color:#0b1130}.syn44-rest{margin:16px 0 8px;font-size:13px;color:var(--mist)}.syn44.focus{outline:2px solid #ffd56a}
+/* Filtres des gardiens en pause. */
+.filt44{display:grid;gap:7px;margin:0 0 10px;padding:9px;border:1px solid #ffffff1f;border-radius:16px;background:#17224f}.filt44>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+html body #combat-roster#combat-roster .filt44 button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:38px;height:38px;margin:0;padding:0 4px;border:1px solid #ffffff26;border-radius:11px;background:#0e1739;color:#fff;font-size:13px}
+html body #combat-roster#combat-roster .filt44 button[aria-pressed=true]{border-color:#ffd56a;background:#3a4a92;box-shadow:inset 0 0 0 1px #ffd56a}html body #combat-roster#combat-roster .filt44 button:disabled{opacity:.28}
+.filt44 footer{display:flex;align-items:center;justify-content:space-between;min-height:30px;padding:0 4px;font-size:13px;font-weight:700}html body #combat-roster#combat-roster .filt44 .clear44{flex:none;height:30px;min-height:30px}#roster-body [hidden],.filt44 [hidden]{display:none!important}
+/* Affichage simplifié : pictogrammes et chiffres, terrain plus grand. */
+html[data-detail44=simple] body #battle#battle#battle #shop{height:124px!important;min-height:124px!important}
+html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout{height:124px!important;grid-template-rows:58px 18px 18px 25px!important}
+html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout>.offer-art{height:58px!important}html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout .offer-art>svg{width:52px!important;height:52px!important}
+html[data-detail44=simple] body #battle#battle#battle .offer-card>.el44{display:flex;align-items:center;justify-content:center;gap:8px;height:18px}
+html[data-detail44=simple] body #battle#battle#battle .el44 .fam1{height:16px;font-size:0;gap:0}html[data-detail44=simple] body #battle#battle#battle .el44 .pic44{width:16px;height:16px}html[data-detail44=simple] .el44 .role1{display:none}
+html[data-detail44=simple] #fam44 em,html[data-detail44=simple] .syn44 p,html[data-detail44=simple] #augmentModal .aug-odds39{display:none!important}
+html[data-detail44=simple] body #battle#battle#battle #fam44{width:auto;padding:8px 10px}html[data-detail44=simple] body #battle#battle#battle #fam44 span{font-size:16px}
+@media(max-height:700px){html[data-detail44=simple] body #battle#battle#battle #shop{height:98px!important;min-height:98px!important}html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout{height:98px!important;grid-template-rows:40px 16px 17px 22px!important}html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout>.offer-art{height:40px!important}html[data-detail44=simple] body #battle#battle#battle .offer-card.card-portrait-layout .offer-art>svg{width:37px!important;height:37px!important}}
+.offer-card.offer-card .el44{padding:0 2px;box-sizing:border-box}html body #battle#battle#battle .el44 .fam1{max-width:100%}
+@media(min-width:386px) and (max-width:430px) and (min-height:701px){html:not([data-detail44=simple]) body #battle#battle#battle .el44 .fam1{font-size:10px;letter-spacing:-.35px;gap:1px}html:not([data-detail44=simple]) body #battle#battle#battle .el44 .pic44{width:11px;height:11px}}
+
+/* ---- Fin de partie ---- */
+html body #endOverlay#endOverlay.epic44:not(.hidden){align-items:stretch!important;background:radial-gradient(90% 46% at 50% 33%,#3a4fb0e6,#141d4af2 58%,#070c22fa)!important}
+#endOverlay.won44.epic44:not(.hidden){background:radial-gradient(90% 46% at 50% 33%,#a8742ae6,#3a2452f2 58%,#0b0a24fa)!important}
+html body #endOverlay#endOverlay.epic44 .modal{max-width:none!important;max-height:none!important;height:100%!important;padding:max(20px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:hidden auto!important;justify-content:flex-end!important;gap:12px!important}
+html body #endOverlay#endOverlay.epic44 .modal::before,#endOverlay.epic44 .modal>:is(.medal,#endTitle,#endDescription,.modal-stats,#run-summary,#menuBtn){display:none!important}
+#epic44{display:none}.epic44 #epic44{position:relative;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:460px;margin:0 auto;min-height:0}
+html body #endOverlay#endOverlay #epic44 h2{position:relative;margin:0!important;font-size:27px!important;font-weight:900!important;letter-spacing:.2px;color:#fff!important;text-shadow:0 2px 14px #000a!important;animation:up44 .5s .25s both}
+.num44{position:relative;display:grid;justify-items:center;margin-top:6px;animation:slam44 .55s .42s cubic-bezier(.2,1.5,.4,1) both}.num44 small{font-size:17px;font-weight:800;line-height:1;color:#ffe3a0}
+.num44 strong{font-size:clamp(92px,17vh,150px);font-weight:900;line-height:.98;letter-spacing:-3px;font-variant-numeric:lining-nums tabular-nums;color:#ffcf5c;background:linear-gradient(180deg,#fffbe4 18%,#ffd76a 52%,#e58f22 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 0 #6b3510) drop-shadow(0 0 22px #ffb63c88)}
+#endOverlay .rec44{position:relative;min-height:30px;margin:6px 0 0!important;font-size:15px;font-weight:700;line-height:30px;color:#cdd7ff!important;animation:up44 .45s 1.35s both}
+#endOverlay .rec44.new{padding:0 26px;font-size:17px;font-weight:900;color:#3a1c05!important;background:linear-gradient(90deg,#f2b13d,#fff0b0 50%,#f2b13d);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%)}
+.team44{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:min(4vh,30px) 0 0;padding-bottom:6px}.team44::before{content:"";position:absolute;left:2%;right:2%;bottom:2px;height:40px;border-radius:50%;background:radial-gradient(closest-side,#ffe08a99,#ffb84a33 60%,#0000)}
+.team44 span{position:relative;display:grid;justify-items:center;flex:0 1 19%;animation:hero44 .5s calc(1.05s + var(--k)*.11s) cubic-bezier(.2,1.4,.4,1) both}.team44 span.mvp{flex-basis:28%;z-index:1}.team44 svg{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:1}.team44 em{font-style:normal;font-size:11px;letter-spacing:-1px;line-height:14px;color:#ffd55e;text-shadow:0 1px 2px #000}.team44 .mvp em{font-size:14px}
+.stat44{position:relative;display:flex;justify-content:center;gap:10px;width:100%;margin:min(3vh,22px) 0 0;padding:0;list-style:none;animation:up44 .45s 1.65s both}.stat44 li{flex:1;padding:9px 4px;text-align:center;font-size:13px;font-weight:700;color:#c3cfff;border-radius:14px;background:#ffffff14}.stat44 b{display:block;font-size:23px;font-weight:900;line-height:1.15;font-variant-numeric:lining-nums;color:#fff}
+html body #endOverlay#endOverlay.epic44 #end-rank{box-sizing:border-box;width:100%;max-width:460px;margin:0 auto!important;padding:0!important;border:0!important;background:none!important;font-size:13px;line-height:1.35;text-align:center;color:#b9c6f5;flex:none;animation:up44 .45s 1.8s both}
+html body #endOverlay#endOverlay.epic44 #replayBtn{flex:none;width:100%!important;max-width:460px;min-height:58px;margin:0 auto!important;border-radius:17px!important;font:900 19px/1 Nunito,sans-serif!important;letter-spacing:0!important;animation:up44 .45s 1.9s both}
+.ray44{position:absolute;left:50%;top:32%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#ffe29a26 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,#0000 58%);mask:radial-gradient(closest-side,#000,#0000 58%);animation:spin44 70s linear infinite,fade44 .8s .4s both}
+.flash44{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 36%,#fff,#9fd0ff 40%,#4d6dff00 78%);opacity:0;animation:flash44 .75s ease-out}
+.shards44{position:absolute;left:50%;top:32%;pointer-events:none}.shards44 b{position:absolute;width:16px;height:30px;margin:-15px -8px;opacity:0;background:linear-gradient(135deg,#f2fbff,#6fb8ff 55%,#3559d8);clip-path:polygon(50% 0,100% 38%,62% 100%,0 60%);animation:shard44 1.1s .08s cubic-bezier(.1,.7,.3,1)}
+.skip44 :is(#epic44 *,#end-rank,#replayBtn){animation-delay:0s!important;animation-duration:.01s!important}.skip44 .ray44{animation-duration:70s,.01s!important}
+@keyframes up44{from{opacity:0;transform:translateY(16px)}}@keyframes slam44{from{opacity:0;transform:scale(2.3)}}@keyframes hero44{from{opacity:0;transform:translateY(46px) scale(.5)}}@keyframes spin44{to{transform:rotate(1turn)}}@keyframes fade44{from{opacity:0}}@keyframes flash44{from{opacity:1}to{opacity:0}}
+@keyframes shard44{from{opacity:1;transform:rotate(var(--a)) translateY(0) scale(var(--s))}70%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1.5)) rotate(200deg) scale(var(--s))}}
+@media(max-height:620px){html body #endOverlay#endOverlay #epic44 h2{font-size:22px!important}.num44 strong{font-size:78px}.team44{max-width:260px}.stat44 b{font-size:19px}.stat44 li{padding:6px 4px}}
+html body #battle#battle#battle.over44 :is(.battle-top,.battle-bottom,#fam44){visibility:hidden!important}html body #battle#battle#battle.over44 :is(.battle-top,.battle-bottom) *{visibility:hidden!important}
+.team44 svg{transform:scale(1.5);transform-origin:50% 72%}.team44{margin-top:min(6vh,48px)}
+@media(min-height:701px){html[data-detail44=simple] body #battle#battle#battle #fam44 span{height:28px}}

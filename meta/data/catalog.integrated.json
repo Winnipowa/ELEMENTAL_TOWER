@@ -3,7 +3,7 @@
   "catalogVersion": "chaos-0.7.0",
   "source": "local-prototype",
   "rulesetVersion": "elemental-tower-chaos-0.21.0",
-  "engineHash": "0a48ab87fb9bb498e07b348cda2b70793082dc4acc57399b87b654f1a56c9cbd",
+  "engineHash": "1dc2bcab3ff34185ad34cf889cfd265ab405e2fccdfb8c8804d419579afb75ef",
   "regions": [
     {
       "id": "demo-dawn",

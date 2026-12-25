@@ -52,3 +52,24 @@ html body #app #screen#screen#screen .home44 .notice40{position:absolute;z-index
 @media(max-width:350px){html body #app #screen#screen#screen .map44 h2{font-size:19px!important;line-height:26px!important}.medal44{transform:scale(.88)}.medal44.m-quests{left:0}.medal44.m-pass{right:0}#header-player-name{max-width:86px;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){.hero44 img,.scene44{animation:none}}.reduce-motion :is(.hero44 img,.scene44){animation:none}
 @layer et-typography{html body #app #screen .home44 h1,html body #app #screen .map44 h2{font-family:Titre44,'Cormorant Garamond',Georgia,serif!important}}
+/* Combat en cours : les menus cachés dessous ne sont plus ni dessinés ni animés. */
+body:has(>.engine-overlay.play-ready)>#app{visibility:hidden!important}body:has(>.engine-overlay.play-ready)>#app *{animation-play-state:paused!important}
+/* Élément ou rôle : pictogramme et nom, partout. */
+.fam1{display:inline-flex;align-items:center;gap:4px;color:color-mix(in srgb,var(--f,#c3cdec) 75%,#fff);font-weight:800;white-space:nowrap}.fam1 .pic43{width:1.25em;height:1.25em;flex:none}.role1{--f:#c3cdec}.fams1{display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px 9px}
+
+/* Filtres cumulables de la collection. */
+html body #app #screen .filter44 .filter-grid349{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+html body #app #screen .filter44 button[data-filter44]{flex:1 0 auto;min-height:44px;padding:0 4px;font-size:14px;color:color-mix(in srgb,var(--family349) 70%,#fff)}
+html body #app #screen .filter44 button[data-filter44][aria-pressed=true]{background:color-mix(in srgb,var(--family349) 34%,#1b2757)!important;border-color:var(--family349)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--family349)}
+html body #app #screen .filter44 button[data-filter44]:disabled{opacity:.3}
+/* Affichage complet ou simplifié. */
+.detail44{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .detail44.detail44.detail44>button{display:grid;justify-items:center;align-content:start;gap:4px;height:auto;min-height:0;padding:10px 8px 12px;border:1px solid #ffffff26;border-radius:16px!important;background:#101a40!important;color:#fff!important;text-align:center;clip-path:none}
+html body .detail44.detail44.detail44>button::before{display:none}
+html body #app #screen .set-detail44 .detail44>button[aria-pressed=true],html body #ask-detail44#ask-detail44 .detail44>button[aria-pressed=true]{border-color:#ffd56a!important;box-shadow:inset 0 0 0 2px #ffd56a!important;background:#2c3c80!important}
+.detail44 img{width:100%;height:auto;border-radius:9px}.detail44 b{font-size:16px}.detail44 small{font-size:12.5px;line-height:1.3;color:#b9c4ea}
+#ask-detail44{box-sizing:border-box;width:min(440px,calc(100vw - 24px));margin:auto auto calc(12px + env(safe-area-inset-bottom));padding:20px 16px 16px;border:1px solid #e9bd6b;border-radius:24px;background:linear-gradient(180deg,#22316c,#121b42);color:#fff;text-align:center}
+#ask-detail44::backdrop{background:#050a1ccc}#ask-detail44 h2{margin:0 0 14px;font-size:22px}#ask-detail44 p{margin:12px 0;font-size:13px;color:#b9c4ea}
+html[data-detail44=simple] #screen .simple-collection .guardian>p{display:none}html[data-detail44=simple] #screen .trait23>p{display:none}
+#fps44{position:fixed;z-index:2147483000;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:2px 8px;border-radius:8px;background:#000a;color:#9dffc0;font:700 12px/1.4 monospace;pointer-events:none}
+html body #screen#screen .detail44>button[aria-pressed] b{color:#fff!important}

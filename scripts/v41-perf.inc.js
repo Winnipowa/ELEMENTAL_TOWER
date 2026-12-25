@@ -22,7 +22,9 @@ function perf41Apply(){const fluide=PERF41.level==='fluide',html=document.docume
 // Dimensions de la zone de jeu : lues dans le rappel de ResizeObserver (mise en page déjà à jour, sans coût), servies ensuite.
 {const box={w:0,h:0,ok:false},proto=Object.getPrototypeOf(zone);const realW=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth').get,realH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight').get;
  new ResizeObserver(()=>{box.w=realW.call(zone);box.h=realH.call(zone);box.ok=box.w>0;}).observe(zone);
- addEventListener('resize',()=>{box.ok=false;});
+ // Un « resize » sans changement de taille (barres système d'Android) éteignait ce cache pour toute la partie : ResizeObserver ne se
+ // déclenche pas dans ce cas, et chaque ennemi relançait alors la mise en page à chaque image. On relit une seule fois.
+ PERF41.measure=()=>{box.w=realW.call(zone);box.h=realH.call(zone);box.ok=box.w>0;};addEventListener('resize',PERF41.measure,true);
  Object.defineProperty(zone,'clientWidth',{configurable:true,get(){return box.ok?box.w:realW.call(zone);}});
  Object.defineProperty(zone,'clientHeight',{configurable:true,get(){return box.ok?box.h:realH.call(zone);}});void proto;}
 // HUD : cadence selon la qualité (la boucle appelle updateHUD toutes les 0,16 s ; en Fluide, un appel sur deux au plus tôt).

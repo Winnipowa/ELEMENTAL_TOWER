@@ -817,7 +817,7 @@ button.aug-card:focus-visible{outline:2px solid #fff4d5;outline-offset:2px}
 .offer-card.sold .sold-label{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900;color:#a899ba;letter-spacing:.02em}
 .gamebridge #replayBtn,.gamebridge #menuBtn,.gamebridge #sandboxBtn{display:none!important}
 </style>
-<style>.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style><link rel="stylesheet" href="./chaos.css"><script src="./fusion-augments.js"></script><script src="./chaos-rules.js"></script><link rel="stylesheet" href="./simple-combat.css"><link rel="stylesheet" href="./fantasy-combat.css"><script src="./defense-rules.js"></script><link rel="stylesheet" href="./defense-combat.css"><link rel="stylesheet" href="./economy-combat.css"><script src="./galaxy-rules.js"></script><link rel="stylesheet" href="./galaxy-combat.css"><link rel="stylesheet" href="./battle-combat.css"><script src="./element-rules.js"></script><link rel="stylesheet" href="./persistent-combat.css"><link rel="stylesheet" href="./clarity-combat.css"><script src="./balance-rules.js"></script><link rel="stylesheet" href="./balance-combat.css"><link rel="stylesheet" href="./tactics-combat.css"><link rel="stylesheet" href="./readability-combat.css"><link rel="stylesheet" href="./cards-combat.css"><link rel="stylesheet" href="./world-combat.css"><link rel="stylesheet" href="./journey-combat.css"><link rel="stylesheet" href="./nexus-combat.css"><link rel="stylesheet" href="./product-combat.css"><link rel="stylesheet" href="./friendly23.css"><script src="./guardian-profiles.js"></script><link rel="stylesheet" href="../experience28.css"><link rel="stylesheet" href="../pressure29.css"><script src="./family-mechanics.js"></script><link rel="stylesheet" href="./family30-combat.css"><link rel="stylesheet" href="./fusion31.css"><link rel="stylesheet" href="./ux32.css"><link rel="stylesheet" href="./v34.css"><link rel="stylesheet" href="./v342.css"><link rel="stylesheet" href="./v344.css"><script src="./rules344.js"></script><link rel="stylesheet" href="./v345.css"><link rel="stylesheet" href="./v346.css"><script src="./rules347.js"></script><link rel="stylesheet" href="./v347.css"><script src="./rules35.js"></script><link rel="stylesheet" href="./v35.css"><script src="./rules37.js"></script><link rel="stylesheet" href="./v37.css"><script src="./rules38.js"></script><link rel="stylesheet" href="./v38.css"><link rel="stylesheet" href="../ds39.css"><link rel="stylesheet" href="./v39.css"><script src="./rules40.js"></script><link rel="stylesheet" href="./v40.css"><script src="../currencies40.js"></script><script src="./combat40.js"></script><link rel="stylesheet" href="./combat40.css"><link rel="stylesheet" href="./perf41.css"><link rel="stylesheet" href="./versus41.css"><script src="./versus41.js"></script><link rel="stylesheet" href="./v42.css"><link rel="stylesheet" href="../v43.css"><link rel="stylesheet" href="./v43.css"><script src="../icons43.js"></script><link rel="stylesheet" href="./v44.css"></head>
+<style>.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style><link rel="stylesheet" href="./chaos.css"><script src="./fusion-augments.js"></script><script src="./chaos-rules.js"></script><link rel="stylesheet" href="./simple-combat.css"><link rel="stylesheet" href="./fantasy-combat.css"><script src="./defense-rules.js"></script><link rel="stylesheet" href="./defense-combat.css"><link rel="stylesheet" href="./economy-combat.css"><script src="./galaxy-rules.js"></script><link rel="stylesheet" href="./galaxy-combat.css"><link rel="stylesheet" href="./battle-combat.css"><script src="./element-rules.js"></script><link rel="stylesheet" href="./persistent-combat.css"><link rel="stylesheet" href="./clarity-combat.css"><script src="./balance-rules.js"></script><link rel="stylesheet" href="./balance-combat.css"><link rel="stylesheet" href="./tactics-combat.css"><link rel="stylesheet" href="./readability-combat.css"><link rel="stylesheet" href="./cards-combat.css"><link rel="stylesheet" href="./world-combat.css"><link rel="stylesheet" href="./journey-combat.css"><link rel="stylesheet" href="./nexus-combat.css"><link rel="stylesheet" href="./product-combat.css"><link rel="stylesheet" href="./friendly23.css"><script src="./guardian-profiles.js"></script><link rel="stylesheet" href="../experience28.css"><link rel="stylesheet" href="../pressure29.css"><script src="./family-mechanics.js"></script><link rel="stylesheet" href="./family30-combat.css"><link rel="stylesheet" href="./fusion31.css"><link rel="stylesheet" href="./ux32.css"><link rel="stylesheet" href="./v34.css"><link rel="stylesheet" href="./v342.css"><link rel="stylesheet" href="./v344.css"><script src="./rules344.js"></script><link rel="stylesheet" href="./v345.css"><link rel="stylesheet" href="./v346.css"><script src="./rules347.js"></script><link rel="stylesheet" href="./v347.css"><script src="./rules35.js"></script><link rel="stylesheet" href="./v35.css"><script src="./rules37.js"></script><link rel="stylesheet" href="./v37.css"><script src="./rules38.js"></script><link rel="stylesheet" href="./v38.css"><link rel="stylesheet" href="../ds39.css"><link rel="stylesheet" href="./v39.css"><script src="./rules40.js"></script><link rel="stylesheet" href="./v40.css"><script src="../currencies40.js"></script><script src="./combat40.js"></script><link rel="stylesheet" href="./combat40.css"><link rel="stylesheet" href="./perf41.css"><link rel="stylesheet" href="./versus41.css"><script src="./versus41.js"></script><link rel="stylesheet" href="./v42.css"><link rel="stylesheet" href="../v43.css"><link rel="stylesheet" href="./v43.css"><script src="../icons43.js"></script><link rel="stylesheet" href="./v44.css"><link rel="stylesheet" href="./perf44.css"></head>
 <body>
 <svg id="systemIcons" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="ico-damage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 5-5m-3 7-4-4m2-12 14 14M13 3l8 8-4 2-6-6z"/></symbol>
@@ -2796,7 +2796,7 @@ $('pauseBtn').onclick=()=>{if(game&&!game.finished)setPaused(!game.paused);};$('
 {const original=newGame;newGame=function(...args){closeClarity();clarityPowerKey='';original(...args);clarityPaint();};}
 // CLARITY_UI_END
 // BALANCE_RUNTIME_BEGIN
-const BALANCE=window.ElementalBalance;SANC.shop_odds_by_sanctuary_level[6]=[15,40,30,15];const balanceStage=$('stage');const balanceResize=new ResizeObserver(()=>balanceStage.style.setProperty('--arena-unit',balanceStage.clientWidth/W+'px'));balanceResize.observe(balanceStage);
+const BALANCE=window.ElementalBalance;SANC.shop_odds_by_sanctuary_level[6]=[15,40,30,15];const balanceStage=$('stage');const balanceResize=new ResizeObserver(e=>balanceStage.style.setProperty('--arena-unit',e.at(-1).contentRect.width/W+'px'));balanceResize.observe(balanceStage);
 {const original=newGame;newGame=function(mode='story',opts={}){original(mode,opts);if(chaosActive()){if(!opts.resume)game.gold=110;else{const allowed=opts.unlocked||CATALOG.collection.unlocked_guardian_ids;for(const id of CATALOG.guardians.map(g=>g.id))if(allowed.includes(id)&&!game.unlocked.includes(id))game.unlocked.push(id);}redraw();chaosSave();}};}
 {const original=currentOdds;currentOdds=function(...args){const odds=original(...args);return chaosActive()?BALANCE.gateOdds(odds,game.completedWaves):odds;};}
 {const original=rollOffers;rollOffers=function(...args){if(!chaosActive()||game.completedWaves>=BALANCE.LEGENDARY_WAVE)return original(...args);const table=SANC.shop_odds_by_sanctuary_level,values=Object.entries(table).map(([k,v])=>[k,v.slice()]);for(const v of Object.values(table)){v[0]+=v[3];v[3]=0;}try{return original(...args);}finally{for(const[k,n]of values)table[k].splice(0,4,...n);}};}
@@ -5329,7 +5329,7 @@ function f30Pos(el,p){el.style.left=p.x/W*100+'%';el.style.top=p.y/H*100+'%';}
 // Durée de vie mesurée en temps de jeu : la pause fige aussi les effets.
 function f30Node(cls,p,life=600,prio=1){if(!game||!f30FxAllowed(prio)||f30Layer.childElementCount>=F30_FX_CAP)return null;const el=document.createElement('i');el.className='f30-fx '+cls;f30Pos(el,p);el.dataset.until=String((game.clock||0)+life/1000);f30Layer.appendChild(el);return el;}
 // Taille du terrain mise en cache (ResizeObserver) : lire clientWidth à chaque trait forçait un recalcul de mise en page.
-let f30ZoneW=zone.clientWidth,f30ZoneH=zone.clientHeight;try{new ResizeObserver(()=>{f30ZoneW=zone.clientWidth;f30ZoneH=zone.clientHeight;}).observe(zone);}catch{}
+let f30ZoneW=zone.clientWidth,f30ZoneH=zone.clientHeight;try{new ResizeObserver(e=>{const r=e.at(-1).contentRect;if(r.width){f30ZoneW=r.width;f30ZoneH=r.height;}}).observe(zone);}catch{}
 function f30Beam(cls,a,b,life=320,prio=1){const el=f30Node(cls,a,life,prio);if(!el)return null;const dx=(b.x-a.x)/W*f30ZoneW,dy=(b.y-a.y)/H*f30ZoneH;el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');el.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');el.style.setProperty('--distance',Math.hypot(dx,dy)+'px');return el;}
 function f30Sweep(){const now=game?.clock||0;for(const el of [...f30Layer.children]){const until=Number(el.dataset.until);if(Number.isFinite(until)&&until<=now)el.remove();}}
 function f30Radius(el,r){el.style.width=2*r/W*100+'%';el.style.height=2*r/H*100+'%';}
@@ -5664,7 +5664,7 @@ function f30StartDemo(spec,opts={}){const [family,tierText]=String(spec||'').spl
 // Comparaison : ?decor=off|ancien|nouveau (bouton de développement avec ?dev=1). Purement visuel.
 const D30={mode:'nouveau',t:0,frames:0,drawMs:0,renderers:[],fps:20};
 // Lueur ronde pré-rendue une fois (évite de recréer un dégradé par particule à chaque image).
-const D30_GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return c;})();
+const D30_GLOW=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d',{willReadFrequently:true}),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return c;})();
 function d30Glow(c,x,y,rad,alpha){if(alpha<=.005)return;const a=c.globalAlpha;c.globalAlpha=a*alpha;c.drawImage(D30_GLOW,x-rad,y-rad,rad*2,rad*2);c.globalAlpha=a;}
 try{const q=new URLSearchParams(location.search).get('decor');if(['off','ancien','nouveau'].includes(q))D30.mode=q;}catch{}
 document.documentElement.dataset.decor30=D30.mode;
@@ -5677,7 +5677,7 @@ try{if(new URLSearchParams(location.search).get('dev')==='1'){const b=document.c
  const cv=document.createElement('canvas');cv.className='d30-portal';
  cv.style.cssText='left:'+(x0/IW*100)+'%;top:'+((T+y0/IH*K)*100)+'%;width:'+(w/IW*100)+'%;height:'+(h/IH*K*100)+'%';
  wrap.appendChild(cv);const anchor=$('ambient30')||$('ambient');if(anchor&&anchor.parentNode===stage)anchor.after(wrap);else stage.prepend(wrap);
- const ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');let scale=1;
+ const ctx=cv.getContext('2d',{willReadFrequently:true}),off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});let scale=1;
  const img=src=>{const i=new Image();i.decoding='async';i.onload=()=>{D30.dirty=true;};i.src=src;return i;},base=img(P.base),mask=img(P.mask);
  const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;cv.width=off.width=Math.max(1,Math.round(r.width*dpr));cv.height=off.height=Math.max(1,Math.round(r.height*dpr));scale=cv.width/w;D30.dirty=true;};
  new ResizeObserver(fit).observe(cv);
@@ -5686,7 +5686,7 @@ try{if(new URLSearchParams(location.search).get('dev')==='1'){const b=document.c
  // Texture de volutes auto-similaire : sa valeur ne dépend que de θ et de u = ln(r/R)/Pz, et elle est périodique en u.
  // Réduire l'échelle d'un facteur e^(−Pz) la laisse identique : un zoom continu vers le centre boucle donc sans raccord.
  const Pz=Math.log(1.7),RT=R*1.4*1.7,TS=320;
- function volutes(fn,color){const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d'),d=g.createImageData(TS,TS),n=parseInt(color.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
+ function volutes(fn,color){const c=document.createElement('canvas');c.width=c.height=TS;const g=c.getContext('2d',{willReadFrequently:true}),d=g.createImageData(TS,TS),n=parseInt(color.slice(1),16),cr=n>>16,cg=n>>8&255,cb=n&255;
   for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const dx=(x+.5)/TS*2-1,dy=(y+.5)/TS*2-1,rr=Math.hypot(dx,dy)*RT;if(rr>RT||rr<1)continue;const th=Math.atan2(dy,dx),u=Math.log(rr/R)/Pz,v=fn(th,u),k=(y*TS+x)*4;d.data[k]=cr;d.data[k+1]=cg;d.data[k+2]=cb;d.data[k+3]=Math.round(255*Math.max(0,Math.min(1,v)));}
   g.putImageData(d,0,0);return c;}
  // Couche lointaine : trois larges volutes douces qui ondulent.
@@ -5728,15 +5728,15 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
  if(!wrap){wrap=document.createElement('div');wrap.className='decor30';wrap.setAttribute('aria-hidden','true');const anchor=$('ambient30')||$('ambient');if(anchor&&anchor.parentNode===stage)anchor.after(wrap);else stage.prepend(wrap);}
  const cv=document.createElement('canvas');cv.className=cls;cv.style.cssText='left:'+(box[0]/IW*100)+'%;top:'+((T+box[1]/IH*K)*100)+'%;width:'+(box[2]/IW*100)+'%;height:'+(box[3]/IH*K*100)+'%';wrap.appendChild(cv);return cv;}
 {const B=boardDefinition,stage=$('stage');for(const F of (B.decor30?.falls||[])){if(!stage||!Array.isArray(B.imageSize))break;
- const tint=Object.assign({water:'#ebfcff',ripple:'#d7f8ff',shade:'#082a3a'},F.tint||{}),C3=hex=>{const n=parseInt(hex.slice(1),16);return [n>>16,n>>8&255,n&255].join(',');},cW=C3(tint.water),cR=C3(tint.ripple),cS=C3(tint.shade),[x0,y0,w,h]=F.box,TAU=Math.PI*2,frac=x=>x-Math.floor(x),cv=d30Layer(B,F.box,'d30-fall'),ctx=cv.getContext('2d');
- const mk=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d')];},[oc,o]=mk(),[pc,q]=mk();let scale=1;
+ const tint=Object.assign({water:'#ebfcff',ripple:'#d7f8ff',shade:'#082a3a'},F.tint||{}),C3=hex=>{const n=parseInt(hex.slice(1),16);return [n>>16,n>>8&255,n&255].join(',');},cW=C3(tint.water),cR=C3(tint.ripple),cS=C3(tint.shade),[x0,y0,w,h]=F.box,TAU=Math.PI*2,frac=x=>x-Math.floor(x),cv=d30Layer(B,F.box,'d30-fall'),ctx=cv.getContext('2d',{willReadFrequently:true});
+ const mk=()=>{const c=document.createElement('canvas');return [c,c.getContext('2d',{willReadFrequently:true})];},[oc,o]=mk(),[pc,q]=mk();let scale=1;
  const img=src=>{const i=new Image();i.decoding='async';i.onload=()=>{D30.dirty=true;};i.src=src;return i;};
  const hasC=!!F.curtain,cBase=hasC&&img(F.curtain.base),cMask=hasC&&img(F.curtain.mask),pBase=img(F.pool.base),pMask=img(F.pool.mask);
  new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;for(const c of [cv,oc,pc]){c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));}scale=cv.width/w;D30.dirty=true;}).observe(cv);
  // Graine déterministe pour les textures (même rendu à chaque chargement).
  let sd=F.seed||7;const rnd=()=>{sd^=sd<<13;sd^=sd>>>17;sd^=sd<<5;return (sd>>>0)/4294967296;};
  // Texture de filets, périodique verticalement (fréquences entières sur la hauteur) : défilement sans raccord.
- function streaks(Wt,Ht,n,wmin,wmax,alpha,sharp){const c=document.createElement('canvas');c.width=Wt*4;c.height=Ht*4;const g=c.getContext('2d');g.scale(4,4);
+ function streaks(Wt,Ht,n,wmin,wmax,alpha,sharp){const c=document.createElement('canvas');c.width=Wt*4;c.height=Ht*4;const g=c.getContext('2d',{willReadFrequently:true});g.scale(4,4);
   for(let k=0;k<n;k++){const x=rnd()*Wt,sw=wmin+rnd()*(wmax-wmin),f1=1+Math.floor(rnd()*2),f2=2+Math.floor(rnd()*3),p1=rnd()*TAU,p2=rnd()*TAU,a0=alpha*(.5+rnd()*.5);
    for(let y=0;y<Ht;y+=.5){const v=.38+.62*Math.pow(.5+.5*(.6*Math.sin(TAU*f1*y/Ht+p1)+.4*Math.sin(TAU*f2*y/Ht+p2)),sharp);g.fillStyle='rgba('+cW+','+(a0*v).toFixed(3)+')';for(const dx of [-Wt,0,Wt])g.fillRect(x+dx-sw/2,y,sw,.6);}}
   return c;}
@@ -5771,7 +5771,7 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
 // bassin source. Masque en ruban le long de l'eau peinte : rochers, herbe et chemin ne sont jamais redessinés.
 // Boucle de 6 s ; tous les décalages sont des multiples entiers du motif sur la boucle (aucun raccord).
 {const B=boardDefinition,stage=$('stage');for(const R0 of (B.decor30?.streams||[])){if(!stage||!Array.isArray(B.imageSize))break;
- const [x0,y0,w,h]=R0.box,TAU=Math.PI*2,L=R0.loop||6,frac=x=>x-Math.floor(x),cv=d30Layer(B,R0.box,'d30-stream'),ctx=cv.getContext('2d'),off=document.createElement('canvas'),o=off.getContext('2d');let scale=1;
+ const [x0,y0,w,h]=R0.box,TAU=Math.PI*2,L=R0.loop||6,frac=x=>x-Math.floor(x),cv=d30Layer(B,R0.box,'d30-stream'),ctx=cv.getContext('2d',{willReadFrequently:true}),off=document.createElement('canvas'),o=off.getContext('2d',{willReadFrequently:true});let scale=1;
  const mask=new Image();mask.decoding='async';mask.onload=()=>{D30.dirty=true;};mask.src=R0.mask;
  new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,window.devicePixelRatio||1);if(!r.width)return;cv.width=off.width=Math.max(1,Math.round(r.width*dpr));cv.height=off.height=Math.max(1,Math.round(r.height*dpr));scale=cv.width/w;D30.dirty=true;}).observe(cv);
  // Géométrie : abscisse curviligne et normales, couloirs décalés latéralement.
@@ -5797,7 +5797,7 @@ function d30Layer(B,box,cls){const [IW,IH]=B.imageSize,K=IH/IW*(B.width/B.height
 // Boucle unique du décor : temps du jeu (pause, vitesse), mouvement réduit et effets coupés = image fixe, 30 i/s au plus.
 {let last=null,lastDraw=-1,lastWall=0;function tick(now){requestAnimationFrame(tick);const on=D30.mode==='nouveau';for(const r of D30.renderers)r.cv.style.display=on?'':'none';if(!on||D30.manual||!D30.renderers.length)return;
   const clk=game?.clock;if(typeof clk==='number'){if(last!==null){const dt=clk-last;if(dt>0&&dt<.5)D30.t+=dt;}last=clk;}
-  const still=f30FxLevel==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches,tt=still?0:D30.t;
+  /* Fluide : une seule image. Ces canevas étaient relus depuis la carte graphique à chaque passe (≈ 7 ms chacun sur téléphone). */const still=PERF41.level==='fluide'||f30FxLevel==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches,tt=still?0:D30.t;
   if(!D30.dirty&&(tt===lastDraw||now-lastWall<1000/D30.fps-2))return;D30.dirty=false;lastDraw=tt;lastWall=now;const c0=performance.now();for(const r of D30.renderers)r.draw(tt);
   // Moyenne glissante du coût : au-delà de 4 ms par passe, cadence 12 i/s ; au-delà de 8 ms, 8 i/s (mobile modeste).
   D30.cost=(D30.cost??0)*.9+(performance.now()-c0)*.1;D30.fps=D30.cost>8?8:D30.cost>4?12:20;}
@@ -5974,7 +5974,7 @@ const V31_VIEW={k:1,ox:0,oy:0};
 function v31Resize(){const st=$('stage'),z=$('battleZone');if(!st||!z)return;const s=st.getBoundingClientRect(),zr=z.getBoundingClientRect();if(!s.width)return;const dpr=Math.min(1.5,window.devicePixelRatio||1);
  for(const c of [v31Back,v31Front]){Object.assign(c.style,{inset:'auto',left:(zr.left-s.left)+'px',top:(zr.top-s.top)+'px',width:zr.width+'px',height:zr.height+'px'});c.width=Math.max(1,Math.round(zr.width*dpr));c.height=Math.max(1,Math.round(zr.height*dpr));}
  V31_VIEW.k=s.width/W*dpr;V31_VIEW.ox=(s.left-zr.left)*dpr;V31_VIEW.oy=(s.top-zr.top)*dpr;}
-{const st=$('stage'),z=$('battleZone');if(st){st.insertBefore(v31Back,$('board'));st.appendChild(v31Front);const ro=new ResizeObserver(v31Resize);ro.observe(st);if(z)ro.observe(z);}}
+{const st=$('stage'),z=$('battleZone');if(st){st.insertBefore(v31Back,$('board'));st.appendChild(v31Front);const ro=new ResizeObserver(()=>v31Resize());ro.observe(st);if(z)ro.observe(z);}}
 {const old=layoutStage;layoutStage=function(...a){const r=old(...a);v31Resize();return r;};}
 function v31Allowed(){return VFX31.mode!=='ancien'&&f30FxLevel!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
 /** Corps d'un gardien posé sur l'emplacement (le socle est au point de l'emplacement, le gardien au-dessus). */
@@ -6327,7 +6327,7 @@ if(!P33off){frame=function(t){const real=Math.min(.15,(t-lastFrame)/1000||0);las
 // ---------------------------------------------------------------- PERF33 — projectiles élémentaires sans recalcul forcé
 // Cause mesurée : elementProjectile lisait zone.clientWidth/clientHeight juste après avoir écrit des styles, à chaque tir
 // (recalcul complet de la mise en page). La taille de la zone est désormais mise en cache (mise à jour au redimensionnement).
-if(!P33off){let zW=zone.clientWidth,zH=zone.clientHeight;new ResizeObserver(()=>{zW=zone.clientWidth;zH=zone.clientHeight;}).observe(zone);
+if(!P33off){let zW=zone.clientWidth,zH=zone.clientHeight;new ResizeObserver(e=>{const r=e.at(-1).contentRect;if(r.width){zW=r.width;zH=r.height;}}).observe(zone);
  elementProjectile=function(id,a,b,hop=0,spreading=false){if(!cleanFxAllowed())return;const info=ELEMENTS.element(id),el=cleanFxNode('element-projectile element-'+info.shape+(spreading?' spreading':''),a,info.color,450+Math.min(5,hop)*35);if(!el)return;
   const dx=(b.x-a.x)/W*zW,dy=(b.y-a.y)/H*zH;el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');el.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');el.style.setProperty('--flight-delay',Math.min(5,hop)*.035+'s');el.dataset.element=ELEMENTS.type(id);
   const active=game;setTimeout(()=>{if(game===active)cleanImpact(b,info.color,hop>0);},180+Math.min(5,hop)*35);};}
@@ -6755,10 +6755,10 @@ function shop40(message=''){if(!game||game.finished||game.augmentPending||game.p
  // V43 : une ligne par achat (illustration, nom, effet, prix). Ce qui n'est vendu qu'entre deux vagues est annoncé une seule fois.
  const spells=Object.values(C40.SPELLS).map(s=>{const st=game.spells40[s.id],price=C40.spellPrice(s.id,game.wave,st.bought),full=st.charges>=s.maxCharges;return row43({attr:'data-buy-spell40="'+s.id+'"',icon:SPELL_ART42[s.id]||'',art:true,name:s.name,sub:s.description,tag:st.charges?'×'+st.charges:'',price:full?'Plein':CUR40.X.icon+' '+price,kind:'x',off:full||game.gold<price});}).join('');
  const forge=ECONOMY.forgeCost(game.forgeBuys||0),canForge=prep&&game.gold>=forge&&game.board.some(Boolean);
- const ad=k=>{const a=C40.ADS[k],left=a.perRun-(game.ads40[k]||0);return row43({attr:'data-ad40="'+k+'"',icon:ico43(k==='reroll'?'reroll':'augment'),name:a.label,sub:left<1?'Déjà utilisé':'Encore '+left,price:ico43('play')+'Pub',kind:'ad',off:!prep||left<1});};
- const boosts=GB?Object.entries(V344.boosts).map(([id,b])=>{const on=is344(id,game.wave+1);return row43({attr:'data-boost344="'+id+'"',icon:ico43({damage:'damage',gold:'gold',shield:'shield'}[id]||'augment'),name:b.label,sub:on?'Actif jusqu’à la vague '+game.boost344[id]:b.description,price:on?'Actif':CUR40.Z.icon+' '+b.price,kind:'z',off:on||!prep});}).join(''):'';
+ const ad=k=>{const a=C40.ADS[k],left=a.perRun-(game.ads40[k]||0);return row43({attr:'data-ad40="'+k+'"',icon:bonus44(k),art:true,name:a.label,sub:left<1?'Déjà utilisé':'Encore '+left,price:ico43('play')+'Pub',kind:'ad',off:!prep||left<1});};
+ const boosts=GB?Object.entries(V344.boosts).map(([id,b])=>{const on=is344(id,game.wave+1);return row43({attr:'data-boost344="'+id+'"',icon:bonus44(id),art:true,name:b.label,sub:on?'Actif jusqu’à la vague '+game.boost344[id]:b.description,price:on?'Actif':CUR40.Z.icon+' '+b.price,kind:'z',off:on||!prep});}).join(''):'';
  show344('Bonus','<div class="purse40"><span class="x">'+CUR40.X.icon+' '+Math.floor(game.gold).toLocaleString('fr-FR')+'</span>'+(Number.isFinite(z)?'<span class="z">'+CUR40.Z.icon+' '+z.toLocaleString('fr-FR')+'</span>':'')+'</div>'+(message?'<p role="status" class="say40">'+message+'</p>':'')+
- '<h3>Sorts</h3>'+spells+'<h3>Renforts'+(prep?'':'<small>'+ico43('lock')+'Entre deux vagues</small>')+'</h3><div class="'+(prep?'':'locked43')+'">'+row43({attr:'id="forge40"',icon:ico43('fusion'),name:'Forge d’augments',sub:'3 augments au choix',price:CUR40.X.icon+' '+forge,kind:'x',off:!canForge})+boosts+(!c||c.canWatch?ad('augment')+ad('reroll'):'')+'</div>'+
+ '<h3>Sorts</h3>'+spells+'<h3>Renforts'+(prep?'':'<small>'+ico43('lock')+'Entre deux vagues</small>')+'</h3><div class="'+(prep?'':'locked43')+'">'+row43({attr:'id="forge40"',icon:bonus44('forge'),art:true,name:'Forge d’augments',sub:'Gardez 1 augment sur les 3 proposés',price:CUR40.X.icon+' '+forge,kind:'x',off:!canForge})+boosts+(!c||c.canWatch?ad('augment')+ad('reroll'):'')+'</div>'+
  '<p class="quiet-note">Publicités et Cristaux : partie hors classement'+(sim?' · version de test, aucun débit':'')+'</p><button id="cancel-boost344" data-foot>Fermer</button>');
  const body=$('body344');body.querySelectorAll('[data-buy-spell40]').forEach(b=>b.onclick=()=>{b.disabled=true;buySpell40(b.dataset.buySpell40);shop40();});
  body.querySelectorAll('[data-boost344]').forEach(b=>b.onclick=()=>ask344(b.dataset.boost344));body.querySelectorAll('[data-ad40]').forEach(b=>b.onclick=()=>adReward40(b.dataset.ad40));
@@ -6811,7 +6811,9 @@ function perf41Apply(){const fluide=PERF41.level==='fluide',html=document.docume
 // Dimensions de la zone de jeu : lues dans le rappel de ResizeObserver (mise en page déjà à jour, sans coût), servies ensuite.
 {const box={w:0,h:0,ok:false},proto=Object.getPrototypeOf(zone);const realW=Object.getOwnPropertyDescriptor(Element.prototype,'clientWidth').get,realH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight').get;
  new ResizeObserver(()=>{box.w=realW.call(zone);box.h=realH.call(zone);box.ok=box.w>0;}).observe(zone);
- addEventListener('resize',()=>{box.ok=false;});
+ // Un « resize » sans changement de taille (barres système d'Android) éteignait ce cache pour toute la partie : ResizeObserver ne se
+ // déclenche pas dans ce cas, et chaque ennemi relançait alors la mise en page à chaque image. On relit une seule fois.
+ PERF41.measure=()=>{box.w=realW.call(zone);box.h=realH.call(zone);box.ok=box.w>0;};addEventListener('resize',PERF41.measure,true);
  Object.defineProperty(zone,'clientWidth',{configurable:true,get(){return box.ok?box.w:realW.call(zone);}});
  Object.defineProperty(zone,'clientHeight',{configurable:true,get(){return box.ok?box.h:realH.call(zone);}});void proto;}
 // HUD : cadence selon la qualité (la boucle appelle updateHUD toutes les 0,16 s ; en Fluide, un appel sur deux au plus tôt).
@@ -7151,24 +7153,36 @@ window.ElementalUi43={cast:cast43,preload:spellPreload43,get frozen(){return !!i
 // boutique se replie, le terrain grandit et les trois sorts passent sous le pouce. Purement visuel : aucune règle, aucun prix.
 const pic44=(id,s='')=>'<svg class="pic44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+s+'>'+(globalThis.ET43Icons?.[id]||'')+'</svg>';
 const el44=(tag,id,html='')=>{const e=document.createElement(tag);e.id=id;if(tag==='button')e.type='button';e.innerHTML=html;return e;};
+const bonus44=id=>'<img src="../art/engine/bonus/'+id+'.webp" alt="" decoding="async" draggable="false">';
+// ---- Éléments et rôles : toujours le pictogramme et le nom, au même endroit, de la même couleur.
+const ROLES44={degats:'Dégâts',controle:'Contrôle',soin:'Soin',tank:'Tank',soutien:'Soutien'},roles44=id=>globalThis.ET43Roles?.[id]||['degats'];
+const fam1=(f,cls='')=>'<span class="fam1 '+cls+'" style="--f:'+FAMILY[f].color+'">'+pic44(f)+FAMILY[f].name+'</span>',role1=r=>'<span class="fam1 role1">'+pic44(r)+ROLES44[r]+'</span>';
+const FAMID44=new Map(CATALOG.families.map(f=>[f.name,f.id]));
+/** Remplace un texte « Écho · Crépuscule » par pictogrammes et noms, dans une fenêtre du combat. */
+function tag44(root){const w=document.createTreeWalker(root,4),l=[];while(w.nextNode()){const n=w.currentNode,p=n.data.trim().split(' · ');if(p[0]&&p.every(x=>FAMID44.has(x))&&!n.parentElement.closest('.fam1,.fam-head,button[data-emblem342]'))l.push([n,p]);}for(const [n,p] of l){const s=document.createElement('span');s.className='fams1';s.innerHTML=p.map(x=>fam1(FAMID44.get(x))).join('');n.replaceWith(s);}}
 // ---- Haut : nom de la vague, avancée, or, pause. Le terrain passe dessous.
 const wave44=el44('b','wave44');wave44.setAttribute('aria-hidden','true');$('waveText').before(wave44);
 const life44=el44('b','life44');life44.setAttribute('aria-hidden','true');$('sanctLife').append(life44);
 // ---- Bas, entre deux vagues : réserve, cartes, puis une seule rangée d'actions.
-const tools44=document.querySelector('.tools42'),dock44=el44('div','dock44'),open44=el44('button','open44','Recruter'),fold44=el44('button','fold44','Terrain');
-open44.setAttribute('aria-label','Recruter : ouvrir la boutique');fold44.setAttribute('aria-label','Revenir au terrain');
+const tools44=document.querySelector('.tools42'),dock44=el44('div','dock44'),open44=el44('button','open44','Boutique'),fold44=el44('button','fold44','Sorts');
+open44.setAttribute('aria-label','Ouvrir la boutique et la réserve');fold44.setAttribute('aria-label','Afficher les sorts');
 tools44.prepend($('rerollBtn'),defenseLock,aid344);tools44.append(fold44);
-{const side=el44('div','side44');side.append(ctlBar40,open44);dock44.append(spellBar40,side);tools44.parentElement.append(dock44);}
+const go44=el44('button','go44');go44.onclick=()=>$('waveNowBtn').click();
+{const side=el44('div','side44');side.append(ctlBar40,go44,open44);dock44.append(spellBar40,side);tools44.parentElement.append(dock44);}
 // ---- Familles : la composition se lit d'un coup d'œil ; toucher ouvre le détail.
 const fam44=el44('button','fam44');$('battleZone').append(fam44);fam44.onclick=()=>openSynergies();
 let famKey44='';
 function famPaint44(){const syn=currentSynergies(),counts=syn.family_counts||{},on=new Set((syn.active||[]).filter(x=>x.kind==='family').map(x=>x.trait_id)),list=Object.entries(counts).filter(([,n])=>n>0).sort((a,b)=>on.has(b[0])-on.has(a[0])||b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4),key=list.map(([f,n])=>f+n+on.has(f)).join();
- if(fam44.hidden!==!list.length)fam44.hidden=!list.length;if(key===famKey44)return;famKey44=key;fam44.innerHTML=list.map(([f,n])=>'<span class="'+(on.has(f)?'on':'')+'" style="--f:'+FAMILY[f].color+'">'+pic44(f)+n+'</span>').join('');
+ if(fam44.hidden!==!list.length)fam44.hidden=!list.length;if(key===famKey44)return;famKey44=key;fam44.innerHTML=list.map(([f,n])=>'<span class="'+(on.has(f)?'on':'')+'" style="--f:'+FAMILY[f].color+'">'+pic44(f)+'<em>'+FAMILY[f].name+'</em>'+n+'</span>').join('');
  fam44.setAttribute('aria-label','Familles : '+list.map(([f,n])=>FAMILY[f].name+' '+n+(on.has(f)?' actif':'')).join(', '));}
-// ---- Repli. Chaque vague replie la boutique ; « Recruter » la rouvre. Avec les vagues automatiques, elle reste comme on l'a laissée.
-let opened44=true,wasWave44=false;
-function phase44(){if(!game)return;const wave=!!game.waveActive;if(wave!==wasWave44){wasWave44=wave;if(wave)opened44=false;else if(!(ctl40.auto&&premiumNow40()))opened44=true;}
- const fold=!opened44&&!game.finished,b=$('battle');if(b.classList.contains('fold44')!==fold)b.classList.toggle('fold44',fold);const back=wave||(!opened44?false:ctl40.auto&&premiumNow40());if(fold44.hidden===back)fold44.hidden=!back;const w=$('waveNowBtn');if(w.classList.contains('gone44')!==back)w.classList.toggle('gone44',back);}
+// La fiche d’un gardien remonte la pause et les éléments au-dessus d’elle (classe posée seulement quand elle s’ouvre ou se ferme).
+{const c=$('coach'),sync=()=>$('battle').classList.toggle('coach44',!c.hidden&&!c.classList.contains('hidden'));new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:['class','hidden']});sync();}
+// ---- Boutique ou sorts : seul le joueur choisit. Une vague qui commence ou finit ne change jamais ce qu'il a sous les yeux.
+let opened44=true;
+function phase44(){if(!game)return;const wave=!!game.waveActive,b=$('battle'),fold=!opened44&&!game.finished,auto=ctl40.auto&&premiumNow40(),back=wave||(opened44&&auto),w=$('waveNowBtn'),go=!wave&&!auto&&!w.disabled;
+ if(b.classList.contains('fold44')!==fold)b.classList.toggle('fold44',fold);if(fold44.hidden===back)fold44.hidden=!back;if(w.classList.contains('gone44')!==back)w.classList.toggle('gone44',back);
+ if(go44.hidden===go)go44.hidden=!go;if(ctlBar40.classList.contains('gone44')!==go)ctlBar40.classList.toggle('gone44',go);put40(go44,w.dataset.l44||'Lancer');
+ let n=0;for(const x of Object.values(game.spells40||{}))if(x.charges>0&&(x.readyAt||0)<=(game.clock||0))n++;attr40(fold44,'data-n44',String(n));}
 open44.onclick=()=>{opened44=true;phase44();fold44.focus({preventScroll:true});};fold44.onclick=()=>{opened44=false;phase44();open44.focus({preventScroll:true});};
 // ---- Libellés courts, écrits à côté des anciens pour ne pas se disputer le même texte.
 function paint44(){if(!game)return;put40(wave44,$('waveText').textContent.replace(/\s*·\s*∞/,''));put40(life44,String(Math.max(0,Math.ceil(game.life))));
@@ -7177,30 +7191,87 @@ function paint44(){if(!game)return;put40(wave44,$('waveText').textContent.replac
  v32Slots.forEach((m,i)=>{const u=game.board[i];if(m)m.classList.toggle('full44',!u||u.hp>=DEFENSE.maxHp(u,defenseSlots()[i])-.5&&!(u.shield>0));});
  const go=$('waveNowBtn');if(/^Lancer/.test(go.textContent))attr40(go,'data-l44',go.textContent.replace('Lancer',wave44.textContent));else go.removeAttribute('data-l44');
  for(const b of board.querySelectorAll('.slot-price351 b'))attr40(b,'data-l44',b.textContent.replace(/\D/g,''));
- famPaint44();phase44();}
+ famPaint44();own44();phase44();keepAug44();}
 {const old=updateHUD;updateHUD=function(...a){const r=old(...a);paint44();return r;};}
 {const old=redraw;redraw=function(...a){const r=old(...a);paint44();return r;};}
-{const old=newGame;newGame=function(...a){opened44=true;wasWave44=false;famKey44='';return old(...a);};}
+{const old=newGame;newGame=function(...a){opened44=true;famKey44='';return old(...a);};}
 // ---- Cartes : éléments en pictogrammes, noms gardés pour les lecteurs d'écran (aria-label du bouton).
-{const old=renderShop;renderShop=function(...a){const r=old(...a);if(!game)return r;for(const b of shop.querySelectorAll('[data-buy]')){const id=game.offers[Number(b.dataset.buy)],f=b.querySelector('.offer-fams');if(!id||!f)continue;f.innerHTML=UNITS[id].family_ids.map(x=>'<i style="color:'+FAMILY[x].color+'" title="'+FAMILY[x].name+'">'+pic44(x)+'</i>').join('');b.style.setProperty('--el44',FAMILY[UNITS[id].family_ids[0]].color);}return r;};}
+{const old=renderShop;renderShop=function(...a){const r=old(...a);if(!game)return r;for(const b of shop.querySelectorAll('[data-buy]')){const id=game.offers[Number(b.dataset.buy)],f=b.querySelector('.offer-fams');if(!id||!f)continue;f.innerHTML=UNITS[id].family_ids.map(x=>FAMILY[x].name).join(' · ');let e=b.querySelector('.el44');if(!e){e=document.createElement('span');e.className='el44';e.setAttribute('aria-hidden','true');f.after(e);}e.innerHTML=UNITS[id].family_ids.map(x=>fam1(x)).join('')+'<span class="fam1 role1">'+ROLES44[roles44(id)[0]]+'</span>';let q=b.querySelector('.type44');if(!q){q=document.createElement('i');q.className='type44';q.setAttribute('aria-hidden','true');b.append(q);}q.innerHTML=roles44(id).map(x=>pic44(x)).join('');let o=b.querySelector('.own44');if(!o){o=document.createElement('u');o.className='own44';o.setAttribute('aria-hidden','true');b.append(o);}b.style.setProperty('--el44',FAMILY[UNITS[id].family_ids[0]].color);}own44();return r;};}
+/** Gardien déjà dans l’équipe (terrain ou réserve) : grand cadre d’or ; étiquette seulement si l’achat fusionne aussitôt. */
+function own44(){const mine=new Set([...game.board,...game.bench].filter(Boolean).map(u=>u.type));for(const b of shop.querySelectorAll('[data-buy]')){const id=game.offers[Number(b.dataset.buy)],on=!!id&&mine.has(id);if(b.classList.contains('mine44')!==on)b.classList.toggle('mine44',on);const o=b.querySelector('.own44');if(o)attr40(o,'data-t44',b.classList.contains('pair342')?'×2 → '+b.dataset.pairRank+'★':b.classList.contains('autofuse')?'Fusion':'');}}
 // ---- Terrain : il occupe tout l'écran, sous l'en-tête. La zone utile tient entre l'en-tête et la jauge du Nexus.
 {const old=layoutStage;layoutStage=function(...a){const z=$('battleZone'),st=$('stage'),r=old(...a),zw=z?.clientWidth,zh=z?.clientHeight;if(!zw||!zh)return r;
- const top=document.querySelector('.battle-top').offsetHeight-6,free=Math.max(120,zh-top-36,zh/1.265),w=Math.min(free*W/H,zw*W/(VIEW42.right-VIEW42.left)),h=w*H/W;
- st.style.width=w+'px';st.style.height=h+'px';st.style.left=(zw-w)/2+'px';st.style.top=Math.min(h*.158,Math.max(zh-h*1.115,top+(free-h)*.55))+'px' /* le décor dépasse de 16 % en haut, 12 % en bas */;z.style.setProperty('--stage-w',w+'px');z.style.setProperty('--hud44',top+6+'px');try{n32Layout();v31Resize();v32Dirty=true;}catch{}return r;};}
+ const top=document.querySelector('.battle-top').offsetHeight+12,free=Math.max(120,zh-top-36,zh/1.265),w=Math.min(free*W/H,zw*W/(VIEW42.right-VIEW42.left)),h=w*H/W;
+ st.style.width=w+'px';st.style.height=h+'px';st.style.left=(zw-w)/2+'px';st.style.top=Math.min(h*.158,Math.max(zh-h*1.115,top+(free-h)*.55))+'px' /* le décor dépasse de 16 % en haut, 12 % en bas */;PERF41.measure?.();z.style.setProperty('--stage-w',w+'px');z.style.setProperty('--hud44',top-12+'px');try{n32Layout();v31Resize();v32Dirty=true;}catch{}return r;};}
 // ---- Bonus : ce qui avait un bouton permanent (étoiles, chances, revenus, augments) y trouve sa place.
 {const old=shop40;shop40=function(...a){const r=old(...a),note=$('body344').querySelector('.quiet-note');if(modal344.classList.contains('hidden')||!note||!$('forge40'))return r;
  const prep=!game.waveActive,level=GALAXY.effectiveTier(game.shopTier||1,game.completedWaves),cost=GALAXY.upgradeCost(level),n=(game.chaosAugments||[]).length,box=document.createElement('div');
- box.innerHTML='<h3>Boutique'+(prep?'':'<small>'+ico43('lock')+'Étoiles entre deux vagues</small>')+'</h3>'+row43({id:'stars44',icon:pic44('soutien'),name:'Plus d’étoiles',sub:'Palier '+level+' sur 5',price:cost===null?'Max':'✦ '+cost,kind:'x',off:cost===null||!prep||game.gold<cost})+
-  row43({id:'odds44',icon:ico43('synergy'),name:'Chances de tirage',sub:'Raretés et étoiles',price:'Voir',kind:'ad'})+row43({id:'income44',icon:ico43('gold'),name:'Revenus',sub:'Or gagné par vague',price:'Voir',kind:'ad'})+
-  '<h3>En cours</h3>'+row43({id:'augs44',icon:ico43('augment'),name:'Augments',sub:n?n+' actif'+(n>1?'s':''):'Aucun pour l’instant',price:'Voir',kind:'ad',off:!n});
+ box.innerHTML='<h3>Boutique'+(prep?'':'<small>'+ico43('lock')+'Étoiles entre deux vagues</small>')+'</h3>'+row43({id:'stars44',icon:bonus44('stars'),art:true,name:'Plus d’étoiles',sub:'Palier '+level+' sur 5',price:cost===null?'Max':'✦ '+cost,kind:'x',off:cost===null||!prep||game.gold<cost})+
+  row43({id:'odds44',icon:bonus44('odds'),art:true,name:'Chances de tirage',sub:'Raretés et étoiles',price:'Voir',kind:'ad'})+row43({id:'income44',icon:bonus44('income'),art:true,name:'Revenus',sub:'Or gagné par vague',price:'Voir',kind:'ad'})+
+  '<h3>En cours</h3>'+row43({id:'augs44',icon:bonus44('powers'),art:true,name:'Augments',sub:n?n+' actif'+(n>1?'s':''):'Aucun pour l’instant',price:'Voir',kind:'ad',off:!n});
  note.before(...box.childNodes);
  $('stars44').onclick=()=>{upgradeShop();shop40();};$('odds44').onclick=()=>{closeShop40();$('sanctuaryBtn').click();};$('income44').onclick=()=>{closeShop40();incomeInfo.click();};$('augs44').onclick=augments44;return r;};}
-function augments44(){const c=CHAOS.counts(game.chaosAugments||[]);show344('Augments',Object.entries(c).map(([id,n])=>{const a=CHAOS.AUGMENT[id];return '<article class="aug44" style="--p:'+a.color+'"><i>'+a.icon+'</i><span><b>'+a.title+(n>1?' ×'+n:'')+'</b><small>'+a.short_description+'</small></span></article>';}).join('')+'<button id="back44" data-foot>Retour</button>');$('back44').onclick=()=>shop40();}
-// ---- Pause : position au classement.
-document.querySelector('#pauseVeil .pause-card')?.querySelector('strong')?.after(rankChip40);
+const aug44=id=>'<img src="../art/engine/bonus/aug-'+id+'.webp" alt="" decoding="async" draggable="false">';
+function augments44(){const c=CHAOS.counts(game.chaosAugments||[]);show344('Augments',Object.entries(c).map(([id,n])=>{const a=CHAOS.AUGMENT[id];return '<article class="aug44" style="--p:'+a.color+'"><i>'+aug44(id)+'</i><span><b>'+a.title+(n>1?' ×'+n:'')+'</b><small>'+a.short_description+'</small></span></article>';}).join('')+'<button id="back44" data-foot>Retour</button>');$('back44').onclick=()=>shop40();}
+// ---- Fenêtres : éléments en clair partout ; la Forge dit d’emblée qu’un seul augment est gardé.
+for(const id of ['roster-body','ficheBody','sanctuaryBody','body344']){const n=$(id);if(n){new MutationObserver(()=>tag44(n)).observe(n,{childList:true,subtree:true});}}
+{const old=rosterList22;rosterList22=function(...a){const r=old(...a);for(const b of $('roster-body').querySelectorAll('[data-roster]')){const s=document.createElement('small');s.className='roles44';s.innerHTML=roles44(b.dataset.roster).map(role1).join('');b.querySelector('strong')?.after(s);}return r;};}
+// ---- Synergies : une ligne par palier. La phrase d’explication n’apparaît qu’en affichage complet.
+renderFamilyModal=function(){if(!game)return;const c=currentSynergies().family_counts||{},max=f=>f.tiers.at(-1).required_distinct,on=f=>(c[f.id]||0)>=f.tiers[0].required_distinct,list=[...CATALOG.families].sort((a,b)=>on(b)-on(a)||(c[b.id]||0)-(c[a.id]||0));let out='',rest=false;
+ for(const f of list){const n=c[f.id]||0;if(!n&&!rest){rest=true;out+='<h3 class="syn44-rest">À découvrir</h3>';}
+  out+='<article class="syn44'+(on(f)?' on':'')+'" data-family-card="'+f.id+'" style="--f:'+f.color+'"><header>'+pic44(f.id)+'<b>'+f.name+'</b><span>'+n+' / '+max(f)+'</span></header><p>'+(globalThis.ET43SynLead?.[f.id]||f.short_description)+'</p><ul>'+f.tiers.map(t=>{const k=t.required_distinct,x=globalThis.ET43Syn?.[f.id]?.find(q=>q[0]===k)?.[1]||v34Family(f,t);return '<li data-tier="'+k+'" class="'+(n>=k?'on':'')+'"><em>'+(n>=k?'✓':k)+'</em><span class="fx">'+x+'</span></li>';}).join('')+'</ul></article>';}
+ $('familyBody').innerHTML=out;};
+// ---- Choix d’un augment : toucher sélectionne, « Choisir » valide. Un appui involontaire en fin de vague ne décide plus de rien,
+// et un choix en attente reste toujours à l’écran.
+const take44=el44('button','take44','Choisir'),augFoot44=el44('div','augfoot44');let augPick44=null,augOpen44=0,augPass44=false;
+$('augmentModal').querySelector('.aug-modal').append(augFoot44);augFoot44.append($('simple-augment-exit'),take44);
+new MutationObserver(()=>{if(!$('augmentModal').classList.contains('hidden'))augOpen44=performance.now();}).observe($('augmentModal'),{attributes:true,attributeFilter:['class']});
+const augCards44=()=>[...$('augmentBody').querySelectorAll('.chaos-choice [data-aug]')];
+$('augmentBody').addEventListener('click',e=>{const b=e.target.closest('.chaos-choice [data-aug]');if(!b||augPass44)return;e.stopImmediatePropagation();e.preventDefault();if(e.isTrusted&&performance.now()-augOpen44<450)return;augPick44=b.dataset.aug;for(const x of augCards44()){const on=x===b;x.setAttribute('aria-pressed',String(on));x.closest('.chaos-choice').classList.toggle('pick44',on);}take44.disabled=false;},true);
+take44.onclick=()=>{const b=augCards44().find(x=>x.dataset.aug===augPick44);if(!b)return;augPass44=true;try{b.click();}finally{augPass44=false;}};
+{const old=renderAugmentModal;renderAugmentModal=function(...a){const r=old(...a),p=game?.augmentPending;if(p?.kind==='forge')$('augmentSub').textContent='Gardez-en 1 sur '+p.ids.length+' · '+p.price+' or';augPick44=null;const l=augCards44();take44.hidden=!l.length;take44.disabled=true;for(const b of l){b.setAttribute('aria-pressed','false');const i=b.querySelector('.simple-power-icon');if(i)i.innerHTML=aug44(b.dataset.aug);}return r;};}
+function keepAug44(){if(!game?.augmentPending||game.finished||game.paused||!chaosActive()||!$('augmentModal').classList.contains('hidden')||document.querySelector('.modal-shade:not(.hidden)'))return;renderAugmentModal();$('augmentModal').classList.remove('hidden');}
+// ---- Gardiens (pause) : filtres cumulables par élément et par rôle. Un filtre qui ne donnerait plus personne est grisé.
+const sel44={families:[],roles:[]};
+{const old=rosterList22;rosterList22=function(...a){const r=old(...a),body=$('roster-body'),bar=document.createElement('div');bar.className='filt44';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtres');
+ bar.innerHTML='<div>'+CATALOG.families.map(f=>'<button type="button" data-k="families" data-v="'+f.id+'">'+fam1(f.id)+'</button>').join('')+'</div><div>'+Object.keys(ROLES44).map(x=>'<button type="button" data-k="roles" data-v="'+x+'">'+role1(x)+'</button>').join('')+'</div><footer><span role="status"></span><button type="button" class="clear44">Effacer</button></footer>';body.prepend(bar);
+ const cards=[...body.querySelectorAll('[data-roster]')],ok=(id,s)=>ET43Match(UNITS[id].family_ids,roles44(id),s),paint=()=>{let n=0;for(const c of cards){const v=ok(c.dataset.roster,sel44);c.hidden=!v;n+=v;}for(const g of body.querySelectorAll('.roster-grid')){const v=[...g.children].filter(c=>!c.hidden).length,h=g.previousElementSibling;g.hidden=!v;if(h?.matches('.r32-group')){h.hidden=!v;const c=h.querySelector('small');if(c)c.textContent=v;}}
+  for(const b of bar.querySelectorAll('[data-k]')){const {k,v}=b.dataset,on=sel44[k].includes(v);b.setAttribute('aria-pressed',String(on));b.disabled=!on&&!cards.some(c=>ok(c.dataset.roster,{...sel44,[k]:[...sel44[k],v]}));}
+  bar.querySelector('[role=status]').textContent=n+' gardien'+(n>1?'s':'');bar.querySelector('.clear44').hidden=!sel44.families.length&&!sel44.roles.length;};
+ bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('clear44')){sel44.families=[];sel44.roles=[];}else{const {k,v}=b.dataset;sel44[k]=sel44[k].includes(v)?sel44[k].filter(x=>x!==v):[...sel44[k],v];}paint();};paint();return r;};}
+// ---- Portail : halo et anneau lumineux, pour voir d’où viennent les ennemis.
+{const B=boardDefinition,P=B.decor30?.portal,p=el44('i','portal44');p.setAttribute('aria-hidden','true');const K=P?B.imageSize[1]/B.imageSize[0]*(B.width/B.height):0,x=P?P.core[0]/B.imageSize[0]*100:PATH[0].x/W*100,y=P?((B.imageTop||0)+P.core[1]/B.imageSize[1]*K)*100:PATH[0].y/H*100,w=P?P.r/B.imageSize[0]*200:20;
+ p.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%';board.before(p);}
+// ---- Affichage complet ou simplifié (Paramètres › Affichage).
+function detail44(v){const d=v||ET43Detail.value,h=document.documentElement;if(h.dataset.detail44===d)return;h.dataset.detail44=d;if(game){layoutStage();paint44();}}
+addEventListener('storage',e=>{if(e.key===ET43Detail.KEY)detail44();});
+// ---- Pause : plus de position au classement, elle n’aidait pas à jouer.
+$('battleZone').append(rankChip40);rankChip40.style.display='none';detail44();
+// ---- Fin de partie : une scène plein écran. Le Nexus éclate, la vague atteinte s’affiche en grand, l’équipe se rassemble, puis le bilan.
+let best44=0;const bestNow44=()=>{try{return JSON.parse(localStorage.getItem('elemental-tower.journey.v1'))?.bestWave||0;}catch{return 0;}};
+{const old=newGame;newGame=function(...a){best44=bestNow44();const o=$('endOverlay');o.classList.remove('epic44','skip44');$('battle').classList.remove('over44');return old(...a);};}
+const epic44=el44('div','epic44');$('endOverlay').querySelector('.modal').prepend(epic44);
+{const old=finish;finish=function(win,...a){const was=!!game?.finished,r=old(win,...a);if(!game?.finished||was)return r;const duel=typeof vs41!=='undefined'&&vs41?vs41.result:'',won=duel?duel==='victory':!!win,n=game.completedWaves||0,rec=!duel&&n>best44&&n>0,team=game.board.filter(Boolean).sort((x,y)=>y.rank-x.rank).slice(0,5),order=[3,1,0,2,4].filter(i=>i<team.length),m=runMetricsResult?.()||{},t=Math.round(game.clock||0),nf=x=>Math.round(x||0).toLocaleString('fr-FR');
+ epic44.innerHTML='<i class="ray44"></i><i class="flash44"></i><i class="shards44">'+Array.from({length:14},(_,i)=>'<b style="--a:'+i*360/14+'deg;--d:'+(120+i%4*34)+'px;--s:'+(.6+i%3*.3)+'"></b>').join('')+'</i><h2>'+(won?'Victoire !':duel?'Défaite':'Le Nexus est tombé')+'</h2><div class="num44"><small>Vague</small><strong data-n="'+n+'">'+n+'</strong></div><p class="rec44'+(rec?' new':'')+'">'+(rec?'Nouveau record !':best44?'Votre record : vague '+best44:'')+'</p>'+
+  (team.length?'<div class="team44">'+order.map(i=>'<span style="--k:'+i+'" class="'+(i?'':'mvp')+'">'+guardianSVG(team[i].rank,true,team[i].type)+'<em>'+'★'.repeat(team[i].rank)+'</em></span>').join('')+'</div>':'')+
+  '<ul class="stat44"><li><b>'+nf(m.kills??game.kills)+'</b>Ennemis</li><li><b>'+nf(m.fusions??game.fusions)+'</b>Fusions</li><li><b>'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'</b>Durée</li></ul>';
+ const o=$('endOverlay');o.classList.toggle('won44',won);o.classList.add('epic44');$('battle').classList.add('over44');o.classList.remove('skip44');$('replayBtn').textContent='Continuer';
+ const num=epic44.querySelector('strong'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.reduce-motion');if(!calm&&n>1){const t0=performance.now()+450;num.textContent='1';const step=x=>{if(!num.isConnected)return;const k=o.classList.contains('skip44')?1:Math.min(1,Math.max(0,(x-t0)/900));num.textContent=String(Math.max(1,Math.round(n*(1-(1-k)**3))));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+ [[0,196,.5],[450,262,.35],[900,330,.35],[1350,rec||won?523:392,.7]].forEach(([d,h,l])=>setTimeout(()=>{if(game?.finished)createSound(h,l,'triangle',.05);},d));return r;};}
+$('endOverlay').addEventListener('pointerdown',()=>$('endOverlay').classList.add('skip44'));
 requestAnimationFrame(()=>{layoutStage();if(game){renderShop();paint44();}});
-window.ElementalUi44={open:()=>open44.click(),fold:()=>fold44.click(),augments:augments44,get folded(){return $('battle').classList.contains('fold44');}};
+window.ElementalUi44={detail:detail44,open:()=>open44.click(),fold:()=>fold44.click(),augments:augments44,get folded(){return $('battle').classList.contains('fold44');}};
 // V44UI_RUNTIME_END
+// V44PERF_RUNTIME_BEGIN
+// V44 — charge graphique. Mesure (tests/gpu44-probe.mjs) : chaque éclair occupait une surface de la taille du terrain ; six éclairs
+// valaient sept écrans complets à composer par image. Chaque éclair est maintenant recadré sur son tracé.
+{const old=vividArc,MAX=()=>PERF41.level==='fluide'?6:16;vividArc=function(a,b,...r){if(fx.getElementsByClassName('combat-arc').length>=MAX()){cleanImpact(b,r[0]||'#93dcff',true);return;}const last=fx.lastElementChild,v=old(a,b,...r),el=fx.lastElementChild;if(!el||el===last||!el.classList.contains('combat-arc'))return v;
+ const m=16,x=Math.min(a.x,b.x)-m,y=Math.min(a.y,b.y)-m,w=Math.abs(a.x-b.x)+2*m,h=Math.abs(a.y-b.y)+2*m;el.setAttribute('viewBox',x+' '+y+' '+w+' '+h);el.style.cssText+=';inset:auto;left:'+x/W*100+'%;top:'+y/H*100+'%;width:'+w/W*100+'%;height:'+h/H*100+'%';return v;};}
+// Les deux canevas de sorts couvrent tout le terrain : retirés de l’affichage tant qu’aucun sort n’est en cours.
+{let on=null;const tick=()=>{requestAnimationFrame(tick);const v=VFX31.active.length>0;if(v===on)return;on=v;for(const c of [v31Back,v31Front])c.style.visibility=v?'visible':'hidden';};tick();}
+// Traînées de perte de vie : chacune relisait la mise en page en plein combat. En Fluide, seules celles du Nexus restent.
+{const old=healthSegment26;healthSegment26=function(bar,a,b,c,nexus=false){if(PERF41.level==='fluide'&&!nexus)return;return old(bar,a,b,c,nexus);};}
+// V44PERF_RUNTIME_END
 
 
 // ---- GameBridge (côté moteur) : le moteur V0.17 peut être monté par l'application méta (iframe) sans être modifié dans ses règles.

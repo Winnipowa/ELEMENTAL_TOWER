@@ -154,7 +154,7 @@ function bind(){
  each('[data-premium40]',()=>showPremium40(journey,{changed:refreshAll40,topup:cost=>topup('premium',cost)}));each('[data-ad-fragments40]',()=>adForFragments40(journey,{changed:refreshAll40,notice}));
  each('[data-buy-guardian40]',b=>{const g=guardianOffer(b.dataset.buyGuardian40),c=b.dataset.cur;if((c==='Y'?journey.state.coins:journey.state.premium.balance)<g[c])return topup(c==='Y'?'game':'premium',g[c]);ask43('Débloquer '+g.name+' ?',CUR[c].icon+' '+g[c]).then(ok=>ok&&change(()=>journey.buyGuardian40(g.id,c,tx())));});
  each('[data-claim-mastery40]',b=>change(()=>journey.claimMastery40(b.dataset.claimMastery40,data.guardians)));each('[data-icon40]',b=>change(()=>journey.equipIcon40(b.dataset.icon40,data.guardians)));
- each('[data-soul-notice40]',()=>change(()=>journey.dismissSoulNotice()));each('[data-rank-board40]',b=>{rankBoard=b.dataset.rankBoard40;ranking();});each('[data-role40]',b=>{filter.role=filter.role===b.dataset.role40?'':b.dataset.role40;render();});
+ each('[data-soul-notice40]',()=>change(()=>journey.dismissSoulNotice()));each('[data-rank-board40]',b=>{rankBoard=b.dataset.rankBoard40;ranking();});
  const mon=main.querySelector('#music-on40'),mvol=main.querySelector('#music-vol40');if(mon)mon.onchange=()=>{music.unlock();music.setMuted(!mon.checked);};if(mvol)mvol.oninput=()=>{music.unlock();music.setVolume(mvol.value/100);};
  const topup=(currency='premium',cost=0)=>credit346(journey,{currency,cost,changed:()=>{if(data)projectProgression();render();}});
  document.querySelector('#wallet346').onclick=()=>topup();
@@ -182,9 +182,9 @@ function bind(){
  main.querySelectorAll('[data-shop-tab]').forEach(b=>b.onclick=()=>{shopTab=b.dataset.shopTab;render();});
  main.querySelector('[data-pass-all]')?.addEventListener('click',()=>{journey.claimAllPass();projectProgression();render();});
  main.querySelectorAll('[data-view-rank]').forEach(b=>b.onclick=()=>{viewRank=Number(b.dataset.viewRank);render();});
- main.querySelectorAll('[data-family349]').forEach(b=>b.onclick=()=>{const id=b.dataset.family349,ids=filter.families||[];filter.families=ids.includes(id)?ids.filter(x=>x!==id):ids.length<2?[...ids,id]:ids;render();});
- main.querySelector('[data-family-clear349]')?.addEventListener('click',()=>{filter.families=[];filter.role='';render();});
- main.querySelectorAll('[data-family-open349]').forEach(b=>b.onclick=()=>{filter.families=[b.dataset.familyOpen349];rosterTab='guardians';render();});
+ main.querySelectorAll('[data-filter44]').forEach(b=>b.onclick=()=>{const k=b.dataset.filter44,v=b.dataset.value,l=filter[k]||[];filter[k]=l.includes(v)?l.filter(x=>x!==v):[...l,v];render();main.querySelector(`[data-filter44="${k}"][data-value="${v}"]`)?.focus({preventScroll:true});});
+ main.querySelector('[data-family-clear349]')?.addEventListener('click',()=>{filter.families=[];filter.roles=[];render();});
+ main.querySelectorAll('[data-family-open349]').forEach(b=>b.onclick=()=>{filter.families=[b.dataset.familyOpen349];filter.roles=[];rosterTab='guardians';render();});
  main.querySelectorAll('[data-pick-family]').forEach(b=>b.onclick=()=>{filter.family=b.dataset.pickFamily;render();});
  main.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth'}));
  main.querySelectorAll('[data-rank-scope]').forEach(b=>b.onclick=()=>{rankScope=b.dataset.rankScope;render();if(rankScope==='friends')scores.refreshFriends();});

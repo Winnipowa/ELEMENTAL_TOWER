@@ -1,0 +1,7 @@
+// V44 — aperçus « Complet » et « Simplifié » : vraies captures de la boutique de combat. À relancer si les cartes changent.
+import {writeFile} from 'node:fs/promises';import {serve,launch,open,play,fill} from '../tests/v42-harness.mjs';
+const out=new URL('../meta/art/engine/bonus/',import.meta.url),s=await serve(),b=await launch();
+try{const p=await open(b,s.base,{dpr:3}),f=await play(p);await fill(f,{n:4,rank:2,wave:6});await f.evaluate(()=>{const d=ElementalTowerDebug,s=d.state;s.board[1]=d.newUnit('volt',2);s.offers=['aqua','sylvar','volt','brume','elya'];d.redraw();});
+ for(const v of ['complet','simple']){await f.evaluate(v=>ElementalUi44.detail(v),v);await p.waitForTimeout(600);const B=await f.locator('#shop [data-buy]').first().boundingBox(),Z=await f.locator('#shop [data-buy]').nth(2).boundingBox();
+  const png=await p.screenshot({clip:{x:B.x-4,y:B.y-4,width:Z.x+Z.width-B.x+8,height:B.height+8}});const d=await p.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*i.height/i.width);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/webp',.86).split(',')[1];},'data:image/png;base64,'+png.toString('base64'));await writeFile(new URL('mode-'+v+'.webp',out),Buffer.from(d,'base64'));}
+}finally{await b.close();s.close();}

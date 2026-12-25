@@ -1,5 +1,6 @@
 // V40 consolidation — progression permanente : gardiens à débloquer, publicités donnant des Fragments, maîtrises, rôles.
 // Règles pures, catalogues ouverts. Tous les prix, seuils et récompenses sont PROVISOIRES (docs/V040-CONSOLIDATION.md).
+import './icons43.js';
 import './currencies40.js';
 import './engine/rules347.js';
 import './engine/combat40.js';
@@ -20,8 +21,7 @@ export const AD_REWARD=Object.freeze({amount:40,perDay:5});
 
 // ---- Rôles : étiquettes descriptives pour filtrer la collection. Aucun bonus, aucun lien avec les synergies.
 export const ROLES=Object.freeze([['degats','Dégâts','⚔'],['controle','Contrôle','❄'],['soin','Soigneur','✚'],['tank','Tank','⛨'],['soutien','Soutien','✦']]);
-const ROLE_OF={bastion:['tank'],aegis:['tank','soutien'],corail:['tank','soin'],sylvar:['soin','tank'],mousse:['soin'],nema:['soin','soutien'],elya:['soutien'],mira:['soutien'],luma:['soutien','degats'],lyra:['soutien','degats'],
- brume:['controle'],noctis:['controle'],zephyr:['controle'],givre:['controle'],alize:['controle'],flocon:['controle'],cirrus:['controle'],cristal:['controle','degats'],ondine:['controle','degats'],cendre:['degats','controle'],rune:['soutien','degats'],vigie:['degats','soutien'],aqua:['degats','soutien']};
+const ROLE_OF=globalThis.ET43Roles;
 export const rolesOf=id=>ROLE_OF[id]||['degats'];
 
 // ---- Maîtrises : 1 à 5 étoiles, purement cosmétiques. `read` donne le compteur cumulé du joueur.

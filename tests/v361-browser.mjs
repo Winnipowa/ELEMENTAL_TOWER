@@ -25,7 +25,7 @@ try {
         .map((type, i) => d.newUnit(type, [1,5,2,3,4,5,4,5][i]));
       d.redraw();
     });
-    for (const [width, height] of [[320,568],[390,844],[430,932]]) {
+    for (const [width, height] of [[320,568],[360,640],[360,740],[360,800],[390,844],[412,915],[430,932]]) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
       const failures = await page.evaluate(() => {
